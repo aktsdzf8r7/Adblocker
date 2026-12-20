@@ -12,6 +12,10 @@ Seit Beginn der Schleife meldet dein Schiff eine fremde Nomai-Energiesignatur. Z
 Und um Dark Bramble kreist neuerdings ein kleiner Dornensamen, der **Keimdorn**. In ihm liegt das Herz eines jeden Samens.
 
 
+## Neu in 1.5.2
+
+- **Nomai-Bauten im Stil des Spiels:** Forschungsplattform, Herzgerüst, Fokusgerüst und der Boden der Kernkammer sind neu gebaut. Sie haben Decks mit Stufenrand, Kupfer-Einlegeringen, Leuchtringen und Kiel, dazu einen Steg mit Geländer und Pylone.
+
 ## Neu in 1.5.1
 
 - **Logbuch:**

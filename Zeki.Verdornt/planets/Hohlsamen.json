@@ -128,6 +128,92 @@
           }
         ]
       }
+    ],
+    "details": [
+      {
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_SimpleChair_NoSkeleton (1)",
+        "position": {
+          "x": 142.173,
+          "y": 83.546,
+          "z": -250.697
+        },
+        "rotation": {
+          "x": 65.188,
+          "y": 95.414,
+          "z": -51.924
+        },
+        "rename": "VD_Deko_Kristallobservatorium_1_bench"
+      },
+      {
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_SimpleChair_NoSkeleton (1)",
+        "position": {
+          "x": 147.604,
+          "y": 71.746,
+          "z": -251.212
+        },
+        "rotation": {
+          "x": -65.189,
+          "y": -84.583,
+          "z": 51.921
+        },
+        "rename": "VD_Deko_Kristallobservatorium_2_bench"
+      },
+      {
+        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
+        "position": {
+          "x": 153.029,
+          "y": 77.646,
+          "z": -246.255
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -120.002,
+          "z": 75.001
+        },
+        "rename": "VD_Deko_Kristallobservatorium_1_torch"
+      },
+      {
+        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
+        "position": {
+          "x": 143.672,
+          "y": 86.725,
+          "z": -248.848
+        },
+        "rotation": {
+          "x": 75.001,
+          "y": 149.989,
+          "z": -0.008
+        },
+        "rename": "VD_Deko_Kristallobservatorium_2_torch"
+      },
+      {
+        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
+        "position": {
+          "x": 136.748,
+          "y": 77.646,
+          "z": -255.655
+        },
+        "rotation": {
+          "x": 0.001,
+          "y": 59.998,
+          "z": -75.001
+        },
+        "rename": "VD_Deko_Kristallobservatorium_3_torch"
+      },
+      {
+        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
+        "position": {
+          "x": 146.105,
+          "y": 68.566,
+          "z": -253.062
+        },
+        "rotation": {
+          "x": -75.001,
+          "y": -29.99,
+          "z": -0.012
+        },
+        "rename": "VD_Deko_Kristallobservatorium_4_torch"
+      }
     ]
   },
   "ShipLog": {

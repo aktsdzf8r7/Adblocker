@@ -86,6 +86,78 @@
         "rename": "VD_Glutwerk_Aufzeichnung",
         "alignRadial": true
       }
+    ],
+    "details": [
+      {
+        "path": "Comet_Body/Sector_CO/Sector_CometInterior/Props_CometInterior/Prefab_NOM_Box",
+        "position": {
+          "x": -157.355,
+          "y": 79.764,
+          "z": -132.028
+        },
+        "rotation": {
+          "x": 70.0,
+          "y": -130.23,
+          "z": -0.215
+        },
+        "rename": "VD_Deko_Glutwerk_1_box"
+      },
+      {
+        "path": "Comet_Body/Sector_CO/Sector_CometInterior/Props_CometInterior/Prefab_NOM_Container",
+        "position": {
+          "x": -156.409,
+          "y": 73.525,
+          "z": -136.688
+        },
+        "rotation": {
+          "x": -23.336,
+          "y": -30.967,
+          "z": 68.131
+        },
+        "rename": "VD_Deko_Glutwerk_1_container"
+      },
+      {
+        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
+        "position": {
+          "x": -154.402,
+          "y": 75.871,
+          "z": -137.751
+        },
+        "rotation": {
+          "x": 4.77,
+          "y": -41.741,
+          "z": 69.928
+        },
+        "rename": "VD_Deko_Glutwerk_1_torch"
+      },
+      {
+        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
+        "position": {
+          "x": -159.183,
+          "y": 80.47,
+          "z": -129.449
+        },
+        "rotation": {
+          "x": 54.408,
+          "y": 170.566,
+          "z": -54.009
+        },
+        "rename": "VD_Deko_Glutwerk_2_torch"
+      },
+      {
+        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
+        "position": {
+          "x": -162.447,
+          "y": 70.807,
+          "z": -131.031
+        },
+        "rotation": {
+          "x": -46.107,
+          "y": 117.77,
+          "z": -60.442
+        },
+        "rename": "VD_Deko_Glutwerk_3_torch"
+      }
     ]
   },
   "ShipLog": {

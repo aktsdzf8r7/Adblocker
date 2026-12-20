@@ -200,6 +200,9 @@ def join(name, objs, uv_size=6.0):
     # world-scaled box mapping, so the tiling textures of the game's Vessel materials keep a sensible size
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
+    # boolean cuts (portals, portholes) leave sub-millimetre slivers whose normals can flip
+    bpy.ops.mesh.dissolve_degenerate(threshold=0.002)
+    bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.cube_project(cube_size=uv_size, scale_to_bounds=False)
     bpy.ops.mesh.normals_make_consistent(inside=False)
     bpy.ops.object.mode_set(mode="OBJECT")

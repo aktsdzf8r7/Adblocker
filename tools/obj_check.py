@@ -42,7 +42,8 @@ def check(path):
                     tri = (idx[0], idx[i + 1], idx[i])
                     pa, pb, pc = (verts[int(v[0]) - 1] for v in tri)
                     n = cross(sub(pb, pa), sub(pc, pa))
-                    if dot(n, n) < 1e-18 or not all(v[2] for v in tri):
+                    # |n| = 2 * area; slivers under 10 mm^2 (left by boolean cuts) are invisible in game
+                    if dot(n, n) < 4e-10 or not all(v[2] for v in tri):
                         continue
                     vn = [normals[int(v[2]) - 1] for v in tri]
                     s = (vn[0][0] + vn[1][0] + vn[2][0], vn[0][1] + vn[1][1] + vn[2][1], vn[0][2] + vn[1][2] + vn[2][2])

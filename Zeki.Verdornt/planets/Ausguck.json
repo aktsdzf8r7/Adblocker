@@ -99,6 +99,162 @@
           "z": -8.0
         }
       }
+    ],
+    "details": [
+      {
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_SimpleChair_NoSkeleton (1)",
+        "position": {
+          "x": 6.5,
+          "y": 0.0,
+          "z": -11.258
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -30.001,
+          "z": -0.0
+        },
+        "rename": "VD_Deko_Ausguck_1_bench"
+      },
+      {
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_SimpleChair_NoSkeleton (1)",
+        "position": {
+          "x": 6.5,
+          "y": 0.0,
+          "z": 11.258
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -149.999,
+          "z": 0.0
+        },
+        "rename": "VD_Deko_Ausguck_2_bench"
+      },
+      {
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_NomaiTree_Var_1",
+        "position": {
+          "x": -6.25,
+          "y": 0.0,
+          "z": -10.825
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": 30.001,
+          "z": 0.0
+        },
+        "rename": "VD_Deko_Ausguck_1_potted_tree"
+      },
+      {
+        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
+        "position": {
+          "x": -14.203,
+          "y": 0.0,
+          "z": -8.2
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": 60.0,
+          "z": 0.0
+        },
+        "rename": "VD_Deko_Ausguck_1_torch"
+      },
+      {
+        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -16.4
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rename": "VD_Deko_Ausguck_2_torch"
+      },
+      {
+        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
+        "position": {
+          "x": 14.203,
+          "y": 0.0,
+          "z": -8.2
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -60.0,
+          "z": -0.0
+        },
+        "rename": "VD_Deko_Ausguck_3_torch"
+      },
+      {
+        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
+        "position": {
+          "x": 14.203,
+          "y": 0.0,
+          "z": 8.2
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -120.0,
+          "z": 0.0
+        },
+        "rename": "VD_Deko_Ausguck_4_torch"
+      },
+      {
+        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 16.4
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": 180.0,
+          "z": 0.0
+        },
+        "rename": "VD_Deko_Ausguck_5_torch"
+      },
+      {
+        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
+        "position": {
+          "x": -14.203,
+          "y": 0.0,
+          "z": 8.2
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": 120.0,
+          "z": 0.0
+        },
+        "rename": "VD_Deko_Ausguck_6_torch"
+      },
+      {
+        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
+        "position": {
+          "x": 12.0,
+          "y": -22.0,
+          "z": -4.8
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rename": "VD_Deko_Ausguck_landung_a_torch"
+      },
+      {
+        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
+        "position": {
+          "x": 12.0,
+          "y": -22.0,
+          "z": 4.8
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": 180.0,
+          "z": 0.0
+        },
+        "rename": "VD_Deko_Ausguck_landung_b_torch"
+      }
     ]
   },
   "Volumes": {
