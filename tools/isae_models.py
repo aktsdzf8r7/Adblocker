@@ -92,6 +92,7 @@ def materials():
         "copper": material("VesselKupfer", (0.72, 0.43, 0.22), 0.8, 0.35),
         "dark": material("VesselDunkel", (0.10, 0.09, 0.10), 0.4, 0.6),
         "glow": material("VesselLeuchten", (0.5, 0.82, 1.0), 0.0, 0.3, (0.4, 0.78, 1.0), 7.0),
+        "nomai_glow": material("VesselLeuchten", (0.5, 0.82, 1.0), 0.0, 0.3, (0.4, 0.78, 1.0), 7.0),
         "ember": material("VesselGlut", (1.0, 0.35, 0.12), 0.0, 0.3, (1.0, 0.28, 0.06), 9.0),
         # bramble: bark of the Dark Bramble vines in game, and the pale green light of a seed
         "bark": material("Dornranke", (0.075, 0.07, 0.045), 0.0, 0.9),
@@ -303,6 +304,12 @@ def prism(name, profile, zs, az, mats, inner_mat=None, outer_mat=None):
     return link_multi(name, bm, mats)
 
 
+# the Nomai building kit (doorways, huts, decks, railings, pillars, orb tracks)
+_KIT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nomai_kit.py")
+with open(_KIT, encoding="utf-8") as _kf:
+    exec(compile(_kf.read(), _KIT, "exec"))  # noqa: S102
+
+
 # ------------------------------------------------------------------------------------------ the cannon
 def armoured_core(M):
     """Faceted armour plates around the core; the seams between the plates glow red."""
@@ -411,7 +418,9 @@ def kernkammer(M):
     cut(shell, [box("door", (10, 13, 13), door_dir * (CHAMBER_R - 1) + Vector((0, 0, TUNNEL_Z)), M["dark"], (0, 0, math.radians(TUNNEL_AZ)))])
     parts = [shell]
     floor_r = math.sqrt((CHAMBER_R - 2) ** 2 - CHAMBER_FLOOR ** 2) + 0.3
-    parts.append(cylinder("floor", floor_r, floor_r, CHAMBER_FLOOR - 1.2, CHAMBER_FLOOR, M["dark"], 64))
+    floor = nomai_deck("floor", floor_r - 0.35, M, z=CHAMBER_FLOOR, thick=1.2, spokes=12, inlays=(0.4, 0.72), glow="ember")
+    floor[0].data.materials[0] = M["dark"]
+    parts += floor
     parts.append(torus("floor_glow", floor_r - 2, 0.15, CHAMBER_FLOOR + 0.02, M["ember"], 96, 6))
     parts.append(cylinder("pillar", 4.0, 2.2, CHAMBER_FLOOR, -6.5, M["copper"], 32))
     parts.append(sphere("heart", 7, (0, 0, 0), M["ember"], seg=40, rings=20))
@@ -454,9 +463,6 @@ def fokusgeruest(M):
     """The emitter frame of a focus cannon. Origin = top of the gravity cannon's launch platform (the DLL
     shifts the game's gravity cannon there). Three spiked prongs carry the emitter that aims at the sun."""
     parts = [
-        cylinder("disk", 40, 40, -1.4, -0.2, M["hull"], 72),
-        torus("disk_rim", 40, 1.6, -0.8, M["copper"], 96, 10),
-        torus("disk_glow", 37, 0.25, -0.18, M["ember"], 96, 6),
         # keel underneath: an inverted spire, so the floating cannon is not bare from below
         cylinder("keel", 0.8, 24, -66, -1.4, M["hull"], 48),
         torus("keel_glow", 16.5, 1.0, -22, M["ember"], 64, 8),
@@ -469,6 +475,9 @@ def fokusgeruest(M):
         cylinder("top_platform", 7, 7, 99.2, 100.0, M["hull"], 32),
         torus("top_platform_glow", 7, 0.2, 100.0, M["ember"], 48, 6),
     ]
+    # the deck: a Nomai deck with an ember inlay (nomai_kit)
+    parts += nomai_deck("disk", 40, M, z=-0.2, thick=1.2, spokes=12, inlays=(0.35, 0.7), glow="ember")
+    parts.append(flat_ring("disk_glow", 36.8, 37.2, -0.2, 0.04, M["ember"], 128))
     for k in range(3):
         a = k * 120.0
         parts.append(tube(f"prong{k}", [polar(40, a, -0.5), polar(48, a, 40), polar(30, a, 85), polar(8, a, 108)], 2.6, M["dark"]))
@@ -536,39 +545,63 @@ def samenkern(M):
 
 
 def herzgeruest(M):
-    """Nomai containment frame around the seed heart in the middle of the dimension."""
+    """Nomai containment frame around the seed heart in the middle of the dimension: three banded gyroscope rings,
+    an outer ring on copper spokes, and three arms anchoring it to the dimension."""
     parts = []
     for k, rot in enumerate((Matrix.Identity(4), Matrix.Rotation(math.pi / 2, 4, "X"), Matrix.Rotation(math.pi / 2, 4, "Y"))):
-        parts.append(torus(f"ring{k}", 5.0, 0.22, 0, M["copper"], 64, 8, matrix=rot))
-    parts.append(torus("outer", 8.5, 0.35, 0, M["hull"], 72, 8))
+        band = lathe(f"ring{k}", [(4.75, -0.32), (5.25, -0.32), (5.25, 0.32), (4.75, 0.32)], M["copper"], 72, closed=True, smooth=False)
+        band.data.transform(rot)
+        parts.append(band)
+        for z in (-0.36, 0.36):
+            edge = torus(f"ring{k}_kante{z}", 5.25, 0.06, z, M["hull"], 72, 4)
+            edge.data.transform(rot)
+            parts.append(edge)
+    for k in range(6):  # glowing knots where the rings cross
+        d = [Vector((1, 0, 0)), Vector((-1, 0, 0)), Vector((0, 1, 0)), Vector((0, -1, 0)), Vector((0, 0, 1)), Vector((0, 0, -1))][k]
+        parts.append(sphere(f"knoten{k}", 0.42, d * 5.0, M["seed"], seg=12, rings=8))
+    parts.append(lathe("outer", [(8.05, -0.45), (8.95, -0.45), (8.95, 0.45), (8.05, 0.45)], M["hull"], 96, closed=True, smooth=False))
+    parts.append(torus("outer_kante_o", 8.98, 0.1, 0.0, M["copper"], 96, 6))
+    parts.append(torus("outer_kante_i", 8.02, 0.08, 0.0, M["copper"], 96, 6))
     for k in range(6):
         a = k * 60.0
-        parts.append(tube(f"spoke{k}", [polar(5.2, a, 0), polar(8.3, a, 0)], 0.15, M["dark"]))
+        parts.append(tube(f"spoke{k}", [polar(5.3, a, 0), polar(8.05, a, 0)], 0.15, M["copper"]))
+        parts.append(sphere(f"spoke_knauf{k}", 0.24, polar(8.0, a, 0), M["copper"], seg=10, rings=6))
     for k in range(3):
         a = k * 120.0 + 30
-        parts.append(tube(f"anchor{k}", [polar(8.5, a, 0), polar(20, a, 6), polar(34, a, 18)], 0.6, M["hull"]))
+        arm = [polar(8.9, a, 0), polar(20, a, 6), polar(34, a, 18)]
+        parts.append(tube(f"anchor{k}", arm, 0.6, M["hull"]))
     return join("Herzgeruest", parts, uv_size=3.0)
 
 
 def forschungsplattform(M):
-    """The Nomai research platform in the seed dimension, with a walkway towards the heart. Origin = deck top."""
-    parts = [
-        cylinder("deck", 24, 24, -1.6, 0, M["hull"], 64),
-        torus("rim", 24, 0.9, -0.6, M["copper"], 96, 8),
-        torus("inlay", 21, 0.15, 0.01, M["seed"], 96, 6),
-        cylinder("keel", 0.8, 14, -22, -1.6, M["hull"], 48),
-        torus("keel_glow", 9, 0.4, -9, M["seed"], 64, 6),
-    ]
-    # walkway from the deck edge towards the heart (the heart floats at -KEIM_PLATFORM)
+    """The Nomai research platform in the seed dimension, with a railed walkway towards the heart. Origin = deck top."""
+    parts = nomai_deck("deck", 24, M, z=0.0, thick=1.6, keel=20, spokes=8, inlays=(0.45, 0.875), glow="seed")
+    parts.append(flat_ring("inlay", 20.85, 21.15, 0.0, 0.04, M["seed"], 128))
+    # walkway from the deck edge towards the heart (the heart floats at -KEIM_PLATFORM): a Nomai bridge of plates
     heart = -Vector(KEIM_PLATFORM)
     flat = Vector((heart.x, heart.y, 0)).normalized()
-    start = flat * 23.5
+    start = flat * 23.2 + Vector((0, 0, -0.3))
     end = heart - (heart - start).normalized() * 11
-    parts.append(tube("walkway", [start + Vector((0, 0, -0.6)), (start + end) / 2 + Vector((0, 0, 4)), end], 1.0, M["copper"]))
+    ctrl = (start + end) / 2 + Vector((0, 0, 4))
+    path = [start * (1 - t) ** 2 + ctrl * 2 * t * (1 - t) + end * t * t for t in (i / 12 for i in range(13))]
+    left, right = [], []
+    for i, (a, b) in enumerate(zip(path, path[1:])):
+        d = b - a
+        yaw = math.atan2(d.y, d.x) - math.pi / 2
+        pitch = math.atan2(d.z, Vector((d.x, d.y, 0)).length)
+        parts.append(box(f"steg{i}", (2.6, d.length + 0.08, 0.35), (a + b) / 2, M["hull"], rot=(pitch, 0, yaw)))
+        parts.append(box(f"steg_band{i}", (2.7, 0.12, 0.05), a + Vector((0, 0, 0.2)), M["copper"], rot=(pitch, 0, yaw)))
+    for p_ in path:
+        i = path.index(p_)
+        d = (path[min(i + 1, 12)] - path[max(i - 1, 0)]).normalized()
+        side = d.cross(Vector((0, 0, 1))).normalized()
+        left.append(p_ + side * 1.2 + Vector((0, 0, 0.17)))
+        right.append(p_ - side * 1.2 + Vector((0, 0, 0.17)))
+    parts += railing("steg_gelaender_l", left, M, h=1.05)
+    parts += railing("steg_gelaender_r", right, M, h=1.05)
     for k in range(3):
         a = k * 120.0 + 90
-        parts.append(tube(f"pylon{k}", [polar(22, a, 0), polar(22.5, a, 7), polar(20, a, 11)], 0.35, M["dark"]))
-        parts.append(sphere(f"pylon_light{k}", 0.7, polar(20, a, 11.5), M["seed"], seg=16, rings=8))
+        parts += pillar(f"pylon{k}", polar(22, a, 0.0), 9.5, 0.4, M, glow=M["seed"])
     obj = join("Forschungsplattform", parts, uv_size=6.0)
 
     o = Vector(KEIM_PLATFORM)

@@ -275,6 +275,12 @@ def prism(name, profile, zs, az, mats, inner_mat=None, outer_mat=None):
 
 
 
+# the Nomai building kit (doorways, huts, decks, railings, pillars, orb tracks)
+_KIT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nomai_kit.py")
+with open(_KIT, encoding="utf-8") as _kf:
+    exec(compile(_kf.read(), _KIT, "exec"))  # noqa: S102
+
+
 # ------------------------------------------------------------------------------------------ materials
 def materials():
     """Preview colours; in game the DLL takes the bark from Dark Bramble's vines where it can (Models.cs)."""
@@ -872,28 +878,24 @@ AUSGUCK_LANDING = -22.0
 
 
 def ausguck(M):
-    """The Nomai lookout high above the system: a round platform with the system pool, a warp pad and lamps."""
-    parts = [
-        cylinder("deck", 18, 18, -1.2, 0, M["hull"], 64),
-        torus("rand", 18, 0.6, -0.3, M["copper"], 96, 8),
-        cylinder("kiel", 1.2, 12, -14, -1.2, M["hull"], 48),
-        torus("kiel_licht", 7, 0.3, -7, M["nomai_glow"], 64, 6),
-        torus("inlay", 15, 0.12, 0.01, M["nomai_glow"], 96, 6),
-    ]
-    for k in range(6):
-        a = k * 60.0 + 30
-        parts.append(tube(f"pfosten{k}", [polar(17, a, 0), polar(17.3, a, 4), polar(16.5, a, 6.5)], 0.25, M["copper"]))
-        parts.append(sphere(f"pfosten_licht{k}", 0.5, polar(16.5, a, 6.8), M["nomai_glow"], seg=12, rings=6))
-    # the landing below the deck with the warp pad, and the lift shaft between them
+    """The Nomai lookout high above the system: a deck with a keel, the system pool, a railing, the landing with the
+    warp pad below and the lift shaft between them."""
+    parts = nomai_deck("deck", 18, M, z=0.0, thick=1.2, keel=13, spokes=8, inlays=(0.5, 0.83))
+    parts.append(flat_ring("deck_leuchtring", 14.85, 15.15, 0.0, 0.04, M["nomai_glow"], 128))
+    # the lift comes up through a hole at the edge of the deck
+    hole = polar(15.5, 180)
+    holed = [p for p in parts if p.name in ("deck", "deck_rand", "deck_intarsie1", "deck_unterband", "deck_leuchtring")]
+    for p in holed:
+        cut(p, [cylinder(p.name + "_liftloch", 2.75, 2.75, -3, 2, M["hull"], 32, at=(hole.x, hole.y, 0))])
+    parts.append(torus("liftloch_rand", 2.85, 0.12, 0.04, M["copper"], 48, 6, matrix=Matrix.Translation(hole)))
+    parts += ring_railing("gelaender", (0, 0, 0), 17.55, 0.22, M, gaps=((180, 10),))
     landing = polar(12, 180, AUSGUCK_LANDING)
-    parts += [
-        cylinder("landung", 6, 6, AUSGUCK_LANDING - 0.8, AUSGUCK_LANDING, M["hull"], 48, at=(landing.x, landing.y, 0)),
-        torus("landung_rand", 6, 0.4, 0, M["copper"], 64, 6, matrix=Matrix.Translation(landing + Vector((0, 0, -0.2)))),
-        tube("strebe", [landing + Vector((3, 0, -0.8)), polar(4, 180, -8), polar(1, 180, -12)], 0.6, M["hull"]),
-    ]
+    parts += nomai_deck("landung", 6, M, z=0.0, thick=0.8, spokes=6, inlays=(0.42, 0.75), at=landing)
+    parts.append(tube("strebe", [landing + Vector((3, 0, -0.8)), polar(4, 180, -8), polar(1, 180, -12)], 0.6, M["hull"], radii=[0.8, 1.0, 1.2]))
     for k in range(4):
         a = 180 + (k - 1.5) * 9
-        parts.append(tube(f"schacht{k}", [polar(15.5, a, AUSGUCK_LANDING), polar(15.5, a, 3)], 0.18, M["copper"]))
+        parts.append(tube(f"schacht{k}", [polar(15.5 + 0.0, a, AUSGUCK_LANDING), polar(15.5, a, 3)], 0.16, M["copper"]))
+        parts.append(sphere(f"schacht_knauf{k}", 0.22, polar(15.5, a, 3.15), M["copper"], seg=10, rings=6))
     ob = join("Ausguck", parts, uv_size=6.0)
     G = "ausguck"
     anchor(G, "becken", polar(7, 0), face=(0, 0, 0))
@@ -902,6 +904,14 @@ def ausguck(M):
     anchor(G, "lift_unten", polar(15.5, 180, AUSGUCK_LANDING))
     anchor(G, "lift_oben", polar(15.5, 180, 0))
     anchor(G, "landung", landing)
+    for k in range(6):
+        a = k * 60.0 + 30
+        deko(G, f"torch_{k + 1}", polar(16.4, a), target=(0, 0, 0))
+    deko(G, "torch_landung_a", landing + polar(4.8, 90), target=landing)
+    deko(G, "torch_landung_b", landing + polar(4.8, 270), target=landing)
+    deko(G, "potted_tree_1", polar(12.5, 60), target=(0, 0, 0))
+    deko(G, "bench_1", polar(13.0, 120), target=(0, 0, 0))
+    deko(G, "bench_2", polar(13.0, 240), target=(0, 0, 0))
     ANCHORS[G]["deckRadius"] = 18.0
     return ob
 
@@ -920,34 +930,22 @@ def record_tube(name, points, slots, frame=None):
 
 
 def marble_tube(name, points, slots, M, frame=None, record_matrix=None):
-    """A glass tube with copper rings and a copper cup at every slot (the marble itself is copied from the game).
+    """An open Nomai orb track (copper channel, glowing sockets at the slots); the marble itself is the DLL's.
     record_matrix: the transform the finished model gets (its anchors must be in the exported frame)."""
     record_tube(name, [record_matrix @ Vector(p) for p in points] if record_matrix else points, slots, frame)
-    parts = [tube(f"{name}_glas", points, TUBE_R + 0.08, M["glass"], res=8, bevel=3)]
-    for i, p in enumerate(points):
-        if i % 3 == 0 or i in slots.values():
-            q = Vector(points[min(i + 1, len(points) - 1)]) - Vector(points[max(i - 1, 0)])
-            rot = q.normalized().to_track_quat("Z", "Y").to_matrix().to_4x4()
-            parts.append(torus(f"{name}_ring{i}", TUBE_R + 0.15, 0.07, 0, M["copper"], 24, 6, matrix=Matrix.Translation(p) @ rot))
-    for k, i in slots.items():
-        p = Vector(points[i])
-        parts.append(sphere(f"{name}_mulde_{k}", 0.22, p - Vector((0, 0, TUBE_R + 0.1)), M["nomai_glow"], seg=12, rings=6))
-    return parts
+    return orb_channel(name, points, slots, M, radius=TUBE_R)
 
 
-def dome(name, at, r, door_az, M):
-    """A Nomai hut: a half dome with a copper band and a door facing door_az."""
-    at = Vector(at)
-    shell = sphere(name, r, at, M["hull"], scale=(1, 1, 0.85), keep=lambda c: c.z > -0.2)  # keep tests before the move
-    m = shell.modifiers.new("dicke", "SOLIDIFY")
-    m.thickness = 0.4
-    select(shell)
-    bpy.ops.object.modifier_apply(modifier="dicke")
-    door = box(name + "_tuer", (3.0, r * 1.2, 4.2), at + polar(r * 0.8, door_az, 2.0), M["hull"], rot=(0, 0, math.radians(door_az)))
-    cut(shell, [door])
-    parts = [shell, torus(name + "_band", r * 0.98, 0.18, 1.6, M["copper"], 64, 8, matrix=Matrix.Translation(at)),
-             torus(name + "_licht", r * 0.55, 0.08, r * 0.8, M["nomai_glow"], 48, 6, matrix=Matrix.Translation(at))]
-    return parts
+def dome(name, at, r, door_az, M, **kw):
+    """A Nomai hut (nomai_kit.bulb_hut): the floor inside lies HUT_PLINTH above at."""
+    return bulb_hut(name, at, r, door_az, M, **kw)
+
+
+def deko(group, name, p, normal=None, target=None):
+    """A spot for a prop the build script copies from the game (deko_<kind>_<n>: torch, shelf, vase_thick, ...).
+    target: the point its front faces (Blender, same frame)."""
+    extra = {"ziel": unity(target)} if target is not None else {}
+    anchor(group, "deko_" + name, p, normal=normal, **extra)
 
 
 def lager_frame():
@@ -963,76 +961,126 @@ def to_planet(objs, frame):
 
 
 def lager(M):
-    """The camp of Hyssop, Rue and Tansy on Erstling (built in a local frame, exported in planet coordinates)."""
+    """The camp of Hyssop, Rue and Tansy on Erstling (built in a local frame, exported in planet coordinates):
+    a Nomai deck with three huts, the core cave behind its gate and the orb track that opens it."""
     F = lager_frame()
-    parts = [cylinder("plattform", 26, 26.5, -1.4, 0.0, M["hull"], 96), torus("plattform_rand", 26.2, 0.35, -0.1, M["copper"], 128, 8),
-             torus("plattform_inlay", 18, 0.1, 0.01, M["nomai_glow"], 96, 6)]
+    parts = nomai_deck("plattform", 26, M, z=0.0, thick=1.4, spokes=12, inlays=(0.3, 0.69, 0.9))
+    parts.append(flat_ring("plattform_leuchtring", 17.85, 18.15, 0.0, 0.04, M["nomai_glow"], 128))
+    parts += ring_railing("gelaender", (0, 0, 0), 25.55, 0.22, M, gaps=((345, 8), (210, 11), (95, 12), (30, 12), (270, 12)))
     for i, az in enumerate((30, 150, 270)):
         parts += dome(f"huette{i}", polar(14, az), 6.0, az + 180, M)
-    # walkway from the platform to the core cave, and the cave dome half sunk into the ice
-    parts.append(box("steg", (3.2, 10, 0.4), polar(29, 345, -0.2), M["hull"], rot=(0, 0, math.radians(345 - 90))))
-    cave = sphere("kernhoehle", 7.5, polar(37, 345, -1.5), M["hull"], scale=(1, 1, 0.7), keep=lambda c: c.z > 1.5)
-    m = cave.modifiers.new("dicke", "SOLIDIFY")
-    m.thickness = 0.5
-    select(cave)
-    bpy.ops.object.modifier_apply(modifier="dicke")
-    cut(cave, [box("hoehlentuer", (4.0, 6, 5.0), polar(31, 345, 1.5), M["hull"], rot=(0, 0, math.radians(345 - 90)))])
-    parts.append(cave)
-    parts.append(cylinder("kernsockel", 0.7, 0.9, -1.4, 0.9, M["copper"], 24, at=tuple(polar(39, 345))))
-    # the marble tube that opens the gate
+    # walkway from the platform to the core cave
+    steg_dir = polar(1, 345)
+    steg_side = Vector((-steg_dir.y, steg_dir.x, 0))
+    parts.append(box("steg", (10.0, 3.4, 0.5), polar(30.2, 345, -0.25), M["hull"], rot=(0, 0, math.radians(345))))
+    for sx in (-1, 1):
+        edge = [polar(25.4, 345) + steg_side * 1.55 * sx, polar(35.0, 345) + steg_side * 1.55 * sx]
+        parts.append(box(f"steg_kante{sx}", (9.8, 0.16, 0.08), (edge[0] + edge[1]) / 2 + Vector((0, 0, 0.02)), M["copper"], rot=(0, 0, math.radians(345))))
+        rail = [polar(25.6, 345) + steg_side * 1.62 * sx, polar(30.6, 345) + steg_side * 1.62 * sx]
+        parts += railing(f"steg_gelaender{sx}", rail, M, h=1.05)
+    # the core cave: a great Nomai dome half sunk into the ice, its portal facing the camp; the gate stands in the portal
+    cave_c = polar(39.5, 345, -HUT_PLINTH)
+    parts += bulb_hut("kernhoehle", cave_c, 7.5, 165, M, H=8.6, ribs=12, portholes=0, door_w=3.4, door_h=4.8)
+    parts.append(lathe("kernhoehle_fundament", [(0, -7.0), (9.2, -7.0), (8.95, -HUT_PLINTH - 0.45), (0, -HUT_PLINTH - 0.45)], M["hull"], 64,
+                       at=polar(39.5, 345)))
+    parts.append(lathe("kernsockel", [(0, 0), (0.95, 0), (0.95, 0.15), (0.55, 0.35), (0.42, 0.85), (0.8, 1.0), (0.8, 1.1), (0, 1.1)],
+                       M["copper"], 24, at=polar(41.0, 345)))
+    # the orb track that opens the gate
     tor_pfad = [polar(21, a, 1.1) for a in range(318, 362, 4)]
     parts += marble_tube("tor", tor_pfad, {"ruhe": 0, "offen": len(tor_pfad) - 1}, M, record_matrix=F)
     for i, p in enumerate(tor_pfad[::3]):
-        parts.append(cylinder(f"tor_stuetze{i}", 0.12, 0.12, 0.0, 1.0, M["copper"], 8, at=(p.x, p.y, 0)))
+        parts.append(cylinder(f"tor_stuetze{i}", 0.12, 0.16, 0.0, 0.5, M["copper"], 10, at=(p.x, p.y, 0)))
     # the return seed lies in a copper cradle
     parts.append(torus("ruecksamen_wiege", 1.6, 0.2, 0.4, M["copper"], 48, 6, matrix=Matrix.Translation(polar(19, 90))))
+    for k in range(3):
+        a = 90 + k * 120
+        parts.append(tube(f"wiege_klaue{k}", [polar(19, 90) + polar(1.9, a, 0), polar(19, 90) + polar(1.75, a, 0.45), polar(19, 90) + polar(1.3, a, 0.9)],
+                          0.09, M["copper"], res=3, bevel=2))
     to_planet(parts, F)
     ob = join("Lager", parts, uv_size=4.0)
 
     G = "lager"
+    up = ERSTLING_LAGER
     def a(name, p, face=None):
         world = F @ Vector(p)
-        anchor(G, name, world, face=(F @ Vector(face)) if face is not None else None, normal=ERSTLING_LAGER)
+        anchor(G, name, world, face=(F @ Vector(face)) if face is not None else None, normal=up)
+    def d(name, p, target):
+        deko(G, name, F @ Vector(p), normal=up, target=F @ Vector(target))
     a("mitte", (0, 0, 0))
     a("computer", polar(2.5, 90), face=(0, 0, 0))
     for i, az in enumerate((30, 150, 270)):
-        a(f"recorder{i + 1}", polar(9, az), face=(0, 0, 0))
+        hc = polar(14, az)
+        a(f"recorder{i + 1}", hc + polar(1.2, az + 180, HUT_PLINTH), face=hc)
+        d(f"shelf_{i + 1}", hc + polar(4.3, az, HUT_PLINTH), hc)
+        d(f"bench_{i + 1}", hc + polar(3.6, az + 60, HUT_PLINTH), hc)
+        d(f"vase_thick_{i + 1}", hc + polar(4.0, az - 45, HUT_PLINTH), hc)
+        d(f"potted_tree_{i + 1}", hc + polar(4.0, az + 120, HUT_PLINTH), hc)
+        d(f"torch_tuer{i + 1}a", hc + polar(8.6, az + 180 + 14), hc)
+        d(f"torch_tuer{i + 1}b", hc + polar(8.6, az + 180 - 14), hc)
     for i in range(6):
         a(f"lampe{i + 1}", polar(23.5, i * 60 + 15))
+        d(f"torch_{i + 1}", polar(23.4, i * 60 + 15), (0, 0, 0))
+    d("treepot_1", polar(7.0, 0), (0, 0, 0))
+    d("treepot_2", polar(7.0, 240), (0, 0, 0))
+    d("torch_hoehle_a", polar(41.0, 345) + polar(3.2, 75, HUT_PLINTH), polar(41.0, 345))
+    d("torch_hoehle_b", polar(41.0, 345) + polar(3.2, 255, HUT_PLINTH), polar(41.0, 345))
     a("becken", polar(11, 210), face=(0, 0, 0))
     a("stein1", polar(12.5, 120), face=(0, 0, 0))
     a("ruecksamen", polar(19, 90, 0.4))
-    a("torzu", polar(31, 345))
-    a("torauf", polar(31, 345, 6.5))
-    a("kern", polar(39, 345, 1.4))
-    a("hoehle", polar(37, 345, 0.5))
+    a("torzu", polar(33.2, 345))
+    a("torauf", polar(33.2, 345, -5.4))   # the gate sinks into the floor
+    a("kern", polar(41.0, 345, 1.5))
+    a("hoehle", polar(38.0, 345, HUT_PLINTH))
     a("turm", polar(36, 210))
     ANCHORS[G]["rahmen"] = {"normal": unity_dir(ERSTLING_LAGER)}
     return ob
 
 
 def lager_tor(M):
-    """The gate of the core cave; the DLL lifts it when the marble lies in the slot "offen". Origin = its bottom centre."""
-    parts = [box("tor_blatt", (4.4, 0.5, 5.4), (0, 0, 2.7), M["hull"]),
-             torus("tor_auge", 1.0, 0.12, 0, M["copper"], 32, 6, matrix=Matrix.Translation((0, -0.3, 3.2)) @ Matrix.Rotation(math.pi / 2, 4, "X")),
-             sphere("tor_licht", 0.3, (0, -0.3, 3.2), M["nomai_glow"], seg=12, rings=6)]
+    """The gate of the core cave: a pointed Nomai door leaf with the eye of the Nomai on it; the DLL lifts it when
+    the marble lies in the slot "offen". Origin = its bottom centre, the leaf in the x-z plane."""
+    I = Matrix.Identity(4)
+    parts = [lancet_solid("tor_blatt", 3.7, 5.1, -0.25, 0.25, I, M["hull"])]
+    for y in (-0.27, 0.27):
+        rim = [Vector((x * 0.94, y, z * 0.95 + 0.08)) for x, z in lancet_outline(3.7, 5.1)]
+        parts.append(tube(f"tor_rand{y}", rim, 0.07, M["copper"], res=3, bevel=2))
+    # the eye: two arcs around a glowing pupil, rays above it
+    eye = Matrix.Translation((0, -0.3, 2.9)) @ Matrix.Rotation(math.pi / 2, 4, "X")
+    for s in (-1, 1):
+        lid = [eye @ Vector((x, s * 0.42 * math.cos(x / 0.95 * math.pi / 2), 0)) for x in (-0.95 + 0.19 * i for i in range(11))]
+        parts.append(tube(f"tor_lid{s}", lid, 0.06, M["copper"], res=3, bevel=2))
+    parts.append(sphere("tor_licht", 0.24, (0, -0.32, 2.9), M["nomai_glow"], seg=16, rings=8))
+    parts.append(torus("tor_iris", 0.32, 0.05, 0, M["copper"], 24, 6, matrix=eye))
+    for k in range(5):
+        a = math.radians(50 + 20 * k)
+        p0, p1 = Vector((math.cos(a) * 0.7, -0.29, 2.9 + math.sin(a) * 0.7)), Vector((math.cos(a) * 1.15, -0.29, 2.9 + math.sin(a) * 1.15))
+        parts.append(tube(f"tor_strahl{k}", [p0, p1], 0.04, M["copper"], res=2, bevel=2))
     return join("Lager_Tor", parts, uv_size=3.0)
 
 
 def warpturm(M):
-    """A warp tower of the three: a spire with rings on a round base; the warp pad (NH) sits on the base, a marble
-    tube winds around the foot. Built upright at the origin; the build script stands it on the surface."""
-    parts = [cylinder("sockel", 5.5, 6, -1.0, 0.3, M["hull"], 64), torus("sockel_rand", 5.7, 0.25, 0.2, M["copper"], 64, 6)]
-    spire = [Vector((0, 0, 0.3)), Vector((0.6, 0.2, 8)), Vector((-0.5, -0.3, 16)), Vector((0.2, 0.1, 24)), Vector((0, 0, 29))]
+    """A warp tower of the three: three columns twisting up around a copper needle, bound by rings, on a Nomai deck;
+    the warp pad (NH) sits in the middle of the deck, the orb track winds around the foot. Built upright at the
+    origin; the build script stands it on the surface."""
+    parts = nomai_deck("sockel", 6.0, M, z=0.3, thick=1.3, spokes=6, inlays=(0.42, 0.72))
     for k in range(3):
         a = k * 120
-        parts.append(tube(f"saeule{k}", [polar(4.6, a, 0.3), polar(3.2, a + 20, 9), polar(1.6, a + 40, 19), polar(0.3, a + 60, 28)], 0.35, M["hull"]))
-    parts.append(tube("achse", spire, 0.25, M["copper"]))
+        col = [polar(4.6, a, 0.3), polar(3.2, a + 20, 9), polar(1.6, a + 40, 19), polar(0.3, a + 60, 28)]
+        parts.append(tube(f"saeule{k}", col, 0.38, M["hull"], res=8, bevel=4, radii=[1.25, 1.0, 0.85, 0.6]))
+        parts.append(lathe(f"saeulenfuss{k}", [(0, 0.3), (0.85, 0.3), (0.85, 0.5), (0.55, 0.9), (0, 0.95)], M["copper"], 16, at=polar(4.6, a)))
+    parts.append(lathe("nadel", [(0, 0.3), (0.45, 0.3), (0.3, 8), (0.22, 20), (0.14, 27.5), (0.35, 28.2), (0.2, 28.9), (0, 30.5)], M["copper"], 16))
     for i, z in enumerate((7, 13, 19, 25)):
-        parts.append(torus(f"ring{i}", 3.6 - z * 0.11, 0.14, z, M["copper"], 48, 6))
-    parts.append(sphere("spitze", 0.9, (0, 0, 29.6), M["nomai_glow"], seg=16, rings=8))
+        rr = 3.6 - z * 0.11
+        parts.append(torus(f"ring{i}", rr, 0.16, z, M["copper"], 48, 6))
+        parts.append(torus(f"ring_licht{i}", rr - 0.18, 0.05, z, M["nomai_glow"], 48, 6))
+    parts.append(sphere("spitze", 0.9, (0, 0, 29.6), M["nomai_glow"], scale=(1, 1, 1.3), seg=16, rings=8))
+    for k in range(3):
+        a = k * 120 + 60
+        parts.append(tube(f"kaefig{k}", [polar(0.25, a, 28.2), polar(1.2, a, 29.4), polar(0.15, a, 31.0)], 0.06, M["copper"], res=3, bevel=2))
     pfad = [polar(5.1, a, 1.0 + a / 300 * 1.6) for a in range(0, 301, 12)]
     parts += marble_tube("turm", pfad, {"ruhe": 0, "wach": len(pfad) - 1}, M, frame="Turm")
+    for i, p in enumerate(pfad[::4]):
+        parts.append(cylinder(f"bahn_stuetze{i}", 0.1, 0.14, 0.3, p.z - 0.6, M["copper"], 10, at=(p.x, p.y, 0)))
     ob = join("Warpturm", parts, uv_size=3.0)
     G = "turm"
     anchor(G, "warp", (0, 0, 0.35))
@@ -1042,12 +1090,12 @@ def warpturm(M):
 
 
 def ausguck_lift(M):
-    """The lift platform of the Ausguck with its own marble tube (the DLL moves both). Origin = deck of the lift."""
-    parts = [cylinder("liftdeck", 2.4, 2.4, -0.3, 0, M["hull"], 48), torus("liftrand", 2.4, 0.12, 0, M["copper"], 48, 6)]
+    """The lift platform of the Ausguck with its own orb track (the DLL moves both). Origin = deck of the lift."""
+    parts = nomai_deck("liftdeck", 2.4, M, z=0.0, thick=0.35, spokes=4, inlays=(0.45, 0.78))
     pfad = [polar(1.9, a, 1.0) for a in range(60, 121, 10)]
     parts += marble_tube("lift", pfad, {"unten": 0, "oben": len(pfad) - 1}, M, frame="Lift")
     for i, p in enumerate((pfad[0], pfad[-1])):
-        parts.append(cylinder(f"lift_stuetze{i}", 0.1, 0.1, 0.0, 1.0, M["copper"], 8, at=(p.x, p.y, 0)))
+        parts.append(cylinder(f"lift_stuetze{i}", 0.1, 0.14, 0.0, 0.45, M["copper"], 10, at=(p.x, p.y, 0)))
     return join("Ausguck_Lift", parts, uv_size=2.0)
 
 
@@ -1204,76 +1252,105 @@ def station_anchors(group, F, up):
     return a
 
 
-def lamp(name, p, h, M, glow):
-    return [cylinder(name + "_mast", 0.12, 0.09, 0, h, M["copper"], 10, at=(p.x, p.y, 0)),
-            sphere(name + "_licht", 0.5, (p.x, p.y, h + 0.4), glow, seg=12, rings=6)]
+def station_deko(group, F, up):
+    def d(name, p, target=(0, 0, 0)):
+        deko(group, name, F @ Vector(p), normal=up, target=F @ Vector(target))
+    return d
 
 
 def wurzellabor(M):
-    """Hyssop's root lab on the root plate at Erstling's core: a hut the roots have grown into. A root breaks
-    through the wall and holds the overgrown translator above the workbench."""
+    """Hyssop's root lab on the root plate at Erstling's core: a Nomai hut the roots have grown into. A root breaks
+    through the wall and holds the overgrown translator above the work table."""
     F = site_frame("erstling.labor")
     up = SITES["erstling.labor"].normalized()
-    parts = [cylinder("boden", 9, 9.3, -0.6, 0.0, M["hull"], 64), torus("boden_rand", 9.15, 0.22, -0.05, M["copper"], 96, 6)]
+    parts = nomai_deck("boden", 9.3, M, z=0.0, thick=0.6, spokes=12, inlays=(0.86, 0.93))
     parts += dome("huette", (0, 0, 0), 6.0, 270, M)
-    parts.append(box("werkbank", (3.0, 1.1, 0.9), polar(3.2, 70, 0.45), M["copper"], rot=(0, 0, math.radians(70 + 90))))
     root = [polar(17, 110, -7), polar(13, 106, 2), polar(8.5, 102, 5.2), polar(5, 100, 3.6), polar(2.9, 98, 1.6)]
     parts.append(tube("wurzel", root, 1.1, M["bark"], res=6, bevel=3, radii=[1.0, 0.9, 0.7, 0.45, 0.2]))
     for k in range(5):  # side roots creeping over the floor
         a0 = 110 + k * 12
         parts.append(tube(f"kriecher{k}", [polar(9.5, a0, -0.2), polar(7, a0 - 8, 0.15), polar(5.5, a0 - 20, 0.1)], 0.35, M["bark"],
                           res=4, bevel=2, radii=[1.0, 0.6, 0.15]))
-    for k, az in enumerate((20, 200, 320)):
-        parts += lamp(f"lampe{k}", polar(8.2, az), 2.6, M, M["nomai_glow"])
     to_planet(parts, F)
     ob = join("Wurzellabor", parts, uv_size=3.0)
     a = station_anchors("wurzellabor", F, up)
+    d = station_deko("wurzellabor", F, up)
+    z = HUT_PLINTH
     a("mitte", (0, 0, 0))
-    a("computer1", polar(3.6, 200), face=(0, 0, 0))
-    a("computer2", polar(7.6, 320), face=(0, 0, 0))
-    a("computer3", polar(7.6, 40), face=(0, 0, 0))
+    a("computer1", polar(3.6, 200, z), face=(0, 0, z))
+    a("computer2", polar(7.8, 320), face=(0, 0, 0))
+    a("computer3", polar(7.8, 40), face=(0, 0, 0))
     a("uebersetzer", polar(2.9, 98, 1.0))
     a("schrift", polar(12.5, 165), face=(0, 0, 0))
+    d("table_1", polar(3.0, 75, z), (0, 0, z))
+    d("shelf_1", polar(4.4, 150, z), (0, 0, z))
+    d("vase_broken_1", polar(4.2, 25, z), (0, 0, z))
+    d("bowl_1", polar(2.6, 45, z), (0, 0, z))
+    d("staff_1", polar(4.6, 235, z), (0, 0, z))
+    d("torch_tuer_a", polar(8.2, 255), (0, 0, 0))
+    d("torch_tuer_b", polar(8.2, 285), (0, 0, 0))
+    d("torch_1", polar(8.4, 0), (0, 0, 0))
+    d("torch_2", polar(8.4, 180), (0, 0, 0))
     return ob
 
 
 def glutwerk(M):
-    """The Glutwerk on Glutdorn's largest slab: a tower with heat fins over a copper boiler that drew the core's heat."""
+    """The Glutwerk on Glutdorn's largest slab: a Nomai heat tower with copper fins over the bulb of a boiler that
+    drew the core's heat, on a deck with an ember inlay."""
     F = site_frame("glutdorn.werk", SITES["glutdorn.bruecke_ein"])
     up = SITES["glutdorn.werk"].normalized()
-    parts = [cylinder("sockel", 7, 7.4, -1.0, 0.3, M["hull"], 64), torus("sockel_rand", 7.2, 0.25, 0.25, M["copper"], 96, 6),
-             sphere("kessel", 3.2, (0, 0, 4.0), M["copper"], scale=(1, 1, 1.2), seg=32, rings=16),
-             cylinder("turm", 1.6, 1.0, 2.0, 20.0, M["hull"], 32)]
+    parts = nomai_deck("sockel", 7.2, M, z=0.3, thick=1.3, spokes=8, inlays=(0.62, 0.86), glow="ember")
+    parts.append(lathe("kessel", [(0, 0.3), (2.3, 0.3), (3.0, 1.4), (3.35, 3.1), (3.1, 4.9), (2.2, 6.3), (1.6, 6.8), (0, 6.95)], M["copper"], 48))
+    for z, rr in ((1.5, 3.05), (3.1, 3.4), (4.9, 3.15)):
+        parts.append(torus(f"kessel_band{z}", rr, 0.13, z, M["hull"], 48, 6))
+    for k in range(4):
+        a = k * 90 + 45
+        parts.append(sphere(f"kessel_auge{k}", 0.45, polar(3.3, a, 3.1), M["ember"], scale=(1, 1, 1.4), seg=12, rings=8))
+        parts.append(torus(f"kessel_augenrand{k}", 0.5, 0.08, 0, M["copper"], 24, 6,
+                           matrix=Matrix.Translation(polar(3.36, a, 3.1)) @ polar(1, a).to_track_quat("Z", "Y").to_matrix().to_4x4()))
+    parts.append(lathe("turm", [(0, 6.5), (1.75, 6.5), (1.6, 9.5), (1.25, 16.5), (1.05, 19.6), (1.55, 19.9), (1.65, 20.3), (0, 20.45)], M["hull"], 32))
     for k in range(8):
-        az = k * 45
-        parts.append(box(f"rippe{k}", (0.25, 3.0, 11.0), polar(2.6, az, 12.5), M["copper"], rot=(0, 0, math.radians(az))))
-    parts += [torus("krone", 2.2, 0.3, 20.2, M["copper"], 48, 6), sphere("glut", 1.2, (0, 0, 21.2), M["ember"], seg=16, rings=8)]
-    parts.append(tube("rohr", [Vector((0, 2.8, 3.0)), Vector((0, 6.5, 1.4)), Vector((0, 10, 0.4))], 0.45, M["copper"], res=6, bevel=3))
-    for k, az in enumerate((150, 210, 330)):
-        parts += lamp(f"lampe{k}", polar(6.4, az), 3.0, M, M["ember"])
+        az = k * 45 + 22.5
+        parts.append(fin(f"rippe{k}", [(1.35, 8.0), (3.2, 9.2), (3.5, 15.2), (2.6, 19.0), (1.1, 19.4)], 0.2, az, M["copper"]))
+    parts += [torus("krone", 2.2, 0.3, 20.2, M["copper"], 48, 6), sphere("glut", 1.2, (0, 0, 21.4), M["ember"], scale=(1, 1, 1.3), seg=16, rings=8)]
+    for k in range(4):
+        a = k * 90
+        parts.append(tube(f"krone_kaefig{k}", [polar(2.0, a, 20.3), polar(1.6, a + 20, 21.6), polar(0.2, a + 40, 22.9)], 0.07, M["copper"], res=3, bevel=2))
+    rohr = [Vector((0, 2.8, 3.0)), Vector((0, 6.5, 1.4)), Vector((0, 10, 0.4))]
+    parts.append(tube("rohr", rohr, 0.45, M["copper"], res=6, bevel=3))
+    for k, t in enumerate((0.3, 0.6)):
+        p = Vector((0, 2.8 + 7.2 * t, 3.0 - 2.6 * t))
+        parts.append(torus(f"rohr_flansch{k}", 0.6, 0.12, 0, M["hull"], 24, 6, matrix=Matrix.Translation(p) @ Matrix.Rotation(math.radians(-78), 4, "X")))
     to_planet(parts, F)
     ob = join("Glutwerk", parts, uv_size=3.0)
     a = station_anchors("glutwerk", F, up)
+    d = station_deko("glutwerk", F, up)
     a("mitte", (0, 0, 0))
     a("computer1", polar(5.6, 200, 0.3), face=(0, 0, 0))
     a("computer2", polar(5.6, 330, 0.3), face=(0, 0, 0))
     a("recorder1", polar(5.6, 50, 0.3), face=(0, 0, 0))
     a("schrift", polar(11.5, 135), face=(0, 0, 0))
+    for k, az in enumerate((150, 265, 15)):
+        d(f"torch_{k + 1}", polar(6.3, az, 0.3), (0, 0, 0.3))
+    d("container_1", polar(4.6, 120, 0.3), (0, 0, 0.3))
+    d("box_1", polar(4.7, 235, 0.3), (0, 0, 0.3))
     return ob
 
 
 def brueckenkopf(M):
-    """The bridgehead at the edge of the Glutwerk slab: two pillars, and the marble tube that runs the bridge."""
+    """The bridgehead at the edge of the Glutwerk slab: two Nomai pillars with ember lights, and the orb track that
+    runs the bridge."""
     ein, aus = SITES["glutdorn.bruecke_ein"], SITES["glutdorn.bruecke_aus"]
     F = site_frame("glutdorn.bruecke_ein", aus)
-    parts = [box("bett", (5.0, 4.0, 0.8), (0, -1.5, 0.0), M["hull"])]
+    parts = [box("bett", (5.0, 4.0, 0.8), (0, -1.5, 0.0), M["hull"]),
+             box("bett_kante", (5.1, 0.18, 0.1), (0, -3.45, 0.42), M["copper"]),
+             box("bett_kante2", (5.1, 0.18, 0.1), (0, 0.45, 0.42), M["copper"])]
     for sx in (-1, 1):
-        parts += [cylinder(f"pfeiler{sx}", 0.45, 0.35, 0, 4.2, M["hull"], 16, at=(2.6 * sx, 0.2, 0)),
-                  sphere(f"pfeiler_licht{sx}", 0.4, (2.6 * sx, 0.2, 4.5), M["ember"], seg=12, rings=6)]
+        parts += pillar(f"pfeiler{sx}", (2.6 * sx, 0.2, 0.4), 3.9, 0.36, M, glow=M["ember"])
     pfad = [Vector((-3.2 + 6.4 * i / 9, -3.6, 1.2)) for i in range(10)]
     parts += marble_tube("glutbruecke", pfad, {"ein": 0, "aus": len(pfad) - 1}, M, record_matrix=F)
     for i, p in enumerate(pfad[::3]):
-        parts.append(cylinder(f"stuetze{i}", 0.12, 0.12, 0.0, 1.0, M["copper"], 8, at=(p.x, p.y, 0)))
+        parts.append(cylinder(f"stuetze{i}", 0.12, 0.16, 0.0, 0.55, M["copper"], 10, at=(p.x, p.y, 0)))
     to_planet(parts, F)
     ob = join("Brueckenkopf", parts, uv_size=3.0)
     # the gap the bridge spans, for the build script (the tube moves the deck by "luecke" metres towards "aus")
@@ -1284,68 +1361,101 @@ def brueckenkopf(M):
 
 
 def glutbruecke(M):
-    """The bridge deck, built retracted (pulled back over the slab); the marble tube pushes it out over the gap."""
+    """The bridge deck, built retracted (pulled back over the slab); the orb track pushes it out over the gap.
+    A Nomai walkway with copper railings, ember strips and a keel beam below."""
     ein, aus = SITES["glutdorn.bruecke_ein"], SITES["glutdorn.bruecke_aus"]
     F = site_frame("glutdorn.bruecke_ein", aus)
     gap = (aus - ein).length + 1.0
     length = gap + 4.0
     y0 = -gap - 2.0                   # retracted: the deck's front end lies 2 m past the bridgehead
-    parts = [box("deck", (3.2, length, 0.5), (0, y0 + length / 2, 0.7), M["hull"])]
+    parts = [box("deck", (3.2, length, 0.5), (0, y0 + length / 2, 0.7), M["hull"]),
+             box("kielbalken", (1.2, length - 0.6, 0.6), (0, y0 + length / 2, 0.2), M["hull"])]
     for sx in (-1, 1):
-        parts.append(tube(f"gelaender{sx}", [Vector((1.5 * sx, y0 + 0.5, 1.6)), Vector((1.5 * sx, y0 + length - 0.5, 1.6))], 0.08, M["copper"]))
-        parts.append(box(f"leuchtstreifen{sx}", (0.15, length - 1, 0.1), (1.35 * sx, y0 + length / 2, 0.98), M["ember"]))
+        parts += railing(f"gelaender{sx}", [Vector((1.45 * sx, y0 + 0.4, 0.95)), Vector((1.45 * sx, y0 + length - 0.4, 0.95))], M, h=1.0)
+        parts.append(box(f"leuchtstreifen{sx}", (0.15, length - 1, 0.1), (1.2 * sx, y0 + length / 2, 0.98), M["ember"]))
+        parts.append(box(f"kante{sx}", (0.12, length, 0.14), (1.62 * sx, y0 + length / 2, 0.88), M["copper"]))
+    for k in range(int(length / 3)):
+        parts.append(box(f"querband{k}", (3.25, 0.12, 0.03), (0, y0 + 1.5 + 3 * k, 0.965), M["copper"]))
     to_planet(parts, F)
     return join("Glutbruecke", parts, uv_size=3.0)
 
 
 def treibstation(M):
-    """Rue's drifting station on Nebelranke's largest island: a platform on stilts with a hut and lanterns in the fog."""
+    """Rue's drifting station on Nebelranke's largest island: a Nomai deck on stilts with a hut, a railing and tall
+    lanterns in the fog."""
     F = site_frame("nebelranke.station")
     up = SITES["nebelranke.station"].normalized()
-    parts = [cylinder("plattform", 9, 9, 2.6, 3.0, M["hull"], 64), torus("plattform_rand", 9.0, 0.2, 3.0, M["copper"], 96, 6),
-             torus("gelaender", 8.8, 0.07, 4.0, M["copper"], 96, 6)]
+    parts = nomai_deck("plattform", 9, M, z=3.0, thick=0.5, spokes=6, inlays=(0.68, 0.88))
+    parts += ring_railing("gelaender", (0, 0, 0), 8.85, 3.22, M, gaps=((0, 10),))
     for k in range(6):
         p = polar(7.5, k * 60 + 30)
-        parts.append(cylinder(f"stelze{k}", 0.3, 0.3, -2.5, 2.6, M["copper"], 12, at=(p.x, p.y, 0)))
+        parts.append(lathe(f"stelze{k}", [(0, -2.6), (0.55, -2.6), (0.55, -2.3), (0.3, -1.9), (0.26, 2.0), (0.4, 2.5), (0, 2.55)], M["copper"], 12,
+                           at=(p.x, p.y, 0)))
+        parts.append(torus(f"stelze_ring{k}", 0.34, 0.07, 0.2, M["hull"], 16, 6, matrix=Matrix.Translation(p)))
     parts.append(box("rampe", (2.4, 7.0, 0.3), polar(12.0, 0, 1.4), M["hull"], rot=(math.radians(22), 0, math.radians(-90))))
     parts += dome("huette", (0, 0, 3.0), 4.0, 0, M)
     for k, az in enumerate((60, 180, 300)):
         p = polar(8.4, az)
-        parts += [cylinder(f"laterne{k}_mast", 0.1, 0.08, 3.0, 7.5, M["copper"], 10, at=(p.x, p.y, 0)),
-                  sphere(f"laterne{k}_licht", 0.6, (p.x, p.y, 7.9), M["seed"], seg=12, rings=6)]
+        parts.append(lathe(f"laterne{k}_mast", [(0, 3.0), (0.3, 3.0), (0.3, 3.25), (0.12, 3.6), (0.08, 7.2), (0.2, 7.45), (0, 7.5)],
+                           M["copper"], 12, at=(p.x, p.y, 0)))
+        parts.append(sphere(f"laterne{k}_licht", 0.5, (p.x, p.y, 8.0), M["seed"], scale=(1, 1, 1.45), seg=12, rings=8))
+        for j in range(3):
+            b = j * 120
+            parts.append(tube(f"laterne{k}_kaefig{j}", [Vector((p.x, p.y, 7.45)) + polar(0.15, b), Vector((p.x, p.y, 8.0)) + polar(0.72, b),
+                                                        Vector((p.x, p.y, 8.75)) + polar(0.05, b)], 0.04, M["copper"], res=3, bevel=2))
     to_planet(parts, F)
     ob = join("Treibstation", parts, uv_size=3.0)
     a = station_anchors("treibstation", F, up)
+    d = station_deko("treibstation", F, up)
+    z = 3.0 + HUT_PLINTH
     a("mitte", (0, 0, 3.0))
-    a("computer1", polar(1.8, 180, 3.0), face=(0, 0, 3.0))
+    a("computer1", polar(1.8, 180, z), face=(0, 0, z))
     a("computer2", polar(6.8, 100, 3.0), face=(0, 0, 3.0))
     a("recorder1", polar(6.8, 260, 3.0), face=(0, 0, 3.0))
     for k, az in enumerate((60, 180, 300)):
-        a(f"laterne{k + 1}", polar(8.4, az, 7.9))
+        a(f"laterne{k + 1}", polar(8.4, az, 8.0))
+    d("torch_tuer_a", polar(6.4, 16, 3.0), (0, 0, 3.0))
+    d("torch_tuer_b", polar(6.4, -16, 3.0), (0, 0, 3.0))
+    d("box_1", polar(2.6, 120, z), (0, 0, z))
+    d("vase_thin_1", polar(2.8, 235, z), (0, 0, z))
+    d("dry_tree_1", polar(6.6, 210, 3.0), (0, 0, 3.0))
     return ob
 
 
 def kristallobservatorium(M):
-    """Tansy's observatory on the largest husk splinter of Hohlsamen: a ring hall open to the sky, crystals on its roof."""
+    """Tansy's observatory on the largest husk splinter of Hohlsamen: a ring hall of slender Nomai pillars joined by
+    pointed arches, open to the sky, crystals growing on its roof ring."""
     F = site_frame("hohlsamen.observatorium")
     up = SITES["hohlsamen.observatorium"].normalized()
-    parts = [cylinder("boden", 12, 12.4, -0.8, 0.0, M["hull"], 96), torus("boden_rand", 12.2, 0.25, -0.05, M["copper"], 128, 6),
-             torus("becken_ring", 3.4, 0.2, 0.05, M["nomai_glow"], 64, 6),
-             torus("dach", 11.0, 0.6, 8.0, M["copper"], 128, 8), torus("dach_licht", 10.4, 0.15, 7.4, M["crystal"], 128, 6)]
+    parts = nomai_deck("boden", 12, M, z=0.0, thick=0.8, spokes=12, inlays=(0.45, 0.8))
+    parts.append(torus("becken_ring", 3.4, 0.2, 0.05, M["nomai_glow"], 64, 6))
+    heads = []
     for k in range(12):
         p = polar(11.0, k * 30)
-        parts.append(cylinder(f"saeule{k}", 0.5, 0.42, 0, 8.0, M["hull"], 16, at=(p.x, p.y, 0)))
+        parts += pillar(f"saeule{k}", (p.x, p.y, 0.0), 7.0, 0.42, M)
+        heads.append(polar(11.0, k * 30, 7.7))
+    for k in range(12):
+        parts += arch_between(f"bogen{k}", heads[k], heads[(k + 1) % 12], 7.7, 1.15, M, r=0.2)
+    parts.append(flat_ring("dach", 10.3, 11.7, 8.9, 0.55, M["hull"], 128))
+    parts.append(torus("dach_kante", 11.75, 0.16, 9.2, M["copper"], 128, 6))
+    parts.append(torus("dach_innenkante", 10.25, 0.12, 9.2, M["copper"], 128, 6))
+    parts.append(torus("dach_licht", 10.4, 0.12, 8.85, M["crystal"], 128, 6))
     for k in range(6):
-        p = polar(11.0, k * 60 + 15, 8.4)
+        p = polar(11.0, k * 60 + 15, 9.45)
         parts.append(cone_along(f"kristall{k}", p, Vector((0, 0, 1)) + polar(0.35, k * 60 + 15), 3.5 + k % 3, 0.6, 0.05, M["crystal"], 6))
     to_planet(parts, F)
     ob = join("Kristallobservatorium", parts, uv_size=3.0)
     a = station_anchors("kristallobservatorium", F, up)
+    d = station_deko("kristallobservatorium", F, up)
     a("mitte", (0, 0, 0))
     a("becken", (0, 0, 0))
     for k in range(4):
         a(f"computer{k + 1}", polar(8.2, 45 + 90 * k), face=(0, 0, 0))
     a("stein", polar(5.0, 200), face=(0, 0, 0))
+    for k in range(4):
+        d(f"torch_{k + 1}", polar(9.4, 90 * k), (0, 0, 0))
+    d("bench_1", polar(6.5, 110), (0, 0, 0))
+    d("bench_2", polar(6.5, 290), (0, 0, 0))
     return ob
 
 
@@ -1397,13 +1507,21 @@ def dornenschrift_boden(M):
 
 
 def verbrambelter_uebersetzer(M):
-    """Hyssop's translator, overgrown: a Nomai translator (handle, ring, lens) with a thin vine wound round it, the
-    lens glowing green. About 0.6 m; origin under the handle."""
-    parts = [cylinder("griff", 0.035, 0.03, 0.0, 0.32, M["hull"], 12),
-             torus("ring", 0.13, 0.025, 0, M["copper"], 32, 6, matrix=Matrix.Translation((0, 0, 0.42)) @ Matrix.Rotation(math.radians(90), 4, "X")),
-             sphere("linse", 0.09, (0, 0, 0.42), M["seed"], seg=16, rings=8)]
+    """Hyssop's translator, overgrown: a Nomai translator (grip with copper rings, a head of three prongs around the
+    lens) with a thin vine wound round it, the lens glowing green. About 0.6 m; origin under the handle."""
+    parts = [lathe("griff", [(0, 0), (0.042, 0), (0.038, 0.06), (0.03, 0.3), (0.05, 0.33), (0.034, 0.36), (0, 0.37)], M["hull"], 16)]
+    for k, z in enumerate((0.08, 0.16, 0.24)):
+        parts.append(torus(f"griffring{k}", 0.034, 0.008, z, M["copper"], 16, 4))
+    head = Matrix.Translation((0, 0, 0.47)) @ Matrix.Rotation(math.radians(90), 4, "X")
+    parts.append(torus("ring", 0.13, 0.022, 0, M["copper"], 32, 6, matrix=head))
+    parts.append(torus("ring_innen", 0.095, 0.01, 0, M["copper"], 32, 4, matrix=head))
+    parts.append(sphere("linse", 0.085, (0, 0, 0.47), M["seed"], scale=(1, 0.55, 1), seg=16, rings=8))
+    for k in range(3):
+        a = math.radians(-90 + k * 120)
+        tip = Vector((0.13 * math.cos(a), 0, 0.47 + 0.13 * math.sin(a)))
+        parts.append(tube(f"zinke{k}", [Vector((0, 0, 0.35)), tip * 0.6 + Vector((0, 0, 0.47 * 0.4)), tip], 0.011, M["copper"], res=3, bevel=2))
     vine = [Vector((0.06 * math.cos(t * 0.9), 0.06 * math.sin(t * 0.9), 0.02 + t * 0.03)) for t in range(16)]
-    vine += [Vector((0.16 * math.cos(1.0 + t * 0.6), 0.03, 0.42 + 0.16 * math.sin(1.0 + t * 0.6))) for t in range(9)]
+    vine += [Vector((0.16 * math.cos(1.0 + t * 0.6), 0.03, 0.47 + 0.16 * math.sin(1.0 + t * 0.6))) for t in range(9)]
     parts.append(tube("ranke", vine, 0.012, M["bark"], res=3, bevel=2, taper=True))
     for k in range(5):
         p = vine[3 + k * 4]

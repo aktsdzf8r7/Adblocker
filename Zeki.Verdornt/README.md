@@ -76,7 +76,7 @@ Das DLC ist nicht nötig. Die Mod läuft neben *Die Aussendungseinheit* und dem 
    2. Stell dich auf sein Warppad, und du kommst zum Ausguck.
 5. **Der Ausguck:** Fahr mit dem Lift aufs Deck, die Röhre ist auf dem Lift. Leg den Stein „System“ ins Becken und sieh dir das ganze System an.
 6. **Die Kernhöhle:**
-   1. Rolle die Murmel am Rand der Lagerplattform ans Ende ihrer Röhre. Das Tor hebt sich.
+   1. Rolle die Murmel am Rand der Lagerplattform ans Ende ihrer Röhre. Das Tor versinkt im Boden.
    2. Drinnen liegt der **Planetenkern von Erstling**.
 7. **Nach Hause:** Interagiere mit dem kleinen Samen in der Kupferwiege im Lager. Oder warte das Ende der Schleife ab: Dann explodiert der gefangene Stern, und du wachst auf Timber Hearth auf.
 
@@ -115,7 +115,7 @@ Ich kann Outer Wilds nicht selbst starten. Alles ist gegen die Schemas von New H
 - [ ] Du wachst im grünen Nebel neben dem Ankunftssamen auf, nicht in ihm.
 - [ ] Der Rücksamen im Lager bringt dich zurück nach Timber Hearth.
 - [ ] Die Murmeln lassen sich ziehen und rasten ein.
-- [ ] Das Tor hebt sich, und der Turm erwacht: Sein Warppad bringt dich zum Ausguck.
+- [ ] Das Tor versinkt im Boden, und der Turm erwacht: Sein Warppad bringt dich zum Ausguck.
 - [ ] Der Lift trägt dich mit: Wer auf ihm steht, fährt mit, ohne durchzufallen.
 - [ ] Der Kernrechner wechselt seinen Text: nach der Ankunft, nach dem Wecken des Turms, nach dem Nehmen des Kerns.
 - [ ] Das Becken auf dem Ausguck zeigt das ganze System.

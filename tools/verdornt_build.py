@@ -468,7 +468,7 @@ def tubes(A):
         return {"name": name, "body": body, "parentPath": parent, "pfad": r["pfad"], "mulden": r["mulden"], "ruhe": list(r["mulden"])[0],
                 "aktionen": list(actions)}
     return [
-        # the gate of the core cave rises 6.5 m while the marble lies in "offen"
+        # the gate of the core cave sinks into the floor while the marble lies in "offen"
         tube("tor", "Erstling", None, [{"objekt": "VD_Lager_Tor", "versatz": {"offen": offset(L["torzu"], L["torauf"])}, "sekunden": 3}]),
         # the warp tower wakes up (its warp pad is an NH prop with the condition ZEKIVD_TURM_WACH)
         tube("turm", "Erstling", "Sector/VD_Warpturm_Erstling"),
@@ -499,6 +499,38 @@ def facing(a, target):
     d = sum(fwd[i] * up[i] for i in range(3))
     fwd = [fwd[i] - up[i] * d for i in range(3)]
     return look_rotation(fwd, up) if any(abs(c) > 1e-6 for c in fwd) else upright(a)
+
+
+DEKO_BODIES = {"lager": "Erstling", "wurzellabor": "Erstling", "glutwerk": "Glutdorn", "treibstation": "Nebelranke",
+               "kristallobservatorium": "Hohlsamen", "ausguck": "Ausguck"}
+
+
+def deko(A, body):
+    """The game's own Nomai props at the deko_<kind>_<n> spots the Blender models export (torches, shelves, vases,
+    benches, tables, potted trees ...): copied with NH details, standing on the floor, their front towards the spot's
+    target. kind is a key of nh_props.P."""
+    kinds = sorted((k for k in P if not P[k].count("%")), key=len, reverse=True)
+    details = []
+    for group, gbody in DEKO_BODIES.items():
+        if gbody != body:
+            continue
+        for name, a in sorted(A[group].items()):
+            if not name.startswith("deko_") or not isinstance(a, dict):
+                continue
+            rest = name[len("deko_"):]
+            kind = next(k for k in kinds if rest.startswith(k + "_"))
+            a = dict(a, normal=a.get("normal", {"x": 0, "y": 1, "z": 0}))
+            rot = facing(a, [a["ziel"][c] for c in "xyz"]) if "ziel" in a else upright(a)
+            details.append({"path": P[kind], "position": vec(at(a)), "rotation": vec(rot),
+                            "rename": f"VD_Deko_{group.capitalize()}_{rest[len(kind) + 1:]}_{kind}"})
+    return details
+
+
+def with_deko(A, body, cfg):
+    extra = deko(A, body)
+    if extra:
+        cfg.setdefault("Props", {}).setdefault("details", []).extend(extra)
+    return cfg
 
 
 def language_spots(A):
@@ -754,11 +786,11 @@ def main():
     write_json("planets/Herzdorn.json", herzdorn())
     import verdornt_sprache  # the bramble language (assets/sprache.json)
     verdornt_sprache.write_all(MOD)
-    write_json("planets/Erstling.json", with_language(A, "Erstling", erstling(A)))
-    write_json("planets/Glutdorn.json", with_language(A, "Glutdorn", glutdorn(A)))
-    write_json("planets/Nebelranke.json", with_language(A, "Nebelranke", nebelranke(A)))
-    write_json("planets/Hohlsamen.json", with_language(A, "Hohlsamen", hohlsamen(A)))
-    write_json("planets/Ausguck.json", ausguck(A))
+    write_json("planets/Erstling.json", with_deko(A, "Erstling", with_language(A, "Erstling", erstling(A))))
+    write_json("planets/Glutdorn.json", with_deko(A, "Glutdorn", with_language(A, "Glutdorn", glutdorn(A))))
+    write_json("planets/Nebelranke.json", with_deko(A, "Nebelranke", with_language(A, "Nebelranke", nebelranke(A))))
+    write_json("planets/Hohlsamen.json", with_deko(A, "Hohlsamen", with_language(A, "Hohlsamen", hohlsamen(A))))
+    write_json("planets/Ausguck.json", with_deko(A, "Ausguck", ausguck(A)))
     write_json("planets/Fernlager.json", fernlager())
     write_json("planets/TimberHearth.json", timber_hearth())
     schlund = dimension("Samenschlund", SAMENSCHLUND_AT, 220, color(40, 95, 55), 3.0, "ZEKIVD_Absturzsamen", system="SolarSystem")
