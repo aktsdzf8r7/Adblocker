@@ -113,24 +113,10 @@
         "blinkWhenActiveChanged": true
       },
       {
-        "path": "QuantumMoon_Body/Sector_QuantumMoon/QuantumShrine/Structure_NOM_QuantumShrine",
-        "position": {
-          "x": 3.759,
-          "y": -30.35,
-          "z": 56.368
-        },
-        "rotation": {
-          "x": 0.0,
-          "y": 250.0,
-          "z": 0.0
-        },
-        "rename": "Forschungsschrein"
-      },
-      {
         "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthUnderground/Sector_City/Lighting_City/Lights_EyeDistrict/Props_NOM_EyeSymbolCopper",
         "position": {
           "x": 3.759,
-          "y": -20.5,
+          "y": -19.2,
           "z": 56.368
         },
         "rotation": {
@@ -143,9 +129,9 @@
       {
         "path": "TowerTwin_Body/Sector_TowerTwin/Sector_TimeLoopInterior/Interactables_TimeLoopInterior/WarpCoreSocket/Prefab_NOM_WarpCoreVessel",
         "position": {
-          "x": 1.563,
+          "x": 2.084,
           "y": -28.8,
-          "z": 46.137
+          "z": 43.182
         },
         "rotation": {
           "x": 0.0,
@@ -158,9 +144,9 @@
       {
         "path": "BrittleHollow_Body/Sector_BH/Sector Quantum Pole Path/Fragment QuantumPolePath 2/Interactables_QPP2/Prefab_NOM_GravityCrystal",
         "position": {
-          "x": 6.894,
+          "x": 9.193,
           "y": -30.0,
-          "z": 60.785
+          "z": 62.713
         },
         "rotation": {
           "x": 0.0,
@@ -172,9 +158,9 @@
       {
         "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_EscapePod/Interactables_EscapePod/EscapePod_VisibleFrom_Far/DistressBeaconTransmitter/Props_NOM_Transponder",
         "position": {
-          "x": -8.457,
+          "x": -11.276,
           "y": -30.2,
-          "z": 58.078
+          "z": 59.104
         },
         "rotation": {
           "x": 0.0,

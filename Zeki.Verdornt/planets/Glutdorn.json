@@ -62,7 +62,11 @@
           "z": -134.513
         },
         "rename": "VD_Glutwerk_Hyssop",
-        "alignRadial": true
+        "rotation": {
+          "x": -0.0,
+          "y": -40.001,
+          "z": 70.0
+        }
       },
       {
         "type": "computer",
@@ -73,7 +77,11 @@
           "z": -128.902
         },
         "rename": "VD_Glutwerk_Rue",
-        "alignRadial": true
+        "rotation": {
+          "x": -0.0,
+          "y": -40.001,
+          "z": 70.0
+        }
       },
       {
         "type": "recorder",
@@ -84,7 +92,11 @@
           "z": -133.925
         },
         "rename": "VD_Glutwerk_Aufzeichnung",
-        "alignRadial": true
+        "rotation": {
+          "x": -0.0,
+          "y": -40.001,
+          "z": 70.0
+        }
       }
     ],
     "details": [

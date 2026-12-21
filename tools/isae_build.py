@@ -363,8 +363,8 @@ def samenkammer_config(A):
                      "holdOffset": vec([0, -0.1, 0.25]), "socketOffset": vec([0, 0, 0])}),
         placed(P["warp_particles"], herz, scale=0.7, rename="Samenkern_Glut", deactivationCondition=SAMEN_GENOMMEN, blinkWhenActiveChanged=True),
         # the research building: a Nomai shrine on the platform, Nomai technology around it
-        placed(P["shrine"], at(G["schrein"], -0.35), yaw(G["schrein"]), rename="Forschungsschrein"),
-        placed(P["eye_symbol"], at(G["schrein"], 9.5), yaw(G["schrein"]), rename="Forschungsschrein_Auge"),
+        # the shrine itself is part of the platform model (a two-storey Nomai house); the copper eye floats over its lantern
+        placed(P["eye_symbol"], at(G["schrein"], 10.8), yaw(G["schrein"]), rename="Forschungsschrein_Auge"),
         placed(P["warpcore_vessel"], at(G["technik1"], 1.2), rename="Forschung_Warpkern", removeComponents=True),
         placed(P["gravity_crystal"], at(G["technik2"]), yaw(G["technik2"]), rename="Forschung_Kristall"),
         placed(P["transponder"], at(G["technik3"], -0.2), yaw(G["technik3"]), rename="Forschung_Sender"),
@@ -430,7 +430,7 @@ def focus_props(F, letter, greek, details, texts, volumes, entries):
         relative(path, at(F["emitter"]), path=P["warp_particles"], scale=1.6, rename=f"Emitterglut_{greek}", keepLoaded=True,
                  deactivationCondition=cond, blinkWhenActiveChanged=True),
     ]
-    details += [relative(path, at(F[f"tor{i}"]), yaw(F[f"tor{i}"]), path=P["doorway"], rename=f"Fokustor_{greek}_{i}") for i in (1, 2, 3)]
+    # the three gates are Nomai portals in the frame model (fokusgeruest)
     details += [relative(path, at(F[f"lampe{i}"]), path=P["lamp_flare"], rename=f"Fokuslampe_{greek}_{i}") for i in (1, 2, 3)]
     if letter == "A":
         spot, rotation, up = at(F["koppler_deck"]), yaw(F["koppler_deck"]), 1.0

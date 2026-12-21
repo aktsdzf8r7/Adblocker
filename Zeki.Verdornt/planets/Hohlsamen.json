@@ -62,7 +62,11 @@
           "z": -246.756
         },
         "rename": "VD_Obs_Tansy_1",
-        "alignRadial": true
+        "rotation": {
+          "x": -0.0,
+          "y": -120.002,
+          "z": 75.001
+        }
       },
       {
         "type": "computer",
@@ -73,7 +77,11 @@
           "z": -252.554
         },
         "rename": "VD_Obs_Tansy_2",
-        "alignRadial": true
+        "rotation": {
+          "x": -0.0,
+          "y": -120.002,
+          "z": 75.001
+        }
       },
       {
         "type": "computer",
@@ -84,7 +92,11 @@
           "z": -255.154
         },
         "rename": "VD_Obs_Tansy_3",
-        "alignRadial": true
+        "rotation": {
+          "x": -0.0,
+          "y": -120.002,
+          "z": 75.001
+        }
       },
       {
         "type": "computer",
@@ -95,7 +107,11 @@
           "z": -249.355
         },
         "rename": "VD_Obs_Tansy_4",
-        "alignRadial": true
+        "rotation": {
+          "x": -0.0,
+          "y": -120.002,
+          "z": 75.001
+        }
       }
     ],
     "remotes": [
@@ -108,7 +124,11 @@
             "y": 77.646,
             "z": -250.955
           },
-          "alignRadial": true,
+          "rotation": {
+            "x": -0.0,
+            "y": -120.002,
+            "z": 75.001
+          },
           "rename": "VD_Becken_Observatorium",
           "reveals": "ZEKIVD_OBSERVATORIUM_FOUND"
         }
@@ -123,7 +143,11 @@
               "y": 76.098,
               "z": -254.022
             },
-            "alignRadial": true,
+            "rotation": {
+              "x": -0.0,
+              "y": -120.002,
+              "z": 75.001
+            },
             "rename": "VD_Stein_Herz"
           }
         ]

@@ -1,6 +1,6 @@
 # Verdornt
 
-*Eine New-Horizons-Mod für Outer Wilds. Version 0.2.1: „Ankunft“ plus die Planeten und die Dornensprache.*
+*Eine New-Horizons-Mod für Outer Wilds. Version 0.2.2: „Ankunft“ plus die Planeten und die Dornensprache.*
 
 Zu Beginn der Schleife ist ein riesiger Dornensamen auf Timber Hearth eingeschlagen, gleich neben dem alten Krater. Er raucht noch, und er ist offen. Wer hineinfliegt, landet in **Dornenkranz**: einem fremden System, in dem die Dornen alles überwuchert haben. Vier Planeten, und dort, wo die Sonne sein sollte, ein Käfig aus Dornen um einen gefangenen Stern.
 
@@ -13,6 +13,15 @@ Drei Nomai vom Vessel sind in Dark Bramble falsch abgebogen und hier gestrandet:
 3. Spiel starten.
 
 Das DLC ist nicht nötig. Die Mod läuft neben *Die Aussendungseinheit* und dem *Schleiersystem*.
+
+## Neu in 0.2.2
+
+- **Kein Schweben und kein Schiefstand mehr im Lager:** Der Boden unter dem Lager ist jetzt eben wie das Deck. Vorher fiel der Planet nach außen ab: Deckrand, Steg und Warpturm schwebten bis zu 2,5 m über dem Eis, und der Turm stand 8° schief.
+- **Aufrecht auf dem Boden:** Computer, Aufzeichnungen, Projektionsbecken, Steine und der Warpempfänger stehen jetzt senkrecht auf den Böden der Bauten. Vorher richteten sie sich nach der Planetenmitte und standen deshalb schräg.
+- **Z-Fighting behoben:** Doppelte Flächen gab es an den Türlaibungen, unter der Treibstation, am Steg vor der Kernhöhle und an den Leuchtringen.
+- Die Fackeln und der Computer in der Kernhöhle schweben nicht mehr. Ein Computer im Wurzellabor steckt nicht mehr in der Wurzel.
+- **Mehr Detail und Abwechslung:** Alle Nomai-Bauten tragen jetzt Plattenfugen in verschiedenen Größen und Tiefen. Die Böden sind aus Plattenringen gelegt. An den Wänden hängen Wandleuchten und Kupferspiralen.
+- **Häuser statt nur Kugelhütten:** Im Lager stehen jetzt ein zweistöckiges Sechseckhaus, ein Achteckhaus und eine Kugelhütte. Das Wurzellabor ist ein Sechseckhaus, die Treibstation ein Achteckhaus. Die Häuser haben Spitzbogenfenster, Eckpfeiler, ein Gesims und eine Laterne. Die Kugelhütten gibt es in vier Formen.
 
 ## Neu in 0.2.1
 

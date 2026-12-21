@@ -231,6 +231,12 @@ def join(name, objs, uv_size=6.0):
     ob = bpy.context.view_layer.objects.active
     ob.name = ob.data.name = name
     # world-scaled box mapping, so the tiling textures of the game's Vessel materials keep a sensible size
+    # boolean cuts (portals, portholes) leave tiny slivers whose normals can flip
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.dissolve_degenerate(threshold=0.004)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    panel_pass(ob, max_edge=16.0, depth_cap=12.0 if name in ("Hauptkanone", "Laufringe") else 1.5)   # hull plating (nomai_kit)
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.cube_project(cube_size=uv_size, scale_to_bounds=False)
@@ -311,79 +317,130 @@ with open(_KIT, encoding="utf-8") as _kf:
 
 
 # ------------------------------------------------------------------------------------------ the cannon
-def armoured_core(M):
-    """Faceted armour plates around the core; the seams between the plates glow red."""
-    bm = bmesh.new()
-    bmesh.ops.create_icosphere(bm, subdivisions=3, radius=HUB_R)
-    hole = (polar(1, TUNNEL_AZ, 0) + Vector((0, 0, TUNNEL_Z / HUB_R))).normalized()
-    bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.calc_center_median().normalized().dot(hole) > math.cos(math.radians(7.5))], context="FACES")
-    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
-    rim = set(bmesh.ops.inset_individual(bm, faces=list(bm.faces), thickness=1.2, depth=0.0, use_even_offset=True)["faces"])
-    plates = [f for f in bm.faces if f not in rim]
-    tops = bmesh.ops.extrude_discrete_faces(bm, faces=plates)["faces"]
-    for f in tops:
-        n = f.calc_center_median().normalized()
-        for v in f.verts:
-            v.co += n * 2.8
-    tops = set(tops)
-    for f in bm.faces:
-        f.material_index = 0 if f in tops else (3 if f in rim else 2)
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    return link_multi("core_armour", bm, [M["hull"], M["copper"], M["dark"], M["ember"]])
+def hub(M):
+    """The core of the cannon in the style of the Orbital Probe Cannon: a smooth Nomai hull of revolution with
+    stepped bands, copper ribs and a blue seam light at the equator; the tunnel hatch is cut through it."""
+    prof = [(0.0, -HUB_R - 4), (18, -HUB_R - 2), (36, -64), (52, -52), (63, -36), (68.5, -20), (HUB_R, -6), (HUB_R, 6),
+            (68.5, 20), (63, 36), (54, 50), (42, 60), (28, 67), (14, 71), (0.0, 72)]
+    shell = lathe("hub", prof, M["hull"], 72)
+    door_dir = polar(1, TUNNEL_AZ)
+    rot = Matrix.Rotation(math.radians(TUNNEL_AZ), 4, "Z") @ Matrix.Rotation(math.pi / 2, 4, "Y")
+    cut(shell, [cylinder("hub_luke", 7.3, 7.3, -6, 12, M["hull"], 32, matrix=Matrix.Translation(door_dir * (HUB_R - 6) + Vector((0, 0, TUNNEL_Z))) @ rot)])
+    parts = [shell]
+    # stepped bands: a copper torus on every step of the profile, blue light in the equator seam
+    for z, r in ((-36, 63.2), (-20, 68.7), (20, 68.7), (36, 63.2), (50, 54.2)):
+        parts.append(torus(f"hub_band{z}", r + 0.6, 1.1, z, M["copper"], 96, 8))
+    parts.append(torus("hub_naht_oben", HUB_R + 0.4, 0.8, 6, M["copper"], 120, 8))
+    parts.append(torus("hub_naht_unten", HUB_R + 0.4, 0.8, -6, M["copper"], 120, 8))
+    parts.append(torus("hub_licht", HUB_R + 0.2, 0.55, 0, M["glow"], 120, 6))
+    # meridian ribs between the arms and rails, leaving the hatch free
+    for k in range(12):
+        az = k * 30 + 15
+        if abs((az - TUNNEL_AZ + 180) % 360 - 180) < 16:
+            continue
+        pts = [polar(r + 0.7, az, z) for r, z in prof[2:-2]]
+        parts.append(tube(f"hub_rippe{k}", pts, 0.9, M["copper"], res=3, bevel=1))
+    # the hatch: a copper ring with a light, in a pointed Nomai surround
+    hatch = door_dir * (HUB_R + 0.6) + Vector((0, 0, TUNNEL_Z))
+    m = Matrix.Translation(hatch) @ rot
+    parts.append(torus("luke_ring", 8.4, 1.1, 0, M["copper"], 48, 8, matrix=m))
+    parts.append(torus("luke_licht", 9.8, 0.35, 0, M["glow"], 48, 6, matrix=m))
+    F = frame_at(door_dir * (HUB_R - 1.8) + Vector((0, 0, TUNNEL_Z - 11.5)), door_dir)
+    frame, _ = portal("luke_portal", F, M, w=22.0, h=21.0, y0=-1.2, y1=2.8, rim=1.8, glow="glow")
+    parts += frame
+    # the collar the barrel rises from
+    parts.append(lathe("hals", [(44, 56), (40, 62), (34, 62), (30, 70), (24, 70), (21, 84), (17, 92), (15.5, 100), (0, 100)], M["hull"], 72, smooth=False))
+    parts.append(torus("hals_band", 34.6, 1.0, 62.5, M["copper"], 96, 8))
+    parts.append(torus("hals_band2", 24.4, 0.9, 70.5, M["copper"], 96, 8))
+    parts.append(torus("hals_licht", 17.6, 0.5, 91, M["glow"], 72, 6))
+    return parts
+
+
+def barrel(M):
+    """The barrel: the glowing beam inside three rounded Nomai rails with copper crests, held together by banded
+    clamps between the accelerator rings."""
+    parts = [cylinder("beam", 7.0, 6.0, 20, LENS_Z - 10, M["ember"], 32)]
+    rail = [(13, -3.2), (13, 3.2), (19, 5.6), (28, 5.0), (34, 2.6), (35.2, 0.0), (34, -2.6), (28, -5.0), (19, -5.6)]
+    crest = [(34.6, -1.3), (34.6, 1.3), (37.0, 1.0), (37.0, -1.0)]
+    clamps = [(RINGS_Z[i] + RINGS_Z[i + 1]) / 2 for i in range(len(RINGS_Z) - 1)] + [95, RINGS_Z[-1] + 55]
+    for k, az in enumerate(RAIL_AZ):
+        parts.append(prism(f"rail{k}", rail, [RAIL_START, 200, 400, 600, RAIL_END], az, [M["hull"]]))
+        parts.append(prism(f"rail_kamm{k}", crest, [RAIL_START + 6, RAIL_END - 4], az, [M["copper"]]))
+        # small blue lights along the inner edge, as on the probe cannon's barrel
+        for i, z in enumerate(range(120, int(RAIL_END) - 30, 90)):
+            parts.append(sphere(f"rail_licht{k}_{i}", 1.2, polar(12.6, az, z), M["glow"], scale=(1, 1, 2.2), seg=10, rings=6))
+    for i, z in enumerate(clamps):
+        parts.append(lathe(f"klammer{i}", [(14.5, z - 4), (39.0, z - 3.2), (40.2, z), (39.0, z + 3.2), (14.5, z + 4)], M["hull"], 72, closed=True,
+                           smooth=False))
+        parts.append(torus(f"klammer_band{i}", 40.4, 0.8, z, M["copper"], 96, 6))
+        parts.append(torus(f"beam_ring{i}", 7.8, 0.7, z, M["copper"], 32, 6))
+    return parts
+
+
+def muzzle(M):
+    """The muzzle: three curved Nomai petals with copper edges hold the focus lens and the probe's cradle."""
+    parts = []
+    petal = [(14, 662), (34, 664), (48, 712), (54, 790), (47, 876), (24, 946), (11, 956), (29, 884), (36, 792), (33, 724), (22, 690)]
+    edge = [(34, 666), (48, 712), (54, 790), (47, 876), (24, 946), (12, 955), (22.6, 944), (45.4, 875), (52.2, 790), (46.4, 714), (32.8, 670)]
+    for k, az in enumerate(RAIL_AZ):
+        parts.append(fin(f"blatt{k}", petal, 9, az, M["hull"]))
+        parts.append(fin(f"blatt_kante{k}", edge, 10, az, M["copper"]))
+        parts.append(sphere(f"blatt_licht{k}", 1.6, polar(40, az, 760), M["glow"], scale=(1, 1, 1.8), seg=12, rings=8))
+    parts.append(lathe("krone", [(26, 694), (34, 698), (35, 706), (27, 710)], M["hull"], 96, closed=True, smooth=False))
+    parts.append(torus("krone_band", 35.3, 0.9, 702, M["copper"], 96, 6))
+    parts.append(sphere("lens", 12, (0, 0, LENS_Z), M["ember"], seg=40, rings=20))
+    parts.append(torus("lens_halo", 20, 1.4, LENS_Z, M["copper"], 72, 8))
+    parts.append(torus("lens_licht", 17.5, 0.6, LENS_Z, M["ember"], 72, 6))
+    # the cradle of the interstellar probe between the petals
+    parts.append(torus("probe_cradle", 3.4, 0.45, PROBE_Z, M["copper"], 32, 8))
+    for k, az in enumerate(RAIL_AZ):
+        parts.append(tube(f"cradle_strut{k}", [polar(3.6, az, PROBE_Z), polar(14, az, PROBE_Z - 6), polar(30, az, PROBE_Z - 4)], 0.5, M["copper"]))
+    return parts
+
+
+def tail(M):
+    """The tail: a tapering spine of stepped Nomai segments, three swept fins and the exhaust ring."""
+    z1 = TAIL_Z + 20
+    prof = [(34, -58), (34, -76), (30, -84), (30, -130), (25, -138), (25, -185), (19, -193), (19, -240), (13, -248), (13, z1 + 12), (7, z1), (0, z1)]
+    parts = [lathe("spine", prof, M["hull"], 64, smooth=False)]
+    for r, z in ((34, -76), (30, -130), (25, -185), (19, -240)):
+        parts.append(torus(f"spine_band{z}", r + 0.5, 1.0, z, M["copper"], 96, 6))
+        parts.append(torus(f"spine_licht{z}", r - 2.2, 0.45, z - 7, M["glow"], 96, 6))
+    parts.append(lathe("duese", [(7, z1 + 1), (12, z1 - 4), (10, z1 - 9), (5, z1 - 4)], M["copper"], 48, closed=True, smooth=False))
+    parts.append(torus("exhaust", 8.2, 1.0, z1 - 5, M["ember"], 48, 8))
+    for k, az in enumerate(RAIL_AZ):
+        parts.append(fin(f"flosse{k}", [(30, -60), (82, -150), (104, -262), (90, -300), (60, -250), (24, -190)], 7, az, M["hull"]))
+        parts.append(fin(f"flosse_kante{k}", [(82, -150), (104, -262), (90, -300), (88, -296), (101.6, -261), (80, -153)], 8, az, M["copper"]))
+        parts.append(sphere(f"flosse_licht{k}", 1.5, polar(92, az, -270), M["glow"], seg=12, rings=8))
+    return parts
+
+
+def arms(M):
+    """The three arms to the modules: a banded boom with two side rails on short pylons, and a mounting collar."""
+    parts = []
+    for key, _, az in MODULES:
+        d = polar(1, az)
+        rot = Matrix.Rotation(math.radians(az), 4, "Z") @ Matrix.Rotation(math.pi / 2, 4, "Y")
+        parts.append(cylinder(f"arm_{key}", 5.2, 4.2, 0, ARM_END - 3 - (HUB_R - 8), M["hull"], 32,
+                              matrix=Matrix.Translation(d * (HUB_R - 8)) @ rot))
+        for dz in (-7, 7):
+            parts.append(tube(f"arm_schiene_{key}{dz}", [polar(HUB_R - 4, az, dz), polar(ARM_END - 6, az, dz)], 1.2, M["copper"], res=4, bevel=2))
+        r0 = HUB_R + 4
+        while r0 < ARM_END - 8:
+            parts.append(torus(f"arm_band_{key}{int(r0)}", 5.1, 0.6, 0, M["copper"], 32, 6, matrix=Matrix.Translation(d * r0) @ rot))
+            for dz in (-7, 7):
+                parts.append(tube(f"arm_pylon_{key}{int(r0)}{dz}", [polar(r0, az, dz * 0.55), polar(r0, az, dz)], 0.7, M["hull"], res=3, bevel=1))
+            r0 += 14
+        parts.append(torus(f"collar_{key}", 13, 2.6, 0, M["copper"], 48, 10, matrix=Matrix.Translation(polar(ARM_END - 3, az)) @ rot))
+        parts.append(torus(f"collar_licht_{key}", 10.2, 0.6, 0, M["glow"], 48, 6, matrix=Matrix.Translation(polar(ARM_END - 4.5, az)) @ rot))
+        anchor("isae", f"modul_{key}", polar(ARM_END, az), normal=polar(1, az))
+    return parts
 
 
 def hauptkanone(M):
-    parts = [armoured_core(M)]
-    # spikes around the core: six backwards along the equator, three forwards over the arms
-    for k in range(6):
-        a = k * 60.0
-        base = polar(HUB_R - 3, a, 0)
-        parts.append(cone_along(f"spike{k}", base, polar(1, a, 0) + Vector((0, 0, -0.45)), 75, 9, 0.4, M["dark"]))
-    for k, a in enumerate(ARM_AZ):
-        base = polar(HUB_R * 0.8, a, 40)
-        parts.append(cone_along(f"spike_front{k}", base, polar(1, a, 0) + Vector((0, 0, 1.1)), 60, 7, 0.3, M["dark"]))
-    # hatch of the tunnel into the core chamber
-    hatch = polar(HUB_R + 2.0, TUNNEL_AZ, TUNNEL_Z)
-    parts.append(torus("hatch", 9.5, 1.6, 0, M["copper"], 48, 10,
-                       matrix=Matrix.Translation(hatch) @ Matrix.Rotation(math.radians(TUNNEL_AZ), 4, "Z") @ Matrix.Rotation(math.pi / 2, 4, "Y")))
-    # the railgun: core beam and three serrated rails
-    parts.append(cylinder("beam", 7.0, 6.0, 20, LENS_Z - 10, M["ember"], 32))
-    for z in range(90, int(RAIL_END), 70):
-        parts.append(torus(f"beam_band{z}", 8.2, 0.9, z, M["dark"], 32, 8))
-    profile = [(13, -3.5), (13, 3.5), (24, 6.5), (36, 2.8), (36, -2.8), (24, -6.5)]
-    for k, az in enumerate(RAIL_AZ):
-        parts.append(prism(f"rail{k}", profile, [RAIL_START, 200, 400, 600, RAIL_END], az, [M["hull"], M["ember"], M["copper"]], inner_mat=1, outer_mat=2))
-        for i, z in enumerate(range(80, int(RAIL_END) - 20, 40)):
-            parts.append(box(f"tooth{k}_{i}", (8.0, 2.4, 11.0), polar(39.5, az, z), M["dark"], (0, math.radians(-25), math.radians(az))))
-        # pincer claws at the muzzle
-        parts.append(fin(f"claw{k}", [(14, 660), (36, 660), (54, 760), (46, 870), (12, 958), (5, 944), (28, 862), (24, 760)], 10, az, M["hull"]))
-        parts.append(fin(f"claw_edge{k}", [(36, 662), (54, 760), (46, 870), (12, 958), (10.6, 954), (44.2, 867), (52.4, 761), (34.8, 664)], 11, az, M["copper"]))
-        # tail blades
-        parts.append(fin(f"blade{k}", [(28, -55), (95, -170), (120, -290), (96, -322), (56, -250), (30, -180)], 7, az, M["hull"]))
-        parts.append(fin(f"blade_edge{k}", [(95, -170), (120, -290), (118, -294), (93, -174)], 8, az, M["copper"]))
-    parts.append(torus("claw_ring", 30, 3, 700, M["hull"], 72, 10))
-    # cradle of the interstellar probe, held between the claws in front of the lens
-    parts.append(torus("probe_cradle", 3.4, 0.45, PROBE_Z, M["copper"], 32, 8))
-    for k, az in enumerate(RAIL_AZ):
-        parts.append(tube(f"cradle_strut{k}", [polar(3.6, az, PROBE_Z), polar(14, az, PROBE_Z - 6), polar(26, az, PROBE_Z - 4)], 0.5, M["dark"]))
-    parts.append(sphere("lens", 12, (0, 0, LENS_Z), M["ember"], seg=40, rings=20))
-    parts.append(torus("lens_halo", 20, 1.4, LENS_Z, M["ember"], 72, 8))
-    # tail spine and exhaust
-    parts.append(cylinder("spine", 34, 7, -60, TAIL_Z + 20, M["hull"], 48))
-    for z in (-110, -170, -230):
-        r = 34 + (7 - 34) * (z + 60) / (TAIL_Z + 80)
-        parts.append(torus(f"spine_band{z}", r + 0.6, 1.2, z, M["ember"], 64, 8))
-    parts.append(torus("exhaust", 9, 1.6, TAIL_Z + 20, M["ember"], 48, 8))
-    # arms to the three modules: two beams with zigzag braces and a mounting collar
-    for key, _, az in MODULES:
-        for dz in (-7, 7):
-            parts.append(tube(f"arm_{key}{dz}", [polar(HUB_R - 8, az, dz), polar(ARM_END - 3, az, dz)], 3.2, M["hull"]))
-        for i in range(int((ARM_END - HUB_R) / 14)):
-            r0 = HUB_R + i * 14
-            parts.append(tube(f"brace_{key}{i}", [polar(r0, az, -7), polar(r0 + 14, az, 7)], 1.1, M["dark"]))
-        parts.append(torus(f"collar_{key}", 13, 2.6, 0, M["copper"], 48, 10,
-                           matrix=Matrix.Translation(polar(ARM_END - 3, az)) @ Matrix.Rotation(math.radians(az), 4, "Z") @ Matrix.Rotation(math.pi / 2, 4, "Y")))
-        anchor("isae", f"modul_{key}", polar(ARM_END, az), normal=polar(1, az))
+    """The cannon, game-accurate Nomai: smooth hull of revolution, copper trim, blue lights; the red glow only
+    where the cannon's energy runs (beam, lens, exhaust)."""
+    parts = hub(M) + barrel(M) + muzzle(M) + tail(M) + arms(M)
     obj = join("Hauptkanone", parts, uv_size=12.0)
 
     anchor("isae", "kern", (0, 0, 0))
@@ -399,14 +456,18 @@ def hauptkanone(M):
 
 
 def laufringe(M):
-    """Spiked accelerator rings around the rails - spun by the DLL around the firing axis."""
+    """The accelerator rings around the rails, spun by the DLL around the firing axis: Nomai rings with a copper
+    inner band, a blue light and three pointed vanes."""
     parts = []
     for i, z in enumerate(RINGS_Z):
-        parts.append(torus(f"ring{i}", 52, 4.5, z, M["hull"], 96, 12))
-        parts.append(torus(f"ring_glow{i}", 46.6, 1.3, z, M["ember"], 96, 8))
-        for k in range(6):
-            a = k * 60 + 15 + i * 10
-            parts.append(cone_along(f"ring_spike{i}_{k}", polar(55, a, z), polar(1, a, 0) + Vector((0, 0, 0.25)), 26, 3.4, 0.2, M["dark"], 12))
+        parts.append(lathe(f"ring{i}", [(48.5, z - 4.2), (55.5, z - 3.4), (57.0, z), (55.5, z + 3.4), (48.5, z + 4.2)], M["hull"], 120, closed=True,
+                           smooth=False))
+        parts.append(torus(f"ring_band{i}", 48.3, 0.9, z, M["copper"], 120, 6))
+        parts.append(torus(f"ring_glow{i}", 57.2, 0.5, z, M["glow"], 120, 6))
+        for k in range(3):
+            a = k * 120 + 60 + i * 20
+            parts.append(fin(f"ring_fluegel{i}_{k}", [(56, z - 3), (66, z - 1.5), (72, z + 4), (56, z + 3)], 2.4, a, M["hull"]))
+            parts.append(sphere(f"ring_licht{i}_{k}", 0.9, polar(70.5, a, z + 3.2), M["glow"], seg=10, rings=6))
     return join("Laufringe", parts, uv_size=12.0)
 
 
@@ -477,13 +538,23 @@ def fokusgeruest(M):
     ]
     # the deck: a Nomai deck with an ember inlay (nomai_kit)
     parts += nomai_deck("disk", 40, M, z=-0.2, thick=1.2, spokes=12, inlays=(0.35, 0.7), glow="ember")
-    parts.append(flat_ring("disk_glow", 36.8, 37.2, -0.2, 0.04, M["ember"], 128))
+    parts.append(flat_ring("disk_glow", 36.8, 37.2, -0.26, 0.1, M["ember"], 128))
     for k in range(3):
         a = k * 120.0
-        parts.append(tube(f"prong{k}", [polar(40, a, -0.5), polar(48, a, 40), polar(30, a, 85), polar(8, a, 108)], 2.6, M["dark"]))
-        parts.append(cone_along(f"prong_spike{k}", polar(49, a, 40), polar(1, a, 0) + Vector((0, 0, 0.3)), 22, 2.6, 0.2, M["dark"], 12))
+        prong = [polar(40, a, -0.5), polar(48, a, 40), polar(30, a, 85), polar(8, a, 108)]
+        parts.append(tube(f"prong{k}", prong, 2.6, M["hull"]))
+        # copper bands and a blue light where the prong bends outwards (Nomai, instead of the old spikes)
+        for i, t in enumerate((0.2, 0.45, 0.7)):
+            q = prong[1].lerp(prong[2], t) if t > 0.3 else prong[0].lerp(prong[1], t * 3)
+            parts.append(sphere(f"prong_band{k}_{i}", 3.0, q, M["copper"], scale=(1, 1, 0.35), seg=16, rings=6))
+        parts.append(sphere(f"prong_licht{k}", 1.4, prong[1] + polar(2.4, a, 0), M["glow"], scale=(1, 1, 1.6), seg=12, rings=8))
         parts.append(tube(f"top_strut{k}", [polar(6.5, a, 99.6), polar(16, a, 100.4)], 0.6, M["copper"]))
-        parts.append(fin(f"keel_fin{k}", [(10, -8), (30, -20), (26, -45), (6, -56)], 2.0, a + 60, M["dark"]))
+        parts.append(fin(f"keel_fin{k}", [(10, -8), (30, -20), (26, -45), (6, -56)], 2.0, a + 60, M["hull"]))
+        parts.append(fin(f"keel_fin_kante{k}", [(30, -20), (26, -45), (6, -56), (6.4, -54.6), (24.8, -44.4), (28.6, -20.6)], 2.4, a + 60, M["copper"]))
+    # the three gates on the deck: free-standing Nomai portals (they were the game's doorway before)
+    for i, a in enumerate((90, 210, 330)):
+        gate, _ = portal(f"tor{i}", frame_at(polar(36, a, -0.2), polar(1, a)), M, w=3.0, h=4.6, y0=-0.7, y1=0.7, rim=0.55, glow="glow")
+        parts += gate
     obj = join("Fokusgeruest", parts, uv_size=8.0)
 
     centre = Vector((0, 0, 0))
@@ -576,7 +647,7 @@ def herzgeruest(M):
 def forschungsplattform(M):
     """The Nomai research platform in the seed dimension, with a railed walkway towards the heart. Origin = deck top."""
     parts = nomai_deck("deck", 24, M, z=0.0, thick=1.6, keel=20, spokes=8, inlays=(0.45, 0.875), glow="seed")
-    parts.append(flat_ring("inlay", 20.85, 21.15, 0.0, 0.04, M["seed"], 128))
+    parts.append(flat_ring("inlay", 20.85, 21.15, -0.06, 0.1, M["seed"], 128))
     # walkway from the deck edge towards the heart (the heart floats at -KEIM_PLATFORM): a Nomai bridge of plates
     heart = -Vector(KEIM_PLATFORM)
     flat = Vector((heart.x, heart.y, 0)).normalized()
@@ -602,6 +673,10 @@ def forschungsplattform(M):
     for k in range(3):
         a = k * 120.0 + 90
         parts += pillar(f"pylon{k}", polar(22, a, 0.0), 9.5, 0.4, M, glow=M["seed"])
+    # the research shrine: a Nomai hut, its portal towards the computer (it was the game's Quantum Shrine before)
+    hut_at, look = polar(4, 200), polar(20, 20)
+    door = math.degrees(math.atan2(look.y - hut_at.y, look.x - hut_at.x))
+    parts += nomai_house("schrein", hut_at, 4.8, door, M, sides=6, H=4.2, tiers=2, style=1)
     obj = join("Forschungsplattform", parts, uv_size=6.0)
 
     o = Vector(KEIM_PLATFORM)
@@ -618,7 +693,7 @@ def forschungsplattform(M):
     for i, a in enumerate((0, 60, 120, 180, 240, 300)):
         anchor(A, f"lampe{i + 1}", o + polar(21, a + 30))
     for i, a in enumerate((100, 220, 340)):
-        anchor(A, f"technik{i + 1}", o + polar(9, a), face=centre)
+        anchor(A, f"technik{i + 1}", o + polar(12, a), face=centre)   # clear of the shrine hut
     anchor(A, "babysamen", polar(70, 250, 25))
     ANCHORS[A]["deckRadius"] = 24.0
     return obj

@@ -645,54 +645,6 @@
         "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Fokuskreis/Fokus_Alpha",
         "isRelativeToParent": true,
         "position": {
-          "x": -0.0,
-          "y": 0.0,
-          "z": -36.0
-        },
-        "rotation": {
-          "x": 0.0,
-          "y": 0.0,
-          "z": 0.0
-        },
-        "path": "BrittleHollow_Body/Sector_BH/Sector_GravityCannon/Lighting_GravityCannon/Prefab_NOM_Doorway",
-        "rename": "Fokustor_Alpha_1"
-      },
-      {
-        "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Fokuskreis/Fokus_Alpha",
-        "isRelativeToParent": true,
-        "position": {
-          "x": 31.177,
-          "y": 0.0,
-          "z": 18.0
-        },
-        "rotation": {
-          "x": 0.0,
-          "y": 240.0,
-          "z": 0.0
-        },
-        "path": "BrittleHollow_Body/Sector_BH/Sector_GravityCannon/Lighting_GravityCannon/Prefab_NOM_Doorway",
-        "rename": "Fokustor_Alpha_2"
-      },
-      {
-        "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Fokuskreis/Fokus_Alpha",
-        "isRelativeToParent": true,
-        "position": {
-          "x": -31.177,
-          "y": 0.0,
-          "z": 18.0
-        },
-        "rotation": {
-          "x": 0.0,
-          "y": 120.0,
-          "z": 0.0
-        },
-        "path": "BrittleHollow_Body/Sector_BH/Sector_GravityCannon/Lighting_GravityCannon/Prefab_NOM_Doorway",
-        "rename": "Fokustor_Alpha_3"
-      },
-      {
-        "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Fokuskreis/Fokus_Alpha",
-        "isRelativeToParent": true,
-        "position": {
           "x": -28.579,
           "y": 0.0,
           "z": -16.5
@@ -850,54 +802,6 @@
         "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Fokuskreis/Fokus_Beta",
         "isRelativeToParent": true,
         "position": {
-          "x": -0.0,
-          "y": 0.0,
-          "z": -36.0
-        },
-        "rotation": {
-          "x": 0.0,
-          "y": 0.0,
-          "z": 0.0
-        },
-        "path": "BrittleHollow_Body/Sector_BH/Sector_GravityCannon/Lighting_GravityCannon/Prefab_NOM_Doorway",
-        "rename": "Fokustor_Beta_1"
-      },
-      {
-        "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Fokuskreis/Fokus_Beta",
-        "isRelativeToParent": true,
-        "position": {
-          "x": 31.177,
-          "y": 0.0,
-          "z": 18.0
-        },
-        "rotation": {
-          "x": 0.0,
-          "y": 240.0,
-          "z": 0.0
-        },
-        "path": "BrittleHollow_Body/Sector_BH/Sector_GravityCannon/Lighting_GravityCannon/Prefab_NOM_Doorway",
-        "rename": "Fokustor_Beta_2"
-      },
-      {
-        "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Fokuskreis/Fokus_Beta",
-        "isRelativeToParent": true,
-        "position": {
-          "x": -31.177,
-          "y": 0.0,
-          "z": 18.0
-        },
-        "rotation": {
-          "x": 0.0,
-          "y": 120.0,
-          "z": 0.0
-        },
-        "path": "BrittleHollow_Body/Sector_BH/Sector_GravityCannon/Lighting_GravityCannon/Prefab_NOM_Doorway",
-        "rename": "Fokustor_Beta_3"
-      },
-      {
-        "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Fokuskreis/Fokus_Beta",
-        "isRelativeToParent": true,
-        "position": {
           "x": -28.579,
           "y": 0.0,
           "z": -16.5
@@ -1050,54 +954,6 @@
         "keepLoaded": true,
         "deactivationCondition": "ZEKISAE_KOPPLER_C",
         "blinkWhenActiveChanged": true
-      },
-      {
-        "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Fokuskreis/Fokus_Gamma",
-        "isRelativeToParent": true,
-        "position": {
-          "x": -0.0,
-          "y": 0.0,
-          "z": -36.0
-        },
-        "rotation": {
-          "x": 0.0,
-          "y": 0.0,
-          "z": 0.0
-        },
-        "path": "BrittleHollow_Body/Sector_BH/Sector_GravityCannon/Lighting_GravityCannon/Prefab_NOM_Doorway",
-        "rename": "Fokustor_Gamma_1"
-      },
-      {
-        "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Fokuskreis/Fokus_Gamma",
-        "isRelativeToParent": true,
-        "position": {
-          "x": 31.177,
-          "y": 0.0,
-          "z": 18.0
-        },
-        "rotation": {
-          "x": 0.0,
-          "y": 240.0,
-          "z": 0.0
-        },
-        "path": "BrittleHollow_Body/Sector_BH/Sector_GravityCannon/Lighting_GravityCannon/Prefab_NOM_Doorway",
-        "rename": "Fokustor_Gamma_2"
-      },
-      {
-        "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Fokuskreis/Fokus_Gamma",
-        "isRelativeToParent": true,
-        "position": {
-          "x": -31.177,
-          "y": 0.0,
-          "z": 18.0
-        },
-        "rotation": {
-          "x": 0.0,
-          "y": 120.0,
-          "z": 0.0
-        },
-        "path": "BrittleHollow_Body/Sector_BH/Sector_GravityCannon/Lighting_GravityCannon/Prefab_NOM_Doorway",
-        "rename": "Fokustor_Gamma_3"
       },
       {
         "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Fokuskreis/Fokus_Gamma",

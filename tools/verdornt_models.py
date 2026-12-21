@@ -202,6 +202,9 @@ def join(name, objs, uv_size=6.0):
     bpy.ops.mesh.select_all(action="SELECT")
     # boolean cuts (portals, portholes) leave sub-millimetre slivers whose normals can flip
     bpy.ops.mesh.dissolve_degenerate(threshold=0.002)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    panel_pass(ob)   # hull plating with seams (nomai_kit)
+    bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.cube_project(cube_size=uv_size, scale_to_bounds=False)
     bpy.ops.mesh.normals_make_consistent(inside=False)
@@ -365,7 +368,8 @@ def surface_thorns(name, R, count, length, mat, rnd, exclude=(), base=0.12, skip
 
 
 def displaced_ball(name, R, mat, strength, scale, seed, flats=(), subdiv=5):
-    """An icosphere with cloudy displacement; areas in flats (direction, angular radius) stay at exactly R."""
+    """An icosphere with cloudy displacement; areas in flats (direction, angular radius[, planar]) stay at exactly R,
+    or, if planar, on the tangent plane at R (the camp is built flat, so the ground under it must be flat too)."""
     bm = bmesh.new()
     bmesh.ops.create_icosphere(bm, subdivisions=subdiv, radius=R)
     ob = link(name, bm, mat)
@@ -382,11 +386,13 @@ def displaced_ball(name, R, mat, strength, scale, seed, flats=(), subdiv=5):
     bpy.ops.object.modifier_apply(modifier="disp")
     for v in ob.data.vertices:
         d = v.co.normalized()
-        for f, w in flats:
+        for f, w, *planar in flats:
             a = d.angle(f)
             if a < w * 1.6:
                 k = 1.0 if a < w else 1 - (a - w) / (w * 0.6)
-                v.co = v.co.lerp(d * R, k)
+                k = k * k * (3 - 2 * k)
+                level = R / math.cos(min(a, w)) if planar and planar[0] else R
+                v.co = v.co.lerp(d * level, k)
     return ob
 
 
@@ -627,7 +633,7 @@ def erstling(M):
     Roots climb the canyon walls and grip the rims. The camp and the arrival seed keep their places."""
     rnd = random.Random(11)
     G = "erstling"
-    flats = ((ERSTLING_LAGER, 0.17), (ERSTLING_ANKUNFT, 0.07))
+    flats = ((ERSTLING_LAGER, 0.19, True), (ERSTLING_ANKUNFT, 0.07))
     canyons = erstling_canyons(rnd)
     for c in canyons:  # Review Focus 2: the camp stands on solid crust
         for d in c["dirs"]:
@@ -684,7 +690,7 @@ def erstling(M):
     parts += roots("erstling_klammer", ERSTLING_CORE, walls, M, rnd, rise=16.0)
     parts += roots("erstling_teller", ERSTLING_CORE, [toward(lab, random_axis(rnd), 0.15) * (ERSTLING_CORE + 12) for _ in range(4)], M, rnd)
     # vines over the crust, spanning the canyons
-    excl = [(f, w * 1.3) for f, w in flats]
+    excl = [(f, w * 1.3) for f, w, *_ in flats]
     for k in range(6):
         parts += great_circle_vine(f"vine{k}", ERSTLING_R, rnd.uniform(7, 13), M["bark"], rnd, sink=0.35, arc=rnd.uniform(0.35, 0.8), avoid=excl)
     # ice: clusters of slanted crystal shards on the crust
@@ -883,8 +889,8 @@ AUSGUCK_LANDING = -22.0
 def ausguck(M):
     """The Nomai lookout high above the system: a deck with a keel, the system pool, a railing, the landing with the
     warp pad below and the lift shaft between them."""
-    parts = nomai_deck("deck", 18, M, z=0.0, thick=1.2, keel=13, spokes=8, inlays=(0.5, 0.83))
-    parts.append(flat_ring("deck_leuchtring", 14.85, 15.15, 0.0, 0.04, M["nomai_glow"], 128))
+    parts = nomai_deck("deck", 18, M, z=0.0, thick=1.2, keel=13, spokes=8, inlays=(0.5, 0.92))
+    parts.append(flat_ring("deck_leuchtring", 14.85, 15.15, -0.06, 0.1, M["nomai_glow"], 128))
     # the lift comes up through a hole at the edge of the deck
     hole = polar(15.5, 180)
     holed = [p for p in parts if p.name in ("deck", "deck_rand", "deck_intarsie1", "deck_unterband", "deck_leuchtring")]
@@ -939,8 +945,12 @@ def marble_tube(name, points, slots, M, frame=None, record_matrix=None):
     return orb_channel(name, points, slots, M, radius=TUBE_R)
 
 
-def dome(name, at, r, door_az, M, **kw):
-    """A Nomai hut (nomai_kit.bulb_hut): the floor inside lies HUT_PLINTH above at."""
+def dome(name, at, r, door_az, M, house=None, **kw):
+    """A Nomai hut (nomai_kit.bulb_hut) or, with house=(sides, tiers), a polygonal Nomai house (nomai_kit.nomai_house):
+    the floor inside lies HUT_PLINTH above at either way."""
+    if house:
+        sides, tiers = house
+        return nomai_house(name, at, r * 1.1, door_az, M, sides=sides, tiers=tiers, style=kw.get("style", 0))
     return bulb_hut(name, at, r, door_az, M, **kw)
 
 
@@ -967,18 +977,18 @@ def lager(M):
     """The camp of Hyssop, Rue and Tansy on Erstling (built in a local frame, exported in planet coordinates):
     a Nomai deck with three huts, the core cave behind its gate and the orb track that opens it."""
     F = lager_frame()
-    parts = nomai_deck("plattform", 26, M, z=0.0, thick=1.4, spokes=12, inlays=(0.3, 0.69, 0.9))
-    parts.append(flat_ring("plattform_leuchtring", 17.85, 18.15, 0.0, 0.04, M["nomai_glow"], 128))
+    parts = nomai_deck("plattform", 26, M, z=0.0, thick=1.4, spokes=12, inlays=(0.3, 0.9))
+    parts.append(flat_ring("plattform_leuchtring", 17.85, 18.15, -0.06, 0.1, M["nomai_glow"], 128))
     parts += ring_railing("gelaender", (0, 0, 0), 25.55, 0.22, M, gaps=((345, 8), (210, 11), (95, 12), (30, 12), (270, 12)))
     for i, az in enumerate((30, 150, 270)):
-        parts += dome(f"huette{i}", polar(14, az), 6.0, az + 180, M)
+        parts += dome(f"huette{i}", polar(14, az), 6.0, az + 180, M, style=i, house=(None, (6, 2), (8, 1))[i])
     # walkway from the platform to the core cave
     steg_dir = polar(1, 345)
     steg_side = Vector((-steg_dir.y, steg_dir.x, 0))
-    parts.append(box("steg", (10.0, 3.4, 0.5), polar(30.2, 345, -0.25), M["hull"], rot=(0, 0, math.radians(345))))
+    parts.append(box("steg", (5.7, 3.4, 0.5), polar(28.05, 345, -0.25), M["hull"], rot=(0, 0, math.radians(345))))
     for sx in (-1, 1):
-        edge = [polar(25.4, 345) + steg_side * 1.55 * sx, polar(35.0, 345) + steg_side * 1.55 * sx]
-        parts.append(box(f"steg_kante{sx}", (9.8, 0.16, 0.08), (edge[0] + edge[1]) / 2 + Vector((0, 0, 0.02)), M["copper"], rot=(0, 0, math.radians(345))))
+        edge = [polar(25.4, 345) + steg_side * 1.55 * sx, polar(30.8, 345) + steg_side * 1.55 * sx]
+        parts.append(box(f"steg_kante{sx}", (5.4, 0.16, 0.08), (edge[0] + edge[1]) / 2 + Vector((0, 0, 0.02)), M["copper"], rot=(0, 0, math.radians(345))))
         rail = [polar(25.6, 345) + steg_side * 1.62 * sx, polar(30.6, 345) + steg_side * 1.62 * sx]
         parts += railing(f"steg_gelaender{sx}", rail, M, h=1.05)
     # the core cave: a great Nomai dome half sunk into the ice, its portal facing the camp; the gate stands in the portal
@@ -1025,15 +1035,15 @@ def lager(M):
         d(f"torch_{i + 1}", polar(23.4, i * 60 + 15), (0, 0, 0))
     d("treepot_1", polar(7.0, 0), (0, 0, 0))
     d("treepot_2", polar(7.0, 240), (0, 0, 0))
-    d("torch_hoehle_a", polar(41.0, 345) + polar(3.2, 75, HUT_PLINTH), polar(41.0, 345))
-    d("torch_hoehle_b", polar(41.0, 345) + polar(3.2, 255, HUT_PLINTH), polar(41.0, 345))
+    d("torch_hoehle_a", polar(41.0, 345) + polar(3.2, 75, 0.0), polar(41.0, 345))
+    d("torch_hoehle_b", polar(41.0, 345) + polar(3.2, 255, 0.0), polar(41.0, 345))
     a("becken", polar(11, 210), face=(0, 0, 0))
     a("stein1", polar(12.5, 120), face=(0, 0, 0))
     a("ruecksamen", polar(19, 90, 0.4))
     a("torzu", polar(33.2, 345))
     a("torauf", polar(33.2, 345, -5.4))   # the gate sinks into the floor
     a("kern", polar(41.0, 345, 1.5))
-    a("hoehle", polar(38.0, 345, HUT_PLINTH))
+    a("hoehle", polar(38.0, 345, 0.0))
     a("turm", polar(36, 210))
     ANCHORS[G]["rahmen"] = {"normal": unity_dir(ERSTLING_LAGER)}
     return ob
@@ -1267,7 +1277,7 @@ def wurzellabor(M):
     F = site_frame("erstling.labor")
     up = SITES["erstling.labor"].normalized()
     parts = nomai_deck("boden", 9.3, M, z=0.0, thick=0.6, spokes=12, inlays=(0.86, 0.93))
-    parts += dome("huette", (0, 0, 0), 6.0, 270, M)
+    parts += dome("huette", (0, 0, 0), 6.0, 270, M, style=3, house=(6, 1))
     root = [polar(17, 110, -7), polar(13, 106, 2), polar(8.5, 102, 5.2), polar(5, 100, 3.6), polar(2.9, 98, 1.6)]
     parts.append(tube("wurzel", root, 1.1, M["bark"], res=6, bevel=3, radii=[1.0, 0.9, 0.7, 0.45, 0.2]))
     for k in range(5):  # side roots creeping over the floor
@@ -1281,8 +1291,8 @@ def wurzellabor(M):
     z = HUT_PLINTH
     a("mitte", (0, 0, 0))
     a("computer1", polar(3.6, 200, z), face=(0, 0, z))
-    a("computer2", polar(7.8, 320), face=(0, 0, 0))
-    a("computer3", polar(7.8, 40), face=(0, 0, 0))
+    a("computer2", polar(8.6, 320), face=(0, 0, 0))
+    a("computer3", polar(8.6, 62), face=(0, 0, 0))
     a("uebersetzer", polar(2.9, 98, 1.0))
     a("schrift", polar(12.5, 165), face=(0, 0, 0))
     d("table_1", polar(3.0, 75, z), (0, 0, z))
@@ -1396,7 +1406,7 @@ def treibstation(M):
                            at=(p.x, p.y, 0)))
         parts.append(torus(f"stelze_ring{k}", 0.34, 0.07, 0.2, M["hull"], 16, 6, matrix=Matrix.Translation(p)))
     parts.append(box("rampe", (2.4, 7.0, 0.3), polar(12.0, 0, 1.4), M["hull"], rot=(math.radians(22), 0, math.radians(-90))))
-    parts += dome("huette", (0, 0, 3.0), 4.0, 0, M)
+    parts += dome("huette", (0, 0, 3.0), 4.0, 0, M, style=1, house=(8, 1))
     for k, az in enumerate((60, 180, 300)):
         p = polar(8.4, az)
         parts.append(lathe(f"laterne{k}_mast", [(0, 3.0), (0.3, 3.0), (0.3, 3.25), (0.12, 3.6), (0.08, 7.2), (0.2, 7.45), (0, 7.5)],

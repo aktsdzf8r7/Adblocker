@@ -62,7 +62,11 @@
           "z": -508.185
         },
         "rename": "VD_Treib_Rue_1",
-        "alignRadial": true
+        "rotation": {
+          "x": -0.0,
+          "y": -94.218,
+          "z": 92.161
+        }
       },
       {
         "type": "computer",
@@ -73,7 +77,11 @@
           "z": -508.092
         },
         "rename": "VD_Treib_Rue_2",
-        "alignRadial": true
+        "rotation": {
+          "x": -0.0,
+          "y": -94.218,
+          "z": 92.161
+        }
       },
       {
         "type": "recorder",
@@ -84,7 +92,11 @@
           "z": -507.589
         },
         "rename": "VD_Treib_Aufzeichnung",
-        "alignRadial": true
+        "rotation": {
+          "x": -0.0,
+          "y": -94.218,
+          "z": 92.161
+        }
       }
     ],
     "details": [

@@ -141,10 +141,13 @@ def vine_paths(seed, radius, count, thick=(4, 9)):
     return paths
 
 
-def nomai(kind, name, pos, radial=False, rotation=None, parent=None):
-    """A Nomai text prop (computer, recorder, trailmarker) pointing at planets/text/<name>.xml."""
+def nomai(kind, name, pos, radial=False, rotation=None, parent=None, stand=None):
+    """A Nomai text prop (computer, recorder, trailmarker) pointing at planets/text/<name>.xml. stand: an anchor of
+    a built floor; the prop then stands upright on that floor (its normal), not along the planet's radius."""
     t = {"type": kind, "xmlFile": f"planets/text/{name}.xml", "position": vec(pos), "rename": "VD_" + name}
-    if radial:
+    if stand is not None:
+        rotation = upright(stand)
+    elif radial:
         t["alignRadial"] = True
     if rotation:
         t["rotation"] = vec(rotation)
@@ -160,6 +163,12 @@ def remote(rid, platform=None, stones=()):
     if stones:
         r["stones"] = list(stones)
     return r
+
+
+def floor_rot(a):
+    """{"rotation": ...} that stands an NH prop upright on the built floor of anchor a. The camp and the stations
+    are flat decks; alignRadial would tilt everything away from the deck's centre (8 degrees at the warp tower)."""
+    return {"rotation": vec(upright(a))}
 
 
 def tangent(a, metres):
@@ -178,7 +187,7 @@ LAGERKERN = (("Lagerkern_Start", 0, []), ("Lagerkern_Ankunft", 1, ["fact:ZEKIVD_
 def lagerkern_texts(L):
     """The reactive core computer of the camp: one NH computer per state at the same spot (ReactiveComputers.cs)."""
     spot = L["computer"]
-    return [{"type": "computer", "xmlFile": f"planets/text/{name}.xml", "position": vec(at(spot)), "alignRadial": True,
+    return [{"type": "computer", "xmlFile": f"planets/text/{name}.xml", "position": vec(at(spot)), "rotation": vec(upright(spot)),
              "rename": name} for name, _, _ in LAGERKERN]
 
 
@@ -203,29 +212,29 @@ def erstling(A):
              "scale": 0.5, "fogTint": color(150, 200, 255), "lightTint": color(170, 210, 255)}]},
         "Props": {"details": material_templates() + bramble_templates() + [
             # the return seed in its copper cradle: the real bramble seed, small
-            {"path": P["bramble_seed"], "position": vec(home), "alignRadial": True, "scale": 0.12, "rename": "VD_Ruecksamen"},
+            {"path": P["bramble_seed"], "position": vec(home), **floor_rot(L["ruecksamen"]), "scale": 0.12, "rename": "VD_Ruecksamen"},
             # the planet core of Erstling in the cave behind the gate (an NH item; the Blender model hangs below it)
-            {"path": "", "position": vec(at(L["kern"])), "alignRadial": True, "rename": "VD_Kern_Erstling", "keepLoaded": True,
+            {"path": "", "position": vec(at(L["kern"])), **floor_rot(L["kern"]), "rename": "VD_Kern_Erstling", "keepLoaded": True,
              "item": {"name": "Planetenkern Erstling", "itemType": "Planetenkern", "colliderRadius": 0.6, "interactRange": 3,
                       "pickupFact": "ZEKIVD_KERN_ERSTLING_GENOMMEN", "holdOffset": vec([0, -0.1, 0.25])}},
             # the warp pad of the tower sleeps until the marble lies in "wach"
-            {"path": "", "position": vec(at(L["turm"], 0.4)), "alignRadial": True, "rename": "VD_Turm_Warp",
+            {"path": "", "position": vec(at(L["turm"], 0.4)), **floor_rot(L["turm"]), "rename": "VD_Turm_Warp",
              "activationCondition": "ZEKIVD_TURM_WACH"},
         ], "translatorText": lagerkern_texts(L) + [
-            nomai("recorder", "Lager_Hyssop", at(L["recorder1"]), radial=True),
-            nomai("recorder", "Lager_Rue", at(L["recorder2"]), radial=True),
-            nomai("recorder", "Lager_Tansy", at(L["recorder3"]), radial=True),
-            nomai("computer", "Turm_Erstling", tangent(L["turm"], -7.0), radial=True),
-            nomai("computer", "Hoehle_Kern", at(L["hoehle"]), radial=True),
-        ] + [nomai("computer", f"Labor_Hyssop_{k}", at(A["wurzellabor"][f"computer{k}"]), radial=True) for k in (1, 2, 3)],
+            nomai("recorder", "Lager_Hyssop", at(L["recorder1"]), stand=L["recorder1"]),
+            nomai("recorder", "Lager_Rue", at(L["recorder2"]), stand=L["recorder2"]),
+            nomai("recorder", "Lager_Tansy", at(L["recorder3"]), stand=L["recorder3"]),
+            nomai("computer", "Turm_Erstling", tangent(L["turm"], -7.0), stand=L["turm"]),
+            nomai("computer", "Hoehle_Kern", at(L["hoehle"]), stand=L["hoehle"]),
+        ] + [nomai("computer", f"Labor_Hyssop_{k}", at(A["wurzellabor"][f"computer{k}"]), stand=A["wurzellabor"][f"computer{k}"]) for k in (1, 2, 3)],
         "warpTransmitters": [{"frequency": "ZEKIVD_AUSGUCK", "parentPath": "Sector/VD_Turm_Warp", "isRelativeToParent": True,
                               "position": vec([0, 0, 0])}],
-        "warpReceivers": [{"frequency": "ZEKIVD_ERSTLING", "position": vec(tangent(L["turm"], 11.0)), "alignRadial": True}],
+        "warpReceivers": [{"frequency": "ZEKIVD_ERSTLING", "position": vec(tangent(L["turm"], 11.0)), **floor_rot(L["turm"])}],
         "remotes": [
-            remote("LAGER", platform={"position": vec(at(L["becken"])), "alignRadial": True, "rename": "VD_Becken_Lager",
+            remote("LAGER", platform={"position": vec(at(L["becken"])), **floor_rot(L["becken"]), "rename": "VD_Becken_Lager",
                                       "reveals": "ZEKIVD_LAGER_FOUND"}),
-            remote("SYSTEM", stones=[{"position": vec(at(L["stein1"], 0.4)), "alignRadial": True, "rename": "VD_Stein_System_Lager"},
-                                     {"position": vec(tangent(L["turm"], 5.0)), "alignRadial": True, "rename": "VD_Stein_System_Turm"}]),
+            remote("SYSTEM", stones=[{"position": vec(at(L["stein1"], 0.4)), **floor_rot(L["stein1"]), "rename": "VD_Stein_System_Lager"},
+                                     {"position": vec(tangent(L["turm"], 5.0)), **floor_rot(L["turm"]), "rename": "VD_Stein_System_Turm"}]),
         ],
            "entryLocation": [{"id": "ZEKIVD_LAGER", "position": vec(at(L["mitte"], 6))}, {"id": "ZEKIVD_KERNE", "position": vec(at(L["kern"]))}]},
         "ShipLog": {"xmlFile": "planets/shiplogs/Verdornt.xml", "spriteFolder": "planets/assets/shiplog/entries"},
@@ -308,9 +317,9 @@ def glutdorn(A):
     G, W = A["glutdorn"], A["glutwerk"]
     return planet("Glutdorn", round(G["radius"]), 9, {
         "Bramble": {"nodes": [node(G["knoten"], "Glutpforte", "ZEKIVD_Glutdorn_Knoten", color(255, 140, 80))]},
-        "Props": {"translatorText": [nomai("computer", "Glutwerk_Hyssop", at(W["computer1"]), radial=True),
-                                     nomai("computer", "Glutwerk_Rue", at(W["computer2"]), radial=True),
-                                     nomai("recorder", "Glutwerk_Aufzeichnung", at(W["recorder1"]), radial=True)]},
+        "Props": {"translatorText": [nomai("computer", "Glutwerk_Hyssop", at(W["computer1"]), stand=W["computer1"]),
+                                     nomai("computer", "Glutwerk_Rue", at(W["computer2"]), stand=W["computer2"]),
+                                     nomai("recorder", "Glutwerk_Aufzeichnung", at(W["recorder1"]), stand=W["recorder1"])]},
         "ShipLog": station_log("Glutdorn"),
         "Volumes": {"revealVolumes": [{"position": vec(at(W["mitte"], 3)), "radius": 30, "reveals": ["ZEKIVD_GLUTWERK_FOUND"]}]},
     })
@@ -320,10 +329,10 @@ def hohlsamen(A):
     H, O = A["hohlsamen"], A["kristallobservatorium"]
     return planet("Hohlsamen", round(H["radius"]), 8, {
         "Bramble": {"nodes": [node(H["knoten"], "Hohlpforte", "ZEKIVD_Hohlsamen_Knoten", color(190, 140, 255))]},
-        "Props": {"translatorText": [nomai("computer", f"Obs_Tansy_{k}", at(O[f"computer{k}"]), radial=True) for k in (1, 2, 3, 4)],
-                  "remotes": [remote("OBSERVATORIUM", platform={"position": vec(at(O["becken"])), "alignRadial": True,
+        "Props": {"translatorText": [nomai("computer", f"Obs_Tansy_{k}", at(O[f"computer{k}"]), stand=O[f"computer{k}"]) for k in (1, 2, 3, 4)],
+                  "remotes": [remote("OBSERVATORIUM", platform={"position": vec(at(O["becken"])), **floor_rot(O["becken"]),
                                                                   "rename": "VD_Becken_Observatorium", "reveals": "ZEKIVD_OBSERVATORIUM_FOUND"}),
-                              remote("HERZ", stones=[{"position": vec(at(O["stein"], 0.4)), "alignRadial": True, "rename": "VD_Stein_Herz"}])]},
+                              remote("HERZ", stones=[{"position": vec(at(O["stein"], 0.4)), **floor_rot(O["stein"]), "rename": "VD_Stein_Herz"}])]},
         "ShipLog": station_log("Hohlsamen"),
         "Volumes": {"revealVolumes": [{"position": vec(at(O["mitte"], 3)), "radius": 30, "reveals": ["ZEKIVD_OBSERVATORIUM_FOUND"]}]},
     })
@@ -335,9 +344,9 @@ def nebelranke(A):
     R = round(N["radius"])
     return planet("Nebelranke", R, 10, {
         "Bramble": {"nodes": [node(N["knoten"], "Nebelpforte", "ZEKIVD_Nebelranke_Knoten", color(120, 230, 140))]},
-        "Props": {"translatorText": [nomai("computer", "Treib_Rue_1", at(T["computer1"]), radial=True),
-                                     nomai("computer", "Treib_Rue_2", at(T["computer2"]), radial=True),
-                                     nomai("recorder", "Treib_Aufzeichnung", at(T["recorder1"]), radial=True)]},
+        "Props": {"translatorText": [nomai("computer", "Treib_Rue_1", at(T["computer1"]), stand=T["computer1"]),
+                                     nomai("computer", "Treib_Rue_2", at(T["computer2"]), stand=T["computer2"]),
+                                     nomai("recorder", "Treib_Aufzeichnung", at(T["recorder1"]), stand=T["recorder1"])]},
         "ShipLog": station_log("Nebelranke"),
         "Volumes": {"revealVolumes": [{"position": vec(at(T["mitte"], 3)), "radius": 30, "reveals": ["ZEKIVD_TREIBSTATION_FOUND"]}]},
         "Base": {"surfaceSize": R, "surfaceGravity": 10, "showMinimap": False},

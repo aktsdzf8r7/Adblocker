@@ -225,7 +225,11 @@
           "y": 154.422,
           "z": -198.531
         },
-        "alignRadial": true,
+        "rotation": {
+          "x": -0.0,
+          "y": -70.003,
+          "z": 58.0
+        },
         "scale": 0.12,
         "rename": "VD_Ruecksamen"
       },
@@ -236,7 +240,11 @@
           "y": 129.575,
           "z": -227.22
         },
-        "alignRadial": true,
+        "rotation": {
+          "x": -0.0,
+          "y": -70.003,
+          "z": 58.0
+        },
         "rename": "VD_Kern_Erstling",
         "keepLoaded": true,
         "item": {
@@ -259,7 +267,11 @@
           "y": 122.726,
           "z": -205.814
         },
-        "alignRadial": true,
+        "rotation": {
+          "x": -0.0,
+          "y": -70.003,
+          "z": 58.0
+        },
         "rename": "VD_Turm_Warp",
         "activationCondition": "ZEKIVD_TURM_WACH"
       },
@@ -476,28 +488,28 @@
       {
         "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
         "position": {
-          "x": -38.87,
-          "y": 131.56,
-          "z": -225.008
+          "x": -38.783,
+          "y": 131.401,
+          "z": -224.768
         },
         "rotation": {
-          "x": 54.994,
-          "y": -133.152,
-          "z": 22.523
+          "x": 54.996,
+          "y": -133.164,
+          "z": 22.512
         },
         "rename": "VD_Deko_Lager_hoehle_a_torch"
       },
       {
         "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
         "position": {
-          "x": -41.547,
-          "y": 126.318,
-          "z": -227.519
+          "x": -41.46,
+          "y": 126.159,
+          "z": -227.28
         },
         "rotation": {
           "x": -55.002,
-          "y": 46.812,
-          "z": -22.493
+          "y": 46.811,
+          "z": -22.492
         },
         "rename": "VD_Deko_Lager_hoehle_b_torch"
       },
@@ -791,7 +803,11 @@
           "y": 139.899,
           "z": -205.95
         },
-        "alignRadial": true,
+        "rotation": {
+          "x": -0.0,
+          "y": -70.003,
+          "z": 58.0
+        },
         "rename": "Lagerkern_Start"
       },
       {
@@ -802,7 +818,11 @@
           "y": 139.899,
           "z": -205.95
         },
-        "alignRadial": true,
+        "rotation": {
+          "x": -0.0,
+          "y": -70.003,
+          "z": 58.0
+        },
         "rename": "Lagerkern_Ankunft"
       },
       {
@@ -813,7 +833,11 @@
           "y": 139.899,
           "z": -205.95
         },
-        "alignRadial": true,
+        "rotation": {
+          "x": -0.0,
+          "y": -70.003,
+          "z": 58.0
+        },
         "rename": "Lagerkern_Turm"
       },
       {
@@ -824,7 +848,11 @@
           "y": 139.899,
           "z": -205.95
         },
-        "alignRadial": true,
+        "rotation": {
+          "x": -0.0,
+          "y": -70.003,
+          "z": 58.0
+        },
         "rename": "Lagerkern_Kern"
       },
       {
@@ -836,7 +864,11 @@
           "z": -208.039
         },
         "rename": "VD_Lager_Hyssop",
-        "alignRadial": true
+        "rotation": {
+          "x": -0.0,
+          "y": -70.003,
+          "z": 58.0
+        }
       },
       {
         "type": "recorder",
@@ -847,7 +879,11 @@
           "z": -200.456
         },
         "rename": "VD_Lager_Rue",
-        "alignRadial": true
+        "rotation": {
+          "x": -0.0,
+          "y": -70.003,
+          "z": 58.0
+        }
       },
       {
         "type": "recorder",
@@ -858,7 +894,11 @@
           "z": -213.808
         },
         "rename": "VD_Lager_Tansy",
-        "alignRadial": true
+        "rotation": {
+          "x": -0.0,
+          "y": -70.003,
+          "z": 58.0
+        }
       },
       {
         "type": "computer",
@@ -869,18 +909,26 @@
           "z": -207.889
         },
         "rename": "VD_Turm_Erstling",
-        "alignRadial": true
+        "rotation": {
+          "x": -0.0,
+          "y": -70.003,
+          "z": 58.0
+        }
       },
       {
         "type": "computer",
         "xmlFile": "planets/text/Hoehle_Kern.xml",
         "position": {
-          "x": -42.791,
-          "y": 129.597,
-          "z": -224.886
+          "x": -42.704,
+          "y": 129.438,
+          "z": -224.647
         },
         "rename": "VD_Hoehle_Kern",
-        "alignRadial": true
+        "rotation": {
+          "x": -0.0,
+          "y": -70.003,
+          "z": 58.0
+        }
       },
       {
         "type": "computer",
@@ -891,29 +939,41 @@
           "z": -111.125
         },
         "rename": "VD_Labor_Hyssop_1",
-        "alignRadial": true
+        "rotation": {
+          "x": -0.0,
+          "y": -111.718,
+          "z": 87.92
+        }
       },
       {
         "type": "computer",
         "xmlFile": "planets/text/Labor_Hyssop_2.xml",
         "position": {
-          "x": 49.253,
-          "y": -0.723,
-          "z": -107.511
+          "x": 49.829,
+          "y": -1.237,
+          "z": -107.302
         },
         "rename": "VD_Labor_Hyssop_2",
-        "alignRadial": true
+        "rotation": {
+          "x": -0.0,
+          "y": -111.718,
+          "z": 87.92
+        }
       },
       {
         "type": "computer",
         "xmlFile": "planets/text/Labor_Hyssop_3.xml",
         "position": {
-          "x": 49.118,
-          "y": 9.297,
-          "z": -107.173
+          "x": 47.283,
+          "y": 11.875,
+          "z": -107.802
         },
         "rename": "VD_Labor_Hyssop_3",
-        "alignRadial": true
+        "rotation": {
+          "x": -0.0,
+          "y": -111.718,
+          "z": 87.92
+        }
       }
     ],
     "warpTransmitters": [
@@ -936,7 +996,11 @@
           "y": 122.514,
           "z": -201.733
         },
-        "alignRadial": true
+        "rotation": {
+          "x": -0.0,
+          "y": -70.003,
+          "z": 58.0
+        }
       }
     ],
     "remotes": [
@@ -949,7 +1013,11 @@
             "y": 133.115,
             "z": -206.676
           },
-          "alignRadial": true,
+          "rotation": {
+            "x": -0.0,
+            "y": -70.003,
+            "z": 58.0
+          },
           "rename": "VD_Becken_Lager",
           "reveals": "ZEKIVD_LAGER_FOUND"
         }
@@ -964,7 +1032,11 @@
               "y": 147.171,
               "z": -199.986
             },
-            "alignRadial": true,
+            "rotation": {
+              "x": -0.0,
+              "y": -70.003,
+              "z": 58.0
+            },
             "rename": "VD_Stein_System_Lager"
           },
           {
@@ -973,7 +1045,11 @@
               "y": 122.514,
               "z": -203.785
             },
-            "alignRadial": true,
+            "rotation": {
+              "x": -0.0,
+              "y": -70.003,
+              "z": 58.0
+            },
             "rename": "VD_Stein_System_Turm"
           }
         ]

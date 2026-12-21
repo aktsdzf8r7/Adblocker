@@ -12,6 +12,16 @@ Seit Beginn der Schleife meldet dein Schiff eine fremde Nomai-Energiesignatur. Z
 Und um Dark Bramble kreist neuerdings ein kleiner Dornensamen, der **Keimdorn**. In ihm liegt das Herz eines jeden Samens.
 
 
+## Neu in 1.6.0
+
+- **Die Kanone ist neu gebaut, im Stil der Orbitalen Sondenkanone:**
+  - Ein glatter Nomai-Kern mit Kupferrippen, Stufenbändern und einer blau leuchtenden Naht; die Luke sitzt in einem Spitzbogen.
+  - Der Lauf besteht aus drei abgerundeten Schienen mit Kupferkamm und gebänderten Klammern, die Mündung aus drei Blütenblättern.
+  - Das Heck ist eine gestufte Säule mit Flossen. Dazu kommen neue Beschleunigerringe mit Flügeln.
+  - Das Rot leuchtet nur noch dort, wo die Energie der Kanone fließt.
+  - Alle Rümpfe tragen Plattenfugen in verschiedenen Größen und Tiefen.
+- **Eigene Gebäude statt Spielteile:** Der Forschungsschrein in der Samenkammer ist jetzt ein zweistöckiges Nomai-Sechseckhaus mit Spitzbogenfenstern und Laterne. Die drei Tore der Fokuskanonen sind eigene Spitzbogen-Portale, und die Fokusgerüste tragen Kupferbänder statt Stacheln.
+
 ## Neu in 1.5.2
 
 - **Nomai-Bauten im Stil des Spiels:** Forschungsplattform, Herzgerüst, Fokusgerüst und der Boden der Kernkammer sind neu gebaut. Sie haben Decks mit Stufenrand, Kupfer-Einlegeringen, Leuchtringen und Kiel, dazu einen Steg mit Geländer und Pylone.
