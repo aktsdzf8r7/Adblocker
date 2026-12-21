@@ -16,6 +16,8 @@ public class Placements
     public List<LightPlacement> lights = new();
     /// <summary>Real Dark Bramble vines and seeds per body or dimension (Bramble.cs).</summary>
     public Dictionary<string, VinePlan> bramble = new();
+    /// <summary>Roots and offshoots of the crashed seed on Timber Hearth, heights above the ground (CrashSite.cs).</summary>
+    public VinePlan absturz = new();
     /// <summary>Reactive Nomai computers (ReactiveComputers.cs).</summary>
     public List<ReactiveComputer> computers = new();
     /// <summary>Marble tubes (MarbleTube.cs).</summary>
@@ -58,6 +60,7 @@ public class Vector3Data
 {
     public float x, y, z;
     public Vector3 ToVector() => new(x, y, z);
+    public static Vector3Data From(Vector3 v) => new() { x = v.x, y = v.y, z = v.z };
 }
 
 /// <summary>Minimal Wavefront OBJ reader for the meshes exported by tools/isae_models.py.</summary>

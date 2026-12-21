@@ -23,7 +23,7 @@ from schleier_build import NH, color, vec, write_json  # noqa: E402
 MOD = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..", "Zeki.Verdornt"))
 sb.MOD = MOD
 
-VERSION = "0.2.0"
+VERSION = "0.2.3"
 SYSTEM = "Verdornt"
 
 
@@ -281,6 +281,164 @@ def timber_hearth():
         {"position": vec([0, SITE_PROVISIONAL[1] + 6, 0]), "linksTo": "Samenschlund", "name": "ZEKIVD_Absturzsamen",
          "scale": 0.25, "fogTint": color(120, 255, 150), "lightTint": color(150, 255, 170)}]}
     return cfg
+
+
+# ---- roots of the crashed seed (CrashSite.cs lays real Dark Bramble vines along them onto the measured terrain)
+def _crater_shape():
+    """The crater rim of tools/verdornt_models.py krater(): the same random phases, so the roots know where the rim is."""
+    rnd = random.Random(71)
+    ph = [rnd.uniform(0, 2 * math.pi) for _ in range(4)]
+    top = [(17, -0.2), (13, 0.8), (9, 2.2), (5, 4.2), (2, 6.2), (0, 6.8), (-2, 6.0), (-5, 3.5), (-8, 0.5), (-10, -1.5)]
+
+    def surface(a, r):
+        """Height of the crater surface above the terrain at Blender angle a (radians) and distance r."""
+        R = 30 + 1.8 * math.sin(3 * a + ph[0]) + 0.9 * math.sin(7 * a + ph[1])
+        tall = 1 + 0.22 * math.sin(4 * a + ph[2]) + 0.12 * math.sin(13 * a + ph[3])
+        dr = r - R
+        h = 0.15 if r < 27 else 0.0
+        if -10 <= dr <= 17:
+            for (d0, z0), (d1, z1) in zip(top, top[1:]):
+                if d1 <= dr <= d0:
+                    z = z0 + (z1 - z0) * (dr - d0) / (d1 - d0)
+                    h = max(h, z * tall if z > 0 else z)
+                    break
+        return h
+    return surface
+
+
+def crash_roots():
+    """Roots and offshoots of the crashed seed in the frame of the site container (Unity: +y up, +z towards the old
+    seed and the barrier). y counts from the terrain the DLL measures; the crater rim is added here. Paths with
+    vomSamen start on the surface of the seed itself (the DLL measures it). The side of the barrier stays clear:
+    that is where the player walks in."""
+    rnd = random.Random(1709)
+    surface = _crater_shape()
+    gate = math.radians(270)                       # Blender angle of Unity +z (the barrier)
+
+    def clear(a, half):
+        d = (a - gate + math.pi) % (2 * math.pi) - math.pi
+        return abs(d) > math.radians(half)
+
+    def pt(a, r, h, hug=True):
+        """Unity point at Blender angle a, distance r, height h above the crater surface (hug) or the terrain."""
+        return vec([-r * math.cos(a), (surface(a, r) if hug else 0.0) + h, -r * math.sin(a)])
+
+    def angles(n, half, jitter):
+        """n random directions outside the barrier side, at least jitter apart (spread evenly if they do not fit)."""
+        out = []
+        for _ in range(4000):
+            if len(out) == n:
+                return out
+            a = rnd.uniform(0, 2 * math.pi)
+            if clear(a, half) and all(abs((a - b + math.pi) % (2 * math.pi) - math.pi) > jitter for b in out):
+                out.append(a)
+        span = 2 * math.pi - 2 * math.radians(half)
+        return [gate + math.radians(half) + span * (k + 0.5) / n for k in range(n)]
+
+    paths = []
+    # 1. roots tearing out of the seed and plunging into the crater floor
+    for a in angles(8, 24, math.radians(22)):
+        d = rnd.uniform(1.6, 2.5)
+        end = rnd.uniform(16, 23)
+        bend = a + rnd.uniform(-0.25, 0.25)
+        paths.append({"vomSamen": True, "dicke": round(d, 2),
+                      "punkte": [pt(bend, end * 0.55, d * 0.9), pt(a, end, -d * 0.8)]})
+    # 2. a few great arches from the seed over the rim, diving into the ground beyond it (smooth curves: the vines
+    #    are laid in pieces about twelve times as long as they are thick, so these are thinner)
+    for a in angles(3, 60, math.radians(80)):
+        d = rnd.uniform(1.3, 1.6)
+        far = rnd.uniform(46, 56)
+        side = rnd.choice((-1, 1)) * rnd.uniform(0.1, 0.25)
+        p0, p1, p2 = (10.0, 13.0), (30.0, rnd.uniform(19, 22)), (far, -d)
+        pts = []
+        for k in range(1, 9):
+            s = k / 8
+            r = (1 - s) ** 2 * p0[0] + 2 * s * (1 - s) * p1[0] + s * s * p2[0]
+            h = (1 - s) ** 2 * p0[1] + 2 * s * (1 - s) * p1[1] + s * s * p2[1]
+            pts.append(pt(a + side * s * 1.5, r, h, hug=False))
+        paths.append({"vomSamen": True, "dicke": round(d, 2), "punkte": pts})
+    # 3. roots that came through under the rim and break out of the ground outside, then dive again
+    for a in angles(7, 50, math.radians(30)):
+        d = rnd.uniform(1.0, 1.5)
+        r0 = rnd.uniform(36, 42)
+        side = rnd.uniform(-0.2, 0.2)
+        r1, r2 = r0 + rnd.uniform(8, 12), r0 + rnd.uniform(18, 26)
+        paths.append({"dicke": round(d, 2), "punkte": [pt(a, r0, -d * 1.3), pt(a + side, r1, d * 0.45),
+                                                      pt(a + side * 2, r2, -d * 1.2)]})
+        if rnd.random() < 0.6:                    # a side shoot
+            s = a + side + rnd.choice((-1, 1)) * 0.25
+            paths.append({"dicke": round(d * 0.55, 2), "punkte": [pt(a + side, r1, d * 0.3), pt(s, r1 + 8, -d * 0.6)]})
+    # 4. thin tendrils creeping over the crater floor
+    for a in angles(12, 18, math.radians(12)):
+        d = rnd.uniform(0.45, 0.7)
+        r0 = rnd.uniform(7, 11)
+        r1 = r0 + rnd.uniform(6, 10)
+        paths.append({"dicke": round(d, 2), "punkte": [pt(a, r0, d * 0.35), pt(a + rnd.uniform(-0.15, 0.15), r1, -d * 0.4)]})
+    # branching: side roots fork off every root and dive into the ground, the arches drop aerial roots, and the
+    # side roots fork once more into thin shoots
+    def ground_y(x, z):
+        return surface(math.atan2(-z, -x), math.hypot(x, z))
+
+    def along(points, s):
+        """Point at fraction s of a polyline of Unity points."""
+        segs = list(zip(points, points[1:]))
+        lens = [math.dist(a, b) for a, b in segs]
+        want = s * sum(lens)
+        for (a, b), L in zip(segs, lens):
+            if want <= L or (a, b) == segs[-1]:
+                f = min(1.0, want / L) if L else 0.0
+                return [a[i] + (b[i] - a[i]) * f for i in range(3)], [b[i] - a[i] for i in range(3)]
+            want -= L
+
+    def fork(points, d, n, length, ratio, depth):
+        out = []
+        for _ in range(n):
+            (x, y, z), tan = along(points, rnd.uniform(0.3, 0.85))
+            heading = math.atan2(tan[2], tan[0]) + rnd.choice((-1, 1)) * math.radians(rnd.uniform(25, 60))
+            L = rnd.uniform(*length)
+            ex, ez = x + L * math.cos(heading), z + L * math.sin(heading)
+            if not clear(math.atan2(-ez, -ex), 18) and math.hypot(ex, ez) > 26:
+                continue                           # keep the walk in from the barrier free
+            bd = round(max(0.3, d * ratio * rnd.uniform(0.85, 1.15)), 2)
+            mx, mz = (x + ex) / 2, (z + ez) / 2
+            mid = [mx, max(ground_y(mx, mz) + bd * 0.6, (y + ground_y(ex, ez)) / 2 + rnd.uniform(0.5, 2.0)), mz]
+            pts = [[x, y, z], mid, [ex, ground_y(ex, ez) - bd * 0.8, ez]]
+            out.append({"dicke": bd, "punkte": [vec(q) for q in pts]})
+            if depth > 0:
+                out += fork(pts, bd, rnd.randint(1, 2), (3, 6), 0.5, depth - 1)
+        return out
+
+    branches = []
+    for path in paths:
+        pts = [[q["x"], q["y"], q["z"]] for q in path["punkte"]]
+        if path.get("vomSamen"):                   # roughly where the DLL starts it on the seed
+            head = pts[0]
+            n = math.hypot(head[0], head[1] - 6, head[2]) or 1
+            pts.insert(0, [head[0] / n * 9, 6 + (head[1] - 6) / n * 9, head[2] / n * 9])
+        d = path["dicke"]
+        if len(pts) > 4:                           # an arch: aerial roots hang from it into the ground
+            for k in (3, 5):
+                x, y, z = pts[k]
+                bd = round(d * 0.45, 2)
+                h = rnd.uniform(0, 2 * math.pi)
+                L = rnd.uniform(5, 9)
+                gx, gz = x + L * math.cos(h), z + L * math.sin(h)
+                mx, mz = x + L * 0.25 * math.cos(h + 0.6), z + L * 0.25 * math.sin(h + 0.6)
+                branches.append({"dicke": bd, "punkte": [vec([x, y, z]), vec([mx, y - (y - ground_y(gx, gz)) * 0.45, mz]),
+                                                         vec([gx, ground_y(gx, gz) - bd, gz])]})
+            branches += fork(pts, d, 2, (8, 14), 0.5, 1)
+        elif d >= 0.9:
+            branches += fork(pts, d, rnd.randint(1, 3), (6, 13), 0.5, 1)
+        elif rnd.random() < 0.5:
+            branches += fork(pts, d, 1, (3, 5), 0.6, 0)
+    paths += branches
+    # offshoots: small real bramble seeds lying in the crater and thrown beyond the rim
+    seeds = []
+    for a in angles(6, 25, math.radians(30)):
+        size = rnd.uniform(1.6, 3.4)
+        r = rnd.choice((rnd.uniform(12, 22), rnd.uniform(40, 55)))
+        seeds.append({"position": pt(a, r, size * 0.3), "groesse": round(size, 2)})
+    return {"pfade": paths, "samen": seeds}
 
 
 DIMENSION_FACTS = {"Samenschlund": "ZEKIVD_ABSTURZ_SCHLUND", "Eispforte": "ZEKIVD_EISPFORTE_FOUND", "Splittergang": "ZEKIVD_SPLITTER_FOUND",
@@ -660,7 +818,7 @@ def placements(A):
                   "position": vec(at(u)), "rotation": vec(facing(u, at(A["wurzellabor"]["mitte"]))), "scale": 1})
     # the words the DLL remembers once learnt (BrambleScript.cs, Vocabulary.WordCondition)
     sets += sorted("ZEKIVD_WORT_" + w[0].upper() for w in vs.WORDS)
-    return {"props": props, "lights": lights, "bramble": bramble, "computers": computers(), "tubes": T, "setsConditions": sets,
+    return {"props": props, "lights": lights, "bramble": bramble, "absturz": crash_roots(), "computers": computers(), "tubes": T, "setsConditions": sets,
             "schriften": schriften, "wortkerne": kerne}
 
 

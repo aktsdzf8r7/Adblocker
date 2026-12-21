@@ -12,6 +12,15 @@ Seit Beginn der Schleife meldet dein Schiff eine fremde Nomai-Energiesignatur. Z
 Und um Dark Bramble kreist neuerdings ein kleiner Dornensamen, der **Keimdorn**. In ihm liegt das Herz eines jeden Samens.
 
 
+## Neu in 1.6.1
+
+- **Die Samenkammer ist ein zusammenhängender Bau:**
+  - Das Herz schwebt näher und tiefer über der Plattform.
+  - Der Steg schwingt in einer flachen S-Kurve bis unter den äußeren Ring des Herzgerüsts.
+  - Die drei Arme des Gerüsts ruhen auf den Pylonen der Plattform. Zwei davon flankieren den Steg wie Torpfosten.
+- **Der Forschungs-Warpkern steht in einer Halterung und lässt sich mitnehmen.** Er ist ein eigenes Item und passt in keine Warpkern-Fassung des Spiels. Die DLL misst ihn und setzt ihn genau in den Kelch, statt ihn in der Luft hängen zu lassen.
+- Die Versionsnummer im Manifest stimmt wieder; der Mod Manager zeigte noch 1.5.1.
+
 ## Neu in 1.6.0
 
 - **Die Kanone ist neu gebaut, im Stil der Orbitalen Sondenkanone:**

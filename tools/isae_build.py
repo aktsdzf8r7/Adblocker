@@ -39,7 +39,7 @@ MOD = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path
 sb.MOD = MOD  # the shared helpers write into this mod
 
 NAME = "Interstellare Sonden Aussendungseinheit"
-VERSION = "1.5.1"
+VERSION = "1.6.1"
 FOCUS_NAMES = (("A", "Alpha"), ("B", "Beta"), ("C", "Gamma"))
 MODULES = (("kontrolle", "Kontrolle"), ("start", "Start"), ("navigation", "Navigation"))
 
@@ -365,7 +365,11 @@ def samenkammer_config(A):
         # the research building: a Nomai shrine on the platform, Nomai technology around it
         # the shrine itself is part of the platform model (a two-storey Nomai house); the copper eye floats over its lantern
         placed(P["eye_symbol"], at(G["schrein"], 10.8), yaw(G["schrein"]), rename="Forschungsschrein_Auge"),
-        placed(P["warpcore_vessel"], at(G["technik1"], 1.2), rename="Forschung_Warpkern", removeComponents=True),
+        # the research warp core stands in the cup of its stand (the DLL seats it by its measured size, Seed.cs) and
+        # can be taken along; its own item type, so it never fits the warp core sockets of the game
+        placed(P["warpcore_vessel"], at(G["warpkern"]), yaw(G["warpkern"]), rename="Forschung_Warpkern", removeComponents=True,
+               item={"name": "Forschungs-Warpkern", "itemType": "ZekiForschungsWarpkern", "colliderRadius": 0.45, "interactRange": 2.5,
+                     "droppable": True}),
         placed(P["gravity_crystal"], at(G["technik2"]), yaw(G["technik2"]), rename="Forschung_Kristall"),
         placed(P["transponder"], at(G["technik3"], -0.2), yaw(G["technik3"]), rename="Forschung_Sender"),
         placed(P["skeleton"], towards(at(G["recorder"]), plat, 2.2), yaw(G["recorder"]), rename="Tamarisks_Ueberreste"),

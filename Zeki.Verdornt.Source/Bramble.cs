@@ -8,6 +8,8 @@ public class VinePath
 {
     public List<Vector3Data> punkte = new();
     public float dicke = 1f;
+    /// <summary>The crashed seed's roots: the path starts on the surface of the seed (CrashSite.cs adds that point).</summary>
+    public bool vomSamen;
 }
 
 public class SeedSpot

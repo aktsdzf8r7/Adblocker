@@ -91,9 +91,48 @@ public class SeedSystem : MonoBehaviour
             _frame = Deep(_samenkammer, "Herzgeruest");
             if (_frame != null) _frameHome = _frame.localPosition;
             LinkBabyNode();
+            SeatOnStand(Deep(_samenkammer, "Forschung_Warpkern"));
         }
         _mod.Log($"Samen: Keimdorn {(_keimdorn != null ? "ok" : "fehlt")}, Knoten {(_keimNode != null ? "ok" : "fehlt")}, " +
                  $"Samenkammer {(_samenkammer != null ? "ok" : "fehlt")}, Pulskern {(_glow != null ? "ok" : "fehlt")}, Wurzeln {(_roots != null ? "ok" : "fehlt")}.");
+    }
+
+    /// <summary>
+    /// The research warp core is the game's model, its pivot not where its bottom is. The config puts it where its
+    /// bottom should touch the stand (the middle of the cup on the platform); this shifts it by its measured mesh
+    /// bounds, in the frame of its parent, so it stands in the cup instead of floating above or sinking into it.
+    /// </summary>
+    private void SeatOnStand(Transform core)
+    {
+        if (core == null || core.parent == null)
+        {
+            _mod.Log("Forschungs-Warpkern nicht gefunden.", true);
+            return;
+        }
+        var parent = core.parent;
+        var min = Vector3.positiveInfinity;
+        var max = Vector3.negativeInfinity;
+        foreach (var f in core.GetComponentsInChildren<MeshFilter>(true))
+        {
+            if (f.sharedMesh == null) continue;
+            var b = f.sharedMesh.bounds;
+            for (var i = 0; i < 8; i++)
+            {
+                var c = new Vector3((i & 1) == 0 ? b.min.x : b.max.x, (i & 2) == 0 ? b.min.y : b.max.y, (i & 4) == 0 ? b.min.z : b.max.z);
+                var local = parent.InverseTransformPoint(f.transform.TransformPoint(c));
+                min = Vector3.Min(min, local);
+                max = Vector3.Max(max, local);
+            }
+        }
+        if (float.IsInfinity(min.x))
+        {
+            _mod.Log("Forschungs-Warpkern hat kein Modell.", true);
+            return;
+        }
+        var target = core.localPosition;
+        var bottom = new Vector3((min.x + max.x) / 2f, min.y, (min.z + max.z) / 2f);
+        core.localPosition = target + (target - bottom);
+        _mod.Log($"Forschungs-Warpkern in die Halterung gesetzt ({max.y - min.y:0.00} m hoch, um {(target - bottom).magnitude:0.00} m verschoben).");
     }
 
     private static Transform Deep(Transform root, string name) =>

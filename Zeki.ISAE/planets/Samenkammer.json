@@ -116,8 +116,8 @@
         "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthUnderground/Sector_City/Lighting_City/Lights_EyeDistrict/Props_NOM_EyeSymbolCopper",
         "position": {
           "x": 3.759,
-          "y": -19.2,
-          "z": 56.368
+          "y": 0.8,
+          "z": 61.368
         },
         "rotation": {
           "x": 0.0,
@@ -130,23 +130,30 @@
         "path": "TowerTwin_Body/Sector_TowerTwin/Sector_TimeLoopInterior/Interactables_TimeLoopInterior/WarpCoreSocket/Prefab_NOM_WarpCoreVessel",
         "position": {
           "x": 2.084,
-          "y": -28.8,
-          "z": 43.182
+          "y": -9.24,
+          "z": 48.182
         },
         "rotation": {
           "x": 0.0,
-          "y": 0.0,
+          "y": 350.0,
           "z": 0.0
         },
         "rename": "Forschung_Warpkern",
-        "removeComponents": true
+        "removeComponents": true,
+        "item": {
+          "name": "Forschungs-Warpkern",
+          "itemType": "ZekiForschungsWarpkern",
+          "colliderRadius": 0.45,
+          "interactRange": 2.5,
+          "droppable": true
+        }
       },
       {
         "path": "BrittleHollow_Body/Sector_BH/Sector Quantum Pole Path/Fragment QuantumPolePath 2/Interactables_QPP2/Prefab_NOM_GravityCrystal",
         "position": {
           "x": 9.193,
-          "y": -30.0,
-          "z": 62.713
+          "y": -10.0,
+          "z": 67.713
         },
         "rotation": {
           "x": 0.0,
@@ -159,8 +166,8 @@
         "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_EscapePod/Interactables_EscapePod/EscapePod_VisibleFrom_Far/DistressBeaconTransmitter/Props_NOM_Transponder",
         "position": {
           "x": -11.276,
-          "y": -30.2,
-          "z": 59.104
+          "y": -10.2,
+          "z": 64.104
         },
         "rotation": {
           "x": 0.0,
@@ -173,8 +180,8 @@
         "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_NorthPoleSurface/Props_NorthPoleSurface/OtherComponentsGroup/LowBuilding/Prefab_NOM_Skeleton_Large_Pile_A",
         "position": {
           "x": -10.219,
-          "y": -30.0,
-          "z": 60.9
+          "y": -10.0,
+          "z": 65.9
         },
         "rotation": {
           "x": 0.0,
@@ -187,8 +194,8 @@
         "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_Staff",
         "position": {
           "x": -9.353,
-          "y": -29.95,
-          "z": 60.4
+          "y": -9.95,
+          "z": 65.4
         },
         "rotation": {
           "x": 0.0,
@@ -201,8 +208,8 @@
         "path": "BrittleHollow_Body/Sector_BH/Sector_EscapePodCrashSite/Sector_NorthFragment/Interactables_NorthFragment/VisibleFrom_EscapePodCrashSite/Prefab_NOM_Lamp_EscapePodFlare",
         "position": {
           "x": -18.187,
-          "y": -30.0,
-          "z": 44.5
+          "y": -10.0,
+          "z": 49.5
         },
         "rotation": {
           "x": 0.0,
@@ -215,8 +222,8 @@
         "path": "BrittleHollow_Body/Sector_BH/Sector_EscapePodCrashSite/Sector_NorthFragment/Interactables_NorthFragment/VisibleFrom_EscapePodCrashSite/Prefab_NOM_Lamp_EscapePodFlare",
         "position": {
           "x": -0.0,
-          "y": -30.0,
-          "z": 34.0
+          "y": -10.0,
+          "z": 39.0
         },
         "rotation": {
           "x": 0.0,
@@ -229,8 +236,8 @@
         "path": "BrittleHollow_Body/Sector_BH/Sector_EscapePodCrashSite/Sector_NorthFragment/Interactables_NorthFragment/VisibleFrom_EscapePodCrashSite/Prefab_NOM_Lamp_EscapePodFlare",
         "position": {
           "x": 18.187,
-          "y": -30.0,
-          "z": 44.5
+          "y": -10.0,
+          "z": 49.5
         },
         "rotation": {
           "x": 0.0,
@@ -243,8 +250,8 @@
         "path": "BrittleHollow_Body/Sector_BH/Sector_EscapePodCrashSite/Sector_NorthFragment/Interactables_NorthFragment/VisibleFrom_EscapePodCrashSite/Prefab_NOM_Lamp_EscapePodFlare",
         "position": {
           "x": 18.187,
-          "y": -30.0,
-          "z": 65.5
+          "y": -10.0,
+          "z": 70.5
         },
         "rotation": {
           "x": 0.0,
@@ -257,8 +264,8 @@
         "path": "BrittleHollow_Body/Sector_BH/Sector_EscapePodCrashSite/Sector_NorthFragment/Interactables_NorthFragment/VisibleFrom_EscapePodCrashSite/Prefab_NOM_Lamp_EscapePodFlare",
         "position": {
           "x": 0.0,
-          "y": -30.0,
-          "z": 76.0
+          "y": -10.0,
+          "z": 81.0
         },
         "rotation": {
           "x": 0.0,
@@ -271,8 +278,8 @@
         "path": "BrittleHollow_Body/Sector_BH/Sector_EscapePodCrashSite/Sector_NorthFragment/Interactables_NorthFragment/VisibleFrom_EscapePodCrashSite/Prefab_NOM_Lamp_EscapePodFlare",
         "position": {
           "x": -18.187,
-          "y": -30.0,
-          "z": 65.5
+          "y": -10.0,
+          "z": 70.5
         },
         "rotation": {
           "x": 0.0,
@@ -286,8 +293,8 @@
       {
         "position": {
           "x": -13.156,
-          "y": -30.0,
-          "z": 50.212
+          "y": -10.0,
+          "z": 55.212
         },
         "rotation": {
           "x": 0.0,
@@ -301,8 +308,8 @@
       {
         "position": {
           "x": -12.124,
-          "y": -30.0,
-          "z": 62.0
+          "y": -10.0,
+          "z": 67.0
         },
         "rotation": {
           "x": 0.0,
@@ -316,8 +323,8 @@
       {
         "position": {
           "x": -3.882,
-          "y": -30.0,
-          "z": 40.511
+          "y": -10.0,
+          "z": 45.511
         },
         "rotation": {
           "x": 0.0,
@@ -336,8 +343,8 @@
         "platform": {
           "position": {
             "x": 11.491,
-            "y": -30.0,
-            "z": 45.358
+            "y": -10.0,
+            "z": 50.358
           },
           "rotation": {
             "x": 0.0,
@@ -355,8 +362,8 @@
           {
             "position": {
               "x": 12.557,
-              "y": -29.7,
-              "z": 51.635
+              "y": -9.7,
+              "z": 56.635
             },
             "rotation": {
               "x": 0.0,
@@ -388,8 +395,8 @@
         "id": "ZEKISAE_SAMENKAMMER",
         "position": {
           "x": 0.0,
-          "y": -26.0,
-          "z": 55.0
+          "y": -6.0,
+          "z": 60.0
         }
       },
       {
@@ -434,8 +441,8 @@
         {
           "position": {
             "x": 0.0,
-            "y": -21.0,
-            "z": 55.0
+            "y": -1.0,
+            "z": 60.0
           },
           "force": 9,
           "normal": {

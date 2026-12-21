@@ -64,7 +64,9 @@ MODULES = (("kontrolle", "Kontrollmodul", 30.0), ("start", "Startmodul", 150.0),
 FOCUS = (("A", "Alpha", 0.0), ("B", "Beta", 120.0), ("C", "Gamma", 240.0))
 PROBE_Z = 795.0                    # the interstellar probe waits in a cradle between the claws, in front of the lens
 PULS_AT = (11.0, 340.0)            # Pulskern on the chamber floor (radius, azimuth)
-KEIM_PLATFORM = (0.0, -55.0, -30.0)  # research platform in the seed dimension (the heart floats at the origin)
+KEIM_PLATFORM = (0.0, -60.0, -10.0)  # research platform in the seed dimension (the heart floats at the origin)
+KEIM_PYLONS = (60.0, 120.0, 300.0)    # the pylons of the platform carry the arms of the heart frame
+KEIM_PYLON_H = 9.5
 
 # ------------------------------------------------------------------------------------------ helpers
 def reset():
@@ -637,10 +639,24 @@ def herzgeruest(M):
         a = k * 60.0
         parts.append(tube(f"spoke{k}", [polar(5.3, a, 0), polar(8.05, a, 0)], 0.15, M["copper"]))
         parts.append(sphere(f"spoke_knauf{k}", 0.24, polar(8.0, a, 0), M["copper"], seg=10, rings=6))
-    for k in range(3):
-        a = k * 120.0 + 30
-        arm = [polar(8.9, a, 0), polar(20, a, 6), polar(34, a, 18)]
-        parts.append(tube(f"anchor{k}", arm, 0.6, M["hull"]))
+    # three arms carry the frame: from the outer ring down to the tops of the platform's pylons, a copper band
+    # and a glowing collar where they grip the ring and the pylon
+    o = Vector(KEIM_PLATFORM)
+    for k, a in enumerate(KEIM_PYLONS):
+        top = o + polar(22, a, KEIM_PYLON_H - 0.2)
+        flat = Vector((top.x, top.y, 0)).normalized()
+        start = flat * 8.6
+        c1 = flat * 22 + Vector((0, 0, 3))
+        c2 = top + Vector((0, 0, 9))
+        arm = [start * (1 - s) ** 3 + c1 * 3 * s * (1 - s) ** 2 + c2 * 3 * s * s * (1 - s) + top * s ** 3 for s in (i / 10 for i in range(11))]
+        parts.append(tube(f"arm{k}", arm, 0.45, M["hull"]))
+        parts.append(tube(f"arm{k}_kamm", [p + Vector((0, 0, 0.42)) for p in arm[1:-1]], 0.09, M["copper"]))
+        for j, s in enumerate((2, 5, 8)):
+            d = (arm[s + 1] - arm[s - 1]).normalized()
+            parts.append(torus(f"arm{k}_band{j}", 0.52, 0.1, 0, M["copper"], 24, 6,
+                               matrix=Matrix.Translation(arm[s]) @ d.to_track_quat("Z", "Y").to_matrix().to_4x4()))
+        parts.append(sphere(f"arm{k}_griff", 0.75, start, M["copper"], seg=14, rings=8))
+        parts.append(torus(f"arm{k}_glut", 0.62, 0.08, 0, M["seed"], 24, 6, matrix=Matrix.Translation(top + Vector((0, 0, 0.5)))))
     return join("Herzgeruest", parts, uv_size=3.0)
 
 
@@ -649,12 +665,14 @@ def forschungsplattform(M):
     parts = nomai_deck("deck", 24, M, z=0.0, thick=1.6, keel=20, spokes=8, inlays=(0.45, 0.875), glow="seed")
     parts.append(flat_ring("inlay", 20.85, 21.15, -0.06, 0.1, M["seed"], 128))
     # walkway from the deck edge towards the heart (the heart floats at -KEIM_PLATFORM): a Nomai bridge of plates
+    # it runs up to the outer ring of the heart frame and ends under it, the ring resting on its last plate
     heart = -Vector(KEIM_PLATFORM)
     flat = Vector((heart.x, heart.y, 0)).normalized()
     start = flat * 23.2 + Vector((0, 0, -0.3))
-    end = heart - (heart - start).normalized() * 11
-    ctrl = (start + end) / 2 + Vector((0, 0, 4))
-    path = [start * (1 - t) ** 2 + ctrl * 2 * t * (1 - t) + end * t * t for t in (i / 12 for i in range(13))]
+    end = heart - flat * 8.3 + Vector((0, 0, -0.62))
+    run = (end - start).length / 3
+    c1, c2 = start + flat * run, end - flat * run
+    path = [start * (1 - t) ** 3 + c1 * 3 * t * (1 - t) ** 2 + c2 * 3 * t * t * (1 - t) + end * t ** 3 for t in (i / 16 for i in range(17))]
     left, right = [], []
     for i, (a, b) in enumerate(zip(path, path[1:])):
         d = b - a
@@ -664,15 +682,21 @@ def forschungsplattform(M):
         parts.append(box(f"steg_band{i}", (2.7, 0.12, 0.05), a + Vector((0, 0, 0.2)), M["copper"], rot=(pitch, 0, yaw)))
     for p_ in path:
         i = path.index(p_)
-        d = (path[min(i + 1, 12)] - path[max(i - 1, 0)]).normalized()
+        d = (path[min(i + 1, len(path) - 1)] - path[max(i - 1, 0)]).normalized()
         side = d.cross(Vector((0, 0, 1))).normalized()
         left.append(p_ + side * 1.2 + Vector((0, 0, 0.17)))
         right.append(p_ - side * 1.2 + Vector((0, 0, 0.17)))
     parts += railing("steg_gelaender_l", left, M, h=1.05)
     parts += railing("steg_gelaender_r", right, M, h=1.05)
-    for k in range(3):
-        a = k * 120.0 + 90
-        parts += pillar(f"pylon{k}", polar(22, a, 0.0), 9.5, 0.4, M, glow=M["seed"])
+    for k, a in enumerate(KEIM_PYLONS):
+        parts += pillar(f"pylon{k}", polar(22, a, 0.0), KEIM_PYLON_H, 0.4, M, glow=M["seed"])
+    # the stand of the research warp core: a Nomai pedestal with a copper cup the core stands in
+    stand = polar(12, 100)
+    parts.append(lathe("kernstand", [(0, 0), (0.62, 0), (0.62, 0.1), (0.44, 0.2), (0.3, 0.55), (0.42, 0.68), (0.46, 0.75), (0, 0.75)],
+                       M["hull"], 24, at=stand, smooth=False))
+    parts.append(lathe("kernstand_kelch", [(0.3, 0.74), (0.46, 0.74), (0.5, 1.0), (0.44, 1.0), (0.38, 0.8), (0.3, 0.8)], M["copper"], 32,
+                       at=stand, closed=True, smooth=False))
+    parts.append(torus("kernstand_glut", 0.47, 0.035, 0.4, M["seed"], 32, 6, matrix=Matrix.Translation(stand)))
     # the research shrine: a Nomai hut, its portal towards the computer (it was the game's Quantum Shrine before)
     hut_at, look = polar(4, 200), polar(20, 20)
     door = math.degrees(math.atan2(look.y - hut_at.y, look.x - hut_at.x))
@@ -694,6 +718,7 @@ def forschungsplattform(M):
         anchor(A, f"lampe{i + 1}", o + polar(21, a + 30))
     for i, a in enumerate((100, 220, 340)):
         anchor(A, f"technik{i + 1}", o + polar(12, a), face=centre)   # clear of the shrine hut
+    anchor(A, "warpkern", o + polar(12, 100, 0.76), face=centre)       # bottom of the core, in the cup of its stand
     anchor(A, "babysamen", polar(70, 250, 25))
     ANCHORS[A]["deckRadius"] = 24.0
     return obj

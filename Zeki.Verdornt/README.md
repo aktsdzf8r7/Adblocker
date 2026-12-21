@@ -1,6 +1,6 @@
 # Verdornt
 
-*Eine New-Horizons-Mod für Outer Wilds. Version 0.2.2: „Ankunft“ plus die Planeten und die Dornensprache.*
+*Eine New-Horizons-Mod für Outer Wilds. Version 0.2.3: „Ankunft“ plus die Planeten und die Dornensprache.*
 
 Zu Beginn der Schleife ist ein riesiger Dornensamen auf Timber Hearth eingeschlagen, gleich neben dem alten Krater. Er raucht noch, und er ist offen. Wer hineinfliegt, landet in **Dornenkranz**: einem fremden System, in dem die Dornen alles überwuchert haben. Vier Planeten, und dort, wo die Sonne sein sollte, ein Käfig aus Dornen um einen gefangenen Stern.
 
@@ -13,6 +13,16 @@ Drei Nomai vom Vessel sind in Dark Bramble falsch abgebogen und hier gestrandet:
 3. Spiel starten.
 
 Das DLC ist nicht nötig. Die Mod läuft neben *Die Aussendungseinheit* und dem *Schleiersystem*.
+
+## Neu in 0.2.3
+
+- **Der Absturzsamen hat Wurzeln geschlagen:**
+  - Aus dem Samen brechen echte Dark-Bramble-Ranken. Dicke Wurzeln bohren sich in den Kraterboden, drei große Bögen spannen sich über den Kraterrand und tauchen draußen ins Gras.
+  - Draußen brechen weitere Wurzeln aus der Erde und verschwinden wieder darin.
+  - Fast jede Wurzel verzweigt sich in Seitenwurzeln und dünne Triebe, von den Bögen hängen Luftwurzeln herab. Kleine Ableger-Samen liegen verstreut.
+  - Die DLL legt alles auf das gemessene Gelände, so wie den Krater.
+  - Der Weg von der Absperrung zum Samen bleibt frei.
+- Die Versionsnummer im Manifest stimmt wieder; der Mod Manager zeigte noch 0.2.0.
 
 ## Neu in 0.2.2
 

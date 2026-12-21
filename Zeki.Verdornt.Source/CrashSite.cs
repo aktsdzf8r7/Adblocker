@@ -154,10 +154,12 @@ public class CrashSite : MonoBehaviour
             _seed.localRotation = Quaternion.identity;
         }
 
+        var roots = Roots(grid);
+
         var spread = heights[best].Where(h => h.HasValue).Select(h => h.Value).ToList();
         _mod.Log($"Absturzstelle gesetzt (Versuch {attempt}): {Vector3.Distance(ground, anchor):0} m vom alten Samen, " +
                  $"Gelände-Unterschied {spread.Max() - spread.Min():0.0} m, Höhenkarte {known}/{grid.Count} Punkte, " +
-                 $"Krater {(crater ? "angepasst" : "FEHLT")}, Samen {(_seed != null ? "eingesetzt" : "FEHLT")}.", !crater || _seed == null);
+                 $"Krater {(crater ? "angepasst" : "FEHLT")}, Samen {(_seed != null ? "eingesetzt" : "FEHLT")}, {roots} Wurzeln.", !crater || _seed == null);
         if (!crater || _seed == null) ZekiVerdornt.Notify("VERDORNT: ABSTURZSTELLE UNVOLLSTÄNDIG – SIEHE OWML-LOG", 8f);
         else if (!(Locator.GetShipLogManager()?.IsFactRevealed(FoundFact) ?? false))
             ZekiVerdornt.Notify("SIGNALSKOP: UNBEKANNTES SIGNAL NAHE DEM ALTEN EINSCHLAGKRATER", 7f);
@@ -206,6 +208,47 @@ public class CrashSite : MonoBehaviour
         foreach (var c in t.GetComponentsInChildren<Collider>(true)) bounds.Encapsulate(c.bounds);
         var extent = Mathf.Max(bounds.extents.x, bounds.extents.y, bounds.extents.z);
         return extent > 1f ? extent : 25f;
+    }
+
+    // ------------------------------------------------------------------------------------------ roots
+    /// <summary>
+    /// The seed's roots: real Dark Bramble vines along the paths of tools/verdornt_build.py crash_roots(), every point
+    /// lifted by the ground under it; roots marked vomSamen grow out of the seed's surface. Small real seeds lie
+    /// around as offshoots. Built only once, after the site stands where it belongs.
+    /// </summary>
+    private int Roots(HeightGrid grid)
+    {
+        var plan = ModelPlacer.Data?.absturz;
+        if (plan == null || _site.Find("VD_Absturz_Wurzeln") != null) return 0;
+        if (!CanonBramble.HasVines) CanonBramble.Setup(_mod, _th);
+        var centre = _seed != null ? _seed.localPosition : new Vector3(0f, grid.At(0f, 0f) + SeedHeight, 0f);
+        var seedRadius = _seed != null ? Mathf.Clamp(Radius(_seed), 5f, 20f) : 8f;
+        var paths = new List<VinePath>();
+        foreach (var path in plan.pfade)
+        {
+            if (path.punkte == null || path.punkte.Count == 0) continue;
+            var fitted = new VinePath { dicke = path.dicke };
+            foreach (var p in path.punkte)
+            {
+                var v = p.ToVector();
+                v.y += grid.At(v.x, v.z);
+                fitted.punkte.Add(Vector3Data.From(v));
+            }
+            if (path.vomSamen)
+            {
+                var dir = (fitted.punkte[0].ToVector() - centre).normalized;
+                fitted.punkte.Insert(0, Vector3Data.From(centre + dir * seedRadius * 0.75f));
+            }
+            if (fitted.punkte.Count >= 2) paths.Add(fitted);
+        }
+        var vines = CanonBramble.BuildVines(_site, "VD_Absturz_Wurzeln", paths, 1f, true, 1709);
+        foreach (var s in plan.samen)
+        {
+            var v = s.position.ToVector();
+            v.y += grid.At(v.x, v.z);
+            CanonBramble.MakeSeed(vines.transform, "VD_Ableger", v, s.groesse, true);
+        }
+        return paths.Count;
     }
 
     // ------------------------------------------------------------------------------------------ fitting
