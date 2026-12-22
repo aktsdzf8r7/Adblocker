@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logbuch von Extra Planets (tools/extraplanets_texts.py) -->
+<AstroObjectEntry xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/shiplog_schema.xsd">
+  <ID>ZEKIEP_WELT_KEHRSEITE</ID>
+  <Entry>
+    <ID>ZEKIEP_KEHRSEITE</ID>
+    <Name>Kehrseite</Name>
+    <Curiosity>ZEKIEP_LISTE</Curiosity>
+    <RumorFact>
+      <ID>ZEKIEP_KEHRSEITE_RUMOR_LISTE</ID>
+      <SourceID>ZEKIEP_LISTE</SourceID>
+      <RumorName>Ein Eintrag auf der Liste</RumorName>
+      <Text>Auf Quarz' Liste steht eine Welt, die innen besser ist als außen.</Text>
+    </RumorFact>
+    <RumorFact>
+      <ID>ZEKIEP_KEHRSEITE_RUMOR_WEG</ID>
+      <SourceID>ZEKIEP_SAUSEWIND</SourceID>
+      <RumorName>Licht aus einem Loch</RumorName>
+      <Text>Quarz hat eine langweilige Welt gesehen, aus deren Loch Licht scheint.</Text>
+    </RumorFact>
+    <ExploreFact>
+      <ID>ZEKIEP_KEHRSEITE_FOUND</ID>
+      <Text>Von außen ist Kehrseite nur ein Felsbrocken mit Löchern. Doch er ist hohl, und innen ist es grün.</Text>
+    </ExploreFact>
+    <ExploreFact>
+      <ID>ZEKIEP_KEHRSEITE_QUARZ</ID>
+      <Text>Durch ein großes Loch kommt man hinein. In der Wand ist man schwerelos, dahinter zieht es nach außen.</Text>
+    </ExploreFact>
+    <Entry>
+      <ID>ZEKIEP_SONNE</ID>
+      <Name>Die kleine Sonne</Name>
+      <Curiosity>ZEKIEP_LISTE</Curiosity>
+      <RumorFact>
+        <ID>ZEKIEP_SONNE_RUMOR</ID>
+        <SourceID>ZEKIEP_KEHRSEITE</SourceID>
+        <RumorName>Eine Sonne im Planeten</RumorName>
+        <Text>Im Inneren von Kehrseite soll eine eigene kleine Sonne scheinen.</Text>
+      </RumorFact>
+      <RumorFact>
+        <ID>ZEKIEP_SONNE_RUMOR_STADT</ID>
+        <SourceID>ZEKIEP_STADT</SourceID>
+        <RumorName>Ein bestellter Leuchtkörper</RumorName>
+        <Text>Die Nomai haben einen Leuchtkörper in eine hohle Welt geliefert.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIEP_SONNE_FOUND</ID>
+        <Text>In der Mitte von Kehrseite schwebt eine kleine Sonne zwischen drei Ringen. Rundherum wachsen Bäume, und alle zeigen auf sie.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIEP_SONNE_GEBAUT</ID>
+        <Text>Linum hat die Sonne eingesetzt, weil es innen kein Licht gab. Sie hält sich ohne Antrieb in der Mitte.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIEP_SONNE_LINUM</ID>
+        <Text>Linum bat darum, die Station nie zurückzubauen, und niemand hat es je beantragt.</Text>
+      </ExploreFact>
+    </Entry>
+  </Entry>
+</AstroObjectEntry>

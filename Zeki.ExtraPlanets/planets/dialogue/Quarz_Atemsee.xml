@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DialogueTree xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/dialogue_schema.xsd">
+  <NameField>Notiz von Quarz</NameField>
+  <DialogueNode>
+    <Name>START</Name>
+    <EntryCondition>DEFAULT</EntryCondition>
+    <Dialogue>
+      <Page>WELT NUMMER 2: ATEMSEE.</Page>
+      <Page>Der See atmet. Ein und aus, drei Minuten für einen Atemzug. Am Pegelturm habe ich Ringe an die Stange gemalt: zwölf Meter Unterschied!</Page>
+      <Page>Bei Flut sind hier nur ein paar Inseln. Bei Ebbe kommen Riffe heraus, und man läuft trockenen Fußes von einer Insel zur nächsten. Trödeln sollte man dabei nicht.</Page>
+      <Page>Zwischen meinem Lager und der Nachbarinsel steht etwas unter Wasser. Es hat ein Dach. Bei Ebbe schaut die Tür heraus.</Page>
+      <Page>Wer mir folgt: Die nächste Welt ist KRINGEL. Ja, sie sieht wirklich so aus. Nein, ich habe nicht hineingebissen. Nur daran geleckt.</Page>
+      <Page>– Quarz</Page>
+    </Dialogue>
+    <RevealFacts>
+      <FactID>ZEKIEP_ATEMSEE_FOUND</FactID>
+      <FactID>ZEKIEP_ATEMSEE_QUARZ</FactID>
+      <FactID>ZEKIEP_KRINGEL_RUMOR_WEG</FactID>
+      <FactID>ZEKIEP_VERSUNKEN_RUMOR</FactID>
+    </RevealFacts>
+  </DialogueNode>
+</DialogueTree>

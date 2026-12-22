@@ -502,7 +502,7 @@ class Atemsee(RoundWorld):
         # (lat, lon, height, radius)
         self.islands = [(12, 20, 23, 34), (-22, 78, 17, 24), (30, 130, 27, 30), (-10, 185, 15, 22), (-48, 240, 21, 27), (42, 285, 16, 22), (68, 30, 18, 24), (4, 325, 13, 17), (-70, 100, 15, 22)]
         self.sites["lager"] = Site(12, 20, 114.0, 10.0, 17.0)
-        self.sites["pegel"] = Site(3.5, 6.5, 109.5, 5.0, 9.0)
+        self.sites["pegel"] = Site(3.5, 6.5, 103.0, 5.0, 10.0)
         self.sites["versunken"] = Site(-3, 47, 97.2, 12.0, 22.0)
         self.sites["felsen"] = Site(30, 130, 118.0, 8.0, 15.0)
 

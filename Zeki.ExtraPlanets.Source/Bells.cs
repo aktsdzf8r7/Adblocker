@@ -89,7 +89,7 @@ public class BellPlate : PlayerTrigger
         _rest = Bell.localRotation;
         var go = new GameObject("ZEKIEP_Glockenlicht");
         go.transform.SetParent(Bell, false);
-        go.transform.localPosition = Vector3.up * 5f;
+        go.transform.localPosition = Vector3.down * 3f;   // the bell hangs from its origin
         _light = go.AddComponent<Light>();
         _light.type = LightType.Point;
         _light.range = 26f;

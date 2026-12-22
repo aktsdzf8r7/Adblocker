@@ -1170,6 +1170,11 @@ def uhrstein(rnd):
     return [spike("o", (0, 0, 0), (0, 0, 1), 0.55, 0.2, "Laternenlicht", rnd), spike("u", (0, 0, 0), (0, 0, -1), 0.35, 0.2, "Laternenlicht", rnd), torus("ring", 0.34, 0.025, 0, mat("Kupfer"), 30, 6)]  # noqa: F821
 
 
+def teich(rnd):
+    """A sheet of water, radius 1 (scaled)."""
+    return [turned("wasser", [(0, 0.004), (0.6, 0.002), (1.0, 0), (1.0, -0.02), (0, -0.02)], "Wasser", 48)]
+
+
 def schild(rnd):
     parts = [tb("pfahl", [(0, 0, -0.4), (0.03, 0, 1.9)], 0.06, "Holz", res=1, bevel=2)]
     for i, (z, a) in enumerate(((1.65, 0.3), (1.25, 2.7))):
@@ -1199,7 +1204,7 @@ MODELS = {
     "pilz_klein": lambda r: pilz(r, 1.6, 2.4, "PilzHut", 0.36), "pilz_mittel": lambda r: pilz(r, 3.0, 3.4, "PilzHut", 0.34), "pilz_gross": lambda r: pilz(r, 6.0, 4.6, "PilzHut", 0.32),
     "pilzgruppe_1": lambda r: pilzgruppe(r, "PilzHut"), "pilzgruppe_2": lambda r: pilzgruppe(r, "PilzHutBlau"), "riesenpilz": riesenpilz, "leuchtpilz": leuchtpilz, "scheublume": scheublume,
     "koralle_1": koralle_ast, "koralle_2": koralle_roehren, "koralle_3": koralle_hirn, "tang": tang, "boot": boot, "pegelturm": pegelturm, "ruine": ruine,
-    "lager_1": lambda r: lager(r, 0), "lager_2": lambda r: lager(r, 1), "lager_3": lambda r: lager(r, 2), "schild": schild, "zaun": zaun,
+    "lager_1": lambda r: lager(r, 0), "lager_2": lambda r: lager(r, 1), "lager_3": lambda r: lager(r, 2), "pult": pult, "funkmast": lambda r: funkmast(r, 4.5), "teich": teich, "teleskop": lambda r: teleskop(), "schild": schild, "zaun": zaun,
     "huette": lambda r: holzhaus(r, 5.0, 5.6, 2.6, 1.2), "winzhaus": lambda r: holzhaus(r, 3.9, 4.2, 2.45), "windrad": windrad, "windrad_fluegel": windrad_fluegel, "wimpel": wimpel, "wirbel": wirbel,
     "nomaihaus_1": lambda r: nomaihaus(r, 6, 4.6, 4.4, 1, 0), "nomaihaus_2": lambda r: nomaihaus(r, 8, 5.4, 4.6, 2, 1), "nomaihaus_3": lambda r: nomaihaus(r, 4, 4.4, 4.2, 2, 0), "nomaiturm": nomaiturm, "nomailampe": nomailampe, "nomaibrunnen": nomaibrunnen,
     "glockenbogen": glockenbogen, "glocke": glocke, "domblatt": domblatt, "domsockel": domsockel, "spieluhr": spieluhr,

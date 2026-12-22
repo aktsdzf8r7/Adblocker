@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DialogueTree xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/dialogue_schema.xsd">
+  <NameField>Notiz von Quarz</NameField>
+  <DialogueNode>
+    <Name>START</Name>
+    <EntryCondition>DEFAULT</EntryCondition>
+    <Dialogue>
+      <Page>WELT NUMMER 7: SAUSEWIND.</Page>
+      <Page>Kein Boden, nur Wolken und Blitze. Aber darüber schweben Inseln, und auf einer davon sitze ich gerade und halte meinen Tee fest.</Page>
+      <Page>Zwischen den Inseln weht es AUFWÄRTS. Stell dich in so einen Wirbel, und er trägt dich zur nächsten Insel. Oben loslassen, also weiterlaufen, sonst trägt er dich darüber hinaus.</Page>
+      <Page>Ganz oben habe ich eine Wetterstation gebaut. Das Wetter ist immer gleich: windig.</Page>
+      <Page>Nicht in die Wolken fallen. Weiter unten wird es so eng, dass nicht einmal ein Schiff heil bleibt.</Page>
+      <Page>Meine nächste Welt ist von außen langweilig: KEHRSEITE. Aber sie hat ein Loch, und daraus scheint Licht.</Page>
+      <Page>– Quarz</Page>
+    </Dialogue>
+    <RevealFacts>
+      <FactID>ZEKIEP_SAUSEWIND_FOUND</FactID>
+      <FactID>ZEKIEP_SAUSEWIND_QUARZ</FactID>
+      <FactID>ZEKIEP_KEHRSEITE_RUMOR_WEG</FactID>
+      <FactID>ZEKIEP_WARTE_RUMOR</FactID>
+    </RevealFacts>
+  </DialogueNode>
+</DialogueTree>

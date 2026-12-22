@@ -53,6 +53,18 @@ public class ZekiExtraPlanets : ModBehaviour
         Guard("Meteore", () => MeteorAim.Setup(this, data));
         Guard("Glocken", () => BellPuzzle.Setup(this, data));
         Guard("Planetenuhr", () => Orrery.Setup(this, data));
+        Guard("Funkfrequenz", LearnBeacons);
+    }
+
+    /// <summary>
+    /// The beacons are the signposts to every world, but a custom frequency only shows up on the signalscope once one of
+    /// its signals was identified up close. So it is known from the start.
+    /// </summary>
+    private void LearnBeacons()
+    {
+        var signal = NewHorizons.GetPlanet("Winzling")?.GetComponentInChildren<AudioSignal>(true);
+        if (signal == null) throw new InvalidOperationException("Winzling hat keine Funkbake");
+        if (!PlayerData.KnowsFrequency(signal.GetFrequency())) PlayerData.LearnFrequency(signal.GetFrequency());
     }
 
     /// <summary>

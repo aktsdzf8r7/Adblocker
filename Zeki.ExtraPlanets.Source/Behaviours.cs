@@ -12,6 +12,8 @@ public static class Behaviours
             case "pilz":
                 var pad = Trigger<BouncePad>(go, p);
                 pad.Speed = p.value;
+                // the trigger reaches 0.6 m above the cap; whoever stands below the cap is not thrown
+                pad.MinHeight = p.triggerHeight + p.triggerRadius - 1.3f;
                 pad.Cap = go.transform;
                 break;
             case "steg_dunkel": go.AddComponent<ShyWalkway>().WhenLit = false; break;
@@ -97,7 +99,11 @@ public class BouncePad : PlayerTrigger
     private static int _row;
     private static float _lastBounce = -99f;
 
+    /// <summary>Faster than this the landing would hurt.</summary>
+    private const float MaxSpeed = 19f;
+
     public float Speed = 12f;
+    public float MinHeight;
     public Transform Cap;
     private Vector3 _scale;
     private float _hit = -99f;
@@ -112,12 +118,13 @@ public class BouncePad : PlayerTrigger
         var player = Locator.GetPlayerBody();
         var planet = this.GetAttachedOWRigidbody();
         if (player == null || planet == null || PlayerState.IsInsideShip()) return;
+        if (Cap.InverseTransformPoint(player.GetPosition()).y < MinHeight) return;
         _row = Time.time - _lastBounce < 14f ? Mathf.Min(_row + 1, 4) : 0;
         _hit = _lastBounce = Time.time;
         var up = transform.up;
         var ground = planet.GetPointVelocity(player.GetPosition());
         var sideways = Vector3.ProjectOnPlane(player.GetVelocity() - ground, up);
-        player.SetVelocity(ground + sideways + up * Speed * (1f + 0.12f * _row));
+        player.SetVelocity(ground + sideways + up * Mathf.Min(MaxSpeed, Speed * (1f + 0.12f * _row)));
         Tones.PlayAt(transform, 150f + 45f * _row, 0.5f, 0.35f);
     }
 

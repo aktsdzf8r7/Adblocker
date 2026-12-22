@@ -1,0 +1,169 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/star_system_schema.json",
+  "curiosities": [
+    {
+      "id": "ZEKIEP_LISTE",
+      "color": {
+        "r": 235,
+        "g": 150,
+        "b": 70,
+        "a": 255
+      },
+      "highlightColor": {
+        "r": 255,
+        "g": 210,
+        "b": 140,
+        "a": 255
+      }
+    }
+  ],
+  "entryPositions": [
+    {
+      "id": "ZEKIEP_LISTE",
+      "position": {
+        "x": 4600,
+        "y": -1400
+      }
+    },
+    {
+      "id": "ZEKIEP_UHR",
+      "position": {
+        "x": 4600,
+        "y": -1730
+      }
+    },
+    {
+      "id": "ZEKIEP_ZUENDLER",
+      "position": {
+        "x": 3400,
+        "y": -980
+      }
+    },
+    {
+      "id": "ZEKIEP_ATEMSEE",
+      "position": {
+        "x": 4000,
+        "y": -980
+      }
+    },
+    {
+      "id": "ZEKIEP_KRINGEL",
+      "position": {
+        "x": 4600,
+        "y": -980
+      }
+    },
+    {
+      "id": "ZEKIEP_KLINGSTEIN",
+      "position": {
+        "x": 5200,
+        "y": -980
+      }
+    },
+    {
+      "id": "ZEKIEP_KANTSTEIN",
+      "position": {
+        "x": 5800,
+        "y": -980
+      }
+    },
+    {
+      "id": "ZEKIEP_SCHEULING",
+      "position": {
+        "x": 5800,
+        "y": -1820
+      }
+    },
+    {
+      "id": "ZEKIEP_SAUSEWIND",
+      "position": {
+        "x": 5200,
+        "y": -1820
+      }
+    },
+    {
+      "id": "ZEKIEP_KEHRSEITE",
+      "position": {
+        "x": 4600,
+        "y": -2160
+      }
+    },
+    {
+      "id": "ZEKIEP_HUEPFLING",
+      "position": {
+        "x": 4000,
+        "y": -1820
+      }
+    },
+    {
+      "id": "ZEKIEP_SCHERBENHERZ",
+      "position": {
+        "x": 3400,
+        "y": -1820
+      }
+    },
+    {
+      "id": "ZEKIEP_ESSE",
+      "position": {
+        "x": 3100,
+        "y": -640
+      }
+    },
+    {
+      "id": "ZEKIEP_VERSUNKEN",
+      "position": {
+        "x": 4000,
+        "y": -620
+      }
+    },
+    {
+      "id": "ZEKIEP_DOM",
+      "position": {
+        "x": 5200,
+        "y": -620
+      }
+    },
+    {
+      "id": "ZEKIEP_STADT",
+      "position": {
+        "x": 6150,
+        "y": -1240
+      }
+    },
+    {
+      "id": "ZEKIEP_NADEL",
+      "position": {
+        "x": 6100,
+        "y": -2160
+      }
+    },
+    {
+      "id": "ZEKIEP_WARTE",
+      "position": {
+        "x": 5360,
+        "y": -2180
+      }
+    },
+    {
+      "id": "ZEKIEP_SONNE",
+      "position": {
+        "x": 4600,
+        "y": -2510
+      }
+    },
+    {
+      "id": "ZEKIEP_RIESENPILZ",
+      "position": {
+        "x": 3840,
+        "y": -2180
+      }
+    },
+    {
+      "id": "ZEKIEP_HERZ",
+      "position": {
+        "x": 3050,
+        "y": -1560
+      }
+    }
+  ]
+}

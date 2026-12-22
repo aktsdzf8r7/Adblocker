@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DialogueTree xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/dialogue_schema.xsd">
+  <NameField>Notiz von Quarz</NameField>
+  <DialogueNode>
+    <Name>START</Name>
+    <EntryCondition>DEFAULT</EntryCondition>
+    <Dialogue>
+      <Page>WELT NUMMER 1: ZÜNDLER.</Page>
+      <Page>Ich bin Quarz, vom Dorf auf Timber Hearth, zwei Hütten neben Marl. Falls das hier jemand Fremdes liest: Hallo!</Page>
+      <Page>Ein Mond aus Glut, direkt vor unserer Haustür, und keiner im Dorf hat ihn auf der Karte. Darum zeichne ich ab heute eine eigene.</Page>
+      <Page>Der Boden ist in Platten zerbrochen. In den Ritzen steht Lava. Wer springt, sollte wissen, wohin.</Page>
+      <Page>Der größte Vulkan heißt bei mir Große Esse. Der Mond dreht ihn immer nach Timber Hearth. Alle halbe Minute spuckt er einen Brocken, und der fliegt nicht zurück auf den Mond, sondern nach HAUSE.</Page>
+      <Page>Ich habe mitgezählt: Das Dorf hat er noch nie getroffen. Den Wald schon. Marl hat sich über das Feuerholz gefreut.</Page>
+      <Page>Als Nächstes will ich zum ATEMSEE. Von hier sieht man ihn manchmal größer werden und wieder schrumpfen. Ich dachte erst, es liegt an meinen Augen.</Page>
+      <Page>– Quarz</Page>
+    </Dialogue>
+    <RevealFacts>
+      <FactID>ZEKIEP_ZUENDLER_FOUND</FactID>
+      <FactID>ZEKIEP_ZUENDLER_QUARZ</FactID>
+      <FactID>ZEKIEP_ATEMSEE_RUMOR_WEG</FactID>
+      <FactID>ZEKIEP_ESSE_RUMOR</FactID>
+    </RevealFacts>
+  </DialogueNode>
+</DialogueTree>

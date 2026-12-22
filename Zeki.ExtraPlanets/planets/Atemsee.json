@@ -1,0 +1,725 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/body_schema.json",
+  "name": "Atemsee",
+  "starSystem": "SolarSystem",
+  "canShowOnTitle": false,
+  "Base": {
+    "surfaceSize": 105,
+    "surfaceGravity": 7,
+    "gravityFallOff": "linear"
+  },
+  "Orbit": {
+    "eccentricity": 0,
+    "tint": {
+      "r": 90,
+      "g": 190,
+      "b": 220,
+      "a": 255
+    },
+    "primaryBody": "SUN",
+    "semiMajorAxis": 10150,
+    "inclination": 25,
+    "longitudeOfAscendingNode": 100,
+    "trueAnomaly": 40
+  },
+  "MapMarker": {
+    "enabled": true
+  },
+  "ShipLog": {
+    "xmlFile": "planets/shiplogs/Atemsee.xml",
+    "spriteFolder": "planets/assets/shiplog/entries",
+    "mapMode": {
+      "revealedSprite": "planets/assets/shiplog/map/atemsee.png",
+      "outlineSprite": "planets/assets/shiplog/map/atemsee_umriss.png",
+      "manualPosition": {
+        "x": -780,
+        "y": -800
+      },
+      "manualNavigationPosition": {
+        "x": 2,
+        "y": 12
+      },
+      "scale": 0.8
+    }
+  },
+  "Props": {
+    "campfires": [
+      {
+        "position": {
+          "x": 105.554,
+          "y": 23.318,
+          "z": 36.113
+        },
+        "rotation": {
+          "x": 9.78,
+          "y": 157.9,
+          "z": 77.82
+        },
+        "alignRadial": false,
+        "initialState": "smoldering",
+        "rename": "ZEKIEP_Lagerfeuer"
+      }
+    ],
+    "dialogue": [
+      {
+        "position": {
+          "x": 106.337,
+          "y": 21.517,
+          "z": 38.518
+        },
+        "xmlFile": "planets/dialogue/Quarz_Atemsee.xml",
+        "radius": 0.9,
+        "range": 2.5,
+        "rename": "ZEKIEP_Notiz_Quarz_Atemsee"
+      }
+    ],
+    "signals": [
+      {
+        "position": {
+          "x": 108.873,
+          "y": 22.628,
+          "z": 42.517
+        },
+        "name": "Atemsee",
+        "frequency": "Quarz' Funkbaken",
+        "audio": "assets/audio/funkbake.wav",
+        "sourceRadius": 3,
+        "detectionRadius": 350,
+        "identificationRadius": 60,
+        "volume": 0.6,
+        "rename": "ZEKIEP_Funkbake",
+        "reveals": "ZEKIEP_ATEMSEE_FOUND"
+      }
+    ],
+    "entryLocation": [
+      {
+        "position": {
+          "x": 106.622,
+          "y": 24.118,
+          "z": 38.807
+        },
+        "id": "ZEKIEP_ATEMSEE"
+      },
+      {
+        "position": {
+          "x": 68.972,
+          "y": -5.3,
+          "z": 73.963
+        },
+        "id": "ZEKIEP_VERSUNKEN"
+      }
+    ],
+    "details": [
+      {
+        "position": {
+          "x": 65.077,
+          "y": -3.689,
+          "z": 72.133
+        },
+        "rotation": {
+          "x": 47.9,
+          "y": -50.35,
+          "z": -93.24
+        },
+        "alignRadial": false,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_VaseThick",
+        "scale": 1.0,
+        "rename": "ZEKIEP_vase_thick"
+      },
+      {
+        "position": {
+          "x": 67.34,
+          "y": -3.889,
+          "z": 70.014
+        },
+        "rotation": {
+          "x": 46.07,
+          "y": -48.5,
+          "z": -93.31
+        },
+        "alignRadial": false,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_NorthPoleSurface/Props_NorthPoleSurface/OtherComponentsGroup/LowBuilding/Prefab_NOM_Skeleton_Large_Pile_A",
+        "scale": 1.0,
+        "rename": "ZEKIEP_skeleton"
+      }
+    ]
+  },
+  "Volumes": {
+    "revealVolumes": [
+      {
+        "position": {
+          "x": 67.61,
+          "y": -5.195,
+          "z": 72.502
+        },
+        "radius": 4.5,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIEP_VERSUNKEN_FOUND",
+          "ZEKIEP_VERSUNKEN_RUMOR"
+        ]
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 210,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIEP_ATEMSEE_FOUND"
+        ]
+      }
+    ]
+  },
+  "HeightMap": {
+    "heightMap": "planets/assets/terrain/atemsee_height.png",
+    "textureMap": "planets/assets/terrain/atemsee_farbe.jpg",
+    "minHeight": 78.0,
+    "maxHeight": 132.0,
+    "resolution": 204,
+    "smoothness": 0.08,
+    "baseTile": {
+      "size": 5.0,
+      "textureTile": "planets/assets/tiles/sand.jpg",
+      "normalTile": "planets/assets/tiles/sand_n.jpg",
+      "normalStrength": 0.8
+    }
+  },
+  "Water": {
+    "size": 102.0,
+    "tint": {
+      "r": 90,
+      "g": 200,
+      "b": 215,
+      "a": 255
+    },
+    "density": 30,
+    "buoyancy": 1.0,
+    "curve": [
+      {
+        "time": 0.0,
+        "value": 1.0
+      },
+      {
+        "time": 0.25,
+        "value": 1.02941
+      },
+      {
+        "time": 0.5,
+        "value": 1.05094
+      },
+      {
+        "time": 0.75,
+        "value": 1.05882
+      },
+      {
+        "time": 1.0,
+        "value": 1.05094
+      },
+      {
+        "time": 1.25,
+        "value": 1.02941
+      },
+      {
+        "time": 1.5,
+        "value": 1.0
+      },
+      {
+        "time": 1.75,
+        "value": 0.97059
+      },
+      {
+        "time": 2.0,
+        "value": 0.94906
+      },
+      {
+        "time": 2.25,
+        "value": 0.94118
+      },
+      {
+        "time": 2.5,
+        "value": 0.94906
+      },
+      {
+        "time": 2.75,
+        "value": 0.97059
+      },
+      {
+        "time": 3.0,
+        "value": 1.0
+      },
+      {
+        "time": 3.25,
+        "value": 1.02941
+      },
+      {
+        "time": 3.5,
+        "value": 1.05094
+      },
+      {
+        "time": 3.75,
+        "value": 1.05882
+      },
+      {
+        "time": 4.0,
+        "value": 1.05094
+      },
+      {
+        "time": 4.25,
+        "value": 1.02941
+      },
+      {
+        "time": 4.5,
+        "value": 1.0
+      },
+      {
+        "time": 4.75,
+        "value": 0.97059
+      },
+      {
+        "time": 5.0,
+        "value": 0.94906
+      },
+      {
+        "time": 5.25,
+        "value": 0.94118
+      },
+      {
+        "time": 5.5,
+        "value": 0.94906
+      },
+      {
+        "time": 5.75,
+        "value": 0.97059
+      },
+      {
+        "time": 6.0,
+        "value": 1.0
+      },
+      {
+        "time": 6.25,
+        "value": 1.02941
+      },
+      {
+        "time": 6.5,
+        "value": 1.05094
+      },
+      {
+        "time": 6.75,
+        "value": 1.05882
+      },
+      {
+        "time": 7.0,
+        "value": 1.05094
+      },
+      {
+        "time": 7.25,
+        "value": 1.02941
+      },
+      {
+        "time": 7.5,
+        "value": 1.0
+      },
+      {
+        "time": 7.75,
+        "value": 0.97059
+      },
+      {
+        "time": 8.0,
+        "value": 0.94906
+      },
+      {
+        "time": 8.25,
+        "value": 0.94118
+      },
+      {
+        "time": 8.5,
+        "value": 0.94906
+      },
+      {
+        "time": 8.75,
+        "value": 0.97059
+      },
+      {
+        "time": 9.0,
+        "value": 1.0
+      },
+      {
+        "time": 9.25,
+        "value": 1.02941
+      },
+      {
+        "time": 9.5,
+        "value": 1.05094
+      },
+      {
+        "time": 9.75,
+        "value": 1.05882
+      },
+      {
+        "time": 10.0,
+        "value": 1.05094
+      },
+      {
+        "time": 10.25,
+        "value": 1.02941
+      },
+      {
+        "time": 10.5,
+        "value": 1.0
+      },
+      {
+        "time": 10.75,
+        "value": 0.97059
+      },
+      {
+        "time": 11.0,
+        "value": 0.94906
+      },
+      {
+        "time": 11.25,
+        "value": 0.94118
+      },
+      {
+        "time": 11.5,
+        "value": 0.94906
+      },
+      {
+        "time": 11.75,
+        "value": 0.97059
+      },
+      {
+        "time": 12.0,
+        "value": 1.0
+      },
+      {
+        "time": 12.25,
+        "value": 1.02941
+      },
+      {
+        "time": 12.5,
+        "value": 1.05094
+      },
+      {
+        "time": 12.75,
+        "value": 1.05882
+      },
+      {
+        "time": 13.0,
+        "value": 1.05094
+      },
+      {
+        "time": 13.25,
+        "value": 1.02941
+      },
+      {
+        "time": 13.5,
+        "value": 1.0
+      },
+      {
+        "time": 13.75,
+        "value": 0.97059
+      },
+      {
+        "time": 14.0,
+        "value": 0.94906
+      },
+      {
+        "time": 14.25,
+        "value": 0.94118
+      },
+      {
+        "time": 14.5,
+        "value": 0.94906
+      },
+      {
+        "time": 14.75,
+        "value": 0.97059
+      },
+      {
+        "time": 15.0,
+        "value": 1.0
+      },
+      {
+        "time": 15.25,
+        "value": 1.02941
+      },
+      {
+        "time": 15.5,
+        "value": 1.05094
+      },
+      {
+        "time": 15.75,
+        "value": 1.05882
+      },
+      {
+        "time": 16.0,
+        "value": 1.05094
+      },
+      {
+        "time": 16.25,
+        "value": 1.02941
+      },
+      {
+        "time": 16.5,
+        "value": 1.0
+      },
+      {
+        "time": 16.75,
+        "value": 0.97059
+      },
+      {
+        "time": 17.0,
+        "value": 0.94906
+      },
+      {
+        "time": 17.25,
+        "value": 0.94118
+      },
+      {
+        "time": 17.5,
+        "value": 0.94906
+      },
+      {
+        "time": 17.75,
+        "value": 0.97059
+      },
+      {
+        "time": 18.0,
+        "value": 1.0
+      },
+      {
+        "time": 18.25,
+        "value": 1.02941
+      },
+      {
+        "time": 18.5,
+        "value": 1.05094
+      },
+      {
+        "time": 18.75,
+        "value": 1.05882
+      },
+      {
+        "time": 19.0,
+        "value": 1.05094
+      },
+      {
+        "time": 19.25,
+        "value": 1.02941
+      },
+      {
+        "time": 19.5,
+        "value": 1.0
+      },
+      {
+        "time": 19.75,
+        "value": 0.97059
+      },
+      {
+        "time": 20.0,
+        "value": 0.94906
+      },
+      {
+        "time": 20.25,
+        "value": 0.94118
+      },
+      {
+        "time": 20.5,
+        "value": 0.94906
+      },
+      {
+        "time": 20.75,
+        "value": 0.97059
+      },
+      {
+        "time": 21.0,
+        "value": 1.0
+      },
+      {
+        "time": 21.25,
+        "value": 1.02941
+      },
+      {
+        "time": 21.5,
+        "value": 1.05094
+      },
+      {
+        "time": 21.75,
+        "value": 1.05882
+      },
+      {
+        "time": 22.0,
+        "value": 1.05094
+      },
+      {
+        "time": 22.25,
+        "value": 1.02941
+      },
+      {
+        "time": 22.5,
+        "value": 1.0
+      },
+      {
+        "time": 22.75,
+        "value": 0.97059
+      },
+      {
+        "time": 23.0,
+        "value": 0.94906
+      },
+      {
+        "time": 23.25,
+        "value": 0.94118
+      },
+      {
+        "time": 23.5,
+        "value": 0.94906
+      },
+      {
+        "time": 23.75,
+        "value": 0.97059
+      },
+      {
+        "time": 24.0,
+        "value": 1.0
+      },
+      {
+        "time": 24.25,
+        "value": 1.02941
+      },
+      {
+        "time": 24.5,
+        "value": 1.05094
+      },
+      {
+        "time": 24.75,
+        "value": 1.05882
+      },
+      {
+        "time": 25.0,
+        "value": 1.05094
+      },
+      {
+        "time": 25.25,
+        "value": 1.02941
+      },
+      {
+        "time": 25.5,
+        "value": 1.0
+      },
+      {
+        "time": 25.75,
+        "value": 0.97059
+      },
+      {
+        "time": 26.0,
+        "value": 0.94906
+      },
+      {
+        "time": 26.25,
+        "value": 0.94118
+      },
+      {
+        "time": 26.5,
+        "value": 0.94906
+      },
+      {
+        "time": 26.75,
+        "value": 0.97059
+      },
+      {
+        "time": 27.0,
+        "value": 1.0
+      },
+      {
+        "time": 27.25,
+        "value": 1.02941
+      },
+      {
+        "time": 27.5,
+        "value": 1.05094
+      },
+      {
+        "time": 27.75,
+        "value": 1.05882
+      },
+      {
+        "time": 28.0,
+        "value": 1.05094
+      },
+      {
+        "time": 28.25,
+        "value": 1.02941
+      },
+      {
+        "time": 28.5,
+        "value": 1.0
+      },
+      {
+        "time": 28.75,
+        "value": 0.97059
+      },
+      {
+        "time": 29.0,
+        "value": 0.94906
+      },
+      {
+        "time": 29.25,
+        "value": 0.94118
+      },
+      {
+        "time": 29.5,
+        "value": 0.94906
+      },
+      {
+        "time": 29.75,
+        "value": 0.97059
+      },
+      {
+        "time": 30.0,
+        "value": 1.0
+      }
+    ]
+  },
+  "Atmosphere": {
+    "size": 170,
+    "atmosphereTint": {
+      "r": 130,
+      "g": 200,
+      "b": 230,
+      "a": 255
+    },
+    "hasOxygen": true,
+    "hasTrees": true,
+    "fogTint": {
+      "r": 150,
+      "g": 205,
+      "b": 225,
+      "a": 90
+    },
+    "fogSize": 150,
+    "fogDensity": 0.15
+  },
+  "AmbientLights": [
+    {
+      "outerRadius": 200.0,
+      "innerRadius": 125,
+      "intensity": 0.8,
+      "tint": {
+        "r": 170,
+        "g": 215,
+        "b": 235,
+        "a": 255
+      }
+    }
+  ],
+  "ParticleFields": [
+    {
+      "type": "plankton",
+      "rename": "ZEKIEP_Plankton"
+    }
+  ]
+}

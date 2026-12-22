@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DialogueTree xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/dialogue_schema.xsd">
+  <NameField>Quarz' Weltenliste</NameField>
+  <DialogueNode>
+    <Name>START</Name>
+    <EntryCondition>DEFAULT</EntryCondition>
+    <Dialogue>
+      <Page>WILLKOMMEN AUF WINZLING! Einmal drumherum sind es achtzig Schritte. Ich habe die Tür nicht abgeschlossen, es kommt ja nie jemand.</Page>
+      <Page>Hier hängt meine LISTE. Zehn Welten, die auf keiner Karte aus dem Dorf stehen:</Page>
+      <Page>ZÜNDLER, um Timber Hearth. Bewirft uns mit Steinen.
+HÜPFLING, um Giant's Deep. Hui.</Page>
+      <Page>SCHERBENHERZ, ganz nah an der Sonne. Kaputt, aber es schlägt.
+ATEMSEE, zwischen Timber Hearth und Brittle Hollow. Ebbe und Flut.</Page>
+      <Page>KRINGEL, hinter Brittle Hollow. Ein Ring.
+KLINGSTEIN, steil über allen Bahnen. Glocken.</Page>
+      <Page>KANTSTEIN, hinter Dark Bramble. Ein Würfel.
+KEHRSEITE, noch weiter draußen. Innen besser als außen.</Page>
+      <Page>SAUSEWIND, noch weiter. Wind.
+SCHEULING, am weitesten. Lampe aus!</Page>
+      <Page>Hinter dem Haus, auf der anderen Seite der Welt, steht meine PLANETENUHR. Für jede Welt, die du besucht hast, wacht eine Kugel auf.</Page>
+      <Page>Ich bin wieder unterwegs, eine elfte suchen. Tee steht auf dem Herd.</Page>
+      <Page>– Quarz</Page>
+    </Dialogue>
+    <RevealFacts>
+      <FactID>ZEKIEP_LISTE_GELESEN</FactID>
+      <FactID>ZEKIEP_UHR_RUMOR</FactID>
+      <FactID>ZEKIEP_ZUENDLER_RUMOR_LISTE</FactID>
+      <FactID>ZEKIEP_ATEMSEE_RUMOR_LISTE</FactID>
+      <FactID>ZEKIEP_KRINGEL_RUMOR_LISTE</FactID>
+      <FactID>ZEKIEP_KLINGSTEIN_RUMOR_LISTE</FactID>
+      <FactID>ZEKIEP_KANTSTEIN_RUMOR_LISTE</FactID>
+      <FactID>ZEKIEP_SCHEULING_RUMOR_LISTE</FactID>
+      <FactID>ZEKIEP_SAUSEWIND_RUMOR_LISTE</FactID>
+      <FactID>ZEKIEP_KEHRSEITE_RUMOR_LISTE</FactID>
+      <FactID>ZEKIEP_HUEPFLING_RUMOR_LISTE</FactID>
+      <FactID>ZEKIEP_SCHERBENHERZ_RUMOR_LISTE</FactID>
+    </RevealFacts>
+  </DialogueNode>
+</DialogueTree>

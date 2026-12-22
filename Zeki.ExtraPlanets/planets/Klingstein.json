@@ -1,0 +1,199 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/body_schema.json",
+  "name": "Klingstein",
+  "starSystem": "SolarSystem",
+  "canShowOnTitle": false,
+  "Base": {
+    "surfaceSize": 74,
+    "surfaceGravity": 6,
+    "gravityFallOff": "linear"
+  },
+  "Orbit": {
+    "eccentricity": 0,
+    "tint": {
+      "r": 150,
+      "g": 200,
+      "b": 255,
+      "a": 255
+    },
+    "primaryBody": "SUN",
+    "semiMajorAxis": 22400,
+    "inclination": 78,
+    "longitudeOfAscendingNode": 130,
+    "trueAnomaly": 80
+  },
+  "MapMarker": {
+    "enabled": true
+  },
+  "ShipLog": {
+    "xmlFile": "planets/shiplogs/Klingstein.xml",
+    "spriteFolder": "planets/assets/shiplog/entries",
+    "mapMode": {
+      "revealedSprite": "planets/assets/shiplog/map/klingstein.png",
+      "outlineSprite": "planets/assets/shiplog/map/klingstein_umriss.png",
+      "manualPosition": {
+        "x": 0,
+        "y": -800
+      },
+      "manualNavigationPosition": {
+        "x": 5,
+        "y": 12
+      },
+      "scale": 0.6
+    }
+  },
+  "Props": {
+    "campfires": [
+      {
+        "position": {
+          "x": 16.753,
+          "y": -29.302,
+          "z": 64.722
+        },
+        "rotation": {
+          "x": 63.58,
+          "y": -129.42,
+          "z": -147.36
+        },
+        "alignRadial": false,
+        "initialState": "smoldering",
+        "rename": "ZEKIEP_Lagerfeuer"
+      }
+    ],
+    "dialogue": [
+      {
+        "position": {
+          "x": 15.4,
+          "y": -27.724,
+          "z": 67.029
+        },
+        "xmlFile": "planets/dialogue/Quarz_Klingstein.xml",
+        "radius": 0.9,
+        "range": 2.5,
+        "rename": "ZEKIEP_Notiz_Quarz_Klingstein"
+      }
+    ],
+    "signals": [
+      {
+        "position": {
+          "x": 17.151,
+          "y": -26.54,
+          "z": 71.41
+        },
+        "name": "Klingstein",
+        "frequency": "Quarz' Funkbaken",
+        "audio": "assets/audio/funkbake.wav",
+        "sourceRadius": 3,
+        "detectionRadius": 350,
+        "identificationRadius": 60,
+        "volume": 0.6,
+        "rename": "ZEKIEP_Funkbake",
+        "reveals": "ZEKIEP_KLINGSTEIN_FOUND"
+      }
+    ],
+    "entryLocation": [
+      {
+        "position": {
+          "x": 18.001,
+          "y": -28.1,
+          "z": 67.18
+        },
+        "id": "ZEKIEP_KLINGSTEIN"
+      },
+      {
+        "position": {
+          "x": 20.709,
+          "y": 25.998,
+          "z": 77.287
+        },
+        "id": "ZEKIEP_DOM"
+      }
+    ],
+    "translatorText": [
+      {
+        "position": {
+          "x": 17.655,
+          "y": 19.638,
+          "z": 69.49
+        },
+        "rotation": {
+          "x": 66.73,
+          "y": -25.93,
+          "z": -38.54
+        },
+        "alignRadial": false,
+        "type": "computer",
+        "xmlFile": "planets/text/Klingstein_Domrechner.xml",
+        "rename": "ZEKIEP_Rechner_Klingstein_Domrechner"
+      }
+    ]
+  },
+  "Volumes": {
+    "revealVolumes": [
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 180,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIEP_KLINGSTEIN_FOUND"
+        ]
+      }
+    ]
+  },
+  "HeightMap": {
+    "heightMap": "planets/assets/terrain/klingstein_height.png",
+    "textureMap": "planets/assets/terrain/klingstein_farbe.jpg",
+    "minHeight": 62.0,
+    "maxHeight": 88.0,
+    "resolution": 204,
+    "smoothness": 0.55,
+    "emissionMap": "planets/assets/terrain/klingstein_glut.jpg",
+    "baseTile": {
+      "size": 8.0,
+      "textureTile": "planets/assets/tiles/kristall.jpg",
+      "normalTile": "planets/assets/tiles/kristall_n.jpg",
+      "normalStrength": 0.8
+    },
+    "emissionColor": {
+      "r": 200,
+      "g": 200,
+      "b": 200,
+      "a": 255
+    }
+  },
+  "Atmosphere": {
+    "size": 130,
+    "useAtmosphereShader": false,
+    "fogTint": {
+      "r": 130,
+      "g": 160,
+      "b": 220,
+      "a": 80
+    },
+    "fogSize": 115,
+    "fogDensity": 0.12
+  },
+  "AmbientLights": [
+    {
+      "outerRadius": 152.0,
+      "innerRadius": 95,
+      "intensity": 0.8,
+      "tint": {
+        "r": 190,
+        "g": 210,
+        "b": 255,
+        "a": 255
+      }
+    }
+  ],
+  "ParticleFields": [
+    {
+      "type": "crystalMotes",
+      "rename": "ZEKIEP_Kristallstaub"
+    }
+  ]
+}

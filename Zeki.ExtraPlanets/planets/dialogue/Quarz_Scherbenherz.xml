@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DialogueTree xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/dialogue_schema.xsd">
+  <NameField>Notiz von Quarz</NameField>
+  <DialogueNode>
+    <Name>START</Name>
+    <EntryCondition>DEFAULT</EntryCondition>
+    <Dialogue>
+      <Page>WELT NUMMER 10: SCHERBENHERZ.</Page>
+      <Page>Das war einmal ein ganzer Planet. Jetzt sind es neun Scherben, und in der Mitte schlägt, was ihn zerbrochen hat.</Page>
+      <Page>Alle vierzig Sekunden schlägt das Herz. Dann lässt es los, und fast alles schwebt, auch ich, auch mein Teekessel. Zwölf Sekunden lang.</Page>
+      <Page>In dieser Zeit springt man von Scherbe zu Scherbe. Wer danach noch in der Luft ist, fällt. Und unten ist das Herz.</Page>
+      <Page>Auf einer der anderen Scherben blinkt ein Nomai-Rechner. Ob die daran schuld waren?</Page>
+      <Page>Damit sind es zehn. Eine hatte ich vergessen, weil sie so klein ist: ZÜNDLER, gleich bei uns um die Ecke, war die erste, und auf der allerkleinsten wohne ich.</Page>
+      <Page>– Quarz</Page>
+    </Dialogue>
+    <RevealFacts>
+      <FactID>ZEKIEP_SCHERBENHERZ_FOUND</FactID>
+      <FactID>ZEKIEP_SCHERBENHERZ_QUARZ</FactID>
+      <FactID>ZEKIEP_ZUENDLER_RUMOR_WEG</FactID>
+      <FactID>ZEKIEP_HERZ_RUMOR</FactID>
+      <FactID>ZEKIEP_LISTE_RUMOR_SCHERBENHERZ</FactID>
+    </RevealFacts>
+  </DialogueNode>
+</DialogueTree>

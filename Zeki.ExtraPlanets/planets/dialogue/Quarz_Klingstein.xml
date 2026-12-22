@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DialogueTree xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/dialogue_schema.xsd">
+  <NameField>Notiz von Quarz</NameField>
+  <DialogueNode>
+    <Name>START</Name>
+    <EntryCondition>DEFAULT</EntryCondition>
+    <Dialogue>
+      <Page>WELT NUMMER 4: KLINGSTEIN.</Page>
+      <Page>Fünf Glocken stehen um einen Dom aus Kristall. Unter jeder liegt eine Platte. Tritt man darauf, läutet sie.</Page>
+      <Page>Alle paar Augenblicke spielt aus dem Dom eine Melodie, fünf Töne lang, und die Glocken leuchten dazu auf. Eine nach der anderen.</Page>
+      <Page>Ich glaube, der Dom will, dass man sie NACHSPIELT. Leider habe ich kein Gehör. Gabbro würde das im Liegen schaffen.</Page>
+      <Page>Vielleicht hat jemand mit guten Augen mehr Glück. Man muss ja nicht hören, nur hinsehen.</Page>
+      <Page>Weit draußen fliegt eine Welt mit Ecken. ECKEN! Ich nenne sie KANTSTEIN, und da will ich hin.</Page>
+      <Page>– Quarz</Page>
+    </Dialogue>
+    <RevealFacts>
+      <FactID>ZEKIEP_KLINGSTEIN_FOUND</FactID>
+      <FactID>ZEKIEP_KLINGSTEIN_QUARZ</FactID>
+      <FactID>ZEKIEP_KANTSTEIN_RUMOR_WEG</FactID>
+      <FactID>ZEKIEP_DOM_RUMOR</FactID>
+    </RevealFacts>
+  </DialogueNode>
+</DialogueTree>
