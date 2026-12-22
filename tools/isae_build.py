@@ -4,14 +4,14 @@ Build script for "Die Aussendungseinheit" (Zeki.ISAE), a New Horizons addon for 
 
 The Interstellare Sonden Aussendungseinheit (ISAE) is a huge, menacing descendant of the Orbital Probe Cannon
 (Blender model, tools/isae_models.py) that orbits the sun and aims at it. Around its barrel circle three focus
-cannons; the real modules of the Orbital Probe Cannon hang on its arms. Everything that exists in the game is
+cannons; three walkable modules (tools/isae_module.py) sit on its arms. Everything small that exists in the game is
 copied from the game. The player has to cut the three phase couplers and pull the main switch before the loop
 ends - otherwise the C# part of the mod (Zeki.ISAE.Source) drains the sun instead of the supernova.
 
 Hierarchy inside the ISAE body (the DLL turns and moves these at runtime, see GameProps.cs):
     Sector/ISAE_Ausrichtung                      pivot, +y aims at the sun
         Blender cannon, core chamber             (placements.json)
-        ISAE_Modul_Kontrolle/Start/Navigation    copies of the real OPC module, mounted on the arms
+        ISAE_Modul_Kontrolle/Start/Navigation    the frames of the three walkable modules (tools/isae_module.py)
         ISAE_Fokuskreis                          turns slowly around the barrel
             Fokus_Alpha/Beta/Gamma               gravity cannon of Ember Twin + Blender emitter frame
 
@@ -39,7 +39,7 @@ MOD = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path
 sb.MOD = MOD  # the shared helpers write into this mod
 
 NAME = "Interstellare Sonden Aussendungseinheit"
-VERSION = "1.6.2"
+VERSION = "1.7.0"
 FOCUS_NAMES = (("A", "Alpha"), ("B", "Beta"), ("C", "Gamma"))
 MODULES = (("kontrolle", "Kontrolle"), ("start", "Start"), ("navigation", "Navigation"))
 
@@ -66,18 +66,15 @@ BABY_NODE = "ZEKISAE_Babysamen_Knoten"
 SAMENKERN = "Sector/ZEKISAE_Samenkern"
 GREEN = (color(110, 255, 140), color(200, 255, 190))
 
-# free spots in the control module of the real Orbital Probe Cannon (used by the published addon EyeWitness);
-# the same spots work in our copies of that module. "Up" of the pedestal spot is -z of the module.
-SPOT_PEDESTAL = (-8.881, -4.881, 8.7319)
-SPOT_RECORDER = (-10.4348, -3.0591, 8.1713)
+# free spots in the control module of the real Orbital Probe Cannon (used by the published addon EyeWitness),
+# for Sedum's computer there
 SPOT_COMPUTER = (-6.8811, -6.9297, 8.7142)
 SPOT_ROT = (270, 0, 0)
 OPC_MODULE = "Sector_OrbitalProbeCannon/Sector_Module_Intact"
 
 RED = (color(235, 90, 50), color(255, 170, 120))
 
-# projection pools: id -> (decal, where the platform is, where the stones lie); the module pools are the
-# pools of the module copies (the DLL moves the NH platforms onto them and switches the copied pools off)
+# projection pools: one in the core chamber, on a focus deck and in the pit of every module
 REMOTES = ("KAMMER", "FOKUS", "SAMENKAMMER", "KONTROLLE", "START", "NAVI")
 
 
@@ -147,9 +144,8 @@ def isae_config(A):
         relative(PIVOT, (0, 0, 0), path="", rename="ISAE_Fokuskreis", keepLoaded=True),
     ]
     details += [relative(CIRCLE, at(I[f"fokus_{x}"]), path="", rename=f"Fokus_{greek}", keepLoaded=True) for x, greek in FOCUS_NAMES]
-    # the real modules of the Orbital Probe Cannon on the ends of the arms (the DLL poses them like on the real cannon)
-    details += [relative(PIVOT, at(I[f"modul_{key}"]), path=P["opc_module_intact"], rename=f"ISAE_Modul_{name}", keepLoaded=True,
-                         removeChildren=["Interactables_Module_Intact"]) for key, name in MODULES]
+    # the three walkable modules at the ends of the arms: empty frames for the Blender models and everything in them
+    details += [relative(PIVOT, at(I[f"modul_{key}"]), yaw(I[f"modul_{key}"]), path="", rename=f"ISAE_Modul_{name}", keepLoaded=True) for key, name in MODULES]
     details += [
         # the lens between the claws glows until the ISAE is switched off; two minutes before the end the
         # muzzle flares up, during the drain a beam leaves the lens towards the sun
@@ -163,32 +159,33 @@ def isae_config(A):
     ]
     details += [relative(PIVOT, at(K[f"lampe{i}"]), path=P["lamp_flare"], rename=f"Kammerlampe_{i}") for i in (1, 2, 3)]
 
-    # inside the modules (frames of the module copies)
+    # inside the modules (frames of the modules)
     kontrolle, start, navigation = (module_path(n) for _, n in MODULES)
+    MK, MS, MN = (A[key] for key, _ in MODULES)
     switch = kontrolle + "/ISAE_Hauptschalter"
     details += [
         # the main switch, wakes up once all three couplers are cut: the Vessel's coordinate interface with an
         # advanced warp core floating above it (Vessel technology that Sedum copied)
-        relative(kontrolle, SPOT_PEDESTAL, SPOT_ROT, path="", rename="ISAE_Hauptschalter", activationCondition=KOPPLER_ALLE,
+        relative(kontrolle, at(MK["schalter"]), yaw(MK["schalter"]), path="", rename="ISAE_Hauptschalter", activationCondition=KOPPLER_ALLE,
                  deactivationCondition=DEAKTIVIERT),
         relative(switch, (0, 0, 0), path=P["vessel_interface"], scale=0.7, rename="Hauptschalter_Vessel_Interface"),
         # removeComponents strips the item from the root, so the copy can not be picked up like the real core
         relative(switch, (0, 2.3, 0), path=P["warpcore_vessel"], rename="Hauptschalter_Warpkern", removeComponents=True),
-        # the interstellar probe waits in its cradle between the claws, in front of the lens (the DLL turns it
-        # along the barrel and fires it in the finale)
-        relative(PIVOT, at(I["sonde"]), path=P["nomai_probe"], scale=4, rename="Interstellare_Sonde", keepLoaded=True),
+        # the interstellar probe (Blender model, blue lights) waits in its cradle between the claws, in front of the
+        # lens; the DLL fires it in the finale
+        relative(PIVOT, at(I["sonde"]), path="", scale=4, rename="Interstellare_Sonde", keepLoaded=True),
         relative(PIVOT, at(I["sonde"]), path=P["warp_particles"], scale=1.5, rename="Sondenglut", keepLoaded=True, deactivationCondition=DEAKTIVIERT),
     ]
     details += pulskern_props(K)
     details += bramble_templates()
     texts = [
-        relative(kontrolle, SPOT_COMPUTER, SPOT_ROT, type="computer", xmlFile="planets/text/ISAE_Status.xml", rename="Computer_Status"),
-        relative(kontrolle, SPOT_RECORDER, SPOT_ROT, type="recorder", xmlFile="planets/text/ISAE_Linum.xml", rename="Recorder_Linum"),
+        relative(kontrolle, at(MK["computer"]), yaw(MK["computer"]), type="computer", xmlFile="planets/text/ISAE_Status.xml", rename="Computer_Status"),
+        relative(kontrolle, at(MK["recorder"]), yaw(MK["recorder"]), type="recorder", xmlFile="planets/text/ISAE_Linum.xml", rename="Recorder_Linum"),
         relative(switch, (2.0, 0, 0), type="trailmarker", xmlFile="planets/text/ISAE_Hauptschalter.xml", rename="Wegmarke_Hauptschalter"),
-        relative(start, SPOT_COMPUTER, SPOT_ROT, type="computer", xmlFile="planets/text/Start_Sonde.xml", rename="Computer_Sonde"),
-        relative(start, SPOT_RECORDER, SPOT_ROT, type="recorder", xmlFile="planets/text/Start_Bau.xml", rename="Recorder_Bau"),
-        relative(navigation, SPOT_COMPUTER, SPOT_ROT, type="computer", xmlFile="planets/text/Navi_Ziel.xml", rename="Computer_Ziel"),
-        relative(navigation, SPOT_RECORDER, SPOT_ROT, type="recorder", xmlFile="planets/text/Navi_Pye.xml", rename="Recorder_Pye"),
+        relative(start, at(MS["computer"]), yaw(MS["computer"]), type="computer", xmlFile="planets/text/Start_Sonde.xml", rename="Computer_Sonde"),
+        relative(start, at(MS["recorder"]), yaw(MS["recorder"]), type="recorder", xmlFile="planets/text/Start_Bau.xml", rename="Recorder_Bau"),
+        relative(navigation, at(MN["computer"]), yaw(MN["computer"]), type="computer", xmlFile="planets/text/Navi_Ziel.xml", rename="Computer_Ziel"),
+        relative(navigation, at(MN["recorder"]), yaw(MN["recorder"]), type="recorder", xmlFile="planets/text/Navi_Pye.xml", rename="Recorder_Pye"),
         relative(PIVOT, at(K["computer"]), yaw(K["computer"]), type="computer", xmlFile="planets/text/Sedum_Abschied.xml", rename="Computer_Sedum"),
         relative(PIVOT, at(K["recorder"]), yaw(K["recorder"]), type="recorder", xmlFile="planets/text/Kammer_Zweifel.xml", rename="Recorder_Zweifel"),
     ]
@@ -203,12 +200,19 @@ def isae_config(A):
             reveal([0, 0, 0], 450, ["ZEKISAE_FOKUS_RUMOR"], "observe", maxDistance=4000, maxAngle=25),
             dict(reveal(at(K["boden"], 3), 24, ["ZEKISAE_KERN_FOUND"]), parentPath=PIVOT, isRelativeToParent=True),
             dict(reveal(at(K["pulskern"], 2), 7, ["ZEKISAE_PULSKERN_FOUND"]), parentPath=PIVOT, isRelativeToParent=True),
-        ] + [dict(reveal(SPOT_COMPUTER, 12, [f"ZEKISAE_{fact}_FOUND"]), parentPath=module_path(name), isRelativeToParent=True)
+        ] + [dict(reveal([0, 4, 0], 14, [f"ZEKISAE_{fact}_FOUND"]), parentPath=module_path(name), isRelativeToParent=True)
              for (_, name), fact in zip(MODULES, ("KONTROLLE", "START", "NAVI"))],
         "forces": {"directionalVolumes": [
             # Nomai gravity towards the floor of the core chamber
             relative(PIVOT, at(K["boden"], K["hoehe"] / 2), force=9, normal=vec([0, -1, 0]),
                      shape={"type": "cylinder", "radius": K["bodenRadius"] - 0.3, "height": K["hoehe"] - 0.4}, rename="Schwerkraft_Kernkammer"),
+        ] + [
+            # and in the modules: in the hall, and in a box over the landing deck in front of the portal
+            relative(module_path(name), (0, A[key]["hoehe"] / 2, 0), force=9, normal=vec([0, -1, 0]),
+                     shape={"type": "cylinder", "radius": A[key]["radius"] - 0.1, "height": A[key]["hoehe"]}, rename=f"Schwerkraft_{name}") for key, name in MODULES
+        ] + [
+            relative(module_path(name), (0, 3, -(A[key]["radius"] + 4.8)), force=9, normal=vec([0, -1, 0]),
+                     shape={"type": "box", "size": {"x": 7, "y": 6, "z": 9.8}}, rename=f"Schwerkraft_Steg_{name}") for key, name in MODULES
         ]},
         # the seedling over the Pulskern burns: energy and heat of the core (only there once the Samenkern is in)
         "hazardVolumes": [relative(PIVOT + "/ISAE_Keimling_Hitze", (0, 0, 0), type="heat", damagePerSecond=30, radius=2.8,
@@ -220,7 +224,7 @@ def isae_config(A):
         relative(PIVOT, at(K["sedum"], 1), id="ZEKISAE_SEDUM"),
         relative(PIVOT, at(K["pulskern"], 2), id="ZEKISAE_PULSKERN"),
         relative(PIVOT, at(I["kern"], 120), id="ZEKISAE_WURZELN"),
-    ] + [relative(module_path(name), SPOT_PEDESTAL, id=entry) for (_, name), entry in zip(MODULES, ("ZEKISAE_KONTROLLE", "ZEKISAE_START", "ZEKISAE_NAVI"))]
+    ] + [relative(module_path(name), (0, 1.2, -9.5), id=entry) for (_, name), entry in zip(MODULES, ("ZEKISAE_KONTROLLE", "ZEKISAE_START", "ZEKISAE_NAVI"))]
     for e in entries:
         e.pop("rotation", None)
 
@@ -246,7 +250,7 @@ def isae_config(A):
             "signals": [{"frequency": "Energiesignaturen", "name": "Aussendungseinheit", "audio": "OW_NM_WhiteHoleAmbienceL",
                          "position": vec([0, 0, 0]), "sourceRadius": 20, "detectionRadius": 9000, "identificationRadius": 900}],
             "entryLocation": entries,
-            "remotes": isae_remotes(K, F),
+            "remotes": isae_remotes(A, K, F),
         },
         "Volumes": volumes,
     })
@@ -291,18 +295,18 @@ def remote(rid, platform=None, stones=(), **platform_extra):
     return r
 
 
-def module_pool(name):
-    """Fallback spot of a module's pool platform; the DLL moves it onto the pool of the module copy."""
-    return relative(module_path(name), add(SPOT_RECORDER, (2.6, 2.6, -0.2)), SPOT_ROT, rename=f"ISAE_Becken_{name}")
-
-
-def module_stone(name, rid):
-    return relative(module_path(name), add(SPOT_COMPUTER, (1.2, -1.2, -0.4)), SPOT_ROT, rename=f"ISAE_Stein_{name}_{rid}")
-
-
-def isae_remotes(K, F):
+def isae_remotes(A, K, F):
     """Projection pools: the three module pools show the core chamber, a focus cannon and the seed chamber."""
     deck = [12.0, 0.0, 14.0]
+    keys = {name: key for key, name in MODULES}
+
+    def module_pool(name):
+        a = A[keys[name]]["becken"]
+        return relative(module_path(name), at(a), yaw(a), rename=f"ISAE_Becken_{name}")
+
+    def module_stone(name, rid):   # on the stand beside the pit
+        a = A[keys[name]]["stein"]
+        return relative(module_path(name), at(a, 0.04), yaw(a), rename=f"ISAE_Stein_{name}_{rid}")
     return [
         remote("KAMMER", relative(PIVOT, at(K["projektion"]), yaw(K["projektion"]), rename="ISAE_Becken_Kammer"),
                [module_stone("Kontrolle", "KAMMER")], reveals="ZEKISAE_KERN_FOUND"),
@@ -480,11 +484,12 @@ def placements(A):
         {"model": "laufringe", "name": "ISAE_Laufringe", "parentPath": PIVOT, "spin": 6},
         {"model": "kernkammer", "name": "ISAE_Kernkammer", "parentPath": PIVOT, "collider": True},
         {"model": "kernringe", "name": "ISAE_Kernringe", "parentPath": PIVOT, "spin": 24},
-        {"model": "sternkarte", "name": "ISAE_Sternkarte", "parentPath": module_path("Navigation"), "spin": 7,
-         "position": vec(add(SPOT_PEDESTAL, (0, 0, -1.8)))},
+        {"model": "sternkarte", "name": "ISAE_Sternkarte", "parentPath": module_path("Navigation"), "spin": 7, "position": A["navigation"]["karte"]["position"]},
     ]
+    props += [{"model": f"modul_{key}", "name": f"Modul_{name}_Bau", "parentPath": module_path(name), "collider": True} for key, name in MODULES]
     props += [{"model": "fokusgeruest", "name": f"Fokus_{greek}_Geruest", "parentPath": focus_path(greek), "collider": True} for _, greek in FOCUS_NAMES]
     props += [
+        {"model": "sonde", "name": "Sonde_Modell", "parentPath": PIVOT + "/Interstellare_Sonde", "collider": True},
         # the Pulskern on the chamber floor; its heart pulses (the DLL), the Samenkern goes into the socket above it
         {"model": "pulskern", "name": "ISAE_Pulskern", "parentPath": PIVOT, "collider": True, "position": K["pulskern"]["position"]},
         {"model": "pulsglut", "name": "ISAE_Pulsglut", "parentPath": PIVOT, "position": K["pulskern_mitte"]["position"]},
@@ -493,6 +498,8 @@ def placements(A):
                "color": {"x": 1.0, "y": 0.42, "z": 0.2}, "range": 45, "intensity": 2.2}]
     lights += [{"name": f"Licht_Emitter_{greek}", "body": NAME, "parentPath": focus_path(greek), "position": F["emitter"]["position"],
                 "color": {"x": 1.0, "y": 0.4, "z": 0.18}, "range": 70, "intensity": 1.6} for _, greek in FOCUS_NAMES]
+    lights += [{"name": f"Licht_{name}_{i}", "body": NAME, "parentPath": module_path(name), "position": A[key][f"licht{i}"]["position"],
+                "color": {"x": 1.0, "y": 0.84, "z": 0.66}, "range": (34, 18)[i], "intensity": (1.7, 1.1)[i]} for key, name in MODULES for i in (0, 1)]
     points = {k: I[k]["position"] for k in ("kern", "linse", "muendung", "heck")}
     points.update({f"modul_{key}": I[f"modul_{key}"]["position"] for key, _ in MODULES})
     points.update({f"fokus_{x}": I[f"fokus_{x}"]["position"] for x, _ in FOCUS_NAMES})
@@ -612,31 +619,6 @@ def art(seed, motif, size=512):
         d.ellipse([c - 30, c - 30, c + 30, c + 30], fill=(40, 20, 20, 255), outline=(255, 120, 70, 255), width=4)
         sb.spiral(d, c - 120, c + 150, 55, 2.0, 4, (240, 200, 120, 255))
         sb.spiral(d, c + 120, c + 150, 55, 2.0, 4, (170, 210, 255, 255), reverse=True)
-    elif motif == "kontrolle":
-        # the module with the Vessel interface and the warp core above it
-        d.ellipse([c - 170, c - 120, c + 170, c + 150], fill=(70, 52, 44, 255), outline=(200, 130, 80, 255), width=6)
-        d.ellipse([c - 40, c - 120, c + 40, c - 40], fill=(255, 245, 235, 255), outline=(170, 220, 255, 255), width=6)
-        for k in range(3):
-            a = math.radians(90 + k * 120)
-            d.line([(c, c + 60), (c + 90 * math.cos(a), c + 60 + 50 * math.sin(a))], fill=(200, 160, 110, 255), width=10)
-        d.ellipse([c - 30, c + 30, c + 30, c + 90], fill=(150, 110, 80, 255), outline=(255, 200, 150, 255), width=4)
-    elif motif == "start":
-        # the probe waiting for the shot, the barrel above it
-        d.rectangle([c - 26, 0, c + 26, c - 70], fill=(255, 120, 60, 200))
-        d.polygon([(c, c - 70), (c - 34, c + 30), (c - 22, c + 120), (c + 22, c + 120), (c + 34, c + 30)], fill=(190, 180, 175, 255), outline=(255, 230, 210, 255))
-        for dx in (-60, 60):
-            d.polygon([(c + dx * 0.5, c + 60), (c + dx, c + 140), (c + dx * 0.4, c + 120)], fill=(120, 110, 110, 255))
-        d.ellipse([c - 18, c + 110, c + 18, c + 146], fill=(255, 170, 90, 255))
-    elif motif == "navi":
-        # the star chart: the target star behind the nebula of the Eye
-        for k, (r, tilt) in enumerate(((90, 0.35), (140, 0.5), (190, 0.25))):
-            d.ellipse([c - r, c - r * tilt * 2, c + r, c + r * tilt * 2], outline=(150, 210, 255, 220), width=3)
-        d.ellipse([c - 16, c - 16, c + 16, c + 16], fill=(200, 235, 255, 255))
-        for k in range(18):
-            a, r = math.radians(k * 137.5), 60 + (k * 37) % 170
-            x, y = c + r * math.cos(a), c + r * math.sin(a) * 0.5
-            d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(170, 220, 255, 255))
-        d.line([(c, c), (c + 150, c - 110), (c + 210, c - 190)], fill=(255, 190, 120, 255), width=4)
     elif motif == "keimdorn":
         # the small seed planet: a glowing node with thorns, Dark Bramble behind it
         d.ellipse([c + 60, c - 240, c + 420, c + 120], fill=(70, 80, 70, 255), outline=(150, 170, 150, 255), width=4)
@@ -803,8 +785,8 @@ def main():
     manifests()
 
     E = "planets/assets/shiplog/entries/"
-    for entry, motif, seed in (("ZEKISAE_SEDUM", "sedum", 33), ("ZEKISAE_SPUREN", "spuren", 34), ("ZEKISAE_KONTROLLE", "kontrolle", 35),
-                               ("ZEKISAE_START", "start", 36), ("ZEKISAE_NAVI", "navi", 37), ("ZEKISAE_KEIMDORN", "keimdorn", 38)):
+    for entry, motif, seed in (("ZEKISAE_SEDUM", "sedum", 33), ("ZEKISAE_SPUREN", "spuren", 34),
+                               ("ZEKISAE_KEIMDORN", "keimdorn", 38)):
         sb.save(art(seed, motif), E + entry + ".png")
     sb.save(outline_sprite(), "planets/assets/shiplog/map/isae_outline.png")
     sb.save(map_sprite(), "planets/assets/shiplog/map/keimdorn.png")

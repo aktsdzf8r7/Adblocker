@@ -7,29 +7,27 @@ namespace ZekiISAE;
 /// Puts the ISAE together once New Horizons has built it. Everything hangs below one pivot,
 /// "Sector/ISAE_Ausrichtung", which this class turns towards the sun:
 ///   * the Blender cannon (Models.cs) and its core chamber,
-///   * three copies of the real Orbital Probe Cannon's module, mounted on the ends of the arms in the same
-///     pose they have on the real cannon (measured in game),
+///   * the three walkable modules at the ends of the arms (Blender models, tools/isae_module.py) with the
+///     projection pools New Horizons puts into their pits,
 ///   * the circle of the three focus cannons, which slowly turns around the barrel; each focus cannon is the
 ///     game's gravity cannon of Ember Twin, shifted so that its launch platform lies where the configs put the
 ///     deck, inside a Blender emitter frame,
 ///   * red energy tethers from the focus emitters to the lens of the main cannon; a tether goes out when its
 ///     phase coupler is cut,
-///   * the copy of the Nomai probe in its cradle between the claws, turned along the barrel for the endings,
-///   * the projection pools of the module copies: the NH pools of this mod take their place (FixPools),
+///   * the interstellar probe in its cradle between the claws (Blender model),
 ///   * the Samenkern, the Pulskern and the roots (SeedSystem, Seed.cs).
 /// </summary>
 public static class GameProps
 {
     public const string PivotPath = "Sector/ISAE_Ausrichtung";
     public static readonly (string letter, string greek)[] Focus = { ("A", "Alpha"), ("B", "Beta"), ("C", "Gamma") };
-    public static readonly (string key, string name)[] Modules = { ("kontrolle", "Kontrolle"), ("start", "Start"), ("navigation", "Navigation") };
     private const string PlatformCollider = "Structure_NOM_GravityCannon/Structure_NOM_GravityCannon_LaunchuingPlatform_Collider";
     private const string PlatformModel = "Structure_NOM_GravityCannon/Structure_NOM_GravityCannon_LaunchingPlatform";
 
     public static Transform Isae, Pivot, FocusCircle;
     public static readonly List<Transform> FocusCannons = new();
     public static GameObject Probe;
-    /// <summary>The longest axis of the probe model in its own frame (it flies along it).</summary>
+    /// <summary>The nose of the probe model in its own frame (it flies along it).</summary>
     public static Vector3 ProbeAxis = Vector3.up;
 
     public static void Setup(ZekiISAE mod)
@@ -53,9 +51,7 @@ public static class GameProps
             FocusCannons.Add(focus);
             AlignPlatform(mod, focus, greek);
         }
-        MountModules(mod);
         PrepareProbe(mod);
-        FixPools(mod);
         Pivot.gameObject.AddComponent<SunAim>();
         if (FocusCircle != null) FocusCircle.gameObject.AddComponent<FocusOrbit>();
         Pivot.gameObject.AddComponent<Tethers>();
@@ -75,7 +71,7 @@ public static class GameProps
 
     public static Vector3 AxisWorld() => Pivot != null ? Pivot.up : Vector3.up;
 
-    /// <summary>The probe lies in its cradle at the muzzle: centred on the cradle, its long axis along the barrel.</summary>
+    /// <summary>The probe in its cradle (Blender model, nose along +y) gets its blue light, which breathes slowly.</summary>
     private static void PrepareProbe(ZekiISAE mod)
     {
         var probe = Pivot.Find("Interstellare_Sonde");
@@ -85,171 +81,15 @@ public static class GameProps
             return;
         }
         Probe = probe.gameObject;
-        var filter = Probe.GetComponentInChildren<MeshFilter>(true);
-        if (filter != null && filter.sharedMesh != null)
-        {
-            var size = filter.sharedMesh.bounds.size;
-            var local = size.x >= size.y && size.x >= size.z ? Vector3.right : size.y >= size.z ? Vector3.up : Vector3.forward;
-            ProbeAxis = Probe.transform.InverseTransformDirection(filter.transform.TransformDirection(local)).normalized;
-        }
-        var cradle = Point("sonde");
-        probe.rotation = Quaternion.FromToRotation(probe.TransformDirection(ProbeAxis), Pivot.up) * probe.rotation;
-        if (filter != null && filter.sharedMesh != null)
-            probe.position += cradle - filter.transform.TransformPoint(filter.sharedMesh.bounds.center);
-    }
-
-    // ------------------------------------------------------------------------------------------ projection pools
-    /// <summary>
-    /// The module copies come with the pool of the real module, which has nothing to show. This mod's NH pools
-    /// (ISAE_Becken_*) take their place, their stones lie next to them; the copied pool is switched off.
-    /// </summary>
-    private static void FixPools(ZekiISAE mod)
-    {
-        var vanilla = Locator.GetAstroObject(AstroObject.Name.ProbeCannon);
-        var real = vanilla == null ? null : vanilla.transform.Find("Sector_OrbitalProbeCannon/Sector_Module_Intact");
-        foreach (var (_, name) in Modules)
-        {
-            var copy = Pivot.Find("ISAE_Modul_" + name);
-            if (copy == null) continue;
-            var ours = FindDeep(copy, "ISAE_Becken_" + name);
-            Transform target = null;
-            foreach (var platform in copy.GetComponentsInChildren<NomaiRemoteCameraPlatform>(true))
-            {
-                if (ours != null && platform.transform.IsChildOf(ours)) continue;
-                if (target == null) target = platform.transform;
-                platform.gameObject.SetActive(false);
-            }
-            Vector3 position;
-            Quaternion rotation;
-            if (target != null)
-            {
-                position = target.position;
-                rotation = target.rotation;
-            }
-            else
-            {
-                // no pool left in the copy: take its place on the real module
-                var vanillaPool = real == null ? null : real.GetComponentInChildren<NomaiRemoteCameraPlatform>(true);
-                if (vanillaPool == null)
-                {
-                    mod.Log($"Modul {name}: kein Projektionsbecken gefunden, das eigene bleibt am Ersatzplatz.");
-                    continue;
-                }
-                position = copy.TransformPoint(real.InverseTransformPoint(vanillaPool.transform.position));
-                rotation = copy.rotation * (Quaternion.Inverse(real.rotation) * vanillaPool.transform.rotation);
-            }
-            if (ours != null)
-            {
-                ours.SetPositionAndRotation(position, rotation);
-                // the projection stone of this module lies on the floor beside the pool
-                foreach (var stone in copy.GetComponentsInChildren<Transform>(true))
-                    if (stone.name.StartsWith("ISAE_Stein_" + name + "_"))
-                        stone.position = position + rotation * new Vector3(3.4f, 0.5f, 0f);
-            }
-            mod.Log($"Modul {name}: Projektionsbecken {(target != null ? "der Kopie ersetzt" : "vom echten Modul übernommen")}.");
-        }
-    }
-
-    private static Transform FindDeep(Transform root, string name)
-    {
-        foreach (var t in root.GetComponentsInChildren<Transform>(true))
-            if (t.name == name) return t;
-        return null;
-    }
-
-    // ------------------------------------------------------------------------------------------ bounds
-    private static bool Bounds(Transform root, Transform frame, out Vector3 min, out Vector3 max)
-    {
-        min = Vector3.positiveInfinity;
-        max = Vector3.negativeInfinity;
-        var any = false;
-        foreach (var r in root.GetComponentsInChildren<MeshRenderer>(true))
-        {
-            var b = r.bounds;
-            if (b.size.sqrMagnitude < 0.01f)
-            {
-                var f = r.GetComponent<MeshFilter>();
-                if (f == null || f.sharedMesh == null) continue;
-                var mb = f.sharedMesh.bounds;
-                b = new Bounds(r.transform.TransformPoint(mb.center), Vector3.Scale(mb.size, r.transform.lossyScale));
-            }
-            for (var i = 0; i < 8; i++)
-            {
-                var corner = new Vector3((i & 1) == 0 ? b.min.x : b.max.x, (i & 2) == 0 ? b.min.y : b.max.y, (i & 4) == 0 ? b.min.z : b.max.z);
-                var local = frame.InverseTransformPoint(corner);
-                min = Vector3.Min(min, local);
-                max = Vector3.Max(max, local);
-            }
-            any = true;
-        }
-        return any;
-    }
-
-    // ------------------------------------------------------------------------------------------ modules
-    /// <summary>
-    /// Pose each module copy like the real module sits on the real cannon: barrel along +y, the module out
-    /// along its arm, then slide it outwards until it sits on the collar at the end of the arm.
-    /// </summary>
-    private static void MountModules(ZekiISAE mod)
-    {
-        var vanilla = Locator.GetAstroObject(AstroObject.Name.ProbeCannon);
-        var sector = vanilla == null ? null : vanilla.transform.Find("Sector_OrbitalProbeCannon");
-        var real = sector == null ? null : sector.Find("Sector_Module_Intact");
-        var barrel = sector == null ? (Vector3?)null : MeasureBarrel(vanilla, sector);
-        foreach (var (key, name) in Modules)
-        {
-            var copy = Pivot.Find("ISAE_Modul_" + name);
-            if (copy == null) continue;
-            var mount = LocalPoint("modul_" + key, Vector3.zero);
-            var arm = new Vector3(mount.x, 0f, mount.z).normalized;
-            var rotation = Quaternion.LookRotation(arm, Vector3.up);
-            if (barrel != null && real != null && Bounds(real, sector, out var rmin, out var rmax))
-            {
-                var b = barrel.Value.normalized;
-                var radial = Vector3.ProjectOnPlane((rmin + rmax) / 2f, b);
-                if (radial.sqrMagnitude < 1f) radial = Vector3.ProjectOnPlane(real.localPosition, b);
-                if (radial.sqrMagnitude > 0.01f)
-                {
-                    var from = Quaternion.LookRotation(radial.normalized, b);
-                    var map = Quaternion.LookRotation(arm, Vector3.up) * Quaternion.Inverse(from);
-                    rotation = map * (Quaternion.Inverse(sector.rotation) * real.rotation);
-                }
-            }
-            copy.localRotation = rotation;
-            copy.localPosition = Vector3.zero;
-            if (Bounds(copy, Pivot, out var min, out var max))
-            {
-                var centre = (min + max) / 2f;
-                var half = 0f;
-                for (var i = 0; i < 8; i++)
-                {
-                    var corner = new Vector3((i & 1) == 0 ? min.x : max.x, (i & 2) == 0 ? min.y : max.y, (i & 4) == 0 ? min.z : max.z);
-                    half = Mathf.Max(half, Vector3.Dot(corner - centre, arm));
-                }
-                copy.localPosition = mount + arm * (half * 0.85f) - centre;
-            }
-            mod.Log($"Modul {name} montiert bei {copy.localPosition} (Lauf der echten Kanone: {(barrel.HasValue ? barrel.Value.normalized.ToString() : "unbekannt")}).");
-        }
-    }
-
-    /// <summary>The barrel of the real cannon in its sector's frame: its launch effects sit at the muzzle.</summary>
-    private static Vector3? MeasureBarrel(AstroObject vanilla, Transform sector)
-    {
-        var launcher = vanilla.GetComponentInChildren<OrbitalProbeLaunchController>(true);
-        if (launcher == null) return null;
-        if (launcher._launchParticles != null)
-            foreach (var ps in launcher._launchParticles)
-            {
-                if (ps == null) continue;
-                var local = sector.InverseTransformPoint(ps.transform.position);
-                if (local.magnitude > 10f) return local;
-            }
-        if (launcher._probeBody != null)
-        {
-            var local = sector.InverseTransformPoint(launcher._probeBody.transform.position);
-            if (local.magnitude > 10f) return local;
-        }
-        return null;
+        ProbeAxis = Vector3.up;
+        var lamp = new GameObject("Sondenlicht");   // a child: the endings hang their own light on the probe itself
+        lamp.transform.SetParent(probe, false);
+        var light = lamp.AddComponent<Light>();
+        light.type = LightType.Point;
+        light.color = new Color(0.4f, 0.72f, 1f);
+        light.range = 55f;
+        light.shadows = LightShadows.None;
+        lamp.AddComponent<Breathing>();
     }
 
     // ------------------------------------------------------------------------------------------ focus cannons
@@ -392,4 +232,14 @@ public class Tethers : MonoBehaviour
             line.widthMultiplier = (Ending.Current is Finale ? 9f : 2.2f) * (1f + 0.3f * Mathf.Sin(t * 7f + focus.GetInstanceID()));
         }
     }
+}
+
+/// <summary>A light that swells and fades like slow breath.</summary>
+public class Breathing : MonoBehaviour
+{
+    private Light _light;
+
+    public void Awake() => _light = GetComponent<Light>();
+
+    public void Update() => _light.intensity = 1.7f + 0.6f * Mathf.Sin(Time.time * 1.6f);
 }

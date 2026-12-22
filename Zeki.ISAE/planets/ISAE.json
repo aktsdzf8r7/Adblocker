@@ -125,61 +125,52 @@
         "parentPath": "Sector/ISAE_Ausrichtung",
         "isRelativeToParent": true,
         "position": {
-          "x": -129.904,
-          "y": 0.0,
-          "z": -75.0
+          "x": -147.224,
+          "y": -5.0,
+          "z": -85.0
         },
         "rotation": {
           "x": 0.0,
-          "y": 0.0,
+          "y": 60.0,
           "z": 0.0
         },
-        "path": "OrbitalProbeCannon_Body/Sector_OrbitalProbeCannon/Sector_Module_Intact",
+        "path": "",
         "rename": "ISAE_Modul_Kontrolle",
-        "keepLoaded": true,
-        "removeChildren": [
-          "Interactables_Module_Intact"
-        ]
+        "keepLoaded": true
       },
       {
         "parentPath": "Sector/ISAE_Ausrichtung",
         "isRelativeToParent": true,
         "position": {
-          "x": 129.904,
-          "y": 0.0,
-          "z": -75.0
+          "x": 147.224,
+          "y": -5.0,
+          "z": -85.0
         },
         "rotation": {
           "x": 0.0,
-          "y": 0.0,
+          "y": 300.0,
           "z": 0.0
         },
-        "path": "OrbitalProbeCannon_Body/Sector_OrbitalProbeCannon/Sector_Module_Intact",
+        "path": "",
         "rename": "ISAE_Modul_Start",
-        "keepLoaded": true,
-        "removeChildren": [
-          "Interactables_Module_Intact"
-        ]
+        "keepLoaded": true
       },
       {
         "parentPath": "Sector/ISAE_Ausrichtung",
         "isRelativeToParent": true,
         "position": {
           "x": 0.0,
-          "y": 0.0,
-          "z": 150.0
+          "y": -5.0,
+          "z": 170.0
         },
         "rotation": {
           "x": 0.0,
-          "y": 0.0,
+          "y": 180.0,
           "z": 0.0
         },
-        "path": "OrbitalProbeCannon_Body/Sector_OrbitalProbeCannon/Sector_Module_Intact",
+        "path": "",
         "rename": "ISAE_Modul_Navigation",
-        "keepLoaded": true,
-        "removeChildren": [
-          "Interactables_Module_Intact"
-        ]
+        "keepLoaded": true
       },
       {
         "parentPath": "Sector/ISAE_Ausrichtung",
@@ -323,13 +314,13 @@
         "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Kontrolle",
         "isRelativeToParent": true,
         "position": {
-          "x": -8.881,
-          "y": -4.881,
-          "z": 8.732
+          "x": 0.0,
+          "y": 0.62,
+          "z": 0.0
         },
         "rotation": {
-          "x": 270.0,
-          "y": 0.0,
+          "x": 0.0,
+          "y": 180.0,
           "z": 0.0
         },
         "path": "",
@@ -384,7 +375,7 @@
           "y": 0.0,
           "z": 0.0
         },
-        "path": "NomaiProbe_Body/Structure_NOM_Probe_Renderer",
+        "path": "",
         "scale": 4,
         "rename": "Interstellare_Sonde",
         "keepLoaded": true
@@ -1062,13 +1053,13 @@
         "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Kontrolle",
         "isRelativeToParent": true,
         "position": {
-          "x": -6.881,
-          "y": -6.93,
-          "z": 8.714
+          "x": -3.2,
+          "y": 0.0,
+          "z": 5.543
         },
         "rotation": {
-          "x": 270.0,
-          "y": 0.0,
+          "x": 0.0,
+          "y": 150.0,
           "z": 0.0
         },
         "type": "computer",
@@ -1079,13 +1070,13 @@
         "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Kontrolle",
         "isRelativeToParent": true,
         "position": {
-          "x": -10.435,
-          "y": -3.059,
-          "z": 8.171
+          "x": 3.2,
+          "y": 0.0,
+          "z": 5.543
         },
         "rotation": {
-          "x": 270.0,
-          "y": 0.0,
+          "x": 0.0,
+          "y": 210.0,
           "z": 0.0
         },
         "type": "recorder",
@@ -1113,13 +1104,13 @@
         "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Start",
         "isRelativeToParent": true,
         "position": {
-          "x": -6.881,
-          "y": -6.93,
-          "z": 8.714
+          "x": -2.155,
+          "y": 0.0,
+          "z": 5.92
         },
         "rotation": {
-          "x": 270.0,
-          "y": 0.0,
+          "x": 0.0,
+          "y": 160.0,
           "z": 0.0
         },
         "type": "computer",
@@ -1130,13 +1121,13 @@
         "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Start",
         "isRelativeToParent": true,
         "position": {
-          "x": -10.435,
-          "y": -3.059,
-          "z": 8.171
+          "x": 2.155,
+          "y": 0.0,
+          "z": 5.92
         },
         "rotation": {
-          "x": 270.0,
-          "y": 0.0,
+          "x": 0.0,
+          "y": 200.0,
           "z": 0.0
         },
         "type": "recorder",
@@ -1147,13 +1138,13 @@
         "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Navigation",
         "isRelativeToParent": true,
         "position": {
-          "x": -6.881,
-          "y": -6.93,
-          "z": 8.714
+          "x": -1.164,
+          "y": 0.0,
+          "z": 5.478
         },
         "rotation": {
-          "x": 270.0,
-          "y": 0.0,
+          "x": 0.0,
+          "y": 168.0,
           "z": 0.0
         },
         "type": "computer",
@@ -1164,13 +1155,13 @@
         "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Navigation",
         "isRelativeToParent": true,
         "position": {
-          "x": -10.435,
-          "y": -3.059,
-          "z": 8.171
+          "x": 4.522,
+          "y": 6.2,
+          "z": 9.697
         },
         "rotation": {
-          "x": 270.0,
-          "y": 0.0,
+          "x": 0.0,
+          "y": 205.0,
           "z": 0.0
         },
         "type": "recorder",
@@ -1401,9 +1392,9 @@
         "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Kontrolle",
         "isRelativeToParent": true,
         "position": {
-          "x": -8.881,
-          "y": -4.881,
-          "z": 8.732
+          "x": 0.0,
+          "y": 1.2,
+          "z": -9.5
         },
         "id": "ZEKISAE_KONTROLLE"
       },
@@ -1411,9 +1402,9 @@
         "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Start",
         "isRelativeToParent": true,
         "position": {
-          "x": -8.881,
-          "y": -4.881,
-          "z": 8.732
+          "x": 0.0,
+          "y": 1.2,
+          "z": -9.5
         },
         "id": "ZEKISAE_START"
       },
@@ -1421,9 +1412,9 @@
         "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Navigation",
         "isRelativeToParent": true,
         "position": {
-          "x": -8.881,
-          "y": -4.881,
-          "z": 8.732
+          "x": 0.0,
+          "y": 1.2,
+          "z": -9.5
         },
         "id": "ZEKISAE_NAVI"
       },
@@ -1463,13 +1454,13 @@
             "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Kontrolle",
             "isRelativeToParent": true,
             "position": {
-              "x": -5.681,
-              "y": -8.13,
-              "z": 8.314
+              "x": 4.976,
+              "y": 1.04,
+              "z": -9.359
             },
             "rotation": {
-              "x": 270.0,
-              "y": 0.0,
+              "x": 0.0,
+              "y": 332.0,
               "z": 0.0
             },
             "rename": "ISAE_Stein_Kontrolle_KAMMER"
@@ -1500,13 +1491,13 @@
             "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Start",
             "isRelativeToParent": true,
             "position": {
-              "x": -5.681,
-              "y": -8.13,
-              "z": 8.314
+              "x": 5.4,
+              "y": 1.04,
+              "z": -9.353
             },
             "rotation": {
-              "x": 270.0,
-              "y": 0.0,
+              "x": 0.0,
+              "y": 330.0,
               "z": 0.0
             },
             "rename": "ISAE_Stein_Start_FOKUS"
@@ -1521,13 +1512,13 @@
             "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Navigation",
             "isRelativeToParent": true,
             "position": {
-              "x": -5.681,
-              "y": -8.13,
-              "z": 8.314
+              "x": -4.8,
+              "y": 1.04,
+              "z": -8.314
             },
             "rotation": {
-              "x": 270.0,
-              "y": 0.0,
+              "x": 0.0,
+              "y": 30.0,
               "z": 0.0
             },
             "rename": "ISAE_Stein_Navigation_SAMENKAMMER"
@@ -1556,13 +1547,13 @@
           "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Kontrolle",
           "isRelativeToParent": true,
           "position": {
-            "x": -7.835,
-            "y": -0.459,
-            "z": 7.971
+            "x": 7.019,
+            "y": 0.0,
+            "z": -3.732
           },
           "rotation": {
-            "x": 270.0,
-            "y": 0.0,
+            "x": 0.0,
+            "y": 298.0,
             "z": 0.0
           },
           "rename": "ISAE_Becken_Kontrolle",
@@ -1576,13 +1567,13 @@
           "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Start",
           "isRelativeToParent": true,
           "position": {
-            "x": -7.835,
-            "y": -0.459,
-            "z": 7.971
+            "x": 7.114,
+            "y": 0.0,
+            "z": -2.947
           },
           "rotation": {
-            "x": 270.0,
-            "y": 0.0,
+            "x": 0.0,
+            "y": 292.5,
             "z": 0.0
           },
           "rename": "ISAE_Becken_Start",
@@ -1596,13 +1587,13 @@
           "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Navigation",
           "isRelativeToParent": true,
           "position": {
-            "x": -7.835,
-            "y": -0.459,
-            "z": 7.971
+            "x": -7.093,
+            "y": 0.0,
+            "z": -2.866
           },
           "rotation": {
-            "x": 270.0,
-            "y": 0.0,
+            "x": 0.0,
+            "y": 68.0,
             "z": 0.0
           },
           "rename": "ISAE_Becken_Navigation",
@@ -1759,11 +1750,11 @@
       },
       {
         "position": {
-          "x": -6.881,
-          "y": -6.93,
-          "z": 8.714
+          "x": 0.0,
+          "y": 4.0,
+          "z": 0.0
         },
-        "radius": 12,
+        "radius": 14,
         "revealOn": "enter",
         "reveals": [
           "ZEKISAE_KONTROLLE_FOUND"
@@ -1773,11 +1764,11 @@
       },
       {
         "position": {
-          "x": -6.881,
-          "y": -6.93,
-          "z": 8.714
+          "x": 0.0,
+          "y": 4.0,
+          "z": 0.0
         },
-        "radius": 12,
+        "radius": 14,
         "revealOn": "enter",
         "reveals": [
           "ZEKISAE_START_FOUND"
@@ -1787,11 +1778,11 @@
       },
       {
         "position": {
-          "x": -6.881,
-          "y": -6.93,
-          "z": 8.714
+          "x": 0.0,
+          "y": 4.0,
+          "z": 0.0
         },
-        "radius": 12,
+        "radius": 14,
         "revealOn": "enter",
         "reveals": [
           "ZEKISAE_NAVI_FOUND"
@@ -1869,6 +1860,171 @@
             "height": 45.6
           },
           "rename": "Schwerkraft_Kernkammer"
+        },
+        {
+          "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Kontrolle",
+          "isRelativeToParent": true,
+          "position": {
+            "x": 0.0,
+            "y": 6.5,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "force": 9,
+          "normal": {
+            "x": 0.0,
+            "y": -1.0,
+            "z": 0.0
+          },
+          "shape": {
+            "type": "cylinder",
+            "radius": 12.9,
+            "height": 13.0
+          },
+          "rename": "Schwerkraft_Kontrolle"
+        },
+        {
+          "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Start",
+          "isRelativeToParent": true,
+          "position": {
+            "x": 0.0,
+            "y": 6.5,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "force": 9,
+          "normal": {
+            "x": 0.0,
+            "y": -1.0,
+            "z": 0.0
+          },
+          "shape": {
+            "type": "cylinder",
+            "radius": 12.4647616421535,
+            "height": 13.0
+          },
+          "rename": "Schwerkraft_Start"
+        },
+        {
+          "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Navigation",
+          "isRelativeToParent": true,
+          "position": {
+            "x": 0.0,
+            "y": 8.25,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "force": 9,
+          "normal": {
+            "x": 0.0,
+            "y": -1.0,
+            "z": 0.0
+          },
+          "shape": {
+            "type": "cylinder",
+            "radius": 12.5,
+            "height": 16.5
+          },
+          "rename": "Schwerkraft_Navigation"
+        },
+        {
+          "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Kontrolle",
+          "isRelativeToParent": true,
+          "position": {
+            "x": 0.0,
+            "y": 3.0,
+            "z": -17.8
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "force": 9,
+          "normal": {
+            "x": 0.0,
+            "y": -1.0,
+            "z": 0.0
+          },
+          "shape": {
+            "type": "box",
+            "size": {
+              "x": 7,
+              "y": 6,
+              "z": 9.8
+            }
+          },
+          "rename": "Schwerkraft_Steg_Kontrolle"
+        },
+        {
+          "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Start",
+          "isRelativeToParent": true,
+          "position": {
+            "x": 0.0,
+            "y": 3.0,
+            "z": -17.365
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "force": 9,
+          "normal": {
+            "x": 0.0,
+            "y": -1.0,
+            "z": 0.0
+          },
+          "shape": {
+            "type": "box",
+            "size": {
+              "x": 7,
+              "y": 6,
+              "z": 9.8
+            }
+          },
+          "rename": "Schwerkraft_Steg_Start"
+        },
+        {
+          "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Navigation",
+          "isRelativeToParent": true,
+          "position": {
+            "x": 0.0,
+            "y": 3.0,
+            "z": -17.4
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "force": 9,
+          "normal": {
+            "x": 0.0,
+            "y": -1.0,
+            "z": 0.0
+          },
+          "shape": {
+            "type": "box",
+            "size": {
+              "x": 7,
+              "y": 6,
+              "z": 9.8
+            }
+          },
+          "rename": "Schwerkraft_Steg_Navigation"
         },
         {
           "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Fokuskreis/Fokus_Alpha",

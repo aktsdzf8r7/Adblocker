@@ -1,5 +1,7 @@
 # Extra Planets
 
+> **Außer Betrieb.** Diese Mod wird nicht weitergeführt. Die Zip liegt noch in `releases/ausser_betrieb`, falls sie doch jemand ansehen will.
+
 *Eine New-Horizons-Mod für Outer Wilds. Version 0.1.0.*
 
 Elf neue Welten sind überall im Sonnensystem verteilt, und jede funktioniert anders als alle anderen. **Quarz** aus dem Dorf auf Timber Hearth reist mit Zelt und Teekessel von einer zur nächsten und zeichnet eine Karte. Auf jeder Welt steht ein Lager mit Notizen und einem Funkmast.

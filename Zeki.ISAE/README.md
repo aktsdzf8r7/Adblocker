@@ -12,6 +12,15 @@ Seit Beginn der Schleife meldet dein Schiff eine fremde Nomai-Energiesignatur. Z
 Und um Dark Bramble kreist neuerdings ein kleiner Dornensamen, der **Keimdorn**. In ihm liegt das Herz eines jeden Samens.
 
 
+## Neu in 1.7.0
+
+- **Die drei Module sind selbst gebaut und begehbar.** Vorher waren es Kopien eines Moduls der Sondenkanone. Jedes hat jetzt einen Landesteg, ein Portal, Maßwerkfenster, Wandreliefs und eigene Schwerkraft:
+  - **Kontrollmodul:** eine Kommandohalle mit fünf Pulten, dem Podest für den Hauptschalter und einem Modell der Kanone.
+  - **Startmodul:** eine achteckige Werkhalle. In der Wiege steht die Ersatzsonde mit offenem Herzen, am Kran hängt ihr fehlendes Segel.
+  - **Navigationsmodul:** eine Sternwarte mit Sternbecken, Rampe, Galerie, Fernrohr und Kuppelschlitz.
+- **Jedes Modul hat ein Projektionsbecken** in einer eigenen Einfassung mit Lampen. Der Stein liegt auf einem Ständer daneben.
+- **Die Interstellare Sonde ist ein eigenes Modell:** drei Segel mit Kupferrand und blauen Lichtadern um ein blaues Herz, Antennenspitze und drei leuchtende Düsen.
+
 ## Neu in 1.6.2
 
 - **Der Reaktor in der Kernkammer ist neu gebaut:**
@@ -130,7 +139,7 @@ Seine Helferin **Linum** fand den Fehler: Ohne Supernova gibt es kein Aschezwill
 
 | Ort | Inhalt |
 |---|---|
-| **Kontrollmodul** (Modul der echten Sondenkanone) | Zustandscomputer, Linums Warnung und Anleitung, später der Hauptschalter. Das Projektionsbecken zeigt die Kernkammer. |
+| **Kontrollmodul** | Zustandscomputer, Linums Warnung und Anleitung, später der Hauptschalter. Das Projektionsbecken zeigt die Kernkammer. |
 | **Startmodul** | Botschaft der Sonde, Ericas und Sedums Aufzeichnung über den Bau. Das Projektionsbecken zeigt Fokuskanone Alpha. |
 | **Navigationsmodul** | Zielcomputer, Pyes Verbot und eine leuchtende Sternkarte. Das Projektionsbecken zeigt die Samenkammer. |
 | **Kernkammer** im Panzer (Luke unter der ersten Schiene) | Hier findest du: <ul><li>das brennende Herz</li><li>Sedums Überreste und letzte Worte</li><li>den Streit über das Ziel</li><li>den **Pulskern** mit seinem Computer</li><li>ein eigenes Projektionsbecken</li></ul> |
@@ -143,7 +152,7 @@ Dazu kommt ein **Logbuch mit 2 Neugier-Zweigen, 13 Einträgen und über 50 Fakte
 
 ### Projektionsbecken
 
-Jedes Modul hat jetzt ein funktionierendes Projektionsbecken. Daneben liegt ein Projektionsstein. Lege ihn ins Becken, und du siehst:
+Jedes Modul hat ein Projektionsbecken. Daneben liegt auf einem Ständer ein Projektionsstein. Lege ihn ins Becken, und du siehst:
 
 | Stein im … | zeigt |
 |---|---|
@@ -182,9 +191,10 @@ Die Szene liegt in `Zeki.ISAE.Source/blender/ISAE.blend`, das Skript ist `tools/
 - **Hauptkanone:** ein riesiger Nachfahre der Sondenkanone im Vessel-Stil: gepanzerter Kern, Schienen, Ringe, Klauen, Heckklingen, Arme, jetzt mit einer **Sondenwiege** zwischen den Klauen.
 - **Kernkammer** und **Pulskern:** ein Käfig aus Kupferzinken um eine pulsierende Glut, mit einer Leitung zum Herz.
 - **Emitter-Gerüst** der Fokuskanonen.
+- **Die drei Module** (`tools/isae_module.py`) und die **Interstellare Sonde**.
 - **Samenkern**, **Herzgerüst** und **Forschungsplattform** der Samenkammer.
 
-Alles, was es im Spiel schon gibt, kommt aus dem Spiel: die Module der Sondenkanone, Schwerkraftkanonen, Projektionsbecken und -steine, Computer, Recorder, Schrein, Warpkern, Lampen, die Nomai-Sonde und die Bramble-Knoten.
+Alles, was es im Spiel schon gibt, kommt aus dem Spiel: Schwerkraftkanonen, Projektionsbecken und -steine, Computer, Recorder, Schrein, Warpkern, Lampen und die Bramble-Knoten.
 
 ### Wurzeln und Samen: original aus dem Spiel
 
@@ -203,9 +213,7 @@ Ein eigenes Unity-Projekt (Outer Wilds Unity Template, AssetBundle) war dafür n
 - **Dornen** (`Bramble.cs`): legt die echten Dark-Bramble-Ranken und Samen aus dem Spiel entlang der Wurzelpfade.
 - **Zusammenbau** (`GameProps.cs`):
   - richtet die Anlage auf die Sonne aus,
-  - setzt die Module an die Arme,
-  - legt die Sonde in ihre Wiege,
-  - ersetzt die leeren Projektionsbecken der Modul-Kopien durch funktionierende.
+  - gibt der Sonde ihr atmendes blaues Licht.
 - **Samen** (`Seed.cs`):
   - verbindet den Babysamen mit der Vessel-Dimension,
   - lässt die Samenkammer beben und den Keimdorn erlöschen,
@@ -230,7 +238,7 @@ cd Zeki.ISAE.Source && dotnet build -c Release    # baut ZekiISAE.dll und kopier
 
 Alle Dateien sind gegen die offiziellen New-Horizons-Schemas geprüft. Die DLL baut ohne Warnungen gegen die echten Spielbibliotheken, und alle Meshes sind auf korrekte Ausrichtung geprüft. **Ich konnte die Mod nicht selbst in Outer Wilds starten.** Unsicher sind vor allem:
 
-- **Projektionsbecken in den Modulen:** Die DLL sucht das Becken der Modul-Kopie und setzt das neue an seine Stelle. Das OWML-Log sagt, ob es gefunden wurde. Wo der Stein danach liegt, ist geschätzt.
+- **Projektionsbecken in den Modulen:** ob das Becken des Spiels gut in die gebaute Einfassung passt (freier Radius 3,3 m).
 - **Babysamen → Vessel:** Die Verbindung in die Vessel-Dimension baut die DLL selbst (New Horizons kann das nicht). Sie steht im Log.
 - **Keimdorn:** wie groß der Knoten mit den Dornen am Himmel wirkt, und ob die Bahn um Dark Bramble gut liegt.
 - **Ranken:** Ob New Horizons die Ranken des Quantenmonds sauber kopiert und wie dicht die Wurzeln wirken. Das OWML-Log nennt die Zahl der gelegten Ranken und ihre Länge.

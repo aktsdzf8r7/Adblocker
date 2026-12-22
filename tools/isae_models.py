@@ -7,11 +7,10 @@ Blender models of "Die Aussendungseinheit" (Zeki.ISAE). Run with Blender 4.2 LTS
 The centrepiece is built here: a huge, menacing descendant of the Orbital Probe Cannon in the style of the
 Nomai Vessel - an armoured core whose plates glow at the seams, a 1.2 km railgun of three serrated rails
 around a glowing core beam, spiked accelerator rings, pincer claws at the muzzle and swept tail blades.
-Inside the core sits a walkable chamber. The three side modules are NOT modelled: New Horizons copies the
-real modules of the Orbital Probe Cannon onto the ends of the arms. The emitter frame of the focus cannons
-is modelled; the gravity cannon inside it is the game's own.
+Inside the core sits a walkable chamber. The three walkable side modules are built in tools/isae_module.py. The
+emitter frame of the focus cannons is modelled; the gravity cannon inside it is the game's own.
 
-Everything that exists in the game (modules, computers, recorders, crystals, the Vessel interface, the Nomai
+Everything small that exists in the game (projection pools, computers, recorders, crystals, the Vessel interface, the Nomai
 probe, lamps, archways) is NOT modelled; New Horizons copies those into the spots this script exports.
 
 Outputs
@@ -319,6 +318,10 @@ with open(_KIT, encoding="utf-8") as _kf:
 
 
 # ------------------------------------------------------------------------------------------ the cannon
+_MODULE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "isae_module.py")
+exec(compile(open(_MODULE, encoding="utf-8").read(), _MODULE, "exec"), globals())
+
+
 def hub(M):
     """The core of the cannon in the style of the Orbital Probe Cannon: a smooth Nomai hull of revolution with
     stepped bands, copper ribs and a blue seam light at the equator; the tunnel hatch is cut through it."""
@@ -435,7 +438,8 @@ def arms(M):
             r0 += 14
         parts.append(torus(f"collar_{key}", 13, 2.6, 0, M["copper"], 48, 10, matrix=Matrix.Translation(polar(ARM_END - 3, az)) @ rot))
         parts.append(torus(f"collar_licht_{key}", 10.2, 0.6, 0, M["glow"], 48, 6, matrix=Matrix.Translation(polar(ARM_END - 4.5, az)) @ rot))
-        anchor("isae", f"modul_{key}", polar(ARM_END, az), normal=polar(1, az))
+        # the frame of the module: the centre of its floor, Unity -z away from the cannon (tools/isae_module.py)
+        anchor("isae", f"modul_{key}", polar(ARM_END + MODUL_OUT, az, MODUL_FLOOR), face=(0, 0, 0), normal=polar(1, az))
     return parts
 
 
@@ -1089,6 +1093,10 @@ def main():
         "babysamen": babysamen(M),
         "wurzeln": wurzeln(M),
         "sternwurzeln": sternwurzeln(M),
+        "sonde": sonde(M),
+        "modul_kontrolle": modul_kontrolle(M),
+        "modul_start": modul_start(M),
+        "modul_navigation": modul_navigation(M),
     }
     print("OBJ export:")
     for key, obj in models.items():
@@ -1108,7 +1116,15 @@ def main():
         bpy.context.collection.objects.link(c)
         copies.append(c)
     models["sternkarte"].location = (5000, 5000, 5000)
-    ensemble = [models["hauptkanone"].name, models["laufringe"].name] + [c.name for c in copies]
+    mods = [models[f"modul_{key}"] for key, _, _ in MODULES]
+
+    def mount(on):   # the modules at the ends of the arms for the pictures of the whole cannon, else at the origin
+        for ob, (_, _, az) in zip(mods, MODULES):
+            ob.location = polar(ARM_END + MODUL_OUT, az, MODUL_FLOOR) if on else (0, 0, 0)
+            ob.rotation_euler = (0, 0, math.radians(az - 90) if on else 0)
+    mount(True)
+    models["sonde"].location, models["sonde"].scale = (0, 0, PROBE_Z), (PROBE_SCALE,) * 3
+    ensemble = [models["hauptkanone"].name, models["laufringe"].name] + [m.name for m in mods] + [models["sonde"].name] + [c.name for c in copies]
     cam = scene_setup()
     E = os.path.join(SHIPLOG, "entries")
     os.makedirs(E, exist_ok=True)
@@ -1133,9 +1149,29 @@ def main():
     render(cam, os.path.join(E, "ZEKISAE_SAMENKAMMER.png"), (70, -95, 30), (0, -25, -15), lens=30, show=keim)
     render(cam, os.path.join(E, "ZEKISAE_SAMENKERN.png"), (9, -14, 5), (0, 0, 0), lens=40, show=[herz.name, kern.name])
     roots = models["wurzeln"]
-    rooted = ensemble[:2] + [roots.name]
+    rooted = ensemble[:6] + [roots.name]
     render(cam, os.path.join(E, "ZEKISAE_WURZELN.png"), (900, -800, 700), (0, 0, 250), lens=38, show=rooted)
-    # the modules are copies of the real OPC module (not modelled here); their ship log pictures are drawn by isae_build.py
+    mount(False)
+    sun = bpy.data.objects["Sonne"].data
+    for (key, _, _), ob, eye, look in zip(MODULES, mods, ((0.5, 10.6, 2.6), (0.5, 11.0, 2.8), (6.5, 7.5, 3.0)), ((0, -6, 3.4), (-0.5, -4, 4.0), (-3, -5, 3.4))):
+        lamps = []
+        for spot, watt in (("licht0", 900), ("licht1", 350)):
+            p = ANCHORS[key][spot]["position"]
+            lamp = bpy.data.objects.new(spot, bpy.data.lights.new(spot, "POINT"))
+            lamp.data.energy, lamp.data.color, lamp.data.use_shadow, lamp.location = watt, (1.0, 0.86, 0.68), False, (-p["x"], -p["z"], p["y"])
+            bpy.context.scene.collection.objects.link(lamp)
+            lamps.append(lamp)
+        show = [ob.name]
+        if key == "navigation":
+            models["sternkarte"].location = (0, 0, ANCHORS[key]["karte"]["position"]["y"])
+            show.append(models["sternkarte"].name)
+        sun.energy = 0.6
+        render(cam, os.path.join(E, dict(kontrolle="ZEKISAE_KONTROLLE", start="ZEKISAE_START", navigation="ZEKISAE_NAVI")[key] + ".png"), eye, look, lens=19, show=show, key_light=False)
+        sun.energy = 4.5
+        for lamp in lamps:
+            bpy.data.objects.remove(lamp, do_unlink=True)
+    models["sternkarte"].location = (5000, 5000, 5000)
+    mount(True)
     scn = bpy.context.scene
     scn.render.film_transparent = True
     os.makedirs(os.path.join(SHIPLOG, "map"), exist_ok=True)
@@ -1144,7 +1180,7 @@ def main():
     cam.location, cam.rotation_euler = (0, -3000, 330), (math.radians(90), 0, 0)
     for o in scn.objects:
         if o.type == "MESH":
-            o.hide_render = o.name not in ensemble[:2]
+            o.hide_render = o.name not in ensemble[:6]
     scn.render.resolution_x = scn.render.resolution_y = 256
     scn.render.filepath = os.path.join(SHIPLOG, "map", "isae.png")
     bpy.ops.render.render(write_still=True)
@@ -1163,10 +1199,12 @@ def main():
         render(cam, os.path.join(PREVIEWS, "samenkammer.png"), (70, -95, 30), (0, -25, -15), (1600, 1000), lens=30, show=keim)
         render(cam, os.path.join(PREVIEWS, "samenkern.png"), (9, -14, 5), (0, 0, 0), (1600, 1000), lens=40, show=[herz.name, kern.name])
         render(cam, os.path.join(PREVIEWS, "verwurzelt.png"), (900, -800, 700), (0, 0, 250), (1600, 1000), lens=38, show=rooted)
-        render(cam, os.path.join(PREVIEWS, "sonde_wiege.png"), (60, -80, 830), (0, 0, 795), (1600, 1000), lens=32, show=ensemble[:1])
+        render(cam, os.path.join(PREVIEWS, "sonde_wiege.png"), (60, -80, 830), (0, 0, 795), (1600, 1000), lens=32, show=ensemble[:6])
         stern = models["sternwurzeln"]
         baby.location, baby.scale = (0, 0, 0), (1, 1, 1)
         render(cam, os.path.join(PREVIEWS, "sternwurzeln.png"), (9, -12, 6), (0, 0, 0), (1600, 1000), lens=35, show=[stern.name, baby.name])
+    mount(False)
+    models["sonde"].location, models["sonde"].scale = (0, 0, 0), (1, 1, 1)
     for o in (puls, glut, plattform, baby):
         o.location = (0, 0, 0)
     kern.scale = baby.scale = (1, 1, 1)

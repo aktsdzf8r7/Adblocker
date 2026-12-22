@@ -4374,11 +4374,65 @@
       "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Navigation",
       "spin": 7,
       "position": {
-        "x": -8.881,
-        "y": -4.881,
-        "z": 6.932
+        "x": 0,
+        "y": 3.6,
+        "z": 0
       },
       "body": "Interstellare Sonden Aussendungseinheit",
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": 1
+    },
+    {
+      "model": "modul_kontrolle",
+      "name": "Modul_Kontrolle_Bau",
+      "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Kontrolle",
+      "collider": true,
+      "body": "Interstellare Sonden Aussendungseinheit",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": 1
+    },
+    {
+      "model": "modul_start",
+      "name": "Modul_Start_Bau",
+      "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Start",
+      "collider": true,
+      "body": "Interstellare Sonden Aussendungseinheit",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": 1
+    },
+    {
+      "model": "modul_navigation",
+      "name": "Modul_Navigation_Bau",
+      "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Navigation",
+      "collider": true,
+      "body": "Interstellare Sonden Aussendungseinheit",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
       "rotation": {
         "x": 0,
         "y": 0,
@@ -4426,6 +4480,24 @@
       "model": "fokusgeruest",
       "name": "Fokus_Gamma_Geruest",
       "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Fokuskreis/Fokus_Gamma",
+      "collider": true,
+      "body": "Interstellare Sonden Aussendungseinheit",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": 1
+    },
+    {
+      "model": "sonde",
+      "name": "Sonde_Modell",
+      "parentPath": "Sector/ISAE_Ausrichtung/Interstellare_Sonde",
       "collider": true,
       "body": "Interstellare Sonden Aussendungseinheit",
       "position": {
@@ -4598,6 +4670,108 @@
       "intensity": 1.6
     },
     {
+      "name": "Licht_Kontrolle_0",
+      "body": "Interstellare Sonden Aussendungseinheit",
+      "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Kontrolle",
+      "position": {
+        "x": 0,
+        "y": 8.6,
+        "z": 0
+      },
+      "color": {
+        "x": 1.0,
+        "y": 0.84,
+        "z": 0.66
+      },
+      "range": 34,
+      "intensity": 1.7
+    },
+    {
+      "name": "Licht_Kontrolle_1",
+      "body": "Interstellare Sonden Aussendungseinheit",
+      "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Kontrolle",
+      "position": {
+        "x": 0.0,
+        "y": 4.6,
+        "z": 9.5
+      },
+      "color": {
+        "x": 1.0,
+        "y": 0.84,
+        "z": 0.66
+      },
+      "range": 18,
+      "intensity": 1.1
+    },
+    {
+      "name": "Licht_Start_0",
+      "body": "Interstellare Sonden Aussendungseinheit",
+      "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Start",
+      "position": {
+        "x": 0,
+        "y": 7.6,
+        "z": -2.6
+      },
+      "color": {
+        "x": 1.0,
+        "y": 0.84,
+        "z": 0.66
+      },
+      "range": 34,
+      "intensity": 1.7
+    },
+    {
+      "name": "Licht_Start_1",
+      "body": "Interstellare Sonden Aussendungseinheit",
+      "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Start",
+      "position": {
+        "x": -1.563,
+        "y": 4.8,
+        "z": 8.863
+      },
+      "color": {
+        "x": 1.0,
+        "y": 0.84,
+        "z": 0.66
+      },
+      "range": 18,
+      "intensity": 1.1
+    },
+    {
+      "name": "Licht_Navigation_0",
+      "body": "Interstellare Sonden Aussendungseinheit",
+      "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Navigation",
+      "position": {
+        "x": 0,
+        "y": 9.5,
+        "z": 0
+      },
+      "color": {
+        "x": 1.0,
+        "y": 0.84,
+        "z": 0.66
+      },
+      "range": 34,
+      "intensity": 1.7
+    },
+    {
+      "name": "Licht_Navigation_1",
+      "body": "Interstellare Sonden Aussendungseinheit",
+      "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Navigation",
+      "position": {
+        "x": 0.0,
+        "y": 4.0,
+        "z": 8.0
+      },
+      "color": {
+        "x": 1.0,
+        "y": 0.84,
+        "z": 0.66
+      },
+      "range": 18,
+      "intensity": 1.1
+    },
+    {
       "name": "Licht_Pulskern",
       "body": "Interstellare Sonden Aussendungseinheit",
       "parentPath": "Sector/ISAE_Ausrichtung",
@@ -4686,19 +4860,19 @@
       "z": 0
     },
     "modul_kontrolle": {
-      "x": -129.904,
-      "y": 0.0,
-      "z": -75.0
+      "x": -147.224,
+      "y": -5.0,
+      "z": -85.0
     },
     "modul_start": {
-      "x": 129.904,
-      "y": 0.0,
-      "z": -75.0
+      "x": 147.224,
+      "y": -5.0,
+      "z": -85.0
     },
     "modul_navigation": {
       "x": 0.0,
-      "y": 0.0,
-      "z": 150.0
+      "y": -5.0,
+      "z": 170.0
     },
     "fokus_A": {
       "x": -420.0,
