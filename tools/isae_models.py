@@ -63,7 +63,7 @@ FOCUS_RADIUS, FOCUS_Z = 420.0, 300.0
 MODULES = (("kontrolle", "Kontrollmodul", 30.0), ("start", "Startmodul", 150.0), ("navigation", "Navigationsmodul", 270.0))
 FOCUS = (("A", "Alpha", 0.0), ("B", "Beta", 120.0), ("C", "Gamma", 240.0))
 PROBE_Z = 795.0                    # the interstellar probe waits in a cradle between the claws, in front of the lens
-PULS_AT = (11.0, 340.0)            # Pulskern on the chamber floor (radius, azimuth)
+PULS_AT = (13.5, 340.0)            # Pulskern on the chamber floor (radius, azimuth)
 KEIM_PLATFORM = (0.0, -60.0, -10.0)  # research platform in the seed dimension (the heart floats at the origin)
 KEIM_PYLONS = (60.0, 120.0, 300.0)    # the pylons of the platform carry the arms of the heart frame
 KEIM_PYLON_H = 9.5
@@ -485,11 +485,8 @@ def kernkammer(M):
     floor[0].data.materials[0] = M["dark"]
     parts += floor
     parts.append(torus("floor_glow", floor_r - 2, 0.15, CHAMBER_FLOOR + 0.02, M["ember"], 96, 6))
-    parts.append(cylinder("pillar", 4.0, 2.2, CHAMBER_FLOOR, -6.5, M["copper"], 32))
-    parts.append(sphere("heart", 7, (0, 0, 0), M["ember"], seg=40, rings=20))
-    # conduit from the Pulskern on the floor up into the heart
-    puls = polar(PULS_AT[0], PULS_AT[1], CHAMBER_FLOOR)
-    parts.append(tube("conduit", [puls + Vector((0, 0, 4.2)), puls * 0.55 + Vector((0, 0, -3)), Vector((0, 0, -6.5))], 0.55, M["ember"]))
+    parts += reactor(M)
+    parts += chamber_walls(M)
     # tunnel from the chamber to the hatch in the armour
     tunnel = cylinder("tunnel", 6.5, 6.5, 0, HUB_R + 3 - (CHAMBER_R - 1.5), M["hull"], 32, cap=False,
                       matrix=Matrix.Translation(door_dir * (CHAMBER_R - 1.5) + Vector((0, 0, TUNNEL_Z))) @ Matrix.Rotation(math.radians(TUNNEL_AZ), 4, "Z") @ Matrix.Rotation(math.pi / 2, 4, "Y"))
@@ -515,10 +512,137 @@ def kernkammer(M):
     return obj
 
 
-def kernringe(M):
+F = CHAMBER_FLOOR
+
+
+def petal(name, outer, inner, thick, az, M, edge=0.3, light=True):
+    """A Nomai petal blade around the azimuth az: hull body with a copper rim along its outer edge and a blue
+    light at its tip. outer runs base -> tip, inner tip -> base, both as (radius, z)."""
+    tip = (Vector(outer[-1]) + Vector(inner[0])) / 2
+    outer, inner = smooth_profile(outer, 15), smooth_profile(inner, 15)
+    parts = [fin(name, outer + inner, thick, az, M["hull"])]
+    rim = outer[1:] + [(r - edge, z) for r, z in reversed(outer[1:])]
+    parts.append(fin(name + "_rand", rim, thick + 0.12, az, M["copper"]))
+    if light:
+        # the light sits in a copper collar on the tip
+        parts.append(sphere(name + "_fassung", thick * 0.62, polar(tip.x, az, tip.y), M["copper"], scale=(1, 1, 0.7), seg=14, rings=8))
+        parts.append(sphere(name + "_licht", thick * 0.45, polar(tip.x, az, tip.y + thick * 0.45), M["glow"], scale=(1, 1, 1.5), seg=12, rings=8))
+    return parts
+
+
+def reactor(M):
+    """The reactor in the middle of the core chamber, the way the Nomai build their energy cores: a stepped plinth
+    with copper bands and ember seams, a chalice of six copper-rimmed petals around the burning heart, a column
+    hanging from the dome that answers it, and a banded conduit from the Pulskern."""
     parts = []
-    for k, (R, tilt) in enumerate(((10.5, 0.45), (13.0, -0.6), (15.5, 1.1))):
-        parts.append(torus(f"gyro{k}", R, 0.6, 0, M["copper"], 72, 8, matrix=Matrix.Rotation(tilt, 4, "X") @ Matrix.Rotation(k * 1.3, 4, "Y")))
+    # the plinth: three steps, then a waisted column that flares into the cradle of the heart
+    prof = [(0, F), (7.5, F), (7.5, F + 0.6), (6.6, F + 0.75), (6.6, F + 1.35), (5.2, F + 1.5), (5.2, F + 2.1), (4.0, F + 2.3),
+            (3.1, F + 3.6), (2.5, F + 5.4), (2.6, F + 6.6), (3.4, F + 7.2), (4.4, F + 7.6), (4.4, F + 7.95), (0, F + 7.95)]
+    parts.append(lathe("sockel", prof, M["hull"], 48, smooth=False))
+    for k, (r, z) in enumerate(((7.52, F + 0.3), (6.62, F + 1.05), (5.22, F + 1.8))):
+        parts.append(torus(f"sockel_band{k}", r, 0.12, z, M["copper"], 96, 6))
+    for k, (r, z) in enumerate(((6.95, F + 0.69), (5.55, F + 1.46), (4.35, F + 2.24))):   # on the sloping steps
+        parts.append(flat_ring(f"sockel_glut{k}", r - 0.1, r + 0.1, z - 0.04, 0.09, M["ember"], 96))
+    parts.append(torus("sockel_hals", 2.65, 0.22, F + 4.6, M["copper"], 48, 8))
+    parts.append(torus("sockel_hals2", 2.6, 0.12, F + 5.3, M["copper"], 48, 6))
+    parts.append(torus("wiege", 2.6, 0.3, -5.5, M["copper"], 48, 8))
+    for k in range(12):   # ribs up the column
+        a = k * 30.0 + 15
+        parts.append(tube(f"sockel_rippe{k}", [polar(4.05, a, F + 2.35), polar(3.15, a, F + 3.6), polar(2.55, a, F + 5.4), polar(2.65, a, F + 6.6)],
+                          0.11, M["copper"], res=6, bevel=2))
+    # the heart and the chalice of petals around it
+    parts.append(sphere("heart", 5.0, (0, 0, 0), M["ember"], seg=40, rings=20))
+    parts.append(torus("heart_halo", 6.1, 0.07, 0, M["ember"], 96, 4))
+    outer = [(3.2, -6.4), (6.2, -5.6), (8.2, -3.4), (9.1, -0.4), (9.0, 2.6), (8.2, 4.6)]
+    inner = [(7.7, 4.2), (8.2, 2.4), (8.1, -0.4), (7.2, -3.0), (5.4, -4.9), (3.0, -5.7)]
+    for k in range(6):
+        parts += petal(f"kelch{k}", outer, inner, 0.9, k * 60.0 + 30, M)
+    parts.append(torus("kelch_ring", 6.4, 0.18, -5.3, M["copper"], 96, 6))
+    # the column hanging from the top of the dome down towards the heart, with a thread of energy between them
+    top = CHAMBER_R - 1.6
+    hang = [(0, top + 0.6), (5.2, top + 0.6), (5.2, top - 0.8), (3.6, top - 1.4), (3.0, top - 6.0), (3.8, top - 6.6), (3.8, top - 7.2),
+            (2.4, top - 7.8), (1.8, top - 15.0), (2.6, top - 15.6), (2.6, top - 16.2), (1.4, top - 16.8), (1.0, top - 21.0),
+            (1.6, top - 21.6), (0.9, top - 22.4), (0, 7.6)]
+    parts.append(lathe("saeule", hang, M["hull"], 32, smooth=False))
+    for k, z in enumerate((top - 6.9, top - 15.9, top - 1.1)):
+        parts.append(torus(f"saeule_band{k}", 3.85 if k == 0 else 2.65 if k == 1 else 5.25, 0.14, z, M["copper"], 64, 6))
+    parts.append(torus("saeule_glut", 1.62, 0.1, top - 21.6, M["ember"], 32, 6))
+    for k in range(3):
+        parts += petal(f"saeule_blatt{k}", [(1.0, 10.6), (2.6, 10.2), (3.6, 8.6)], [(3.2, 8.8), (2.2, 9.6), (0.9, 9.9)], 0.35, k * 120.0, M)
+    parts.append(cylinder("faden", 0.22, 0.22, 4.8, 7.8, M["ember"], 12))
+    # the conduit: a hull pipe on the floor with copper bands and an ember seam, from the plinth to the Pulskern
+    a = PULS_AT[1]
+    p0, p1 = polar(7.3, a, F + 0.55), polar(PULS_AT[0] - 1.0, a, F + 0.55)
+    parts.append(tube("leitung", [p0, p1], 0.5, M["hull"], res=2))
+    parts.append(tube("leitung_naht", [p0 + Vector((0, 0, 0.47)), p1 + Vector((0, 0, 0.47))], 0.1, M["ember"], res=2))
+    for k in range(4):
+        q = p0.lerp(p1, (k + 0.6) / 5.4)
+        parts.append(torus(f"leitung_band{k}", 0.56, 0.08, 0, M["copper"], 24, 6,
+                           matrix=Matrix.Translation(q) @ (p1 - p0).normalized().to_track_quat("Z", "Y").to_matrix().to_4x4()))
+    return parts
+
+
+def chamber_walls(M):
+    """Copper ribs up the inside of the dome to a ring round the top, a gallery band and an ember seam."""
+    parts = []
+    inner = CHAMBER_R - 2.0 - 0.3
+    for k in range(16):
+        a = k * 22.5
+        if abs((a - TUNNEL_AZ + 180) % 360 - 180) < 14:
+            continue                                         # the tunnel comes in here
+        pts = []
+        for i in range(13):
+            el = math.radians(-26.5 + i * (66.5 / 12))           # from the floor to the top ring
+            pts.append(polar(inner * math.cos(el), a, inner * math.sin(el)))
+        parts.append(tube(f"wandrippe{k}", pts, 0.32, M["copper"], res=8, bevel=3))
+    # between the ribs: a copper spiral in two rings on every second panel, a lit lozenge with a copper rim on the others
+    for k in range(16):
+        a = k * 22.5 + 11.25
+        if abs((a - TUNNEL_AZ + 180) % 360 - 180) < 26:
+            continue
+        frame = frame_at(polar(inner + 0.12, a, 0.0), -polar(1, a))
+        if k % 2:
+            parts.append(nomai_spiral(f"wandspirale{k}", frame, 2.1, M["copper"], turns=2.8, radius=0.09))
+            loops = ((2.6, 0.12, "copper"), (2.95, 0.05, "ember"))
+        else:
+            loops = ((1.5, 0.1, "copper"), (1.15, 0.06, "glow"), (0.5, 0.1, "copper"))
+            for j in range(6):   # rays, the eye of the panel
+                d = Vector((math.cos(j * TAU / 6), 0, math.sin(j * TAU / 6)))
+                parts.append(tube(f"wandstrahl{k}_{j}", [frame @ (d * 1.6), frame @ (d * 2.7)], 0.08, M["copper"], res=1, bevel=2))
+        for j, (R, r, mat) in enumerate(loops):
+            parts.append(torus(f"wandkreis{k}_{j}", R, r, 0, M[mat], 40, 5, matrix=frame @ Matrix.Rotation(math.pi / 2, 4, "X")))
+    for z, mat, r in ((4.0, "copper", 0.28), (4.7, "copper", 0.1), (-4.0, "copper", 0.2), (-4.5, "ember", 0.09), (12.5, "copper", 0.2)):
+        parts.append(torus(f"wandband{z}", math.sqrt(inner ** 2 - z * z) - 0.1, r, z, M[mat], 128, 6))
+    ztop = inner * math.sin(math.radians(40))
+    parts.append(torus("kuppelring", inner * math.cos(math.radians(40)), 0.4, ztop, M["copper"], 96, 8))
+    return parts
+
+
+def kernringe(M):
+    """The gyroscope around the heart (it spins in game): three Nomai rings of banded hull with copper edges and
+    glowing knots, each on its own sphere so they never touch, tilted to keep clear of the plinth and the column."""
+    parts = []
+    for k, (R, tilt, turn) in enumerate(((10.6, 0.3, 0.0), (12.6, -0.55, 1.1), (14.4, 0.8, 2.3))):
+        rot = Matrix.Rotation(turn, 4, "Z") @ Matrix.Rotation(tilt, 4, "X")
+        band = lathe(f"ring{k}", [(R - 0.35, -0.45), (R + 0.35, -0.45), (R + 0.35, 0.45), (R - 0.35, 0.45)], M["hull"], 96, closed=True, smooth=False)
+        band.data.transform(rot)
+        parts.append(band)
+        for z in (-0.5, 0.5):
+            edge = torus(f"ring{k}_kante{z}", R + 0.36, 0.08, z, M["copper"], 96, 4)
+            edge.data.transform(rot)
+            parts.append(edge)
+        seam = torus(f"ring{k}_naht", R - 0.37, 0.07, 0, M["ember"], 96, 4)
+        seam.data.transform(rot)
+        parts.append(seam)
+        for j in range(6):
+            knot = sphere(f"ring{k}_knoten{j}", 0.55, polar(R, j * 60 + k * 20, 0), M["glow"], scale=(1, 1, 1.3), seg=12, rings=8)
+            knot.data.transform(rot)
+            parts.append(knot)
+            at_ = j * 60 + k * 20 + 7
+            clamp = torus(f"ring{k}_klammer{j}", 0.64, 0.1, 0, M["copper"], 24, 6,
+                          matrix=Matrix.Translation(polar(R, at_, 0)) @ polar(1, at_ + 90).to_track_quat("Z", "Y").to_matrix().to_4x4())
+            clamp.data.transform(rot)
+            parts.append(clamp)
     return join("Kernringe", parts, uv_size=3.0)
 
 
@@ -591,12 +715,18 @@ def sternkarte(M):
 
 
 def pulskern(M):
-    """The new pulsing core on the chamber floor: a cage on a pedestal, open for the Samenkern. Origin = floor."""
-    parts = [cylinder("base", 2.2, 1.8, 0, 0.6, M["copper"], 32), cylinder("post", 0.9, 0.7, 0.6, 1.2, M["dark"], 24)]
-    for k in range(4):
-        a = k * 90.0 + 45
-        parts.append(tube(f"prong{k}", [polar(1.0, a, 1.1), polar(1.9, a, 2.2), polar(1.5, a, 3.6), polar(0.5, a, 4.3)], 0.13, M["copper"]))
-    parts.append(torus("collar", 1.55, 0.12, 2.6, M["dark"], 32, 6))
+    """The pulsing core on the chamber floor, open for the Samenkern (its socket floats at 2.6 m): a stepped Nomai
+    plinth with copper bands and an ember seam, and a tulip of three copper-rimmed petals. Origin = floor."""
+    prof = [(0, 0), (2.2, 0), (2.2, 0.25), (1.9, 0.35), (1.9, 0.6), (1.35, 0.75), (1.0, 1.15), (1.25, 1.35), (1.25, 1.45), (0, 1.45)]
+    parts = [lathe("sockel", prof, M["hull"], 36, smooth=False)]
+    parts.append(torus("band0", 2.22, 0.07, 0.13, M["copper"], 48, 6))
+    parts.append(torus("band1", 1.92, 0.07, 0.48, M["copper"], 48, 6))
+    parts.append(flat_ring("glut", 1.95, 2.1, 0.22, 0.06, M["ember"], 48))
+    parts.append(torus("kelchring", 1.28, 0.09, 1.4, M["copper"], 32, 6))
+    outer = [(1.0, 1.3), (1.75, 1.7), (2.05, 2.6), (1.85, 3.6), (1.3, 4.3)]
+    inner = [(1.15, 4.0), (1.58, 3.5), (1.75, 2.6), (1.5, 1.85), (0.95, 1.5)]
+    for k in range(3):
+        parts += petal(f"blatt{k}", outer, inner, 0.26, k * 120.0 + 60, M, edge=0.12)
     return join("Pulskern", parts, uv_size=2.0)
 
 

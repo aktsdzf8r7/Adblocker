@@ -412,9 +412,9 @@
         "parentPath": "Sector/ISAE_Ausrichtung",
         "isRelativeToParent": true,
         "position": {
-          "x": -10.337,
+          "x": -12.686,
           "y": -11.4,
-          "z": 3.762
+          "z": 4.617
         },
         "rotation": {
           "x": 0.0,
@@ -437,9 +437,9 @@
         "parentPath": "Sector/ISAE_Ausrichtung",
         "isRelativeToParent": true,
         "position": {
-          "x": -10.337,
+          "x": -12.686,
           "y": -6.8,
-          "z": 3.762
+          "z": 4.617
         },
         "rotation": {
           "x": 0.0,
@@ -454,9 +454,9 @@
         "parentPath": "Sector/ISAE_Ausrichtung",
         "isRelativeToParent": true,
         "position": {
-          "x": -10.337,
+          "x": -12.686,
           "y": -6.8,
-          "z": 3.762
+          "z": 4.617
         },
         "rotation": {
           "x": 0.0,
@@ -1215,9 +1215,9 @@
         "parentPath": "Sector/ISAE_Ausrichtung",
         "isRelativeToParent": true,
         "position": {
-          "x": -6.39,
+          "x": -8.739,
           "y": -14.0,
-          "z": 2.326
+          "z": 3.181
         },
         "rotation": {
           "x": 0.0,
@@ -1381,9 +1381,9 @@
         "parentPath": "Sector/ISAE_Ausrichtung",
         "isRelativeToParent": true,
         "position": {
-          "x": -10.337,
+          "x": -12.686,
           "y": -12.0,
-          "z": 3.762
+          "z": 4.617
         },
         "id": "ZEKISAE_PULSKERN"
       },
@@ -1745,9 +1745,9 @@
       },
       {
         "position": {
-          "x": -10.337,
+          "x": -12.686,
           "y": -12.0,
-          "z": 3.762
+          "z": 4.617
         },
         "radius": 7,
         "revealOn": "enter",

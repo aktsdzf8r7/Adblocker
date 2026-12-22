@@ -12,6 +12,15 @@ Seit Beginn der Schleife meldet dein Schiff eine fremde Nomai-Energiesignatur. Z
 Und um Dark Bramble kreist neuerdings ein kleiner Dornensamen, der **Keimdorn**. In ihm liegt das Herz eines jeden Samens.
 
 
+## Neu in 1.6.2
+
+- **Der Reaktor in der Kernkammer ist neu gebaut:**
+  - Ein gestufter Sockel mit Kupferbändern und Glutfugen trägt einen Kelch aus sechs Blättern. Darin brennt das Herz.
+  - Drei Nomai-Ringe mit Kupferkanten, Klammern und blauen Leuchtknoten drehen sich darum. Vorher waren es drei glatte Schlaufen.
+  - Von der Kuppel hängt eine Gegensäule herab, ein Energiefaden verbindet sie mit dem Herz.
+  - An den Wänden laufen Kupferrippen zu einem Kuppelring, dazwischen sitzen Spiralen und Strahlenaugen.
+- **Der Pulskern** ist eine Tulpe aus drei Blättern auf einem eigenen Sockel. Eine Leitung mit Kupferbändern verbindet ihn mit dem Reaktor.
+
 ## Neu in 1.6.1
 
 - **Die Samenkammer ist ein zusammenhängender Bau:**
