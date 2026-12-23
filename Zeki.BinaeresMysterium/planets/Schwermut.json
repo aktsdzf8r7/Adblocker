@@ -1,0 +1,481 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/body_schema.json",
+  "name": "Schwermut",
+  "starSystem": "SolarSystem",
+  "canShowOnTitle": false,
+  "Base": {
+    "surfaceSize": 122,
+    "surfaceGravity": 13,
+    "gravityFallOff": "linear",
+    "soiOverride": 9500
+  },
+  "Orbit": {
+    "eccentricity": 0,
+    "tint": {
+      "r": 120,
+      "g": 122,
+      "b": 130,
+      "a": 255
+    },
+    "primaryBody": "SUN",
+    "semiMajorAxis": 42000,
+    "inclination": 4,
+    "longitudeOfAscendingNode": 130,
+    "trueAnomaly": 205
+  },
+  "MapMarker": {
+    "enabled": true
+  },
+  "ShipLog": {
+    "xmlFile": "planets/shiplogs/Schwermut.xml",
+    "spriteFolder": "planets/assets/shiplog/entries",
+    "mapMode": {
+      "revealedSprite": "planets/assets/shiplog/map/schwermut.png",
+      "outlineSprite": "planets/assets/shiplog/map/schwermut_umriss.png",
+      "manualPosition": {
+        "x": 900,
+        "y": -900
+      },
+      "manualNavigationPosition": {
+        "x": 0,
+        "y": 13
+      },
+      "scale": 2.6
+    }
+  },
+  "Props": {
+    "translatorText": [
+      {
+        "position": {
+          "x": 120.625,
+          "y": 34.047,
+          "z": 12.194
+        },
+        "type": "wall",
+        "xmlFile": "planets/text/Labor_Wand.xml",
+        "rename": "ZEKIBM_Text_Labor_Wand",
+        "normal": {
+          "x": -0.1151,
+          "y": 0.3543,
+          "z": -0.928
+        }
+      },
+      {
+        "position": {
+          "x": 118.473,
+          "y": 30.963,
+          "z": -9.125
+        },
+        "rotation": {
+          "x": -35.96,
+          "y": -13.63,
+          "z": -67.56
+        },
+        "alignRadial": false,
+        "type": "computer",
+        "xmlFile": "planets/text/Labor_Rechner.xml",
+        "rename": "ZEKIBM_Text_Labor_Rechner"
+      },
+      {
+        "position": {
+          "x": 112.623,
+          "y": 48.965,
+          "z": -5.317
+        },
+        "rotation": {
+          "x": -30.35,
+          "y": -10.97,
+          "z": -69.02
+        },
+        "alignRadial": false,
+        "type": "recorder",
+        "xmlFile": "planets/text/Labor_Linde.xml",
+        "rename": "ZEKIBM_Text_Labor_Linde"
+      },
+      {
+        "position": {
+          "x": 119.991,
+          "y": 26.289,
+          "z": 1.725
+        },
+        "rotation": {
+          "x": -70.3,
+          "y": -114.81,
+          "z": 23.52
+        },
+        "alignRadial": false,
+        "type": "computer",
+        "xmlFile": "planets/text/Labor_Akelei.xml",
+        "rename": "ZEKIBM_Text_Labor_Akelei"
+      },
+      {
+        "position": {
+          "x": 103.912,
+          "y": 26.505,
+          "z": 57.565
+        },
+        "rotation": {
+          "x": -64.6,
+          "y": -73.22,
+          "z": -42.37
+        },
+        "alignRadial": false,
+        "type": "computer",
+        "xmlFile": "planets/text/Kanone_Flugbuch.xml",
+        "rename": "ZEKIBM_Text_Kanone_Flugbuch"
+      }
+    ],
+    "details": [
+      {
+        "position": {
+          "x": 120.594,
+          "y": 24.433,
+          "z": -0.622
+        },
+        "rotation": {
+          "x": -71.83,
+          "y": -81.83,
+          "z": -7.77
+        },
+        "alignRadial": false,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_VaseThick",
+        "scale": 1.0,
+        "rename": "ZEKIBM_vase_thick"
+      },
+      {
+        "position": {
+          "x": 117.046,
+          "y": 35.354,
+          "z": 14.708
+        },
+        "rotation": {
+          "x": -9.33,
+          "y": -176.94,
+          "z": 71.75
+        },
+        "alignRadial": false,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_Treepot",
+        "scale": 1.0,
+        "rename": "ZEKIBM_treepot"
+      },
+      {
+        "position": {
+          "x": 118.287,
+          "y": 31.534,
+          "z": -13.407
+        },
+        "rotation": {
+          "x": -24.71,
+          "y": -8.6,
+          "z": -70.11
+        },
+        "alignRadial": false,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_Treepot",
+        "scale": 1.0,
+        "rename": "ZEKIBM_treepot"
+      },
+      {
+        "position": {
+          "x": 120.367,
+          "y": 25.132,
+          "z": 4.525
+        },
+        "rotation": {
+          "x": -64.2,
+          "y": -137.77,
+          "z": 44.76
+        },
+        "alignRadial": false,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_VaseThin",
+        "scale": 1.0,
+        "rename": "ZEKIBM_vase_thin"
+      },
+      {
+        "position": {
+          "x": 120.664,
+          "y": 24.217,
+          "z": 2.036
+        },
+        "rotation": {
+          "x": -70.3,
+          "y": -114.81,
+          "z": 23.52
+        },
+        "alignRadial": false,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_SimpleChair_NoSkeleton (1)",
+        "scale": 1.0,
+        "rename": "ZEKIBM_bench"
+      }
+    ],
+    "gravityCannons": [
+      {
+        "position": {
+          "x": 98.226,
+          "y": 38.25,
+          "z": 59.03
+        },
+        "rotation": {
+          "x": 3.31,
+          "y": 150.39,
+          "z": 71.49
+        },
+        "alignRadial": false,
+        "shuttleID": "ZEKIBM_SHUTTLE",
+        "detailed": true,
+        "rename": "ZEKIBM_Gravitationskanone",
+        "controls": {
+          "position": {
+            "x": 100.959,
+            "y": 45.474,
+            "z": 49.703
+          },
+          "rotation": {
+            "x": 35.99,
+            "y": -14.46,
+            "z": -66.94
+          },
+          "alignRadial": false
+        },
+        "computer": {
+          "position": {
+            "x": 105.136,
+            "y": 31.246,
+            "z": 51.971
+          },
+          "rotation": {
+            "x": -35.99,
+            "y": -42.55,
+            "z": -66.94
+          },
+          "alignRadial": false
+        }
+      }
+    ],
+    "shuttles": [
+      {
+        "position": {
+          "x": 106.66,
+          "y": 38.373,
+          "z": 44.265
+        },
+        "rotation": {
+          "x": 4.64,
+          "y": 149.94,
+          "z": 71.46
+        },
+        "alignRadial": false,
+        "id": "ZEKIBM_SHUTTLE",
+        "rename": "ZEKIBM_Shuttle"
+      }
+    ],
+    "signals": [
+      {
+        "position": {
+          "x": 120.063,
+          "y": 39.011,
+          "z": 0.0
+        },
+        "name": "Schwermut",
+        "frequency": "Klopfen",
+        "audio": "assets/audio/klopfen.wav",
+        "sourceRadius": 220,
+        "detectionRadius": 120000,
+        "identificationRadius": 120000,
+        "volume": 1.0,
+        "onlyAudibleToScope": true,
+        "reveals": "ZEKIBM_SCHWERMUT_KLOPFEN",
+        "rename": "ZEKIBM_Klopfen"
+      }
+    ],
+    "entryLocation": [
+      {
+        "position": {
+          "x": 2422.642,
+          "y": 2232.099,
+          "z": -196.316
+        },
+        "id": "ZEKIBM_SCHWERMUT"
+      },
+      {
+        "position": {
+          "x": 91.439,
+          "y": 84.247,
+          "z": -7.41
+        },
+        "id": "ZEKIBM_KERN"
+      },
+      {
+        "position": {
+          "x": 114.184,
+          "y": 50.632,
+          "z": -1.838
+        },
+        "id": "ZEKIBM_LABOR"
+      },
+      {
+        "position": {
+          "x": 108.129,
+          "y": 39.725,
+          "z": 44.146
+        },
+        "id": "ZEKIBM_KANONE"
+      }
+    ]
+  },
+  "Volumes": {
+    "revealVolumes": [
+      {
+        "position": {
+          "x": 2261.132,
+          "y": 2083.293,
+          "z": -183.229
+        },
+        "radius": 320,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_SCHWERMUT_LOTSEN",
+          "ZEKIBM_KERN_RUMOR"
+        ]
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 3500,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_SCHWERMUT_FOUND"
+        ]
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 1500,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_LABOR_RUMOR"
+        ]
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 185,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_KERN_FOUND"
+        ]
+      },
+      {
+        "position": {
+          "x": 120.063,
+          "y": 39.011,
+          "z": 0.0
+        },
+        "radius": 18,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_LABOR_FOUND"
+        ]
+      },
+      {
+        "position": {
+          "x": 98.476,
+          "y": 38.345,
+          "z": 59.165
+        },
+        "radius": 18,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_KANONE_FOUND"
+        ]
+      }
+    ]
+  },
+  "HeightMap": {
+    "heightMap": "planets/assets/terrain/kern_height.png",
+    "textureMap": "planets/assets/terrain/kern_farbe.jpg",
+    "minHeight": 112.0,
+    "maxHeight": 140.0,
+    "resolution": 204,
+    "smoothness": 0.3,
+    "baseTile": {
+      "size": 11.0,
+      "textureTile": "planets/assets/tiles/eisen.jpg",
+      "normalTile": "planets/assets/tiles/eisen_n.jpg",
+      "normalStrength": 0.8
+    }
+  },
+  "Atmosphere": {
+    "size": 3360.0000000000005,
+    "atmosphereTint": {
+      "r": 92,
+      "g": 94,
+      "b": 104,
+      "a": 255
+    },
+    "atmosphereSunIntensity": 0.4,
+    "fogTint": {
+      "r": 46,
+      "g": 47,
+      "b": 54,
+      "a": 255
+    },
+    "fogSize": 3000.0,
+    "fogDensity": 0.6,
+    "clouds": {
+      "cloudsPrefab": "basic",
+      "texturePath": "planets/assets/wolken.jpg",
+      "outerCloudRadius": 3000.0,
+      "innerCloudRadius": 2910.0,
+      "tint": {
+        "r": 58,
+        "g": 59,
+        "b": 66,
+        "a": 255
+      },
+      "hasLightning": true,
+      "fluidType": "cloud",
+      "rotationSpeed": 0.25
+    },
+    "hasShockLayer": true,
+    "minShockSpeed": 350,
+    "maxShockSpeed": 900
+  },
+  "AmbientLights": [
+    {
+      "outerRadius": 3000.0,
+      "innerRadius": 200,
+      "intensity": 0.55,
+      "tint": {
+        "r": 120,
+        "g": 126,
+        "b": 150,
+        "a": 255
+      }
+    }
+  ],
+  "ParticleFields": [
+    {
+      "type": "fog",
+      "rename": "ZEKIBM_Gas"
+    },
+    {
+      "type": "rockMotes",
+      "rename": "ZEKIBM_Eisenstaub"
+    }
+  ],
+  "ReferenceFrame": {
+    "bracketRadius": 3300.0000000000005,
+    "targetColliderRadius": 4800.0,
+    "maxTargetDistance": 100000,
+    "targetWhenClose": true
+  }
+}

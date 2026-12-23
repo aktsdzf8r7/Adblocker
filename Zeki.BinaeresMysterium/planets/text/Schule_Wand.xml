@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Grauwacht, Schule, Schriftwand: das Spiel der Geschwister -->
+<NomaiObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/text_schema.xsd">
+  <TextBlock>
+    <ID>1</ID>
+    <Text>SALBEI: Heute spielen wir Einig-oder-Streit. Farn ist Zank, Nelke ist Stumm. Beide halten gleichzeitig eine Hand auf oder zu.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>2</ID>
+    <ParentID>1</ParentID>
+    <Text>FARN: Sind unsere Hände gleich, müssen alle still sein. Sind sie verschieden, müssen alle schreien!</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>3</ID>
+    <ParentID>2</ParentID>
+    <Text>NELKE: Beide zu ist auch gleich! Das vergisst Farn immer!</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>4</ID>
+    <ParentID>1</ParentID>
+    <Text>SALBEI: Und nun das Lied: Drei Schwestern gingen im Kreis herum, die eine war laut, die andre war stumm, die dritte ging zu nah an den Riesen heran. Nun klopft sie von innen, so fest sie nur kann.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>5</ID>
+    <ParentID>4</ParentID>
+    <Text>FARN: Salbei, wenn sie klopft, warum macht ihr dann keiner auf?</Text>
+  </TextBlock>
+  <ShipLogConditions>
+    <RevealFact>
+      <FactID>ZEKIBM_SCHULE_SPIEL</FactID>
+      <Condition>2,3</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_SCHULE_LIED</FactID>
+      <Condition>4</Condition>
+    </RevealFact>
+  </ShipLogConditions>
+</NomaiObject>

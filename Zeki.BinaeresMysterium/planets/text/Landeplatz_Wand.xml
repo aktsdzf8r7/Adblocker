@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Grauwacht, Landeplatz, Schriftwand neben Zanks Zeichen: die Wartenden von Zank -->
+<NomaiObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/text_schema.xsd">
+  <TextBlock>
+    <ID>1</ID>
+    <Text>GINSTER: Wir sind da, Grauwacht! Wir haben euch Zanks Zeichen gebracht. Es war schwer, und Eibe hat die ganze Zeit gesungen.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>2</ID>
+    <ParentID>1</ParentID>
+    <Text>EIBE: Hier ist niemand. Die Türme sind verschlossen und die Asche ist glatt. Alle sitzen wohl schon in der Tiefkammer.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>3</ID>
+    <ParentID>2</ParentID>
+    <Text>GINSTER: Wie wir es verlangt haben. Sie waren schneller als wir. Das sind gute Nachbarn.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>4</ID>
+    <ParentID>2</ParentID>
+    <Text>EIBE: Dann muss nur noch Mohn kommen und uns Stumms Zeichen geben. Danach fliegen wir alle vier zu Akelei.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>5</ID>
+    <ParentID>4</ParentID>
+    <Text>GINSTER: Mohn ist spät. Wir warten. Wer zwei Welten versöhnen will, darf nicht nach einer Stunde beleidigt sein.</Text>
+  </TextBlock>
+  <ShipLogConditions>
+    <RevealFact>
+      <FactID>ZEKIBM_LANDEPLATZ_WARTEN</FactID>
+      <Condition>1,4,5</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_TIEFKAMMER_RUMOR2</FactID>
+      <Condition>2</Condition>
+    </RevealFact>
+  </ShipLogConditions>
+</NomaiObject>

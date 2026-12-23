@@ -1,0 +1,726 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/body_schema.json",
+  "name": "Zank",
+  "starSystem": "SolarSystem",
+  "canShowOnTitle": false,
+  "Base": {
+    "surfaceSize": 195,
+    "surfaceGravity": 12,
+    "gravityFallOff": "linear",
+    "soiOverride": 500
+  },
+  "Orbit": {
+    "eccentricity": 0,
+    "tint": {
+      "r": 255,
+      "g": 110,
+      "b": 50,
+      "a": 255
+    },
+    "primaryBody": "Zwillingskreis",
+    "semiMajorAxis": 520.0,
+    "isTidallyLocked": true,
+    "alignmentAxis": {
+      "x": 1.0,
+      "y": 0.0,
+      "z": 0.0
+    }
+  },
+  "MapMarker": {
+    "enabled": true
+  },
+  "ShipLog": {
+    "xmlFile": "planets/shiplogs/Zank.xml",
+    "spriteFolder": "planets/assets/shiplog/entries",
+    "mapMode": {
+      "revealedSprite": "planets/assets/shiplog/map/zank.png",
+      "outlineSprite": "planets/assets/shiplog/map/zank_umriss.png",
+      "manualPosition": {
+        "x": 1580,
+        "y": -900
+      },
+      "manualNavigationPosition": {
+        "x": 2,
+        "y": 13
+      },
+      "scale": 0.75
+    }
+  },
+  "Props": {
+    "volcanoes": [
+      {
+        "position": {
+          "x": 146.245,
+          "y": 113.618,
+          "z": 131.679
+        },
+        "rotation": {
+          "x": 58.22,
+          "y": 26.76,
+          "z": -18.29
+        },
+        "alignRadial": false,
+        "rename": "ZEKIBM_Esse_1",
+        "scale": 1.0,
+        "minInterval": 5,
+        "maxInterval": 14,
+        "minLaunchSpeed": 60,
+        "maxLaunchSpeed": 75,
+        "lavaTint": {
+          "r": 255,
+          "g": 120,
+          "b": 30,
+          "a": 255
+        },
+        "stoneTint": {
+          "r": 72,
+          "g": 62,
+          "b": 60,
+          "a": 255
+        }
+      },
+      {
+        "position": {
+          "x": 147.904,
+          "y": -120.336,
+          "z": 99.763
+        },
+        "rotation": {
+          "x": 52.04,
+          "y": -154.16,
+          "z": 155.39
+        },
+        "alignRadial": false,
+        "rename": "ZEKIBM_Esse_2",
+        "scale": 1.0,
+        "minInterval": 5,
+        "maxInterval": 14,
+        "minLaunchSpeed": 60,
+        "maxLaunchSpeed": 75,
+        "lavaTint": {
+          "r": 255,
+          "g": 120,
+          "b": 30,
+          "a": 255
+        },
+        "stoneTint": {
+          "r": 72,
+          "g": 62,
+          "b": 60,
+          "a": 255
+        }
+      },
+      {
+        "position": {
+          "x": 154.079,
+          "y": 55.302,
+          "z": -159.553
+        },
+        "rotation": {
+          "x": 61.57,
+          "y": 73.42,
+          "z": -59.46
+        },
+        "alignRadial": false,
+        "rename": "ZEKIBM_Esse_3",
+        "scale": 1.0,
+        "minInterval": 5,
+        "maxInterval": 14,
+        "minLaunchSpeed": 60,
+        "maxLaunchSpeed": 75,
+        "lavaTint": {
+          "r": 255,
+          "g": 120,
+          "b": 30,
+          "a": 255
+        },
+        "stoneTint": {
+          "r": 72,
+          "g": 62,
+          "b": 60,
+          "a": 255
+        }
+      },
+      {
+        "position": {
+          "x": 154.359,
+          "y": -95.539,
+          "z": -120.599
+        },
+        "rotation": {
+          "x": 57.63,
+          "y": -91.7,
+          "z": 144.96
+        },
+        "alignRadial": false,
+        "rename": "ZEKIBM_Esse_4",
+        "scale": 1.0,
+        "minInterval": 5,
+        "maxInterval": 14,
+        "minLaunchSpeed": 60,
+        "maxLaunchSpeed": 75,
+        "lavaTint": {
+          "r": 255,
+          "g": 120,
+          "b": 30,
+          "a": 255
+        },
+        "stoneTint": {
+          "r": 72,
+          "g": 62,
+          "b": 60,
+          "a": 255
+        }
+      },
+      {
+        "position": {
+          "x": 164.39,
+          "y": 135.045,
+          "z": -53.414
+        },
+        "rotation": {
+          "x": 10.21,
+          "y": -170.09,
+          "z": 51.28
+        },
+        "alignRadial": false,
+        "rename": "ZEKIBM_Esse_5",
+        "scale": 1.0,
+        "minInterval": 5,
+        "maxInterval": 14,
+        "minLaunchSpeed": 60,
+        "maxLaunchSpeed": 75,
+        "lavaTint": {
+          "r": 255,
+          "g": 120,
+          "b": 30,
+          "a": 255
+        },
+        "stoneTint": {
+          "r": 72,
+          "g": 62,
+          "b": 60,
+          "a": 255
+        }
+      },
+      {
+        "position": {
+          "x": 134.962,
+          "y": -173.165,
+          "z": -9.437
+        },
+        "rotation": {
+          "x": -22.27,
+          "y": 152.38,
+          "z": 148.38
+        },
+        "alignRadial": false,
+        "rename": "ZEKIBM_Esse_6",
+        "scale": 1.0,
+        "minInterval": 5,
+        "maxInterval": 14,
+        "minLaunchSpeed": 60,
+        "maxLaunchSpeed": 75,
+        "lavaTint": {
+          "r": 255,
+          "g": 120,
+          "b": 30,
+          "a": 255
+        },
+        "stoneTint": {
+          "r": 72,
+          "g": 62,
+          "b": 60,
+          "a": 255
+        }
+      },
+      {
+        "position": {
+          "x": -106.501,
+          "y": 45.275,
+          "z": 184.465
+        },
+        "rotation": {
+          "x": 18.57,
+          "y": -115.91,
+          "z": -77.33
+        },
+        "alignRadial": false,
+        "rename": "ZEKIBM_Esse_7",
+        "scale": 0.5,
+        "minInterval": 12,
+        "maxInterval": 30,
+        "minLaunchSpeed": 15,
+        "maxLaunchSpeed": 26,
+        "lavaTint": {
+          "r": 255,
+          "g": 120,
+          "b": 30,
+          "a": 255
+        },
+        "stoneTint": {
+          "r": 72,
+          "g": 62,
+          "b": 60,
+          "a": 255
+        }
+      },
+      {
+        "position": {
+          "x": -162.871,
+          "y": -145.436,
+          "z": 59.28
+        },
+        "rotation": {
+          "x": 49.63,
+          "y": 100.71,
+          "z": 172.9
+        },
+        "alignRadial": false,
+        "rename": "ZEKIBM_Esse_8",
+        "scale": 0.5,
+        "minInterval": 12,
+        "maxInterval": 30,
+        "minLaunchSpeed": 15,
+        "maxLaunchSpeed": 26,
+        "lavaTint": {
+          "r": 255,
+          "g": 120,
+          "b": 30,
+          "a": 255
+        },
+        "stoneTint": {
+          "r": 72,
+          "g": 62,
+          "b": 60,
+          "a": 255
+        }
+      },
+      {
+        "position": {
+          "x": -129.457,
+          "y": 158.64,
+          "z": -60.367
+        },
+        "rotation": {
+          "x": 1.34,
+          "y": -26.49,
+          "z": 41.98
+        },
+        "alignRadial": false,
+        "rename": "ZEKIBM_Esse_9",
+        "scale": 0.5,
+        "minInterval": 12,
+        "maxInterval": 30,
+        "minLaunchSpeed": 15,
+        "maxLaunchSpeed": 26,
+        "lavaTint": {
+          "r": 255,
+          "g": 120,
+          "b": 30,
+          "a": 255
+        },
+        "stoneTint": {
+          "r": 72,
+          "g": 62,
+          "b": 60,
+          "a": 255
+        }
+      },
+      {
+        "position": {
+          "x": -108.859,
+          "y": -38.389,
+          "z": -188.549
+        },
+        "rotation": {
+          "x": -67.73,
+          "y": -85.51,
+          "z": 117.27
+        },
+        "alignRadial": false,
+        "rename": "ZEKIBM_Esse_10",
+        "scale": 0.5,
+        "minInterval": 12,
+        "maxInterval": 30,
+        "minLaunchSpeed": 15,
+        "maxLaunchSpeed": 26,
+        "lavaTint": {
+          "r": 255,
+          "g": 120,
+          "b": 30,
+          "a": 255
+        },
+        "stoneTint": {
+          "r": 72,
+          "g": 62,
+          "b": 60,
+          "a": 255
+        }
+      }
+    ],
+    "translatorText": [
+      {
+        "position": {
+          "x": 65.857,
+          "y": 192.283,
+          "z": 52.871
+        },
+        "type": "wall",
+        "xmlFile": "planets/text/Glut_Wand.xml",
+        "rename": "ZEKIBM_Text_Glut_Wand",
+        "normal": {
+          "x": -0.6515,
+          "y": 0.4245,
+          "z": -0.6287
+        }
+      },
+      {
+        "position": {
+          "x": 82.479,
+          "y": 184.945,
+          "z": 44.81
+        },
+        "rotation": {
+          "x": -25.98,
+          "y": -115.78,
+          "z": -0.97
+        },
+        "alignRadial": false,
+        "type": "computer",
+        "xmlFile": "planets/text/Glut_Rechner.xml",
+        "rename": "ZEKIBM_Text_Glut_Rechner"
+      },
+      {
+        "position": {
+          "x": 82.467,
+          "y": 186.949,
+          "z": 35.934
+        },
+        "rotation": {
+          "x": -16.3,
+          "y": -64.84,
+          "z": -20.54
+        },
+        "alignRadial": false,
+        "type": "recorder",
+        "xmlFile": "planets/text/Glut_Kresse.xml",
+        "rename": "ZEKIBM_Text_Glut_Kresse"
+      },
+      {
+        "position": {
+          "x": 37.733,
+          "y": -49.831,
+          "z": 195.494
+        },
+        "type": "wall",
+        "xmlFile": "planets/text/Aussicht_Wand.xml",
+        "rename": "ZEKIBM_Text_Aussicht_Wand",
+        "normal": {
+          "x": 0.9794,
+          "y": 0.0498,
+          "z": -0.1955
+        }
+      }
+    ],
+    "details": [
+      {
+        "position": {
+          "x": 84.496,
+          "y": 186.164,
+          "z": 35.549
+        },
+        "rotation": {
+          "x": 1.35,
+          "y": 149.23,
+          "z": 25.97
+        },
+        "alignRadial": false,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_NorthPoleSurface/Props_NorthPoleSurface/OtherComponentsGroup/LowBuilding/Prefab_NOM_Skeleton_Large_Pile_A",
+        "scale": 1.0,
+        "rename": "ZEKIBM_skeleton"
+      },
+      {
+        "position": {
+          "x": 78.963,
+          "y": 187.311,
+          "z": 40.941
+        },
+        "rotation": {
+          "x": -15.28,
+          "y": -62.06,
+          "z": -21.29
+        },
+        "alignRadial": false,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_NorthPoleSurface/Props_NorthPoleSurface/OtherComponentsGroup/LowBuilding/Prefab_NOM_Skeleton_Large_Pile_A",
+        "scale": 1.0,
+        "rename": "ZEKIBM_skeleton"
+      },
+      {
+        "position": {
+          "x": 42.25,
+          "y": -48.828,
+          "z": 191.559
+        },
+        "rotation": {
+          "x": -2.86,
+          "y": 101.29,
+          "z": 104.02
+        },
+        "alignRadial": false,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_SimpleChair_NoSkeleton (1)",
+        "scale": 1.0,
+        "rename": "ZEKIBM_bench"
+      }
+    ],
+    "entryLocation": [
+      {
+        "position": {
+          "x": 45.674,
+          "y": -54.773,
+          "z": 214.881
+        },
+        "id": "ZEKIBM_ZANK"
+      },
+      {
+        "position": {
+          "x": 71.8,
+          "y": 191.912,
+          "z": 43.943
+        },
+        "id": "ZEKIBM_GLUTWARTE"
+      }
+    ]
+  },
+  "Volumes": {
+    "hazardVolumes": [
+      {
+        "position": {
+          "x": 145.537,
+          "y": 113.068,
+          "z": 131.042
+        },
+        "radius": 6.375,
+        "type": "heat",
+        "damagePerSecond": 45,
+        "rename": "ZEKIBM_Kraterhitze_1"
+      },
+      {
+        "position": {
+          "x": 147.148,
+          "y": -119.72,
+          "z": 99.253
+        },
+        "radius": 5.5249999999999995,
+        "type": "heat",
+        "damagePerSecond": 45,
+        "rename": "ZEKIBM_Kraterhitze_2"
+      },
+      {
+        "position": {
+          "x": 153.337,
+          "y": 55.036,
+          "z": -158.785
+        },
+        "radius": 7.6499999999999995,
+        "type": "heat",
+        "damagePerSecond": 45,
+        "rename": "ZEKIBM_Kraterhitze_3"
+      },
+      {
+        "position": {
+          "x": 153.58,
+          "y": -95.057,
+          "z": -119.99
+        },
+        "radius": 5.1,
+        "type": "heat",
+        "damagePerSecond": 45,
+        "rename": "ZEKIBM_Kraterhitze_4"
+      },
+      {
+        "position": {
+          "x": 163.566,
+          "y": 134.368,
+          "z": -53.146
+        },
+        "radius": 5.5249999999999995,
+        "type": "heat",
+        "damagePerSecond": 45,
+        "rename": "ZEKIBM_Kraterhitze_5"
+      },
+      {
+        "position": {
+          "x": 134.286,
+          "y": -172.298,
+          "z": -9.39
+        },
+        "radius": 5.95,
+        "type": "heat",
+        "damagePerSecond": 45,
+        "rename": "ZEKIBM_Kraterhitze_6"
+      },
+      {
+        "position": {
+          "x": -105.963,
+          "y": 45.046,
+          "z": 183.533
+        },
+        "radius": 5.95,
+        "type": "heat",
+        "damagePerSecond": 45,
+        "rename": "ZEKIBM_Kraterhitze_7"
+      },
+      {
+        "position": {
+          "x": -162.079,
+          "y": -144.728,
+          "z": 58.992
+        },
+        "radius": 6.8,
+        "type": "heat",
+        "damagePerSecond": 45,
+        "rename": "ZEKIBM_Kraterhitze_8"
+      },
+      {
+        "position": {
+          "x": -128.79,
+          "y": 157.822,
+          "z": -60.056
+        },
+        "radius": 5.1,
+        "type": "heat",
+        "damagePerSecond": 45,
+        "rename": "ZEKIBM_Kraterhitze_9"
+      },
+      {
+        "position": {
+          "x": -108.317,
+          "y": -38.198,
+          "z": -187.611
+        },
+        "radius": 6.8,
+        "type": "heat",
+        "damagePerSecond": 45,
+        "rename": "ZEKIBM_Kraterhitze_10"
+      }
+    ],
+    "revealVolumes": [
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 320,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_ZANK_FOUND"
+        ]
+      },
+      {
+        "position": {
+          "x": 77.332,
+          "y": 189.648,
+          "z": 43.425
+        },
+        "radius": 24,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_GLUTWARTE_FOUND"
+        ]
+      }
+    ]
+  },
+  "HeightMap": {
+    "heightMap": "planets/assets/terrain/zank_height.png",
+    "textureMap": "planets/assets/terrain/zank_farbe.jpg",
+    "minHeight": 164.0,
+    "maxHeight": 240.0,
+    "resolution": 204,
+    "smoothness": 0.08,
+    "emissionMap": "planets/assets/terrain/zank_glut.jpg",
+    "baseTile": {
+      "size": 7.0,
+      "textureTile": "planets/assets/tiles/basalt.jpg",
+      "normalTile": "planets/assets/tiles/basalt_n.jpg",
+      "normalStrength": 0.8
+    },
+    "emissionColor": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    }
+  },
+  "Lava": {
+    "size": 178.0,
+    "tint": {
+      "r": 255,
+      "g": 110,
+      "b": 30,
+      "a": 255
+    }
+  },
+  "Sand": {
+    "size": 189.5,
+    "tint": {
+      "r": 126,
+      "g": 124,
+      "b": 128,
+      "a": 255
+    },
+    "curve": [
+      {
+        "time": 0,
+        "value": 0.87599
+      },
+      {
+        "time": 8,
+        "value": 0.87599
+      },
+      {
+        "time": 26,
+        "value": 1.0
+      }
+    ]
+  },
+  "Atmosphere": {
+    "size": 310,
+    "useAtmosphereShader": true,
+    "atmosphereTint": {
+      "r": 190,
+      "g": 90,
+      "b": 50,
+      "a": 255
+    },
+    "atmosphereSunIntensity": 0.6,
+    "fogTint": {
+      "r": 110,
+      "g": 48,
+      "b": 26,
+      "a": 170
+    },
+    "fogSize": 270,
+    "fogDensity": 0.32
+  },
+  "AmbientLights": [
+    {
+      "outerRadius": 336.0,
+      "innerRadius": 210,
+      "intensity": 0.8,
+      "tint": {
+        "r": 255,
+        "g": 160,
+        "b": 115,
+        "a": 255
+      }
+    }
+  ],
+  "ParticleFields": [
+    {
+      "type": "embers",
+      "rename": "ZEKIBM_Funken"
+    }
+  ]
+}

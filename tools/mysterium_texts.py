@@ -1,0 +1,272 @@
+# -*- coding: utf-8 -*-
+"""
+All words of "Das Binäre Mysterium" (Zeki.BinaeresMysterium): Nomai texts (walls, computers, recorders) and ship log.
+tools/mysterium_build.py calls write_all().
+
+The story, in the order it happened:
+  Schwermut swallowed a third sibling of Zank and Stumm; its iron core is what is left. Its tides knead Zank, Zank spits
+  ash and stones at Stumm, and the city Grauwacht sinks. Akelei builds the tide work in the iron core: it pulls the ash
+  back. So that nobody is buried under it, a throttle only opens when both worlds agree. Both crews set out in the same
+  hour to bring the other their sign in person - and sat at each other's empty table when the ghost matter came.
+"""
+import os
+from xml.sax.saxutils import escape
+
+import verdornt_shiplog as vs
+from verdornt_shiplog import entry, fact, rumor
+
+XSI = 'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/'
+TEXTS = {}
+
+
+def text(name, comment, blocks, *reveals):
+    """reveals: (fact, "1,2") - shown in the ship log once these blocks were read"""
+    TEXTS[name] = (comment, blocks, reveals)
+
+
+def chain(*lines):
+    """Computers and recorders: one line after another."""
+    return [(i + 1, i or None, t) for i, t in enumerate(lines)]
+
+
+# ================================================================================ Schwermut: the laboratory
+text("Labor_Rechner", "Labor im Kern, Werkrechner: was das Werk tut und warum es zu spät fertig wird", chain(
+    "GEZEITENWERK, STEUERUNG. ZUSTAND: WACH. HAMMER: SCHLÄGT. LETZTE EINGABE DURCH NOMAI: VOR SEHR LANGER ZEIT.",
+    "AUFGABE: ASCHE VON STUMM NACH ZANK HEBEN, BIS GRAUWACHT FREI IST UND ZANKS ESSEN ERSTICKT SIND.",
+    "ZEITPLAN DIESES DURCHLAUFS. ASCHESTRAHL BEGINNT: MINUTE 8. ASCHESTRAHL ENDET: MINUTE 26.",
+    "WARNUNG: STERN DES SYSTEMS INSTABIL. ERWARTETER KOLLAPS: MINUTE 22. DAS WERK WIRD VIER MINUTEN ZU SPÄT FERTIG.",
+    "URSACHE DER VERZÖGERUNG: DROSSEL GESCHLOSSEN. BEI OFFENER DROSSEL: SECHSFACHE GESCHWINDIGKEIT.",
+    "DROSSEL ÖFFNEN: ACHT PLATTEN STELLEN, DANN DIE SCHLAGPLATTE BETRETEN. BENÖTIGT: DIE ZEICHEN BEIDER WELTEN. VORHANDEN: KEINES."),
+    ("ZEKIBM_STUMM_RUMOR", "2"), ("ZEKIBM_ZANK_RUMOR", "2"), ("ZEKIBM_LABOR_UHR", "3,4"), ("ZEKIBM_LABOR_DROSSEL", "5,6"), ("ZEKIBM_TIEFKAMMER_RUMOR", "2,4"))
+
+text("Labor_Wand", "Labor im Kern, Schriftwand: der Fund der dritten Welt", [
+    (1, None, "AKELEI: Wir haben den Kern von Schwermut vermessen. Er ist zu schwer, zu rein und zu jung für einen Gasriesen. Er ist nicht hier entstanden."),
+    (2, 1, "LINDE: Das Eisen trägt dieselben Spuren wie das Eisen in Zank und in Stumm. Ich habe es dreimal geprüft, weil ich es nicht glauben wollte."),
+    (3, 2, "AKELEI: Dann waren sie zu dritt. Schwermut hat eine von ihnen verschluckt, und wir stehen auf dem, was übrig ist."),
+    (4, 3, "SALBEI: Unsere Kinder singen seit jeher von drei Geschwistern. Wir dachten, das reimt sich nur besser."),
+    (5, 1, "LINDE: Das erklärt auch Zank. Jeder Umlauf an Schwermut vorbei knetet sie durch. Sie speit nicht aus Bosheit. Sie wird gequält.")],
+    ("ZEKIBM_KERN_DRITTE", "1,2,3"), ("ZEKIBM_ZANK_VULKANE", "5"), ("ZEKIBM_SCHULE_RUMOR", "4"))
+
+text("Labor_Linde", "Labor im Kern, Lindes Aufnahme neben den Platten: die Regel der Drossel", chain(
+    "LINDE: Für alle, die das Werk nach mir bedienen. Die Platten gehorchen einer einzigen Regel, und Akelei wollte sie so.",
+    "LINDE: Wo Zank und Stumm einig sind, schweigt die Platte. Wo sie streiten, klingt sie.",
+    "LINDE: Jede Welt hat acht Augen, offen oder geschlossen. Beginnt beim Pfeil und lest im Lauf der Uhr. Die Punkte zählen mit, auf den Zeichen wie auf den Platten.",
+    "LINDE: Ob ihr es richtig habt, sagt euch nur der Hammer. Schlagt ihn, so oft ihr wollt. Er nimmt es niemandem übel."),
+    ("ZEKIBM_LABOR_REGEL", "2,3"))
+
+text("Labor_Akelei", "Labor im Kern, Akeleis Schreibtisch: warum es die Drossel gibt", chain(
+    "AKELEIS NOTIZBUCH. EINTRAG 1: Unter vollem Strahl reißt die Asche alles mit, was in ihr steckt. Wer auf Stumm im Freien steht, fliegt mit. Wer auf Zank am Krater steht, wird begraben.",
+    "EINTRAG 2: Also darf ich das Werk nicht allein öffnen können. Ich habe die Drossel so gebaut, dass beide Welten Ja sagen müssen.",
+    "EINTRAG 3: Zank hat sein Zeichen, Stumm hat seines. Keines verlässt seine Welt, bevor dort alle in Sicherheit sind.",
+    "EINTRAG 4: Ginster sagt, ich hätte ein Schloss gebaut, das nur Freunde öffnen können. Ich habe gesagt: Das war der Plan."),
+    ("ZEKIBM_LABOR_WARUM", "2,3"), ("ZEKIBM_GLUTWARTE_RUMOR", "4"))
+
+text("Kanone_Flugbuch", "Rechner an der Gravitationskanone: beide Zeichen flogen zur selben Stunde", chain(
+    "FLUGBUCH DER GRAVITATIONSKANONE. DIE LETZTEN ZWEI EINTRÄGE STAMMEN VOM SELBEN TAG.",
+    "GEMELDETER FLUG 1: ZANK NACH STUMM, LANDEPLATZ GRAUWACHT. AN BORD: GINSTER, EIBE. LADUNG: ZEICHENTAFEL ZANK.",
+    "GEMELDETER FLUG 2: STUMM NACH ZANK, GLUTWARTE. AN BORD: MOHN, KRESSE. LADUNG: ZEICHENTAFEL STUMM.",
+    "HINWEIS: BEIDE FLÜGE STARTETEN IN DERSELBEN STUNDE. KEINE BESATZUNG WUSSTE VON DER ANDEREN.",
+    "ANKUNFT IM LABOR: KEINE. SHUTTLE NACH ABLAUF DER FRIST SELBSTTÄTIG ZURÜCKGEHOLT. AN BORD BEI RÜCKKEHR: NIEMAND."),
+    ("ZEKIBM_KANONE_FLUG", "2,3,4"), ("ZEKIBM_LANDEPLATZ_RUMOR", "2"), ("ZEKIBM_GLUTWARTE_RUMOR2", "3"))
+
+# ================================================================================ Stumm: the city Grauwacht
+text("Landeplatz_Wand", "Grauwacht, Landeplatz, Schriftwand neben Zanks Zeichen: die Wartenden von Zank", [
+    (1, None, "GINSTER: Wir sind da, Grauwacht! Wir haben euch Zanks Zeichen gebracht. Es war schwer, und Eibe hat die ganze Zeit gesungen."),
+    (2, 1, "EIBE: Hier ist niemand. Die Türme sind verschlossen und die Asche ist glatt. Alle sitzen wohl schon in der Tiefkammer."),
+    (3, 2, "GINSTER: Wie wir es verlangt haben. Sie waren schneller als wir. Das sind gute Nachbarn."),
+    (4, 2, "EIBE: Dann muss nur noch Mohn kommen und uns Stumms Zeichen geben. Danach fliegen wir alle vier zu Akelei."),
+    (5, 4, "GINSTER: Mohn ist spät. Wir warten. Wer zwei Welten versöhnen will, darf nicht nach einer Stunde beleidigt sein.")],
+    ("ZEKIBM_LANDEPLATZ_WARTEN", "1,4,5"), ("ZEKIBM_TIEFKAMMER_RUMOR2", "2"))
+
+text("Markt_Wand", "Grauwacht, Markt, Schriftwand: der Beschluss des Rates", [
+    (1, None, "RAT VON GRAUWACHT: Zu entscheiden ist, ob das Gezeitenwerk mit offener Drossel laufen darf. Dies ist die elfte Schicht Asche in meinem Leben, sagt die Älteste. Ich möchte keine zwölfte."),
+    (2, 1, "KRESSE: Mein Haus hat sieben Stockwerke. In fünf davon war ich noch nie. Dort wohnten meine Großeltern, jetzt wohnt dort Asche."),
+    (3, 1, "MOHN: Wenn der Strahl sechsmal so stark zieht, bleibt niemand auf der Straße stehen. Wir müssen vorher hinunter. Alle, auch die Alten."),
+    (4, 3, "RAT VON GRAUWACHT: Beschlossen. Die Stadt geht in die Tiefkammer unter dem Schacht. Erst dann verlässt unser Zeichen die Stadt."),
+    (5, 4, "MOHN: Ich bringe es selbst nach Zank. So etwas schickt man nicht. So etwas trägt man hin.")],
+    ("ZEKIBM_MARKT_RAT", "1,4"), ("ZEKIBM_MARKT_MOHN", "5"), ("ZEKIBM_TIEFKAMMER_RUMOR3", "4"))
+
+text("Schule_Wand", "Grauwacht, Schule, Schriftwand: das Spiel der Geschwister", [
+    (1, None, "SALBEI: Heute spielen wir Einig-oder-Streit. Farn ist Zank, Nelke ist Stumm. Beide halten gleichzeitig eine Hand auf oder zu."),
+    (2, 1, "FARN: Sind unsere Hände gleich, müssen alle still sein. Sind sie verschieden, müssen alle schreien!"),
+    (3, 2, "NELKE: Beide zu ist auch gleich! Das vergisst Farn immer!"),
+    (4, 1, "SALBEI: Und nun das Lied: Drei Schwestern gingen im Kreis herum, die eine war laut, die andre war stumm, die dritte ging zu nah an den Riesen heran. Nun klopft sie von innen, so fest sie nur kann."),
+    (5, 4, "FARN: Salbei, wenn sie klopft, warum macht ihr dann keiner auf?")],
+    ("ZEKIBM_SCHULE_SPIEL", "2,3"), ("ZEKIBM_SCHULE_LIED", "4"))
+
+text("Turm_Kresse", "Grauwacht, oberste Stube eines Turmhauses: Kresses Nachricht an die Nachbarn", chain(
+    "KRESSE: An alle, die mein Haus suchen: Ich bin mit Mohn nach Zank geflogen. Der Schlüssel liegt, wo er immer liegt.",
+    "KRESSE: Ich habe die Stockwerke gezählt. Wenn das Werk hält, was Akelei verspricht, gehe ich morgen durch meine eigene Haustür. Durch die richtige. Die ganz unten.",
+    "KRESSE: Sagt den Kindern, sie sollen in der Tiefkammer nicht rennen."),
+    ("ZEKIBM_MARKT_KRESSE", "1,2"))
+
+text("Tief_Rechner", "Tiefkammer, Kammerrechner: sie haben gewartet", chain(
+    "TIEFKAMMER GRAUWACHT. ANWESEND: ALLE BEWOHNER BIS AUF ZWEI. ABWESEND: MOHN, KRESSE.",
+    "TÜR: VERSCHLOSSEN DURCH ASCHE. LUFT: AUSREICHEND. STIMMUNG LAUT SALBEI: GUT. EINGABE VON FARN: SEHR GUT!!!",
+    "WARTE AUF: ENDE DES ASCHESTRAHLS. WARTE AUF: ENDE DES ASCHESTRAHLS. WARTE AUF: ENDE DES ASCHESTRAHLS.",
+    "ERSCHÜTTERUNG AUS RICHTUNG DES INNEREN SYSTEMS. ALLE ANWESENDEN: KEINE EINGABEN MEHR. DAUER: EIN AUGENBLICK.",
+    "ZÄHLER SEIT LETZTER EINGABE: ÜBERGELAUFEN. TÜR: OFFEN. DIE KAMMER BEGRÜSST DEN ERSTEN BESUCH."),
+    ("ZEKIBM_TIEFKAMMER_ENDE", "1,4"))
+
+text("Tief_Wand", "Tiefkammer, Schriftwand: Briefe an die, die unterwegs waren", [
+    (1, None, "SALBEI: Mohn, Kresse: Die Kinder malen euch ein Bild. Es soll fertig sein, wenn ihr zurück seid. Beeilt euch, sonst bemalen sie auch die Betten."),
+    (2, 1, "FARN: Auf dem Bild sind alle DREI. Zank ist rot und Stumm ist grau, und die dritte habe ich nur mit dem Rand gemalt, weil keiner weiß, wie sie aussah."),
+    (3, 2, "NELKE: Ich weiß es! Sie sieht aus wie beide zusammen."),
+    (4, 1, "SALBEI: Draußen ist es ganz still. Ich habe nie gemerkt, wie laut Zanks Steine waren. Ob Mohn schon bei Ginster am Tisch sitzt?")],
+    ("ZEKIBM_TIEFKAMMER_BRIEFE", "1,2,4"))
+
+text("Tief_Akelei", "Tiefkammer, Aufnahme von Akelei: die Bitte an den, der die Drossel gelöst hat", chain(
+    "AKELEI: Diese Aufnahme liegt in der Tiefkammer, damit man sie erst hört, wenn alles vorbei ist. Dann ist die Asche fort, und jemand hat beide Zeichen nebeneinandergelegt.",
+    "AKELEI: Ich weiß nicht, wer das war. Ich hoffe, es waren Mohn und Ginster, und sie streiten gerade, wer zuerst durch die Tür darf.",
+    "AKELEI: Wenn du aber jemand anderes bist: Dann hast du etwas getan, das wir nicht geschafft haben. Du bist zu beiden gegangen.",
+    "AKELEI: Eine Bitte habe ich. Geh noch einmal hinaus und sieh nach oben. Zank müsste jetzt still sein. Das hat noch nie jemand gesehen. Sieh es dir für uns an."),
+    ("ZEKIBM_TIEFKAMMER_BITTE", "3,4"))
+
+# ================================================================================ Zank: the watch
+text("Aussicht_Wand", "Zank, Aussicht: warum Zank speit und wohin", [
+    (1, None, "EIBE: Zählung der Essen: zehn. Sechs davon stehen Stumm gegenüber, und jede hat heute dorthin geworfen. Keine Pause seit Beginn der Zählung."),
+    (2, 1, "GINSTER: Schwermut zieht an ihr, Stumm zieht an ihr. Irgendwo muss es hinaus. Ich würde auch werfen."),
+    (3, 1, "EIBE: Was am großen Krater landet, bleibt liegen: Dort fällt die alte Asche zurück. Wo genug davon liegt, ist die Esse darunter erloschen."),
+    (4, 3, "GINSTER: Dann ist das die Lösung! Nicht wir müssen Zank zum Schweigen bringen. Die Asche muss heim.")],
+    ("ZEKIBM_ZANK_ESSEN", "1,2"), ("ZEKIBM_ZANK_HEIM", "3,4"))
+
+text("Glut_Rechner", "Glutwarte, Wartenrechner: der letzte Tag der Warte", chain(
+    "GLUTWARTE, TAGESBUCH. BESATZUNG: GINSTER, EIBE. HITZESCHILDE: HALTEN. TEE: KALT.",
+    "EINTRAG: BEIDE HABEN DIE WARTE VERLASSEN. ZWECK LAUT GINSTER: STUMM SOLL UNSER ZEICHEN NICHT HOLEN MÜSSEN. WIR BRINGEN ES.",
+    "EINTRAG, EINE STUNDE SPÄTER: BESUCH. ZWEI PERSONEN, FREMDE SCHUHE, VIEL ASCHE AUF DEM BODEN. NAMEN: MOHN, KRESSE.",
+    "MITTEILUNG AN DEN BESUCH: DIE BESATZUNG IST NICHT DA. ANTWORT DES BESUCHS: DANN WARTEN WIR.",
+    "EINTRAG: DER BESUCH WARTET. EINTRAG: DER BESUCH WARTET. WEITERE EINTRÄGE: KEINE."),
+    ("ZEKIBM_GLUTWARTE_ABFLUG", "2"), ("ZEKIBM_GLUTWARTE_BESUCH", "3,4"), ("ZEKIBM_LANDEPLATZ_RUMOR2", "2"))
+
+text("Glut_Wand", "Glutwarte, Schriftwand neben Stumms Zeichen: die Wartenden von Stumm", [
+    (1, None, "MOHN: Ginster, Eibe: Wir haben Stumms Zeichen neben eure Tür gestellt, da kann es Zank gut sehen. Wo seid ihr?"),
+    (2, 1, "KRESSE: Der Tee ist noch warm! Weit können sie nicht sein."),
+    (3, 2, "MOHN: Vielleicht holen sie gerade ihr Zeichen. Es wäre lustig, wenn sie es zu uns bringen."),
+    (4, 3, "KRESSE: Mohn. Was, wenn sie es wirklich zu uns bringen?"),
+    (5, 4, "MOHN: Dann sitzen sie jetzt auf unserem Landeplatz und warten höflich. Und wir sitzen hier. Einer muss losgehen. Aber wenn sie auch losgehen?")],
+    ("ZEKIBM_GLUTWARTE_WARTEN", "1,3,4"), ("ZEKIBM_LANDEPLATZ_RUMOR3", "4,5"))
+
+text("Glut_Kresse", "Glutwarte, Kresses Aufnahme: der Augenblick davor", chain(
+    "KRESSE: Mohn schläft. Ich sitze am Glas und sehe nach Hause. Von hier oben ist Stumm eine graue Kugel, und nur die Spitzen von Grauwacht schauen heraus.",
+    "KRESSE: Ich habe immer gedacht, Zank hasst uns. Von hier sieht man, dass sie nur nicht anders kann.",
+    "KRESSE: Da ist ein Licht am inneren Himmel, grün und sehr schnell. Schön ist es. Ich wecke Mohn."),
+    ("ZEKIBM_GLUTWARTE_LICHT", "2,3"))
+
+# ================================================================================ ship log
+SCHWERMUT = (
+    entry("ZEKIBM_SCHWERMUT", "Schwermut", [
+        rumor("ZEKIBM_SCHWERMUT_KLOPFEN", "Ein Klopfen vom Rand", "Weit draußen, hinter allem, was wir kennen, klopft etwas. Alle sechs Sekunden, immer gleich. Das Signalskop kennt die Frequenz schon."),
+        fact("ZEKIBM_SCHWERMUT_FOUND", "Ein riesiger Planet aus grauem und schwarzem Gas, sehr weit weg von der Sonne. Zwei kleine Welten umkreisen ihn und einander."),
+        fact("ZEKIBM_SCHWERMUT_LOTSEN", "Lotsenbojen der Nomai führen durch das Gas hinab. Ihre Pfeile zeigen nach unten: Irgendwo dort drin muss fester Boden sein."),
+    ], [
+        entry("ZEKIBM_KERN", "Der Eisenkern", [
+            rumor("ZEKIBM_KERN_RUMOR", "Etwas Festes im Gas", "Die Bojen in Schwermut zeigen alle auf dieselbe Stelle, tief im Inneren.", "ZEKIBM_SCHWERMUT"),
+            fact("ZEKIBM_KERN_FOUND", "Tief in Schwermut liegt eine Kugel aus blankem, reinem Eisen, so groß wie ein kleiner Mond."),
+            fact("ZEKIBM_KERN_DRITTE", "Der Eisenkern ist der Rest einer dritten Welt. Zank, Stumm und sie waren Geschwister, bis Schwermut sie verschluckt hat."),
+        ]),
+        entry("ZEKIBM_LABOR", "Das Gezeitenwerk", [
+            rumor("ZEKIBM_LABOR_RUMOR", "Woher das Klopfen kommt", "Das Klopfen wird lauter, je tiefer man in Schwermut hineinfliegt.", "ZEKIBM_SCHWERMUT"),
+            fact("ZEKIBM_LABOR_FOUND", "Ein Nomai-Labor auf dem Eisenkern. In der Mitte schlägt ein großer Hammer zwischen drei Ringen: Er macht das Klopfen."),
+            fact("ZEKIBM_LABOR_UHR", "Das Gezeitenwerk hebt ab Minute 8 die Asche von Stumm nach Zank. Fertig wird es erst in Minute 26, vier Minuten nachdem die Sonne explodiert."),
+            fact("ZEKIBM_LABOR_DROSSEL", "Eine Drossel bremst das Werk. Offen wäre es sechsmal so schnell. Dazu muss man acht Platten stellen und den Hammer schlagen lassen."),
+            fact("ZEKIBM_LABOR_WARUM", "Akelei hat die Drossel so gebaut, dass beide Welten zustimmen müssen. Zank und Stumm haben je ein eigenes Zeichen."),
+            fact("ZEKIBM_LABOR_REGEL", "„Wo Zank und Stumm einig sind, schweigt die Platte. Wo sie streiten, klingt sie.“ Gelesen wird vom Pfeil aus im Uhrzeigersinn."),
+            fact("ZEKIBM_LABOR_GELOEST", "Ich habe die Drossel gelöst. Der Aschestrahl stürzt jetzt sechsmal so schnell nach Zank."),
+        ], curiosity=True),
+        entry("ZEKIBM_KANONE", "Die Gravitationskanone im Kern", [
+            fact("ZEKIBM_KANONE_FOUND", "Neben dem Labor steht eine Gravitationskanone mit einem Shuttle. So kamen die Nomai aus Schwermut heraus."),
+            fact("ZEKIBM_KANONE_FLUG", "Das Flugbuch nennt zwei Flüge in derselben Stunde: Ginster und Eibe brachten Zanks Zeichen nach Stumm, Mohn und Kresse brachten Stumms Zeichen nach Zank. Niemand kam je im Labor an."),
+        ]),
+    ]),
+)
+
+STUMM = (
+    entry("ZEKIBM_STUMM", "Stumm", [
+        rumor("ZEKIBM_STUMM_RUMOR", "Eine graue Welt", "Das Gezeitenwerk soll eine Stadt auf Stumm von der Asche befreien.", "ZEKIBM_LABOR"),
+        fact("ZEKIBM_STUMM_FOUND", "Eine Welt voller Asche. Nur die Spitzen von Türmen schauen heraus: Darunter liegt eine ganze Stadt, Grauwacht."),
+        fact("ZEKIBM_STUMM_ASCHE", "Als die Asche stieg, bauten die Nomai von Grauwacht in die Höhe, Stockwerk auf Stockwerk. Die ältesten Straßen liegen ganz unten."),
+    ], [
+        entry("ZEKIBM_LANDEPLATZ", "Der Landeplatz von Grauwacht", [
+            rumor("ZEKIBM_LANDEPLATZ_RUMOR", "Zanks Zeichen flog nach Stumm", "Laut Flugbuch brachten Ginster und Eibe Zanks Zeichen zum Landeplatz von Grauwacht.", "ZEKIBM_KANONE"),
+            rumor("ZEKIBM_LANDEPLATZ_RUMOR2", "Sie wollten es selbst bringen", "Ginster und Eibe haben die Glutwarte verlassen, um ihr Zeichen nach Stumm zu bringen.", "ZEKIBM_GLUTWARTE"),
+            rumor("ZEKIBM_LANDEPLATZ_RUMOR3", "Auf dem falschen Landeplatz", "Mohn und Kresse ahnten, dass Ginster und Eibe zur selben Zeit bei ihnen zu Hause warteten.", "ZEKIBM_GLUTWARTE"),
+            fact("ZEKIBM_LANDEPLATZ_FOUND", "Hoch am Rand der Stadt, über der Asche, liegt ein Landeplatz mit einem großen Zeichen: Zanks Zeichen, acht Augen, offen oder geschlossen."),
+            fact("ZEKIBM_LANDEPLATZ_WARTEN", "Ginster und Eibe haben hier auf Mohn gewartet, damit alle vier zusammen zu Akelei fliegen. Mohn kam nicht."),
+        ]),
+        entry("ZEKIBM_MARKT", "Der Markt von Grauwacht", [
+            rumor("ZEKIBM_MARKT_RUMOR", "Unter der sinkenden Asche", "Wenn der Strahl die Asche von Stumm abträgt, kommt nach den Dächern zuerst der Markt zum Vorschein.", "ZEKIBM_STUMM"),
+            fact("ZEKIBM_MARKT_FOUND", "Ein achteckiger Markt mit Ständen und Tüchern, auf einer Terrasse über den Gassen."),
+            fact("ZEKIBM_MARKT_RAT", "Der Rat hat beschlossen: Bevor Stumms Zeichen die Stadt verlässt, gehen alle hinunter in die Tiefkammer."),
+            fact("ZEKIBM_MARKT_MOHN", "Mohn wollte Stumms Zeichen selbst nach Zank tragen: „So etwas schickt man nicht.“"),
+            fact("ZEKIBM_MARKT_KRESSE", "Kresse flog mit. Kresse wollte am nächsten Tag durch die eigene Haustür gehen, die ganz unten."),
+        ]),
+        entry("ZEKIBM_SCHULE", "Die Schule von Grauwacht", [
+            rumor("ZEKIBM_SCHULE_RUMOR", "Ein Lied von drei Geschwistern", "Salbei sagt, die Kinder von Grauwacht singen seit jeher von drei Geschwistern.", "ZEKIBM_KERN"),
+            fact("ZEKIBM_SCHULE_FOUND", "In den Gassen liegt eine Schule. Papierwelten hängen von der Decke, und eine Tafel zeigt drei Planeten statt zwei."),
+            fact("ZEKIBM_SCHULE_SPIEL", "Das Spiel Einig-oder-Streit: Sind beide Hände gleich, ob offen oder zu, ist es still. Sind sie verschieden, schreien alle."),
+            fact("ZEKIBM_SCHULE_LIED", "„Die dritte ging zu nah an den Riesen heran. Nun klopft sie von innen, so fest sie nur kann.“"),
+        ]),
+        entry("ZEKIBM_TIEFKAMMER", "Die Tiefkammer", [
+            rumor("ZEKIBM_TIEFKAMMER_RUMOR", "Zu tief für diese Schleife", "Das Gezeitenwerk legt Grauwacht frei, aber der tiefste Ort kommt erst nach der Supernova zum Vorschein. Es muss schneller gehen.", "ZEKIBM_LABOR"),
+            rumor("ZEKIBM_TIEFKAMMER_RUMOR2", "Wo sind alle?", "Eibe glaubte, die Bewohner von Grauwacht säßen schon in der Tiefkammer.", "ZEKIBM_LANDEPLATZ"),
+            rumor("ZEKIBM_TIEFKAMMER_RUMOR3", "Alle hinunter", "Die ganze Stadt sollte in die Tiefkammer am Grund des Schachts gehen.", "ZEKIBM_MARKT"),
+            fact("ZEKIBM_TIEFKAMMER_FOUND", "Am Grund des Schachts, unter der letzten Asche, steht die Tiefkammer. An der Rückwand ist ein Bild der drei Geschwister."),
+            fact("ZEKIBM_TIEFKAMMER_ENDE", "Alle Bewohner bis auf Mohn und Kresse haben hier auf das Ende des Strahls gewartet. Dann kam in einem Augenblick das Ende für alle."),
+            fact("ZEKIBM_TIEFKAMMER_BRIEFE", "Salbei und die Kinder schrieben Briefe an Mohn und Kresse. Das Bild sollte fertig sein, wenn beide zurückkommen."),
+            fact("ZEKIBM_TIEFKAMMER_BITTE", "Akelei bittet, noch einmal hinauszugehen und nach oben zu sehen: Zank müsste jetzt still sein."),
+            fact("ZEKIBM_TIEFKAMMER_STILLE", "Die letzte Asche ist auf Zank angekommen und hat die Vulkane erstickt. Zum ersten Mal wirft Zank nicht mehr nach Stumm."),
+        ]),
+    ]),
+)
+
+ZANK = (
+    entry("ZEKIBM_ZANK", "Zank", [
+        rumor("ZEKIBM_ZANK_RUMOR", "Eine glühende Welt", "Alles, was das Gezeitenwerk von Stumm hebt, soll nach Zank zurück.", "ZEKIBM_LABOR"),
+        fact("ZEKIBM_ZANK_FOUND", "Eine Lavawelt voller Risse und Vulkane. Sie wirft ununterbrochen glühende Brocken auf ihre Schwester Stumm."),
+        fact("ZEKIBM_ZANK_ESSEN", "Sechs von zehn Vulkanen stehen Stumm gegenüber. Eibe hat gezählt: Es gab nie eine Pause."),
+        fact("ZEKIBM_ZANK_VULKANE", "Schwermuts Schwerkraft knetet Zank durch, deshalb speit sie. Linde: „Nicht aus Bosheit. Sie wird gequält.“"),
+        fact("ZEKIBM_ZANK_HEIM", "Unter genug Asche erlischt eine Esse. Ginsters Einfall: Die Asche muss zurück nach Zank."),
+    ], [
+        entry("ZEKIBM_GLUTWARTE", "Die Glutwarte", [
+            rumor("ZEKIBM_GLUTWARTE_RUMOR", "Ginster auf Zank", "Akelei nennt Ginster: Auf Zank gab es Nomai, die Zanks Zeichen hüteten.", "ZEKIBM_LABOR"),
+            rumor("ZEKIBM_GLUTWARTE_RUMOR2", "Stumms Zeichen flog nach Zank", "Laut Flugbuch brachten Mohn und Kresse Stumms Zeichen zur Glutwarte auf Zank.", "ZEKIBM_KANONE"),
+            fact("ZEKIBM_GLUTWARTE_FOUND", "Hinter einem Fächer aus Hitzeschilden steht eine Nomai-Warte. Daneben steht Stumms Zeichen, acht Augen, offen oder geschlossen."),
+            fact("ZEKIBM_GLUTWARTE_ABFLUG", "Ginster und Eibe haben die Warte verlassen, um Zanks Zeichen selbst nach Stumm zu bringen."),
+            fact("ZEKIBM_GLUTWARTE_BESUCH", "Eine Stunde nach ihrem Abflug kamen Mohn und Kresse an. Sie beschlossen zu warten."),
+            fact("ZEKIBM_GLUTWARTE_WARTEN", "Beide Mannschaften hatten dieselbe freundliche Idee zur selben Zeit. Jede saß bei der anderen vor leerer Tür."),
+            fact("ZEKIBM_GLUTWARTE_LICHT", "Kresse sah von hier ein grünes, sehr schnelles Licht am inneren Himmel. Danach gibt es keine Aufnahme mehr."),
+        ]),
+    ]),
+)
+WORLDS = {"Schwermut": SCHWERMUT, "Stumm": STUMM, "Zank": ZANK}
+
+
+def write_all(mod):
+    out = os.path.join(mod, "planets", "text")
+    os.makedirs(out, exist_ok=True)
+    for name, (comment, blocks, facts) in TEXTS.items():
+        xml = ['<?xml version="1.0" encoding="utf-8"?>', f"<!-- {comment} -->", f'<NomaiObject {XSI}text_schema.xsd">']
+        for i, parent, t in blocks:
+            xml += ["  <TextBlock>", f"    <ID>{i}</ID>"] + ([f"    <ParentID>{parent}</ParentID>"] if parent else []) + [f"    <Text>{escape(t)}</Text>", "  </TextBlock>"]
+        xml.append("  <ShipLogConditions>")
+        for fid, cond in facts:
+            xml += ["    <RevealFact>", f"      <FactID>{fid}</FactID>", f"      <Condition>{cond}</Condition>", "    </RevealFact>"]
+        with open(os.path.join(out, name + ".xml"), "w", encoding="utf-8", newline="\n") as f:
+            f.write("\n".join(xml + ["  </ShipLogConditions>", "</NomaiObject>"]) + "\n")
+    vs.MOD = mod
+    for name, entries in WORLDS.items():
+        vs.write(f"{name}.xml", f"ZEKIBM_WELT_{name.upper()}", "Das Binäre Mysterium, geschrieben von tools/mysterium_texts.py", entries, tree="ZEKIBM_LABOR")
+
+
+def cards():
+    """id -> (name, ids of its facts)"""
+    out = {}
+
+    def walk(e):
+        out[e[0]] = (e[1], [f[1] for f in e[2]])
+        for c in e[3]:
+            walk(c)
+    for entries in WORLDS.values():
+        for e in entries:
+            walk(e)
+    return out

@@ -32,6 +32,9 @@ Kit.NAMES = {"hull": "NomaiHuelle", "copper": "NomaiKupfer", "nomai_glow": "Noma
              "lit": "Zeichenlicht", "unlit": "Zeichendunkel", "plate": "Plattenlicht", "glass": "Glas"}
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # noqa: F821
 import netz  # noqa: E402
+_R = os.path.join(HERE, "nomai_ruine.py")
+with open(_R, encoding="utf-8") as _f:
+    exec(compile(_f.read(), _R, "exec"))  # noqa: S102
 
 UP = Vector((0, 0, 1))  # noqa: F821
 # wear and tear (nomai_alter.py): rubble lies on the ground; what the puzzle needs stays legible, what moves stays whole
@@ -356,7 +359,7 @@ def tiefkammer(M, rnd):
     return turned_round(parts)
 
 
-def turmhaus(M, r=4.6, H=26.0, style=0, n=8, levels=4):
+def turmhaus(M, r=4.6, H=26.0, style=0, n=8, levels=4, hollow=None):
     """A tower house of Grauwacht. When the ash rose, they built upwards: floor upon floor, and the newest room on top."""
     parts = nomai_house("fuss", (0, 0, 0), r + 0.8, FRONT, M, sides=n, H=5.0, style=style)  # noqa: F821
     z0, r0 = 5.3, r * 0.74
@@ -365,6 +368,8 @@ def turmhaus(M, r=4.6, H=26.0, style=0, n=8, levels=4):
         r1 = r0 * 0.94
         turn = 180 / n + (k % 2) * 180 / n
         parts.append(_turned(lathe(f"schaft{k}", [(r0, z0 - 0.1), (r1, z1 - 0.7), (r1 + 0.5, z1 - 0.35), (r1 + 0.5, z1), (0, z1)], M["hull"], n, smooth=False), (0, 0, 0), turn))  # noqa: F821
+        if hollow is not None and z1 > hollow:      # where the tower has snapped one looks into its stairwell
+            cut(parts[-1], [cylinder(f"schacht{k}", r1 - 0.75, r1 - 0.75, max(hollow, z0 - 1.0), z1 + 1.0, M["hull"], 24)])  # noqa: F821
         parts.append(_turned(flat_ring(f"schaftband{k}", r1 + 0.42, r1 + 0.62, z1 - 0.28, 0.12, M["copper"], n), (0, 0, 0), turn))  # noqa: F821
         apo = math.cos(math.pi / n)
         for i in range(n):
@@ -593,10 +598,10 @@ def aschewehe(rnd):
             prof = (y / crest) ** 1.7 if y < crest else max(0.0, 1 - (y - crest) / (1 - crest)) ** 0.8
             h = 1.5 * prof * max(0.0, 1 - x * x) ** 0.8
             h += 0.05 * math.sin(y * 34 + 3 * x) * prof + 0.09 * noise.noise(Vector((x * 4, y * 4, 1.7)))  # noqa: F821
-            v.append((x * 5.0 * (1 - 0.15 * y), (y - 0.5) * 4.4 + 0.7 * x * x, h - 0.12))
+            v.append((x * 5.0 * (1 - 0.15 * y), (y - 0.5) * 4.4 + 0.7 * x * x, 1.25 * h - 0.5))
     f = [(j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i) for j in range(m - 1) for i in range(n - 1)]
     k = len(v)
-    v += [(x, y, -0.7) for x, y, _ in v]
+    v += [(x, y, -1.0) for x, y, _ in v]
     f += [tuple(k + q for q in reversed(t)) for t in f]
     rim = [i for i in range(n)] + [j * n + n - 1 for j in range(1, m)] + [(m - 1) * n + i for i in range(n - 2, -1, -1)] + [j * n for j in range(m - 2, 0, -1)]
     f += [(a, k + a, k + b, b) for a, b in zip(rim, rim[1:] + rim[:1])]
@@ -725,7 +730,38 @@ MODELS = {
     "labor": lambda r: labor(K(), r), "tiefkammer": lambda r: tiefkammer(K(), r), "glutwarte": lambda r: glutwarte(K(), r), "landeplatz": lambda r: landeplatz(K()), "markthalle": lambda r: markthalle(K(), r),
     "brunnen": lambda r: brunnen(K()), "schule": lambda r: schule(K()), "turmhaus_1": lambda r: turmhaus(K(), 4.6, 25.0, 0), "turmhaus_2": lambda r: turmhaus(K(), 4.4, 21.0, 1, 6, 3),
     "haus_1": lambda r: haus(K(), "1"), "haus_2": lambda r: haus(K(), "2"), "haus_3": lambda r: haus(K(), "3"), "haus_4": lambda r: haus(K(), "4"),
+    "turmhaus_3": lambda r: turmhaus(K(), 4.6, 25.0, 0, hollow=11.0), "spitze_2": lambda r: spire("turm", (0, 0, 0), 30.0, 1.9, K(), rings=9), "nomailampe_2": nomailampe,  # noqa: F821
     "spitze": lambda r: spire("turm", (0, 0, 0), 30.0, 1.9, K(), rings=9), "nomailampe": nomailampe, "boje": lambda r: boje(K()), "tafel": lambda r: tafel(K()), "textwand": lambda r: textwand(K()),  # noqa: F821
+}
+
+
+def ring_at(r, a, z, *rest, **kw):
+    a = math.radians(a)
+    return bruch(r * math.cos(a), r * math.sin(a), z, *rest, **kw)  # noqa: F821
+
+
+# What has collapsed in 281,000 years (nomai_ruine.py): the places, and where nothing may lie because the player walks,
+# reads or solves there. The deep chamber lost buttresses only: with a hole in its dome the ash would fill it.
+_PLATES = [(9.0 * math.cos(math.radians(247.5 - 45 * k)), 9.0 * math.sin(math.radians(247.5 - 45 * k)), 2.0) for k in range(8)]
+RUIN = {
+    "labor": ([ring_at(11.5, 40, 13.6, 3.7), ring_at(9.0, 215, 16.0, 2.4), ring_at(17.4, 180, 6.6, 3.1), ring_at(19.6, 112.5, 10.6, 2.2)],
+              [(0, 0, 5.8), (0, -11.6, 2.2), (-11.6, 6.7, 3.6), (10.0, 5.8, 1.8), (3.6, -12.4, 1.6), (0, 12.2, 2.0), *_PLATES]),
+    "tiefkammer": ([ring_at(13.6, 22.5, 4.0, 2.4), ring_at(13.4, 157.5, 2.6, 2.3), ring_at(13.4, 247.5, 4.6, 1.8)], []),
+    "glutwarte": ([ring_at(4.4, 30, 8.6, 2.4), ring_at(6.2, 205, 5.4, 2.3), ring_at(13.4, 222, 0.4, 2.2), ring_at(11.8, 128, 6.6, 2.4), ring_at(11.8, 166, 3.6, 2.2)],
+                  [(-2.4, 2.4, 1.6), (6.7, 2.4, 1.5), (6.9, 4.6, 1.3), (1.9, -1.4, 1.3), (0, -16, 3.4), (8.7, 3.4, 1.6)]),
+    "landeplatz": ([ring_at(15.0, 200, -0.2, 2.8), ring_at(15.1, 292.5, 3.8, 1.5), ring_at(15.1, 22.5, 3.0, 1.7)], [(-5.6, 7, 4), (6.2, 6, 4), (1.2, 7, 2)]),
+    "markthalle": ([ring_at(8.2, 205, 8.2, 3.9), ring_at(9.5, 225, 3.4, 1.7), ring_at(10.2, 15, 7.4, 2.4), ring_at(2.6, 80, 12.6, 1.6)], [(0, 2.2, 4.2), (0, -6, 2.0)]),
+    "schule": ([ring_at(6.4, 20, 5.6, 2.5), ring_at(3.6, 140, 9.6, 2.1)], [(0, 4.2, 2.4), (0, -0.4, 2.2)]),
+    "turmhaus_1": ([ring_at(3.5, 160, 14.0, 1.5), ring_at(5.4, 60, 5.2, 1.9), ring_at(5.6, 215, 25.0, 1.9), ring_at(2.6, 100, 29.8, 1.5)], [(0.9, 0.6, 1.1)]),
+    "turmhaus_2": ([ring_at(2.3, 30, 24.0, 2.5), ring_at(3.1, 250, 10.4, 1.4), ring_at(5.0, 130, 4.8, 2.1)], []),
+    "turmhaus_3": ([bruch(2.4, 0.8, 26.6, 11.6, out=(0.8, 0.6), jag=1.3)], []),  # noqa: F821
+    "haus_1": ([ring_at(4.5, 130, 5.2, 2.2), ring_at(3.0, 330, 8.4, 1.5)], []),
+    "haus_2": ([ring_at(4.9, 200, 4.4, 2.8)], []),
+    "haus_3": ([ring_at(4.4, 225, 4.8, 2.3), ring_at(2.6, 60, 8.6, 1.5)], []),
+    "haus_4": ([ring_at(4.9, 108, 4.6, 3.1)], []),
+    "brunnen": ([ring_at(3.1, 60, 0.9, 0.8)], []),
+    "spitze_2": ([bruch(0.8, 0.3, 27.5, 11.0, out=(1, 0.4), jag=0.9)], []),  # noqa: F821
+    "nomailampe_2": ([bruch(0.15, 0, 3.2, 1.6, out=(1, 0.2), jag=0.22)], []),  # noqa: F821
 }
 
 
@@ -737,7 +773,11 @@ def main():
         SLOTS.clear()  # noqa: F821
         seed = sum(ord(c) * 31 ** i for i, c in enumerate(name)) % 100003
         random.seed(seed)
-        ob = join(name, [o for o in MODELS[name](random.Random(seed)) if o is not None], 6.0)  # noqa: F821
+        parts = [o for o in MODELS[name](random.Random(seed)) if o is not None]
+        if name in RUIN:
+            print(name)
+            parts = ruin(parts, RUIN[name][0], random.Random(seed + 1), -0.25, RUIN[name][1])  # noqa: F821
+        ob = join(name, parts, 6.0)  # noqa: F821
         export(ob, name + ".obj")  # noqa: F821
         mtl = os.path.join(OUT, name + ".mtl")  # noqa: F821
         if os.path.exists(mtl):

@@ -32,6 +32,7 @@ VERSION = "0.1.0"
 FREQUENCY = "Quarz' Funkbaken"
 BEACON = "assets/audio/funkbake.wav"
 UP = np.array([0.0, 1, 0])
+PREFIX = "ZEKIEP_"       # tools/mysterium_build.py uses World with its own
 
 # ============================================================================================ materials
 T = "assets/textures/"
@@ -170,7 +171,7 @@ class World:
 
     # -- models
     def put(self, model, p, m, name=None, scale=1.0, take=None, **kw):
-        q = {"model": model, "name": "ZEKIEP_" + (name or model), "body": self.name, "position": vec(p), "rotation": quat(m)}
+        q = {"model": model, "name": PREFIX + (name or model), "body": self.name, "position": vec(p), "rotation": quat(m)}
         if scale != 1.0:
             q["scale"] = round(scale, 3)
         q.update({k: v for k, v in kw.items() if v is not None})
@@ -225,7 +226,7 @@ class World:
         return done
 
     def light(self, p, col, reach, strength=1.0, name="Licht"):
-        DATA["lights"].append({"name": "ZEKIEP_" + name, "body": self.name, "position": vec(p), "color": vec(col), "range": reach, "intensity": strength})
+        DATA["lights"].append({"name": PREFIX + name, "body": self.name, "position": vec(p), "color": vec(col), "range": reach, "intensity": strength})
 
     # -- New Horizons props and volumes
     def shot(self, name, spot, eye, look, fov=62):
@@ -251,10 +252,10 @@ class World:
         self.volume("revealVolumes", p, radius, revealOn="enter", reveals=list(facts))
 
     def note(self, xml, p, radius=0.9):
-        self.nh("dialogue", p, xmlFile=f"planets/dialogue/{tx.plain(xml)}.xml", radius=radius, range=2.5, rename="ZEKIEP_Notiz_" + xml)
+        self.nh("dialogue", p, xmlFile=f"planets/dialogue/{tx.plain(xml)}.xml", radius=radius, range=2.5, rename=PREFIX + "Notiz_" + xml)
 
     def computer(self, xml, p, m):
-        self.nh("translatorText", p, m, type="computer", xmlFile=f"planets/text/{tx.plain(xml)}.xml", rename="ZEKIEP_Rechner_" + xml)
+        self.nh("translatorText", p, m, type="computer", xmlFile=f"planets/text/{tx.plain(xml)}.xml", rename=PREFIX + "Rechner_" + xml)
 
     def camp(self, spot, style, yaw=0.0, e=0.0, n=0.0):
         """Quarz's camp (models lager_1..3) with fire, note and beacon."""

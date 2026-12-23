@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Das Binäre Mysterium, geschrieben von tools/mysterium_texts.py -->
+<AstroObjectEntry xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/shiplog_schema.xsd">
+  <ID>ZEKIBM_WELT_ZANK</ID>
+  <Entry>
+    <ID>ZEKIBM_ZANK</ID>
+    <Name>Zank</Name>
+    <Curiosity>ZEKIBM_LABOR</Curiosity>
+    <RumorFact>
+      <ID>ZEKIBM_ZANK_RUMOR</ID>
+      <SourceID>ZEKIBM_LABOR</SourceID>
+      <RumorName>Eine glühende Welt</RumorName>
+      <Text>Alles, was das Gezeitenwerk von Stumm hebt, soll nach Zank zurück.</Text>
+    </RumorFact>
+    <ExploreFact>
+      <ID>ZEKIBM_ZANK_FOUND</ID>
+      <Text>Eine Lavawelt voller Risse und Vulkane. Sie wirft ununterbrochen glühende Brocken auf ihre Schwester Stumm.</Text>
+    </ExploreFact>
+    <ExploreFact>
+      <ID>ZEKIBM_ZANK_ESSEN</ID>
+      <Text>Sechs von zehn Vulkanen stehen Stumm gegenüber. Eibe hat gezählt: Es gab nie eine Pause.</Text>
+    </ExploreFact>
+    <ExploreFact>
+      <ID>ZEKIBM_ZANK_VULKANE</ID>
+      <Text>Schwermuts Schwerkraft knetet Zank durch, deshalb speit sie. Linde: „Nicht aus Bosheit. Sie wird gequält.“</Text>
+    </ExploreFact>
+    <ExploreFact>
+      <ID>ZEKIBM_ZANK_HEIM</ID>
+      <Text>Unter genug Asche erlischt eine Esse. Ginsters Einfall: Die Asche muss zurück nach Zank.</Text>
+    </ExploreFact>
+    <Entry>
+      <ID>ZEKIBM_GLUTWARTE</ID>
+      <Name>Die Glutwarte</Name>
+      <Curiosity>ZEKIBM_LABOR</Curiosity>
+      <RumorFact>
+        <ID>ZEKIBM_GLUTWARTE_RUMOR</ID>
+        <SourceID>ZEKIBM_LABOR</SourceID>
+        <RumorName>Ginster auf Zank</RumorName>
+        <Text>Akelei nennt Ginster: Auf Zank gab es Nomai, die Zanks Zeichen hüteten.</Text>
+      </RumorFact>
+      <RumorFact>
+        <ID>ZEKIBM_GLUTWARTE_RUMOR2</ID>
+        <SourceID>ZEKIBM_KANONE</SourceID>
+        <RumorName>Stumms Zeichen flog nach Zank</RumorName>
+        <Text>Laut Flugbuch brachten Mohn und Kresse Stumms Zeichen zur Glutwarte auf Zank.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIBM_GLUTWARTE_FOUND</ID>
+        <Text>Hinter einem Fächer aus Hitzeschilden steht eine Nomai-Warte. Daneben steht Stumms Zeichen, acht Augen, offen oder geschlossen.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_GLUTWARTE_ABFLUG</ID>
+        <Text>Ginster und Eibe haben die Warte verlassen, um Zanks Zeichen selbst nach Stumm zu bringen.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_GLUTWARTE_BESUCH</ID>
+        <Text>Eine Stunde nach ihrem Abflug kamen Mohn und Kresse an. Sie beschlossen zu warten.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_GLUTWARTE_WARTEN</ID>
+        <Text>Beide Mannschaften hatten dieselbe freundliche Idee zur selben Zeit. Jede saß bei der anderen vor leerer Tür.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_GLUTWARTE_LICHT</ID>
+        <Text>Kresse sah von hier ein grünes, sehr schnelles Licht am inneren Himmel. Danach gibt es keine Aufnahme mehr.</Text>
+      </ExploreFact>
+    </Entry>
+  </Entry>
+</AstroObjectEntry>

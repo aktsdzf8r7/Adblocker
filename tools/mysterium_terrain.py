@@ -38,7 +38,30 @@ def spot(lat, lon, e, n, R):
     return math.degrees(math.asin(d[1])), math.degrees(math.atan2(d[2], d[0]))
 
 
-class Stumm(RoundWorld):
+class PlaneWorld(RoundWorld):
+    """The levelled sites are really level, not parts of a ball: on worlds this small a wide building would otherwise
+    hang in the air at its edges. The streets of Grauwacht (BENT) follow the ball, their houses are small."""
+    BENT = ("gassen",)
+
+    def flattened(self, d):
+        h = self.height(d)
+        for name, s in self.sites.items():
+            if s.level is None:
+                continue
+            c = np.clip(d @ s.c, -1, 1)
+            w = 1 - smoothstep(s.r_in, s.r_out, np.arccos(c) * s.level)
+            h = h * (1 - w) + (s.level if name in self.BENT else s.level / np.maximum(c, 0.5)) * w
+        return np.clip(h, self.hmin, self.hmax)
+
+    def at(self, site, e=0.0, n=0.0, up=0.0):
+        p, u = super().at(site, e, n)
+        s = self.sites[site]
+        if site not in self.BENT and math.hypot(e, n) < s.r_in:
+            u = s.c
+        return p + u * up, u
+
+
+class Stumm(PlaneWorld):
     """Zank always stands above latitude 0, longitude 0; the city lies at the edge of that side."""
     key, hmin, hmax, W, CW = "stumm", 168.0, 238.0, 2048, 3072
     tile = {"base": ("asche", 9.0)}
@@ -101,7 +124,7 @@ class Stumm(RoundWorld):
         return mix(col, (126, 120, 118), flat * 0.12) * (1 + 0.2 * g)[..., None], None
 
 
-class Zank(RoundWorld):
+class Zank(PlaneWorld):
     """Its great crater (latitude 0, longitude 0) always faces Stumm and swallows the stream of ash."""
     key, hmin, hmax, W, CW = "zank", 164.0, 240.0, 2048, 3072
     LAVA = 178.0
@@ -185,7 +208,7 @@ class Zank(RoundWorld):
         return mix(col, (30, 14, 11), glow * 0.7) * (1 + 0.25 * n)[..., None], em
 
 
-class Kern(RoundWorld):
+class Kern(PlaneWorld):
     """Pure iron: crystal plates that cross at three angles, polished places, molten pits from its wild youth."""
     key, hmin, hmax, W, CW = "kern", 112.0, 140.0, 1024, 3072
     tile = {"base": ("eisen", 11.0)}
@@ -209,7 +232,7 @@ class Kern(RoundWorld):
         v = np.zeros(d.shape[:-1])
         for k in range(3):
             x = np.einsum("...i,...i->...", d, self.axes[who, k])
-            t = x * 46 + 0.6 * self.n(d * 5 + k)
+            t = x * 46 + 1.1 * self.n(d * 5 + k) + 0.35 * self.n(d * 17 + k)
             keep = smoothstep(0.1, 0.5, np.sin(np.floor(t) * 12.9898 + k * 4.1) * 0.5 + 0.5)
             v = np.maximum(v, (1 - smoothstep(0.28, 0.44, np.abs(t % 1 - 0.5))) * keep * (1 - 0.18 * k))
         return v, edge * 120
@@ -225,7 +248,7 @@ class Kern(RoundWorld):
         v, edge = self.lamellae(d)
         n = self.n.fbm(d, 5, 12.0)
         col = ramp((h - 114) / 18, [(0, (58, 60, 66)), (0.4, (92, 95, 102)), (0.75, (124, 128, 136)), (1, (156, 160, 168))])
-        col = col * (0.72 + 0.62 * v)[..., None]
+        col = col * (0.80 + 0.42 * v + 0.10 * self.n.fbm(d * 1.7 + 41, 4, 9.0))[..., None]
         col = mix(col, (128, 78, 50), smoothstep(0.12, 0.5, self.n.fbm(d + 13, 4, 6.0)) * 0.5)      # rust
         col = mix(col, (72, 88, 122), smoothstep(0.2, 0.55, self.n.fbm(d + 23, 3, 3.0)) * 0.35)     # annealed blue
         col = mix(col, (34, 34, 38), np.exp(-(edge / 0.7) ** 2) * 0.7)
@@ -235,16 +258,19 @@ class Kern(RoundWorld):
 def write_tiles():
     tiles = et.tile_textures()
     t = Tile(51)
-    drift = np.sin((t.y * 14 + t.fbm(3, 4) * 1.8) * TAU)
+    drift = np.sin((t.y * 11 + t.fbm(3, 5) * 3.4) * TAU) * (0.4 + 0.6 * smoothstep(-0.25, 0.3, t.fbm(2, 3)))
     grain = t.rng.normal(0, 1, (t.N, t.N))
-    d1, _, _ = t.cells(260)
-    ash = np.asarray((132, 129, 130), float) * (1 + 0.10 * drift + 0.16 * t.fbm(5, 5) + 0.05 * grain - 0.3 * smoothstep(0.008, 0.002, d1))[..., None]
+    ash = np.asarray((132, 129, 130), float) * (1 + 0.05 * drift + 0.26 * t.fbm(5, 6) + 0.06 * grain)[..., None]
     t = Tile(52)
+    # grains of metal, each brushed in its own direction (whole numbers, so the strokes meet at the edges)
+    d1, d2, who = t.cells(22)
     v = np.zeros((t.N, t.N))
-    for k, (a, b) in enumerate(((9, 0), (5, 8), (-5, 8))):     # whole numbers, so the bands meet at the edges
-        u = t.x * a * 2 + t.y * b * 2 + 0.12 * t.fbm(4, 3)
-        keep = smoothstep(0.15, 0.5, t.rng.uniform(0, 1, 997)[(np.floor(u).astype(int) % (2 * math.gcd(a, b or a))) * 7 + k])
-        v = np.maximum(v, (1 - smoothstep(0.3, 0.42, np.abs(u % 1 - 0.5))) * (0.55 + 0.45 * keep))
+    ways = ((58, 11), (19, 55), (-41, 43), (55, -27), (7, 61), (-59, 17))
+    for k, (a, b) in enumerate(ways):
+        u = t.x * a + t.y * b + 0.5 * t.fbm(4, 4)
+        fine = 0.5 + 0.12 * np.sin(u * TAU) + 0.10 * np.sin(u * 2 * TAU + 1.3) + 0.16 * (t.rng.random() - 0.5)
+        v = np.where(who % len(ways) == k, fine, v)
+    v = v * (0.8 + 0.2 * smoothstep(0.0, 0.006, d2 - d1)) + 0.3 * t.fbm(6, 6)
     iron = np.asarray((118, 122, 130), float) * (0.62 + 0.6 * v + 0.12 * t.fbm(8, 5))[..., None]
     tiles.update({"asche": ash, "eisen": mix(iron, (124, 80, 54), smoothstep(0.3, 0.8, t.fbm(3, 5)) * 0.55)})
     for name in ("fels", "fels_hell", "basalt", "rinde", "metall", "nomai", "stoff", "holz", "asche", "eisen"):

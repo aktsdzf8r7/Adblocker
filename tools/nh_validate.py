@@ -446,7 +446,7 @@ def check_placement(bodies):
                 sink = abs(GROUND.get(path_key.get(d.get("path")), GROUND["default"])) * max(d.get("scale", 1.0), 1.0)
                 items.append((d.get("rename") or d.get("path", "")[-40:], d["position"], sink))
         for t in props.get("translatorText", []):
-            if not t.get("isRelativeToParent"):
+            if not t.get("isRelativeToParent") and not beside_model(data["name"], t["position"]):
                 items.append((t.get("rename", t["xmlFile"]), t["position"], 0))
         for key in ("warpReceivers", "warpTransmitters"):
             for w in props.get(key, []):
@@ -504,6 +504,24 @@ def audio_types():
 
 
 AUDIO_TYPES = audio_types()
+
+
+_OWN = {}
+
+
+def beside_model(body, pos):
+    """Whether a solid model the addon's DLL places (assets/models/placements.json) stands within its own reach of pos:
+    texts on our walls and in our houses are high above the terrain, but not in the air."""
+    if not _OWN:
+        path = os.path.join(MOD, "assets", "models", "placements.json")
+        _OWN["props"] = json.load(open(path, encoding="utf-8")).get("props", []) if os.path.exists(path) else []
+    v = np.array([pos[k] for k in "xyz"], float)
+    for q in _OWN["props"]:
+        if q.get("body") == body and q.get("collider") and not q.get("detail"):
+            up = v - np.array([q["position"][k] for k in "xyz"], float)
+            if np.linalg.norm(up) < (30 if "turm" in q["model"] else 6):
+                return True
+    return False
 
 
 def code_conditions():

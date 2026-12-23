@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Glutwarte, Kresses Aufnahme: der Augenblick davor -->
+<NomaiObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/text_schema.xsd">
+  <TextBlock>
+    <ID>1</ID>
+    <Text>KRESSE: Mohn schläft. Ich sitze am Glas und sehe nach Hause. Von hier oben ist Stumm eine graue Kugel, und nur die Spitzen von Grauwacht schauen heraus.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>2</ID>
+    <ParentID>1</ParentID>
+    <Text>KRESSE: Ich habe immer gedacht, Zank hasst uns. Von hier sieht man, dass sie nur nicht anders kann.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>3</ID>
+    <ParentID>2</ParentID>
+    <Text>KRESSE: Da ist ein Licht am inneren Himmel, grün und sehr schnell. Schön ist es. Ich wecke Mohn.</Text>
+  </TextBlock>
+  <ShipLogConditions>
+    <RevealFact>
+      <FactID>ZEKIBM_GLUTWARTE_LICHT</FactID>
+      <Condition>2,3</Condition>
+    </RevealFact>
+  </ShipLogConditions>
+</NomaiObject>

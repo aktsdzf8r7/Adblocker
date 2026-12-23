@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Labor im Kern, Werkrechner: was das Werk tut und warum es zu spät fertig wird -->
+<NomaiObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/text_schema.xsd">
+  <TextBlock>
+    <ID>1</ID>
+    <Text>GEZEITENWERK, STEUERUNG. ZUSTAND: WACH. HAMMER: SCHLÄGT. LETZTE EINGABE DURCH NOMAI: VOR SEHR LANGER ZEIT.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>2</ID>
+    <ParentID>1</ParentID>
+    <Text>AUFGABE: ASCHE VON STUMM NACH ZANK HEBEN, BIS GRAUWACHT FREI IST UND ZANKS ESSEN ERSTICKT SIND.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>3</ID>
+    <ParentID>2</ParentID>
+    <Text>ZEITPLAN DIESES DURCHLAUFS. ASCHESTRAHL BEGINNT: MINUTE 8. ASCHESTRAHL ENDET: MINUTE 26.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>4</ID>
+    <ParentID>3</ParentID>
+    <Text>WARNUNG: STERN DES SYSTEMS INSTABIL. ERWARTETER KOLLAPS: MINUTE 22. DAS WERK WIRD VIER MINUTEN ZU SPÄT FERTIG.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>5</ID>
+    <ParentID>4</ParentID>
+    <Text>URSACHE DER VERZÖGERUNG: DROSSEL GESCHLOSSEN. BEI OFFENER DROSSEL: SECHSFACHE GESCHWINDIGKEIT.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>6</ID>
+    <ParentID>5</ParentID>
+    <Text>DROSSEL ÖFFNEN: ACHT PLATTEN STELLEN, DANN DIE SCHLAGPLATTE BETRETEN. BENÖTIGT: DIE ZEICHEN BEIDER WELTEN. VORHANDEN: KEINES.</Text>
+  </TextBlock>
+  <ShipLogConditions>
+    <RevealFact>
+      <FactID>ZEKIBM_STUMM_RUMOR</FactID>
+      <Condition>2</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_ZANK_RUMOR</FactID>
+      <Condition>2</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_LABOR_UHR</FactID>
+      <Condition>3,4</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_LABOR_DROSSEL</FactID>
+      <Condition>5,6</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_TIEFKAMMER_RUMOR</FactID>
+      <Condition>2,4</Condition>
+    </RevealFact>
+  </ShipLogConditions>
+</NomaiObject>

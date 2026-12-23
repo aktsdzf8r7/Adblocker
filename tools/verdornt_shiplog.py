@@ -165,7 +165,7 @@ def xml(e, ind, tree=None):
     eid, name, facts, children, curiosity = e
     # every entry below a curiosity names it, otherwise New Horizons draws it without the curiosity's colour
     out = [f"{ind}<Entry>", f"{ind}  <ID>{eid}</ID>", f"{ind}  <Name>{escape(name)}</Name>"]
-    if tree:
+    if tree and not curiosity:
         out.append(f"{ind}  <Curiosity>{tree}</Curiosity>")
     tree = tree or eid
     if curiosity:

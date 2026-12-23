@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Das Binäre Mysterium, geschrieben von tools/mysterium_texts.py -->
+<AstroObjectEntry xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/shiplog_schema.xsd">
+  <ID>ZEKIBM_WELT_SCHWERMUT</ID>
+  <Entry>
+    <ID>ZEKIBM_SCHWERMUT</ID>
+    <Name>Schwermut</Name>
+    <Curiosity>ZEKIBM_LABOR</Curiosity>
+    <RumorFact>
+      <ID>ZEKIBM_SCHWERMUT_KLOPFEN</ID>
+      <RumorName>Ein Klopfen vom Rand</RumorName>
+      <Text>Weit draußen, hinter allem, was wir kennen, klopft etwas. Alle sechs Sekunden, immer gleich. Das Signalskop kennt die Frequenz schon.</Text>
+    </RumorFact>
+    <ExploreFact>
+      <ID>ZEKIBM_SCHWERMUT_FOUND</ID>
+      <Text>Ein riesiger Planet aus grauem und schwarzem Gas, sehr weit weg von der Sonne. Zwei kleine Welten umkreisen ihn und einander.</Text>
+    </ExploreFact>
+    <ExploreFact>
+      <ID>ZEKIBM_SCHWERMUT_LOTSEN</ID>
+      <Text>Lotsenbojen der Nomai führen durch das Gas hinab. Ihre Pfeile zeigen nach unten: Irgendwo dort drin muss fester Boden sein.</Text>
+    </ExploreFact>
+    <Entry>
+      <ID>ZEKIBM_KERN</ID>
+      <Name>Der Eisenkern</Name>
+      <Curiosity>ZEKIBM_LABOR</Curiosity>
+      <RumorFact>
+        <ID>ZEKIBM_KERN_RUMOR</ID>
+        <SourceID>ZEKIBM_SCHWERMUT</SourceID>
+        <RumorName>Etwas Festes im Gas</RumorName>
+        <Text>Die Bojen in Schwermut zeigen alle auf dieselbe Stelle, tief im Inneren.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIBM_KERN_FOUND</ID>
+        <Text>Tief in Schwermut liegt eine Kugel aus blankem, reinem Eisen, so groß wie ein kleiner Mond.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_KERN_DRITTE</ID>
+        <Text>Der Eisenkern ist der Rest einer dritten Welt. Zank, Stumm und sie waren Geschwister, bis Schwermut sie verschluckt hat.</Text>
+      </ExploreFact>
+    </Entry>
+    <Entry>
+      <ID>ZEKIBM_LABOR</ID>
+      <Name>Das Gezeitenwerk</Name>
+      <IsCuriosity/>
+      <RumorFact>
+        <ID>ZEKIBM_LABOR_RUMOR</ID>
+        <SourceID>ZEKIBM_SCHWERMUT</SourceID>
+        <RumorName>Woher das Klopfen kommt</RumorName>
+        <Text>Das Klopfen wird lauter, je tiefer man in Schwermut hineinfliegt.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIBM_LABOR_FOUND</ID>
+        <Text>Ein Nomai-Labor auf dem Eisenkern. In der Mitte schlägt ein großer Hammer zwischen drei Ringen: Er macht das Klopfen.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_LABOR_UHR</ID>
+        <Text>Das Gezeitenwerk hebt ab Minute 8 die Asche von Stumm nach Zank. Fertig wird es erst in Minute 26, vier Minuten nachdem die Sonne explodiert.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_LABOR_DROSSEL</ID>
+        <Text>Eine Drossel bremst das Werk. Offen wäre es sechsmal so schnell. Dazu muss man acht Platten stellen und den Hammer schlagen lassen.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_LABOR_WARUM</ID>
+        <Text>Akelei hat die Drossel so gebaut, dass beide Welten zustimmen müssen. Zank und Stumm haben je ein eigenes Zeichen.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_LABOR_REGEL</ID>
+        <Text>„Wo Zank und Stumm einig sind, schweigt die Platte. Wo sie streiten, klingt sie.“ Gelesen wird vom Pfeil aus im Uhrzeigersinn.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_LABOR_GELOEST</ID>
+        <Text>Ich habe die Drossel gelöst. Der Aschestrahl stürzt jetzt sechsmal so schnell nach Zank.</Text>
+      </ExploreFact>
+    </Entry>
+    <Entry>
+      <ID>ZEKIBM_KANONE</ID>
+      <Name>Die Gravitationskanone im Kern</Name>
+      <Curiosity>ZEKIBM_LABOR</Curiosity>
+      <ExploreFact>
+        <ID>ZEKIBM_KANONE_FOUND</ID>
+        <Text>Neben dem Labor steht eine Gravitationskanone mit einem Shuttle. So kamen die Nomai aus Schwermut heraus.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_KANONE_FLUG</ID>
+        <Text>Das Flugbuch nennt zwei Flüge in derselben Stunde: Ginster und Eibe brachten Zanks Zeichen nach Stumm, Mohn und Kresse brachten Stumms Zeichen nach Zank. Niemand kam je im Labor an.</Text>
+      </ExploreFact>
+    </Entry>
+  </Entry>
+</AstroObjectEntry>
