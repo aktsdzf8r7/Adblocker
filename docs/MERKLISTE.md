@@ -24,3 +24,8 @@ Vorgabe: Das Binäre Mysterium hat höchste Priorität. Bis es fertig ist, wird 
 
 ## Extra Planets
 - Stillgelegt, bleibt in `releases/ausser_betrieb/`.
+
+## Gebäude in allen Mods: kaputt, nicht nur dreckig
+
+Hinweis des Nutzers: Nach über 280 000 Jahren sind Gebäude auch kaputt. „Das Binäre Mysterium“ hat dafür
+`tools/nomai_ruine.py` (Einstürze, abgeknickte Türme, die Brocken liegen darunter). In den anderen Mods fehlt das noch.
