@@ -47,6 +47,10 @@
         <Text>Hoch am Rand der Stadt, über der Asche, liegt ein Landeplatz mit einem großen Zeichen: Zanks Zeichen, acht Augen, offen oder geschlossen.</Text>
       </ExploreFact>
       <ExploreFact>
+        <ID>ZEKIBM_LANDEPLATZ_ZEICHEN</ID>
+        <Text>Zanks Zeichen, vom Pfeil aus im Uhrzeigersinn: 1 offen, 2 zu, 3 offen, 4 offen, 5 zu, 6 zu, 7 offen, 8 zu.</Text>
+      </ExploreFact>
+      <ExploreFact>
         <ID>ZEKIBM_LANDEPLATZ_WARTEN</ID>
         <Text>Ginster und Eibe haben hier auf Mohn gewartet, damit alle vier zusammen zu Akelei fliegen. Mohn kam nicht.</Text>
       </ExploreFact>

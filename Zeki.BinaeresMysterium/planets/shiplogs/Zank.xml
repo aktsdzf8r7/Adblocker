@@ -49,6 +49,10 @@
         <Text>Hinter einem Fächer aus Hitzeschilden steht eine Nomai-Warte. Daneben steht Stumms Zeichen, acht Augen, offen oder geschlossen.</Text>
       </ExploreFact>
       <ExploreFact>
+        <ID>ZEKIBM_GLUTWARTE_ZEICHEN</ID>
+        <Text>Stumms Zeichen, vom Pfeil aus im Uhrzeigersinn: 1 zu, 2 zu, 3 offen, 4 zu, 5 offen, 6 zu, 7 offen, 8 offen.</Text>
+      </ExploreFact>
+      <ExploreFact>
         <ID>ZEKIBM_GLUTWARTE_ABFLUG</ID>
         <Text>Ginster und Eibe haben die Warte verlassen, um Zanks Zeichen selbst nach Stumm zu bringen.</Text>
       </ExploreFact>

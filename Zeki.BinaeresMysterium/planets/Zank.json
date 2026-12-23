@@ -629,6 +629,18 @@
         "reveals": [
           "ZEKIBM_GLUTWARTE_FOUND"
         ]
+      },
+      {
+        "position": {
+          "x": 63.371,
+          "y": 195.155,
+          "z": 37.989
+        },
+        "radius": 6,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_GLUTWARTE_ZEICHEN"
+        ]
       }
     ]
   },

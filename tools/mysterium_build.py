@@ -30,7 +30,7 @@ from nh_props import P  # noqa: E402
 from schleier_build import NH, color, direction, norm, vec, write_json  # noqa: E402
 
 MOD = sb.MOD = et.MOD
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 eb.PREFIX = "ZEKIBM_"
 FREQUENCY = "Klopfen"
 KNOCK = "assets/audio/klopfen.wav"
@@ -102,6 +102,11 @@ class Place(World):
         q = p + m @ np.array([0, 3.0, 0.26])
         self.text("wall", xml, q, m, normal=vec(m[:, 2], 4))
         self.light(p + m @ np.array([0, 3.2, 3.0]), (0.62, 0.78, 1.0), 9, 0.8, "Schriftlicht")
+
+    def sign(self, name, frame, fact):
+        """The ship log picture of a world's sign, seen from right in front, and its reading for whoever stands there."""
+        self.look(name, self.inside(frame, 0, -10.5, 4.6), self.inside(frame, 0, 0, 4.45), 58)
+        self.reveal(self.inside(frame, 0, -3.5, 1.5), 6, fact)
 
     def look(self, name, eye, target, fov):
         """A camera for looking for mistakes, given in points."""
@@ -294,7 +299,8 @@ def stumm():
     deck = w.building("landeplatz", 0, 0, "landeplatz", (0, -40), r=17, up=0.15)
     at = lambda x, y, z=0.4: w.inside(deck, x, y, z)     # noqa: E731
     q = at(-5.6, 7.0)
-    w.put("zeichen_zank", q, looking(deck[1][:, 1], at(1, -8) - q), "Zeichen_Zank", collider=True)
+    zank_sign = (q, looking(deck[1][:, 1], at(1, -8) - q))
+    w.put("zeichen_zank", *zank_sign, "Zeichen_Zank", collider=True)
     w.light(q + deck[1] @ np.array([0, 5, 6]), (1.0, 0.85, 0.6), 15, 1.1, "Zeichenlampe")
     q = at(6.2, 6.0)
     w.wall("Landeplatz_Wand", q, looking(deck[1][:, 1], at(-1, -8) - q))
@@ -351,7 +357,8 @@ def stumm():
                    "fromRadius": [[0, a0], [8, a0], [12, 210], [16.5, 197], [22, 184.5], [26, a1]], "intoRadius": [[0, z0], [8, z0], [26, z1]],
                    "stream": [[0, 0], [8, 0], [8.4, 1], [25.6, 1], [26, 0]]}
     w.shot("ZEKIBM_STUMM", city, (70, 60, 90), (0, -4, 0), 62)
-    w.shot("ZEKIBM_LANDEPLATZ", "landeplatz", (6, -17, 9), (0, 6, 3), 72)
+    w.sign("ZEKIBM_LANDEPLATZ", zank_sign, "ZEKIBM_LANDEPLATZ_ZEICHEN")
+    w.shot("landeplatz_ganz", "landeplatz", (6, -17, 9), (0, 6, 3), 72)
     w.shot("ZEKIBM_MARKT", city, (-14, -10, 27), (-47, 8, 5), 62)
     w.shot("ZEKIBM_SCHULE", city, (6, 4, 5), ring(247, 26) + (4,), 75)
     w.shot("stadt_gassen", city, (12, -6, 3), (-4, 16, 6), 85)
@@ -411,7 +418,8 @@ def zank():
         g, gu = w.ground("glutwarte", flat @ s.east, flat @ s.north)
         return g, looking(gu, at(*look) - g)
     q, m = beside(9.0, -16.0, (1.0, -24))
-    w.put("zeichen_stumm", q + m[:, 1] * 0.15, m, "Zeichen_Stumm", collider=True, take=5)
+    stumm_sign = (q + m[:, 1] * 0.15, m)
+    w.put("zeichen_stumm", *stumm_sign, "Zeichen_Stumm", collider=True, take=5)
     w.light(q + m @ np.array([0, 5, 6]), (1.0, 0.85, 0.6), 15, 1.1, "Zeichenlampe")
     q, m = beside(-8.8, -16.2, (-1.0, -24))
     w.wall("Glut_Wand", q + m[:, 1] * 0.1, m)
@@ -456,7 +464,8 @@ def zank():
     w.nh("entryLocation", w.ground("aussicht")[0] * 1.12, id="ZEKIBM_ZANK")
     w.nh("entryLocation", at(0, -10, 3), id="ZEKIBM_GLUTWARTE")
     w.shot("ZEKIBM_ZANK", direction(20, 60), (120, 60, 70), (-40, -20, 0), 62)
-    w.shot("ZEKIBM_GLUTWARTE", "glutwarte", tuple(np.array([e, n]) * 34 + np.array([-n, e]) * 16) + (12,), (e * 4, n * 4, 4), 62)
+    w.sign("ZEKIBM_GLUTWARTE", stumm_sign, "ZEKIBM_GLUTWARTE_ZEICHEN")
+    w.shot("glutwarte_ganz", "glutwarte", tuple(np.array([e, n]) * 34 + np.array([-n, e]) * 16) + (12,), (e * 4, n * 4, 4), 62)
     w.shot("zank_aussicht", "aussicht", tuple(f * 11) + (4.5,), tuple(-f * 3) + (3,), 72)
     w.look("innen_warte", at(2.6, -3.6, 3.4), at(-1.6, 3, 1.8), 90)
     w.look("warte_rampe", at(2, -27, 3.6), at(0, -8, 2.4), 75)

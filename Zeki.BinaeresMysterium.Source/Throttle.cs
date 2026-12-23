@@ -32,7 +32,7 @@ public static class Throttle
         if (!_rule.Fits())
         {
             Tones.PlayAt(at, 65f, 0.9f, 3f);
-            ZekiBinaeresMysterium.Notify("DIE DROSSEL HÄLT. ZANK UND STUMM SIND NICHT EINIG.");
+            ZekiBinaeresMysterium.Notify("DIE DROSSEL HÄLT. DIE PLATTEN PASSEN NICHT ZU DEN ZEICHEN.");
             return;
         }
         foreach (var f in new[] { 110f, 164.8f, 220f }) Tones.PlayAt(at, f, 0.7f, 6f);

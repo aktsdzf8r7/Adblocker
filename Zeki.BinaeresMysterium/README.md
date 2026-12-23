@@ -25,6 +25,11 @@ Die Nomai-Bauten stehen seit 281 000 Jahren leer, und so sehen sie auch aus: Dä
 1. Installiere **New Horizons** über den Outer Wilds Mod Manager.
 2. Entpacke die Zip in den Ordner `OWML/Mods`, sodass dort der Ordner `Zeki.BinaeresMysterium` liegt.
 
+## Neu in 0.1.1
+
+- Das Logbuch hält die Zeichen beider Welten fest: mit einem Bild von vorn und Auge für Auge als Text. Abschreiben ist nicht mehr nötig.
+- Passt die Einstellung im Labor nicht, sagt die Meldung jetzt klar, dass die Platten nicht zu den Zeichen passen.
+
 ## Stand
 
-Version 0.1.0 ist die erste Fassung. Sie ist mit Prüfprogrammen und Vorschaubildern getestet, aber **noch nicht im Spiel**.
+Die Mod ist mit Prüfprogrammen und Vorschaubildern getestet, aber **noch nicht im Spiel**.

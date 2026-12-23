@@ -547,6 +547,18 @@
         "reveals": [
           "ZEKIBM_TIEFKAMMER_FOUND"
         ]
+      },
+      {
+        "position": {
+          "x": 59.217,
+          "y": 159.02,
+          "z": 152.345
+        },
+        "radius": 6,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_LANDEPLATZ_ZEICHEN"
+        ]
       }
     ]
   },

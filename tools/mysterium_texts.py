@@ -13,7 +13,14 @@ import os
 from xml.sax.saxutils import escape
 
 import verdornt_shiplog as vs
+from mysterium_zeichen import STUMM as AUGEN_STUMM, ZANK as AUGEN_ZANK
 from verdornt_shiplog import entry, fact, rumor
+
+
+def eyes(marks):
+    """A sign written down for the ship log, so nobody has to copy it by hand."""
+    return ", ".join(f"{i + 1} {'offen' if on else 'zu'}" for i, on in enumerate(marks))
+
 
 XSI = 'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/'
 TEXTS = {}
@@ -191,6 +198,7 @@ STUMM = (
             rumor("ZEKIBM_LANDEPLATZ_RUMOR2", "Sie wollten es selbst bringen", "Ginster und Eibe haben die Glutwarte verlassen, um ihr Zeichen nach Stumm zu bringen.", "ZEKIBM_GLUTWARTE"),
             rumor("ZEKIBM_LANDEPLATZ_RUMOR3", "Auf dem falschen Landeplatz", "Mohn und Kresse ahnten, dass Ginster und Eibe zur selben Zeit bei ihnen zu Hause warteten.", "ZEKIBM_GLUTWARTE"),
             fact("ZEKIBM_LANDEPLATZ_FOUND", "Hoch am Rand der Stadt, über der Asche, liegt ein Landeplatz mit einem großen Zeichen: Zanks Zeichen, acht Augen, offen oder geschlossen."),
+            fact("ZEKIBM_LANDEPLATZ_ZEICHEN", f"Zanks Zeichen, vom Pfeil aus im Uhrzeigersinn: {eyes(AUGEN_ZANK)}."),
             fact("ZEKIBM_LANDEPLATZ_WARTEN", "Ginster und Eibe haben hier auf Mohn gewartet, damit alle vier zusammen zu Akelei fliegen. Mohn kam nicht."),
         ]),
         entry("ZEKIBM_MARKT", "Der Markt von Grauwacht", [
@@ -231,6 +239,7 @@ ZANK = (
             rumor("ZEKIBM_GLUTWARTE_RUMOR", "Ginster auf Zank", "Akelei nennt Ginster: Auf Zank gab es Nomai, die Zanks Zeichen hüteten.", "ZEKIBM_LABOR"),
             rumor("ZEKIBM_GLUTWARTE_RUMOR2", "Stumms Zeichen flog nach Zank", "Laut Flugbuch brachten Mohn und Kresse Stumms Zeichen zur Glutwarte auf Zank.", "ZEKIBM_KANONE"),
             fact("ZEKIBM_GLUTWARTE_FOUND", "Hinter einem Fächer aus Hitzeschilden steht eine Nomai-Warte. Daneben steht Stumms Zeichen, acht Augen, offen oder geschlossen."),
+            fact("ZEKIBM_GLUTWARTE_ZEICHEN", f"Stumms Zeichen, vom Pfeil aus im Uhrzeigersinn: {eyes(AUGEN_STUMM)}."),
             fact("ZEKIBM_GLUTWARTE_ABFLUG", "Ginster und Eibe haben die Warte verlassen, um Zanks Zeichen selbst nach Stumm zu bringen."),
             fact("ZEKIBM_GLUTWARTE_BESUCH", "Eine Stunde nach ihrem Abflug kamen Mohn und Kresse an. Sie beschlossen zu warten."),
             fact("ZEKIBM_GLUTWARTE_WARTEN", "Beide Mannschaften hatten dieselbe freundliche Idee zur selben Zeit. Jede saß bei der anderen vor leerer Tür."),
