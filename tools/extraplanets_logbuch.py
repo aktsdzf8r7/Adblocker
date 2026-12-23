@@ -13,7 +13,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import extraplanets_texts as tx  # noqa: E402
 
-SRC = sys.argv[1]
+SRC = sys.argv[1] if len(sys.argv) > 1 else ""
 MOD = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "Zeki.ExtraPlanets")
 SIZE = 512
 WORLDS = {**tx.WORLDS, "WINZLING": "Winzling"}
@@ -88,4 +88,5 @@ def main():
     print(len(ids), "Logbuchbilder,", len(WORLDS), "Kartenbilder")
 
 
-main()
+if __name__ == "__main__":
+    main()

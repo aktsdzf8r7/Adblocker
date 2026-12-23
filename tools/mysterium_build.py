@@ -360,7 +360,7 @@ def stumm():
     w.look("innen_tief", w.inside(deep, -4.5, -7.5, 3.4), w.inside(deep, 1.2, 5, 1.5), 90)
     w.look("stadt_mitte", w.ground(city, 9, -12)[0] * 1.045, w.inside(houses["Turmhaus_Sued"], 0, 0, 8), 80)
     w.look("stadt_mitte2", w.ground(city, -10, -6)[0] * 1.04, w.inside(houses["haus_1"], 0, 0, 5), 80)
-    w.look("innen_turm", w.inside(top, 1.2, -2.2, 27.2), w.inside(top, 0, 1.5, 26), 95)
+    w.look("innen_turm", w.inside(top, -0.7, -1.3, 27.3), w.inside(top, 0.8, 0.9, 25.6), 95)
     w.look("innen_schule", w.inside(houses["schule"], 1.5, -4.4, 2.9), w.inside(houses["schule"], -0.5, 3, 1.6), 90)
     config(w, 205, 12, {"primaryBody": "Zwillingskreis", "semiMajorAxis": TWIN_GAP / 2, "isTidallyLocked": True, "alignmentAxis": vec([1, 0, 0])}, (150, 148, 150), {
         "HeightMap": t.module(),

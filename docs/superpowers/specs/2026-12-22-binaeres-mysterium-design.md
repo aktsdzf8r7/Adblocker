@@ -7,9 +7,9 @@ der Aschestrahl stammen wörtlich vom Nutzer. Jeder Ort dient dem Rätsel; keine
 
 | Körper | Art | Maße |
 |---|---|---|
-| **Schwermut** | Gasriese, graue und schwarze Wolken, sehr dichte Atmosphäre | Wolkenradius 3000, 75 000 m von der Sonne |
+| **Schwermut** | Gasriese, graue und schwarze Wolken, sehr dichte Atmosphäre | Wolkenradius 3000, 42 000 m von der Sonne |
 | (Kern von Schwermut) | reiner Eisenkern mit Labor, Gezeitenwerk, Gravitationskanone und Shuttle | Radius 120 |
-| **Stumm** | Aschewelt, unter der Asche die Stadt Grauwacht | Radius ~200, Asche 228 → 172 |
+| **Stumm** | Aschewelt, unter der Asche die Stadt Grauwacht | Radius ~200, Asche 222 → 171 |
 | **Zank** | Lavawelt, Ritzen, Vulkane, die ununterbrochen Stumm beschießen | Radius ~190, Asche steigt |
 
 Stumm und Zank kreisen um einen gemeinsamen Schwerpunkt, dieser in 6500 m um Schwermut. Beide wenden einander immer
@@ -44,8 +44,14 @@ acht Platten, Regel → Zeichen auf Stumms Landeplatz (Zanks) und in der Glutwar
 einstellen → Drossel löst sich, der Strahl brüllt → in den Minuten danach liegt die Tiefkammer frei → letzte Botschaft →
 Vulkane ersticken, das Klopfen wird zum Dreiklang.
 
-Falsche Eingabe setzt die Platten nicht zurück, das Werk sagt nur, wie viele Platten stimmen. Der gelöste Zustand gilt
+Falsche Eingabe setzt die Platten nicht zurück; erst der Hammer prüft die Einstellung, und das Werk verrät nicht, wie viele stimmen. Der gelöste Zustand gilt
 für eine Schleife; das Wissen bleibt im Logbuch.
+
+## Zustand der Gebäude
+
+Seit 281 000 Jahren verlassen: Dächer und Wände sind eingebrochen, ein Turmhaus ist abgeknickt, Säulen und Lampen liegen
+in Stücken darunter (`tools/nomai_ruine.py`). Nur die Kuppel der Tiefkammer ist dicht, sonst läge dort Asche; ihre
+Strebepfeiler sind zerbrochen. Was das Rätsel braucht, bleibt lesbar und frei von Schutt.
 
 ## Technik
 
