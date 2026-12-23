@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
+using Zeki.Gemeinsam;
 
 namespace ZekiISAE;
 
@@ -213,6 +214,7 @@ public static class ModelPlacer
         renderer.sharedMaterials = model.MaterialSlots.Select(s => simple ? SimpleCached(s) : Resolve(mod, s)).ToArray();
         renderer.shadowCastingMode = ShadowCastingMode.On;
         if (p.collider && !simple) go.AddComponent<MeshCollider>().sharedMesh = model.Mesh;
+        if (!simple) Alterung.Cover(go, mod.ModHelper.Manifest.ModFolderPath, p.model);
         if (p.spin != 0f) go.AddComponent<Spinner>().DegreesPerSecond = p.spin;
         go.SetActive(true);
         return go;
@@ -249,16 +251,19 @@ public static class ModelPlacer
     private static Material Resolve(ZekiISAE mod, string slot)
     {
         if (Materials.TryGetValue(slot, out var known)) return known;
-        Material m = null;
+        var m = Alterung.Variant(slot, mod.ModHelper.Manifest.ModFolderPath, s => Resolve(mod, s));
+        if (m != null) return Materials[slot] = m;
         if (Data.materials != null && Data.materials.TryGetValue(slot, out var wanted) && !string.IsNullOrEmpty(wanted))
         {
             m = Resources.FindObjectsOfTypeAll<Material>().FirstOrDefault(x => x.name == wanted);
             if (m == null) mod.Log($"Material '{wanted}' für {slot} nicht gefunden, nehme Ersatz.", true);
         }
         var rank = slot switch { "VesselKupfer" => 1, "VesselDunkel" => 2, _ => 0 };
+        // the panes of the modules: the very glass of the Orbital Probe Cannon around Giant's Deep
+        if (m == null && slot == "VesselGlas") m = CannonGlass();
         // the bramble roots take the material of Dark Bramble's own vines
         if (m == null && slot == "Dornranke" && mod.MaterialSource != "Einfach") m = BrambleVine();
-        if (m == null && !IsGlow(slot) && slot != "Dornranke")
+        if (m == null && !IsGlow(slot) && slot is not ("Dornranke" or "Duerrholz"))
         {
             if (mod.MaterialSource == "Vessel") m = FromRenderers(VesselRoot(), rank) ?? FromRenderers(CannonRoot(), rank);
             else if (mod.MaterialSource == "Sondenkanone") m = FromRenderers(CannonRoot(), rank);
@@ -294,6 +299,26 @@ public static class ModelPlacer
         return null;
     }
 
+    /// <summary>The most used whole pane of the real cannon and its modules.</summary>
+    private static Material CannonGlass()
+    {
+        var root = CannonRoot();
+        if (root == null) return null;
+        var usage = new Dictionary<Material, float>();
+        foreach (var r in root.GetComponentsInChildren<MeshRenderer>(true))
+        {
+            var size = r.bounds.size;
+            foreach (var m in r.sharedMaterials)
+            {
+                if (m == null || m.shader == null) continue;
+                var name = (m.name + " " + m.shader.name).ToLowerInvariant();
+                if (!name.Contains("glass") || name.Contains("crack") || name.Contains("broken") || name.Contains("fract")) continue;
+                usage[m] = (usage.TryGetValue(m, out var w) ? w : 0f) + size.magnitude;
+            }
+        }
+        return usage.OrderByDescending(kv => kv.Value).Select(kv => kv.Key).FirstOrDefault();
+    }
+
     private static Transform CannonRoot()
     {
         var opc = Locator.GetAstroObject(AstroObject.Name.ProbeCannon);
@@ -321,7 +346,7 @@ public static class ModelPlacer
         return ordered.Count == 0 ? null : ordered[Mathf.Min(rank, ordered.Count - 1)];
     }
 
-    private static bool IsGlow(string slot) => slot == "VesselLeuchten" || slot == "VesselGlut" || slot == "Keimlicht";
+    private static bool IsGlow(string slot) => slot == "VesselLeuchten" || slot == "VesselGlut" || slot == "Keimlicht" || slot == "VesselGlas" || slot == "VesselSprung";
 
     private static readonly Dictionary<string, Material> SimpleMaterials = new();
 
@@ -339,9 +364,17 @@ public static class ModelPlacer
         var m = new Material(shader) { name = "ZekiISAE_" + slot };
         m.color = slot switch
         {
+            // the title screen shows the aged slots in plain colours
+            _ when slot.EndsWith("Bruch") => new Color(0.30f, 0.25f, 0.20f),
+            _ when slot.EndsWith("Alt") => new Color(0.36f, 0.29f, 0.23f),
+            _ when slot.EndsWith("Patina") => new Color(0.30f, 0.40f, 0.33f),
+            _ when slot.EndsWith("Tot") => new Color(0.10f, 0.12f, 0.15f),
             "VesselLeuchten" => new Color(1.3f, 2.1f, 2.8f),
             "VesselGlut" => new Color(3.2f, 1.1f, 0.35f),
             "Keimlicht" => new Color(0.9f, 2.8f, 1.2f),
+            "VesselGlas" => new Color(0.62f, 0.84f, 1f, 0.13f),
+            "VesselSprung" => new Color(0.9f, 0.96f, 1f, 0.55f),
+            "Duerrholz" => new Color(0.23f, 0.18f, 0.14f),
             "Dornranke" => new Color(0.17f, 0.12f, 0.085f),
             "VesselDunkel" => new Color(0.11f, 0.1f, 0.11f),
             "VesselKupfer" => new Color(0.72f, 0.43f, 0.22f),

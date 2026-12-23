@@ -1,15 +1,15 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
+using Zeki.Gemeinsam;
 
 namespace ZekiBinaeresMysterium;
 
-/// <summary>Minimal Wavefront OBJ reader for the meshes exported by tools/mysterium_models.py and _terrain.py.</summary>
-public static class ObjLoader
+/// <summary>Reads the binary meshes of tools/netz.py.</summary>
+public static class ModelLoader
 {
     public class Model
     {
@@ -22,79 +22,10 @@ public static class ObjLoader
     public static Model Load(string path)
     {
         if (Cache.TryGetValue(path, out var cached) && cached.Mesh != null) return cached;
-        if (path.EndsWith(".netz")) return Cache[path] = LoadNet(path);
-
-        var positions = new List<Vector3>();
-        var uvs = new List<Vector2>();
-        var normals = new List<Vector3>();
-        var outPos = new List<Vector3>();
-        var outUv = new List<Vector2>();
-        var outNormal = new List<Vector3>();
-        var lookup = new Dictionary<string, int>();
-        var slots = new List<string>();
-        var triangles = new List<List<int>>();
-        List<int> current = null;
-
-        float F(string s) => float.Parse(s, CultureInfo.InvariantCulture);
-        int Vertex(string token)
-        {
-            if (lookup.TryGetValue(token, out var index)) return index;
-            var parts = token.Split('/');
-            int Resolve(string s, int count) { var i = int.Parse(s, CultureInfo.InvariantCulture); return i < 0 ? count + i : i - 1; }
-            outPos.Add(positions[Resolve(parts[0], positions.Count)]);
-            outUv.Add(parts.Length > 1 && parts[1].Length > 0 ? uvs[Resolve(parts[1], uvs.Count)] : Vector2.zero);
-            outNormal.Add(parts.Length > 2 && parts[2].Length > 0 ? normals[Resolve(parts[2], normals.Count)] : Vector3.zero);
-            lookup[token] = outPos.Count - 1;
-            return outPos.Count - 1;
-        }
-
-        foreach (var raw in File.ReadAllLines(path))
-        {
-            var line = raw.Trim();
-            if (line.Length == 0 || line[0] == '#') continue;
-            var t = line.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
-            switch (t[0])
-            {
-                // Blender (right-handed) -> Unity (left-handed): mirror x and flip the winding below
-                case "v": positions.Add(new Vector3(-F(t[1]), F(t[2]), F(t[3]))); break;
-                case "vn": normals.Add(new Vector3(-F(t[1]), F(t[2]), F(t[3]))); break;
-                case "vt": uvs.Add(new Vector2(F(t[1]), F(t[2]))); break;
-                case "usemtl":
-                    var slot = slots.IndexOf(t[1]);
-                    if (slot < 0) { slots.Add(t[1]); triangles.Add(new List<int>()); slot = slots.Count - 1; }
-                    current = triangles[slot];
-                    break;
-                case "f":
-                    if (current == null) { slots.Add("Fels"); triangles.Add(new List<int>()); current = triangles[0]; }
-                    var first = Vertex(t[1]);
-                    for (var i = 2; i + 1 < t.Length; i++)
-                    {
-                        current.Add(first);
-                        current.Add(Vertex(t[i + 1]));
-                        current.Add(Vertex(t[i]));
-                    }
-                    break;
-            }
-        }
-
-        var mesh = new Mesh { name = Path.GetFileNameWithoutExtension(path) };
-        if (outPos.Count > 65000) mesh.indexFormat = IndexFormat.UInt32;
-        mesh.SetVertices(outPos);
-        mesh.SetUVs(0, outUv);
-        mesh.SetNormals(outNormal);
-        mesh.subMeshCount = triangles.Count;
-        for (var i = 0; i < triangles.Count; i++) mesh.SetTriangles(triangles[i], i);
-        if (normals.Count == 0) mesh.RecalculateNormals();
-        mesh.RecalculateBounds();
-        mesh.RecalculateTangents();
-
-        var model = new Model { Mesh = mesh, MaterialSlots = slots.ToArray() };
-        Cache[path] = model;
-        return model;
+        return Cache[path] = Read(path);
     }
 
-    /// <summary>The binary meshes of tools/mysterium_terrain.py (Mesh.write describes the format).</summary>
-    private static Model LoadNet(string path)
+    private static Model Read(string path)
     {
         using var r = new BinaryReader(File.OpenRead(path));
         if (new string(r.ReadChars(4)) != "NETZ") throw new InvalidDataException(path);
@@ -210,13 +141,13 @@ public static class ModelPlacer
     public static GameObject Build(ZekiBinaeresMysterium mod, string modelName, string name, Transform parent, Vector3 position, Quaternion rotation,
         float scale = 1f, bool collider = false, Dictionary<string, string> slots = null)
     {
-        var path = Path.Combine(mod.ModHelper.Manifest.ModFolderPath, "assets/models/" + modelName + (modelName.StartsWith("welt_") ? ".netz" : ".obj"));
+        var path = Path.Combine(mod.ModHelper.Manifest.ModFolderPath, "assets/models/" + modelName + ".netz");
         if (!File.Exists(path))
         {
             mod.Log($"Modell {path} fehlt.", true);
             return null;
         }
-        var model = ObjLoader.Load(path);
+        var model = ModelLoader.Load(path);
         var go = new GameObject(name ?? "ZEKIBM_" + modelName);
         go.SetActive(false);
         go.transform.SetParent(parent, false);
@@ -229,12 +160,15 @@ public static class ModelPlacer
             .Select(s => Resolve(mod, slots != null && slots.TryGetValue(s, out var other) ? other : s)).ToArray();
         renderer.shadowCastingMode = ShadowCastingMode.On;
         if (collider) go.AddComponent<MeshCollider>().sharedMesh = model.Mesh;
+        Alterung.Cover(go, mod.ModHelper.Manifest.ModFolderPath, modelName);
         return go;
     }
 
     public static Material Resolve(ZekiBinaeresMysterium mod, string slot)
     {
         if (Materials.TryGetValue(slot, out var known) && known != null) return known;
+        var aged = Alterung.Variant(slot, mod.ModHelper.Manifest.ModFolderPath, s => Resolve(mod, s));
+        if (aged != null) return Materials[slot] = aged;
         if (!_data.materials.TryGetValue(slot, out var d))
         {
             mod.Log($"Material {slot} ist nicht beschrieben.", true);

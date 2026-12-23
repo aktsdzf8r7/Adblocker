@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
+using Zeki.Gemeinsam;
 
 namespace ZekiVerdornt;
 
@@ -237,6 +238,7 @@ public static class ModelPlacer
         renderer.sharedMaterials = model.MaterialSlots.Select(s => Resolve(mod, s)).ToArray();
         renderer.shadowCastingMode = ShadowCastingMode.On;
         if (p.collider) go.AddComponent<MeshCollider>().sharedMesh = model.Mesh;
+        Alterung.Cover(go, mod.ModHelper.Manifest.ModFolderPath, p.model);
         if (p.spin != 0f) go.AddComponent<Spinner>().DegreesPerSecond = p.spin;
         go.SetActive(true);
         return go;
@@ -279,6 +281,8 @@ public static class ModelPlacer
     private static Material Resolve(ZekiVerdornt mod, string slot)
     {
         if (Materials.TryGetValue(slot, out var known) && known != null) return known;
+        var aged = Alterung.Variant(slot, mod.ModHelper.Manifest.ModFolderPath, s => Resolve(mod, s));
+        if (aged != null) return Materials[slot] = aged;
         var m = slot switch
         {
             "DornRinde" => FromTemplates(mod, "Ranke", 0),

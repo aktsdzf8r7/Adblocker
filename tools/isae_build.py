@@ -39,7 +39,7 @@ MOD = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path
 sb.MOD = MOD  # the shared helpers write into this mod
 
 NAME = "Interstellare Sonden Aussendungseinheit"
-VERSION = "1.7.0"
+VERSION = "1.8.0"
 FOCUS_NAMES = (("A", "Alpha"), ("B", "Beta"), ("C", "Gamma"))
 MODULES = (("kontrolle", "Kontrolle"), ("start", "Start"), ("navigation", "Navigation"))
 
@@ -200,8 +200,8 @@ def isae_config(A):
             reveal([0, 0, 0], 450, ["ZEKISAE_FOKUS_RUMOR"], "observe", maxDistance=4000, maxAngle=25),
             dict(reveal(at(K["boden"], 3), 24, ["ZEKISAE_KERN_FOUND"]), parentPath=PIVOT, isRelativeToParent=True),
             dict(reveal(at(K["pulskern"], 2), 7, ["ZEKISAE_PULSKERN_FOUND"]), parentPath=PIVOT, isRelativeToParent=True),
-        ] + [dict(reveal([0, 4, 0], 14, [f"ZEKISAE_{fact}_FOUND"]), parentPath=module_path(name), isRelativeToParent=True)
-             for (_, name), fact in zip(MODULES, ("KONTROLLE", "START", "NAVI"))],
+        ] + [dict(reveal([0, 5, 0], A[key]["radius"], [f"ZEKISAE_{fact}_FOUND"]), parentPath=module_path(name), isRelativeToParent=True)
+             for (key, name), fact in zip(MODULES, ("KONTROLLE", "START", "NAVI"))],
         "forces": {"directionalVolumes": [
             # Nomai gravity towards the floor of the core chamber
             relative(PIVOT, at(K["boden"], K["hoehe"] / 2), force=9, normal=vec([0, -1, 0]),
@@ -212,7 +212,7 @@ def isae_config(A):
                      shape={"type": "cylinder", "radius": A[key]["radius"] - 0.1, "height": A[key]["hoehe"]}, rename=f"Schwerkraft_{name}") for key, name in MODULES
         ] + [
             relative(module_path(name), (0, 3, -(A[key]["radius"] + 4.8)), force=9, normal=vec([0, -1, 0]),
-                     shape={"type": "box", "size": {"x": 7, "y": 6, "z": 9.8}}, rename=f"Schwerkraft_Steg_{name}") for key, name in MODULES
+                     shape={"type": "box", "size": {"x": 8.4, "y": 7, "z": 9.8}}, rename=f"Schwerkraft_Steg_{name}") for key, name in MODULES
         ]},
         # the seedling over the Pulskern burns: energy and heat of the core (only there once the Samenkern is in)
         "hazardVolumes": [relative(PIVOT + "/ISAE_Keimling_Hitze", (0, 0, 0), type="heat", damagePerSecond=30, radius=2.8,
@@ -484,7 +484,7 @@ def placements(A):
         {"model": "laufringe", "name": "ISAE_Laufringe", "parentPath": PIVOT, "spin": 6},
         {"model": "kernkammer", "name": "ISAE_Kernkammer", "parentPath": PIVOT, "collider": True},
         {"model": "kernringe", "name": "ISAE_Kernringe", "parentPath": PIVOT, "spin": 24},
-        {"model": "sternkarte", "name": "ISAE_Sternkarte", "parentPath": module_path("Navigation"), "spin": 7, "position": A["navigation"]["karte"]["position"]},
+        {"model": "sternkarte", "name": "ISAE_Sternkarte", "parentPath": module_path("Navigation"), "spin": 7, "scale": 1.6, "position": A["navigation"]["karte"]["position"]},
     ]
     props += [{"model": f"modul_{key}", "name": f"Modul_{name}_Bau", "parentPath": module_path(name), "collider": True} for key, name in MODULES]
     props += [{"model": "fokusgeruest", "name": f"Fokus_{greek}_Geruest", "parentPath": focus_path(greek), "collider": True} for _, greek in FOCUS_NAMES]
@@ -499,7 +499,7 @@ def placements(A):
     lights += [{"name": f"Licht_Emitter_{greek}", "body": NAME, "parentPath": focus_path(greek), "position": F["emitter"]["position"],
                 "color": {"x": 1.0, "y": 0.4, "z": 0.18}, "range": 70, "intensity": 1.6} for _, greek in FOCUS_NAMES]
     lights += [{"name": f"Licht_{name}_{i}", "body": NAME, "parentPath": module_path(name), "position": A[key][f"licht{i}"]["position"],
-                "color": {"x": 1.0, "y": 0.84, "z": 0.66}, "range": (34, 18)[i], "intensity": (1.7, 1.1)[i]} for key, name in MODULES for i in (0, 1)]
+                "color": {"x": 1.0, "y": 0.84, "z": 0.66}, "range": (52, 28)[i], "intensity": (1.8, 1.2)[i]} for key, name in MODULES for i in (0, 1)]
     points = {k: I[k]["position"] for k in ("kern", "linse", "muendung", "heck")}
     points.update({f"modul_{key}": I[f"modul_{key}"]["position"] for key, _ in MODULES})
     points.update({f"fokus_{x}": I[f"fokus_{x}"]["position"] for x, _ in FOCUS_NAMES})

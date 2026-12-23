@@ -187,6 +187,10 @@ def cut(ob, cutters):
         bpy.data.objects.remove(c, do_unlink=True)
 
 
+# settings of the wear pass; None: models stay new
+ALTER, ALTER_FOR = {"strength": 1.0, "rubble": True}, {"Wortkern": {"strength": 0.5, "breaks": 0.0}, "Ausguck_Lift": {"strength": 0.6, "breaks": 0.0}}
+
+
 def join(name, objs, uv_size=6.0):
     for o in bpy.context.selected_objects:
         o.select_set(False)
@@ -204,6 +208,8 @@ def join(name, objs, uv_size=6.0):
     bpy.ops.mesh.dissolve_degenerate(threshold=0.002)
     bpy.ops.object.mode_set(mode="OBJECT")
     panel_pass(ob)   # hull plating with seams (nomai_kit)
+    if ALTER is not None:
+        altern(ob, **{**ALTER, **ALTER_FOR.get(name, {})})   # wear and tear (nomai_alter)
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.cube_project(cube_size=uv_size, scale_to_bounds=False)
@@ -285,6 +291,11 @@ def prism(name, profile, zs, az, mats, inner_mat=None, outer_mat=None):
 _KIT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nomai_kit.py")
 with open(_KIT, encoding="utf-8") as _kf:
     exec(compile(_kf.read(), _KIT, "exec"))  # noqa: S102
+
+# 281,000 years of wear and tear (called by join)
+_ALTER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nomai_alter.py")
+with open(_ALTER, encoding="utf-8") as _kf:
+    exec(compile(_kf.read(), _ALTER, "exec"))  # noqa: S102
 
 
 # ------------------------------------------------------------------------------------------ materials
@@ -1611,7 +1622,8 @@ def export(obj, filename):
                           export_triangulated_mesh=True, export_materials=True, export_uv=True, export_normals=True,
                           apply_modifiers=True, export_colors=False, path_mode="STRIP")
     tris = sum(len(p.vertices) - 2 for p in obj.data.polygons)
-    print(f"  {filename:24s} {len(obj.data.vertices):7d} verts {tris:7d} tris")
+    dirt = write_alt(obj.name, os.path.join(OUT, os.path.splitext(filename)[0] + ".alt"))
+    print(f"  {filename:24s} {len(obj.data.vertices):7d} verts {tris:7d} tris {dirt:7d} dirt")
 
 
 def scene_setup():
@@ -1677,7 +1689,7 @@ def main():
     reset()
     os.makedirs(OUT, exist_ok=True)
     for f in os.listdir(OUT):
-        if f.endswith((".obj", ".mtl")):
+        if f.endswith((".obj", ".mtl", ".alt")):
             os.remove(os.path.join(OUT, f))
     M = materials()
     models = {

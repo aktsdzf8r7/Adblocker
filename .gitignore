@@ -4,3 +4,6 @@ dist/
 bin/
 obj/
 *.blend1
+
+# only the binary meshes (.netz) are shipped; the OBJ files are for the checks (tools/mysterium_models.py)
+Zeki.BinaeresMysterium/assets/models/*.obj

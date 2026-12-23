@@ -96,6 +96,9 @@ def materials():
         "nomai_glow": material("VesselLeuchten", (0.5, 0.82, 1.0), 0.0, 0.3, (0.4, 0.78, 1.0), 7.0),
         "ember": material("VesselGlut", (1.0, 0.35, 0.12), 0.0, 0.3, (1.0, 0.28, 0.06), 9.0),
         # bramble: bark of the Dark Bramble vines in game, and the pale green light of a seed
+        "glass": material("VesselGlas", (0.75, 0.9, 1.0), 0.0, 0.05),
+        "scratch": material("VesselSprung", (0.9, 0.95, 1.0), 0.0, 0.5),
+        "wood": material("Duerrholz", (0.23, 0.18, 0.14), 0.0, 0.9),
         "bark": material("Dornranke", (0.075, 0.07, 0.045), 0.0, 0.9),
         "seed": material("Keimlicht", (0.7, 1.0, 0.75), 0.0, 0.3, (0.55, 1.0, 0.6), 8.0),
     }
@@ -221,6 +224,12 @@ def cut(ob, cutters):
         bpy.data.objects.remove(c, do_unlink=True)
 
 
+# settings of the wear pass; None: models stay new. In space nothing falls to the ground.
+_WHOLE = {"strength": 0.5, "breaks": 0.0}      # what turns, floats or belongs to a riddle stays whole
+ALTER, ALTER_FOR = {"strength": 0.9}, {**{n: _WHOLE for n in ("Laufringe", "Kernringe", "Pulsglut", "Samenkern", "Sternkarte", "Sonde", "Pulskern")},
+                                       **{n: {"strength": 0.9, "rubble": True} for n in ("Modul_Kontrolle", "Modul_Navigation", "Modul_Start", "Kernkammer")}}
+
+
 def join(name, objs, uv_size=6.0):
     for o in bpy.context.selected_objects:
         o.select_set(False)
@@ -238,6 +247,8 @@ def join(name, objs, uv_size=6.0):
     bpy.ops.mesh.dissolve_degenerate(threshold=0.004)
     bpy.ops.object.mode_set(mode="OBJECT")
     panel_pass(ob, max_edge=16.0, depth_cap=12.0 if name in ("Hauptkanone", "Laufringe") else 1.5)   # hull plating (nomai_kit)
+    if ALTER is not None:
+        altern(ob, **{**ALTER, **ALTER_FOR.get(name, {})})   # wear and tear (nomai_alter)
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.uv.cube_project(cube_size=uv_size, scale_to_bounds=False)
@@ -315,6 +326,11 @@ def prism(name, profile, zs, az, mats, inner_mat=None, outer_mat=None):
 _KIT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nomai_kit.py")
 with open(_KIT, encoding="utf-8") as _kf:
     exec(compile(_kf.read(), _KIT, "exec"))  # noqa: S102
+
+# 281,000 years of wear and tear (called by join)
+_ALTER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nomai_alter.py")
+with open(_ALTER, encoding="utf-8") as _kf:
+    exec(compile(_kf.read(), _ALTER, "exec"))  # noqa: S102
 
 
 # ------------------------------------------------------------------------------------------ the cannon
@@ -1010,7 +1026,8 @@ def export(obj, filename):
                           export_triangulated_mesh=True, export_materials=True, export_uv=True, export_normals=True,
                           apply_modifiers=True, export_colors=False, path_mode="STRIP")
     tris = sum(len(p.vertices) - 2 for p in obj.data.polygons)
-    print(f"  {filename:24s} {len(obj.data.vertices):7d} verts {tris:7d} tris")
+    dirt = write_alt(obj.name, os.path.join(OUT, os.path.splitext(filename)[0] + ".alt"))
+    print(f"  {filename:24s} {len(obj.data.vertices):7d} verts {tris:7d} tris {dirt:7d} dirt")
 
 
 def scene_setup():
@@ -1074,10 +1091,25 @@ def render(cam, path, cam_loc, target, size=(512, 512), lens=35, show=None, key_
 def main():
     reset()
     os.makedirs(OUT, exist_ok=True)
-    for f in os.listdir(OUT):
-        if f.endswith((".obj", ".mtl")):
-            os.remove(os.path.join(OUT, f))
     M = materials()
+    only = sys.argv[sys.argv.index("--nur") + 1].split(",") if "--nur" in sys.argv else None
+    if only:   # just these models, no pictures: several runs can share the work
+        for key in only:
+            export(globals()[key](M), key + ".obj")
+        import fcntl
+        with open(os.path.join(OUT, "anchors.json"), "r+", encoding="utf-8", newline="\n") as f:
+            fcntl.flock(f, fcntl.LOCK_EX)
+            known = json.load(f)
+            for k, v in ANCHORS.items():
+                known.setdefault(k, {}).update(v)
+            f.seek(0)
+            f.truncate()
+            json.dump(known, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        return
+    for f in os.listdir(OUT):
+        if f.endswith((".obj", ".mtl", ".alt")):
+            os.remove(os.path.join(OUT, f))
     models = {
         "hauptkanone": hauptkanone(M),
         "laufringe": laufringe(M),

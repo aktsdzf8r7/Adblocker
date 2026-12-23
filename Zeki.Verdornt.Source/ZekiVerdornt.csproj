@@ -20,4 +20,8 @@
   <Target Name="CopyToMod" AfterTargets="Build">
     <Copy SourceFiles="$(OutDir)ZekiVerdornt.dll" DestinationFolder="..\Zeki.Verdornt" />
   </Target>
+  <ItemGroup>
+    <!-- wear and tear, shared by all mods with Nomai models of their own -->
+    <Compile Include="../Zeki.Gemeinsam/*.cs" LinkBase="Gemeinsam" />
+  </ItemGroup>
 </Project>

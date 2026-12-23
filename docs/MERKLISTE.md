@@ -1,0 +1,26 @@
+# Merkliste – kommt NACH „Das Binäre Mysterium“
+
+Vorgabe: Das Binäre Mysterium hat höchste Priorität. Bis es fertig ist, wird hier nur notiert, nichts gebaut.
+
+## Die Aussendungseinheit (Zeki.ISAE) → 1.8.0
+- [ ] Module waren viel zu klein, eng und nicht aus Glas wie bei der Sondenkanone um Giant's Deep.
+      Der neue Entwurf steht in `tools/isae_module.py` (`glass_hall`: Radius 22–23 m, bis 28 m hoch, Glasfelder, zerbrochene
+      Scheiben). Probebilder waren gut. Noch zu tun: Rückseiten der inneren Pulte verzieren, Gesamtexport
+      (`tools/isae_models.py`), `tools/isae_build.py`, Prüfungen, Zip. `--nur modul_start,...` exportiert einzelne Modelle.
+- [ ] Alle Modelle mit Alterung neu exportieren (DLL kann es schon, `Zeki.Gemeinsam/Alterung.cs`).
+- [ ] Große Modelle als `.netz` (binär) statt `.obj` ausliefern, sonst lädt das Spiel zu lange.
+- [ ] Fertige DLL liegt schon bei (Glas nimmt das Material der echten Kanone).
+
+## Verdornt
+- [ ] Modelle sind mit Alterung exportiert, DLL ist gebaut. Fehlt: ansehen, Version, Zip.
+- [ ] Props, Platzierung, Planeten und Lore deutlich besser machen.
+
+## Schleiersystem
+- [ ] Hat keine eigenen Modelle und keine DLL: eigene gealterte Nomai-Bauten statt nur Vanilla-Kopien.
+- [ ] Planeten, Platzierung, Lore, Design auf aktuellen Stand.
+
+## Dornenlabyrinth
+- [ ] Props, Räume, Lore auf aktuellen Stand; Alterung für die Nomai-Teile.
+
+## Extra Planets
+- Stillgelegt, bleibt in `releases/ausser_betrieb/`.

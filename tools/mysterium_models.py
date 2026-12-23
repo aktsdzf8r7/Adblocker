@@ -30,7 +30,16 @@ with open(_I, encoding="utf-8") as _f:
 
 Kit.NAMES = {"hull": "NomaiHuelle", "copper": "NomaiKupfer", "nomai_glow": "NomaiLeuchten", "dark": "Dunkelmetall", "ember": "Glut", "iron": "Eisen", "cloth": "Stoff",  # noqa: F821
              "lit": "Zeichenlicht", "unlit": "Zeichendunkel", "plate": "Plattenlicht", "glass": "Glas"}
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # noqa: F821
+import netz  # noqa: E402
+
 UP = Vector((0, 0, 1))  # noqa: F821
+# wear and tear (nomai_alter.py): rubble lies on the ground; what the puzzle needs stays legible, what moves stays whole
+ALTER = {"strength": 1.0, "ground": -0.05}
+_FEST = {"strength": 0.55, "breaks": 0.0, "ground": None}
+ALTER_FOR = {**{n: _FEST for n in ("werk", "hammer", "werkring_1", "werkring_2", "werkring_3", "boje", "schlagplatte", *(f"platte_{k}" for k in range(1, 9)))},
+             "zeichen_zank": {"strength": 0.8, "breaks": 0.0, "keep": ("NomaiLeuchten",)}, "zeichen_stumm": {"strength": 0.8, "breaks": 0.0, "keep": ("NomaiLeuchten",)},
+             "brunnen": {"breaks": 0.0}, "tafel": {"breaks": 0.0}, "truemmer": {"strength": 1.4}, "glutwarte": {"strength": 1.2}}
 FLAT = Matrix.Rotation(math.pi / 2, 4, "X")  # noqa: F821     a torus or disc around z -> facing local y
 FRONT = -90.0
 
@@ -733,6 +742,7 @@ def main():
         mtl = os.path.join(OUT, name + ".mtl")  # noqa: F821
         if os.path.exists(mtl):
             os.remove(mtl)
+        netz.convert(os.path.join(OUT, name + ".obj"))      # noqa: F821  what the game loads; the OBJ stays for the checks
 
 
 main()
