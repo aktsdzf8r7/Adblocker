@@ -654,10 +654,10 @@
     },
     "atmosphereSunIntensity": 0.6,
     "fogTint": {
-      "r": 112,
-      "g": 110,
-      "b": 116,
-      "a": 170
+      "r": 206,
+      "g": 203,
+      "b": 212,
+      "a": 255
     },
     "fogSize": 285,
     "fogDensity": 0.35

@@ -7,12 +7,12 @@ der Aschestrahl stammen wörtlich vom Nutzer. Jeder Ort dient dem Rätsel; keine
 
 | Körper | Art | Maße |
 |---|---|---|
-| **Schwermut** | Gasriese, graue und schwarze Wolken, sehr dichte Atmosphäre | Wolkenradius 3000, 42 000 m von der Sonne |
+| **Schwermut** | Gasriese, graue und schwarze Wolken, sehr dichte Atmosphäre | Wolkenradius 7000, 90 000 m von der Sonne |
 | (Kern von Schwermut) | reiner Eisenkern mit Labor, Gezeitenwerk, Gravitationskanone und Shuttle | Radius 120 |
 | **Stumm** | Aschewelt, unter der Asche die Stadt Grauwacht | Radius ~200, Asche 222 → 171 |
 | **Zank** | Lavawelt, Ritzen, Vulkane, die ununterbrochen Stumm beschießen | Radius ~190, Asche steigt |
 
-Stumm und Zank kreisen um einen gemeinsamen Schwerpunkt, dieser in 6500 m um Schwermut. Beide wenden einander immer
+Stumm und Zank kreisen um einen gemeinsamen Schwerpunkt, dieser in 15 000 m um Schwermut. Beide wenden einander immer
 dieselbe Seite zu. Der Strahl trifft Zanks größten Krater.
 
 ## Asche-Uhr (Vorgabe des Nutzers)
@@ -39,7 +39,7 @@ Schichten von Grauwacht: Dächer und Landeplatz ab Start; Marktdach ~Minute 12; 
 
 ## Ablauf für den Spieler
 
-Signal „Klopfen“ (Schwermut) → Lotsenbojen führen durch 3000 m Gas zum Kern → Labor: Strahl endet zu spät, Drossel mit
+Signal „Klopfen“ (Schwermut) → Lotsenbojen führen durch 7000 m Gas zum Kern → Labor: Strahl endet zu spät, Drossel mit
 acht Platten, Regel → Zeichen auf Stumms Landeplatz (Zanks) und in der Glutwarte (Stumms) → im Labor die Unterschiede
 einstellen → Drossel löst sich, der Strahl brüllt → in den Minuten danach liegt die Tiefkammer frei → letzte Botschaft →
 Vulkane ersticken, das Klopfen wird zum Dreiklang.
@@ -52,6 +52,14 @@ für eine Schleife; das Wissen bleibt im Logbuch.
 Seit 281 000 Jahren verlassen: Dächer und Wände sind eingebrochen, ein Turmhaus ist abgeknickt, Säulen und Lampen liegen
 in Stücken darunter (`tools/nomai_ruine.py`). Nur die Kuppel der Tiefkammer ist dicht, sonst läge dort Asche; ihre
 Strebepfeiler sind zerbrochen. Was das Rätsel braucht, bleibt lesbar und frei von Schutt.
+
+## Schwermuts Gas
+
+Der Nebel von New Horizons streckt sich über den ganzen Radius und ist bei dieser Größe unsichtbar; außerdem rechnet er
+seine Farbe doppelt ein, dunkles Grau wird schwarz. Deshalb baut `GasGiant.cs` das Gas selbst: durchscheinende Schalen vom
+Kern bis zu den Wolken, Schwaden um die Kamera, Dunst und ein leuchtender Rand außen, Lichter an den Lotsenbojen. Zahlen
+und Bilder stehen in `tools/mysterium_gas.py`, die Rechnung in `Logic/Gas.cs`. Jenseits von 50 km schaltet New Horizons das
+Sonnenlicht ab; dort übernimmt `FarSun`. Die Supernova reicht nicht bis hierher, die Zeitschleife endet trotzdem.
 
 ## Technik
 

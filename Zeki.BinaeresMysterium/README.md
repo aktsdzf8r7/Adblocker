@@ -6,7 +6,7 @@ Weit hinter allem, was du kennst, zieht ein Gasriese seine Bahn, so groß, dass 
 
 ## Die drei Welten
 
-- **Schwermut** ist der Riese: 3000 Meter graues und schwarzes Gas. Ganz innen liegt ein kleiner Kern aus reinem Eisen. Darauf stehen ein Nomai-Labor und eine Gravitationskanone mit Shuttle. Lotsenbojen weisen den Weg hinein.
+- **Schwermut** ist der Riese: 7000 Meter dichtes graues und schwarzes Gas, in dem man nur ein paar hundert Meter weit sieht. Ganz innen liegt ein kleiner Kern aus reinem Eisen. Darauf stehen ein Nomai-Labor und eine Gravitationskanone mit Shuttle. Lotsenbojen weisen den Weg hinein, die oberste blinkt schon von weitem über den Wolken.
 - **Stumm** ist die Aschewelt. Unter der Asche liegt die Stadt Grauwacht. Am Anfang ragen nur ihre höchsten Türme heraus.
 - **Zank** ist die Lavawelt. Ihre Vulkane bewerfen Stumm ohne Pause mit Gestein.
 
@@ -25,6 +25,14 @@ Die Nomai-Bauten stehen seit 281 000 Jahren leer, und so sehen sie auch aus: Dä
 1. Installiere **New Horizons** über den Outer Wilds Mod Manager.
 2. Entpacke die Zip in den Ordner `OWML/Mods`, sodass dort der Ordner `Zeki.BinaeresMysterium` liegt.
 
+## Neu in 0.1.2
+
+- Schwermut ist viel größer: Die Wolken reichen 7000 statt 3000 Meter hoch, und der Dunst darüber geht noch weiter.
+- Der Nebel ist jetzt wirklich da: dichte Gasschichten bis hinunter zum Kern, ziehende Schwaden und Wetterleuchten.
+- Die Lotsenbojen leuchten durch den Nebel, und ihr Licht läuft nach innen.
+- Schwermut und die Zwillinge sind mehr als doppelt so weit draußen: 90 statt 42 Kilometer von der Sonne.
+- Auch auf Stumm und Zank ist der Nebel jetzt heller und dadurch zu sehen.
+
 ## Neu in 0.1.1
 
 - Das Logbuch hält die Zeichen beider Welten fest: mit einem Bild von vorn und Auge für Auge als Text. Abschreiben ist nicht mehr nötig.
@@ -32,4 +40,4 @@ Die Nomai-Bauten stehen seit 281 000 Jahren leer, und so sehen sie auch aus: Dä
 
 ## Stand
 
-Die Mod ist mit Prüfprogrammen und Vorschaubildern getestet, aber **noch nicht im Spiel**.
+Version 0.1.1 wurde im Spiel ausprobiert. Die Änderungen von 0.1.2 sind mit Prüfprogrammen und Vorschaubildern getestet, aber **noch nicht im Spiel**.

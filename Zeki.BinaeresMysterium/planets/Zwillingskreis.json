@@ -21,7 +21,7 @@
   },
   "Orbit": {
     "primaryBody": "Schwermut",
-    "semiMajorAxis": 6500,
+    "semiMajorAxis": 15000,
     "eccentricity": 0,
     "inclination": 0,
     "trueAnomaly": 40,

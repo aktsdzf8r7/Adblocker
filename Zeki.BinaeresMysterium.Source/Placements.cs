@@ -14,6 +14,7 @@ public class Placements
     public MeteorData meteors;
     public AshData ash;
     public ThrottleData throttle;
+    public GasData gas;
     public string signalBody;
 
     public static Placements Read(ZekiBinaeresMysterium mod) =>
@@ -96,6 +97,27 @@ public class ThrottleData
     public int[] zank, stumm;
     public float[] tones;
     public string solvedFact;
+}
+
+/// <summary>Schwermut's fog, see GasGiant. The numbers come from tools/mysterium_gas.py.</summary>
+public class GasData
+{
+    public string body;
+    /// <summary>Radius of the clouds and of the lowest shell, spacing of the shells near the core and further out, width of one picture.</summary>
+    public float cloud, core, fine, coarse, tile;
+    /// <summary>Metres after which a third of the light is left: near the core, in the gas, for the buoys' lamps.</summary>
+    public float sightCore, sight, lampSight;
+    public float[] coreColor, deepColor, topColor;
+    /// <summary>Haze above the clouds: heights of its shells, height scale, opacity at the clouds.</summary>
+    public float[] haze;
+    public float hazeScale, hazeStrength;
+    /// <summary>Glow around the giant, up to this many cloud radii.</summary>
+    public float rimEnd, rimStrength;
+    public int wisps;
+    public float wispBox, wispStrength, wind;
+    /// <summary>Distance from the core at which the autopilot stops.</summary>
+    public float arrival;
+    public string gasTexture, hazeTexture, wispTexture, lampTexture;
 }
 
 public class Vec

@@ -26,16 +26,18 @@ import extraplanets_terrain as et  # noqa: E402
 import mysterium_texts as tx  # noqa: E402
 import schleier_build as sb  # noqa: E402
 from extraplanets_build import World, ambient, euler, from_to, glow, looking, matt, quat, random_unit, round_ground, stand, yaw_matrix  # noqa: E402
+import mysterium_gas as gas  # noqa: E402
 from nh_props import P  # noqa: E402
 from schleier_build import NH, color, direction, norm, vec, write_json  # noqa: E402
 
 MOD = sb.MOD = et.MOD
-VERSION = "0.1.1"
+VERSION = "0.1.2"
 eb.PREFIX = "ZEKIBM_"
 FREQUENCY = "Klopfen"
 KNOCK = "assets/audio/klopfen.wav"
-CLOUD = 3000.0                  # radius of Schwermut's clouds
-SUN_DISTANCE, TWIN_ORBIT, TWIN_GAP = 42000, 6500, 1040
+CLOUD = gas.CLOUD                # radius of Schwermut's clouds
+# four and a half times as far out as Dark Bramble, and still within the 100 km up to which the game can target a planet
+SUN_DISTANCE, TWIN_ORBIT, TWIN_GAP = 90000, 15000, 1040
 ZANK = [1, 0, 1, 1, 0, 0, 1, 0]
 STUMM = [0, 0, 1, 0, 1, 0, 1, 1]
 
@@ -178,23 +180,23 @@ def schwermut():
     land, up = w.ground("landung")
     side = norm(np.cross(up, UPISH))
     other = np.cross(up, side)
-    N = 18
-    for k in range(N):
-        h = 3060 - np.linalg.norm(land) - (2900 - 95) * (k / (N - 1)) if k else 3080 - np.linalg.norm(land)
+    N, base = 34, np.linalg.norm(land)
+    for k in range(N):      # the first one is the beacon above the clouds, the last one hangs 95 m over the landing place
+        h = CLOUD - 120 - base - (CLOUD - 120 - base - 95) * ((k - 1) / (N - 2)) if k else CLOUD + 260 - base
         a = k * 0.55
         q = land + up * h + (side * math.cos(a) + other * math.sin(a)) * 24
-        w.put("boje", q, stand(up, 40 * k), f"Lotsenboje_{k + 1}", scale=2.2, collider=True, spin=6.0)
+        w.put("boje", q, stand(up, 40 * k), f"Lotsenboje_{k + 1}", scale=4.0 if k == 0 else 2.2, collider=True, spin=6.0)
         w.light(q + up * 6, (0.66, 0.84, 1.0), 170, 1.6, "Boje")
-    first = land + up * (3080 - np.linalg.norm(land))
-    w.reveal(first, 320, "ZEKIBM_SCHWERMUT_LOTSEN", "ZEKIBM_KERN_RUMOR")
-    w.reveal([0, 0, 0], 3500, "ZEKIBM_SCHWERMUT_FOUND")
-    w.reveal([0, 0, 0], 1500, "ZEKIBM_LABOR_RUMOR")
+    first = land + up * (CLOUD + 260 - base)
+    w.reveal(first, 700, "ZEKIBM_SCHWERMUT_LOTSEN", "ZEKIBM_KERN_RUMOR")
+    w.reveal([0, 0, 0], CLOUD * 1.5, "ZEKIBM_SCHWERMUT_FOUND")
+    w.reveal([0, 0, 0], 2500, "ZEKIBM_LABOR_RUMOR")
     w.reveal([0, 0, 0], 185, "ZEKIBM_KERN_FOUND")
     w.reveal(at(0, 0, 4), 18, "ZEKIBM_LABOR_FOUND")
     w.reveal(gun[0], 18, "ZEKIBM_KANONE_FOUND")
-    w.nh("signals", at(0, 0, 4), name="Schwermut", frequency=FREQUENCY, audio=KNOCK, sourceRadius=220, detectionRadius=120000, identificationRadius=120000, volume=1.0,
+    w.nh("signals", at(0, 0, 4), name="Schwermut", frequency=FREQUENCY, audio=KNOCK, sourceRadius=220, detectionRadius=250000, identificationRadius=250000, volume=1.0,
          onlyAudibleToScope=True, reveals="ZEKIBM_SCHWERMUT_KLOPFEN", rename="ZEKIBM_Klopfen")
-    for eid, q in (("SCHWERMUT", up * 3300), ("KERN", land + up * 3), ("LABOR", at(0, -13, 2)), ("KANONE", shuttle[0] + up * 2)):
+    for eid, q in (("SCHWERMUT", up * (CLOUD + 400)), ("KERN", land + up * 3), ("LABOR", at(0, -13, 2)), ("KANONE", shuttle[0] + up * 2)):
         w.nh("entryLocation", q, id="ZEKIBM_" + eid)
     DATA["throttle"] = {"body": "Schwermut", "zank": ZANK, "stumm": STUMM, "tones": [220.0, 246.9, 277.2, 293.7, 329.6, 370.0, 440.0, 493.9], "solvedFact": "ZEKIBM_LABOR_GELOEST"}
     clouds()
@@ -216,14 +218,15 @@ def schwermut():
     w.look("innen_labor_tisch", at(5.5, 7.0, 3), at(-1.5, 14, 1.2), 90)
     config(w, 122, 13, {"primaryBody": "SUN", "semiMajorAxis": SUN_DISTANCE, "inclination": 4, "longitudeOfAscendingNode": 130, "trueAnomaly": 205}, (120, 122, 130), {
         "HeightMap": t.module(),
-        "Atmosphere": {"size": CLOUD * 1.12, "atmosphereTint": color(92, 94, 104), "atmosphereSunIntensity": 0.4, "fogTint": color(46, 47, 54, 255), "fogSize": CLOUD, "fogDensity": 0.6,
-                       "clouds": {"cloudsPrefab": "basic", "texturePath": "planets/assets/wolken.jpg", "outerCloudRadius": CLOUD, "innerCloudRadius": CLOUD - 90, "tint": color(58, 59, 66),
+        # the shader's sky begins at "size": right on the clouds, not above them. NH multiplies the fog's tint in twice over a grey ramp, so it has to be light
+        "Atmosphere": {"size": CLOUD, "atmosphereTint": color(150, 153, 170), "atmosphereSunIntensity": 1.0, "fogTint": color(178, 180, 192, 255), "fogSize": CLOUD, "fogDensity": 0.9,
+                       "clouds": {"cloudsPrefab": "basic", "texturePath": "planets/assets/wolken.jpg", "outerCloudRadius": CLOUD, "innerCloudRadius": CLOUD - 260, "tint": color(58, 59, 66),
                                   "hasLightning": True, "fluidType": "cloud", "rotationSpeed": 0.25},
                        "hasShockLayer": True, "minShockSpeed": 350, "maxShockSpeed": 900},
-        "AmbientLights": [{"outerRadius": CLOUD, "innerRadius": 200, "intensity": 0.55, "tint": color(120, 126, 150)}],
+        "AmbientLights": [{"outerRadius": CLOUD * 1.3, "innerRadius": 200, "intensity": 0.6, "tint": color(120, 126, 150)}],
         "ParticleFields": [{"type": "fog", "rename": "ZEKIBM_Gas"}, {"type": "rockMotes", "rename": "ZEKIBM_Eisenstaub"}],
-        "ReferenceFrame": {"bracketRadius": CLOUD * 1.1, "targetColliderRadius": CLOUD * 1.6, "maxTargetDistance": 100000, "targetWhenClose": True},
-    }, base={"soiOverride": 9500}, scale=2.6, column=0)
+        "ReferenceFrame": {"bracketRadius": CLOUD * 1.1, "targetColliderRadius": CLOUD * 1.4, "maxTargetDistance": 200000, "targetWhenClose": True},
+    }, base={"soiOverride": 18000}, scale=2.6, column=0)
 
 
 UP = np.array([0.0, 1, 0])
@@ -233,7 +236,7 @@ UPISH = np.array([0.31, 0.2, 0.93])
 def clouds():
     """Bands of grey and black gas, wind sheared, with two dark eyes."""
     n = et.Noise(331)
-    W = 2048
+    W = 4096
     LON, LAT = np.meshgrid((np.arange(W) + 0.5) / W * math.tau, (W // 2 - np.arange(W // 2) - 0.5) / (W // 2) * math.pi - math.pi / 2)
     d = np.stack([np.cos(LAT) * np.cos(LON), np.sin(LAT), np.cos(LAT) * np.sin(LON)], -1)
     warp = 0.07 * n.fbm(d * [1, 2.8, 1], 5, 3.0) + 0.03 * n.fbm(d, 4, 11.0)
@@ -253,7 +256,9 @@ def clouds():
         inner = np.exp(-(r * 1.5) ** 2)
         col = et.mix(col, (10, 10, 14), inner * (0.72 + 0.28 * np.sin(r * 16)))
         col = et.mix(col, (170, 168, 170), np.exp(-((r - 1.05) / 0.16) ** 2) * 0.35)
-    et.save(col, "planets/assets/wolken.jpg", 92)
+    et.save(col, "planets/assets/wolken.jpg", 88)
+    DATA["gas"] = gas.GAS
+    gas.pictures(MOD, et.Noise(977))
 
 
 # ============================================================================================ Stumm
@@ -373,7 +378,7 @@ def stumm():
         "HeightMap": t.module(),
         "Sand": {"size": a0, "tint": color(126, 124, 128), "curve": [{"time": m, "value": round(v / a0, 5)} for m, v in DATA["ash"]["fromRadius"]]},
         "Funnel": {"target": "Zank", "type": "sand", "tint": color(126, 124, 128), "curve": [{"time": m, "value": v} for m, v in DATA["ash"]["stream"]]},
-        "Atmosphere": {"size": 330, "useAtmosphereShader": True, "atmosphereTint": color(140, 140, 150), "atmosphereSunIntensity": 0.6, "fogTint": color(112, 110, 116, 170), "fogSize": 285, "fogDensity": 0.35},
+        "Atmosphere": {"size": 330, "useAtmosphereShader": True, "atmosphereTint": color(140, 140, 150), "atmosphereSunIntensity": 0.6, "fogTint": color(206, 203, 212, 255), "fogSize": 285, "fogDensity": 0.35},
         "AmbientLights": ambient(225, 0.9, (190, 196, 216)),
         "ParticleFields": [{"type": "sandMotes", "rename": "ZEKIBM_Aschestaub"}],
     }, base={"soiOverride": 500}, scale=0.8, column=1)
@@ -474,7 +479,7 @@ def zank():
         "HeightMap": {**t.module(), "emissionColor": color(255, 255, 255)},
         "Lava": {"size": t.LAVA, "tint": color(255, 110, 30)},
         "Sand": {"size": mt.ASH_ZANK[1], "tint": color(126, 124, 128), "curve": [{"time": m, "value": round(v / mt.ASH_ZANK[1], 5)} for m, v in DATA["ash"]["intoRadius"]]},
-        "Atmosphere": {"size": 310, "useAtmosphereShader": True, "atmosphereTint": color(190, 90, 50), "atmosphereSunIntensity": 0.6, "fogTint": color(110, 48, 26, 170), "fogSize": 270, "fogDensity": 0.32},
+        "Atmosphere": {"size": 310, "useAtmosphereShader": True, "atmosphereTint": color(190, 90, 50), "atmosphereSunIntensity": 0.6, "fogTint": color(228, 138, 92, 255), "fogSize": 270, "fogDensity": 0.32},
         "AmbientLights": ambient(210, 0.8, (255, 160, 115)),
         "ParticleFields": [{"type": "embers", "rename": "ZEKIBM_Funken"}],
     }, base={"soiOverride": 500}, scale=0.75, column=2)

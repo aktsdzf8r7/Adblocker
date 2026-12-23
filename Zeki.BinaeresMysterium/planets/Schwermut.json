@@ -7,7 +7,7 @@
     "surfaceSize": 122,
     "surfaceGravity": 13,
     "gravityFallOff": "linear",
-    "soiOverride": 9500
+    "soiOverride": 18000
   },
   "Orbit": {
     "eccentricity": 0,
@@ -18,7 +18,7 @@
       "a": 255
     },
     "primaryBody": "SUN",
-    "semiMajorAxis": 42000,
+    "semiMajorAxis": 90000,
     "inclination": 4,
     "longitudeOfAscendingNode": 130,
     "trueAnomaly": 205
@@ -279,8 +279,8 @@
         "frequency": "Klopfen",
         "audio": "assets/audio/klopfen.wav",
         "sourceRadius": 220,
-        "detectionRadius": 120000,
-        "identificationRadius": 120000,
+        "detectionRadius": 250000,
+        "identificationRadius": 250000,
         "volume": 1.0,
         "onlyAudibleToScope": true,
         "reveals": "ZEKIBM_SCHWERMUT_KLOPFEN",
@@ -290,9 +290,9 @@
     "entryLocation": [
       {
         "position": {
-          "x": 2422.642,
-          "y": 2232.099,
-          "z": -196.316
+          "x": 5432.59,
+          "y": 5005.314,
+          "z": -440.225
         },
         "id": "ZEKIBM_SCHWERMUT"
       },
@@ -326,11 +326,11 @@
     "revealVolumes": [
       {
         "position": {
-          "x": 2261.132,
-          "y": 2083.293,
-          "z": -183.229
+          "x": 5329.812,
+          "y": 4910.618,
+          "z": -431.896
         },
-        "radius": 320,
+        "radius": 700,
         "revealOn": "enter",
         "reveals": [
           "ZEKIBM_SCHWERMUT_LOTSEN",
@@ -343,7 +343,7 @@
           "y": 0.0,
           "z": 0.0
         },
-        "radius": 3500,
+        "radius": 10500.0,
         "revealOn": "enter",
         "reveals": [
           "ZEKIBM_SCHWERMUT_FOUND"
@@ -355,7 +355,7 @@
           "y": 0.0,
           "z": 0.0
         },
-        "radius": 1500,
+        "radius": 2500,
         "revealOn": "enter",
         "reveals": [
           "ZEKIBM_LABOR_RUMOR"
@@ -414,27 +414,27 @@
     }
   },
   "Atmosphere": {
-    "size": 3360.0000000000005,
+    "size": 7000.0,
     "atmosphereTint": {
-      "r": 92,
-      "g": 94,
-      "b": 104,
+      "r": 150,
+      "g": 153,
+      "b": 170,
       "a": 255
     },
-    "atmosphereSunIntensity": 0.4,
+    "atmosphereSunIntensity": 1.0,
     "fogTint": {
-      "r": 46,
-      "g": 47,
-      "b": 54,
+      "r": 178,
+      "g": 180,
+      "b": 192,
       "a": 255
     },
-    "fogSize": 3000.0,
-    "fogDensity": 0.6,
+    "fogSize": 7000.0,
+    "fogDensity": 0.9,
     "clouds": {
       "cloudsPrefab": "basic",
       "texturePath": "planets/assets/wolken.jpg",
-      "outerCloudRadius": 3000.0,
-      "innerCloudRadius": 2910.0,
+      "outerCloudRadius": 7000.0,
+      "innerCloudRadius": 6740.0,
       "tint": {
         "r": 58,
         "g": 59,
@@ -451,9 +451,9 @@
   },
   "AmbientLights": [
     {
-      "outerRadius": 3000.0,
+      "outerRadius": 9100.0,
       "innerRadius": 200,
-      "intensity": 0.55,
+      "intensity": 0.6,
       "tint": {
         "r": 120,
         "g": 126,
@@ -473,9 +473,9 @@
     }
   ],
   "ReferenceFrame": {
-    "bracketRadius": 3300.0000000000005,
-    "targetColliderRadius": 4800.0,
-    "maxTargetDistance": 100000,
+    "bracketRadius": 7700.000000000001,
+    "targetColliderRadius": 9800.0,
+    "maxTargetDistance": 200000,
     "targetWhenClose": true
   }
 }

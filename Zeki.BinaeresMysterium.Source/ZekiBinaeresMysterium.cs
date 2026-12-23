@@ -49,6 +49,8 @@ public class ZekiBinaeresMysterium : ModBehaviour
         Guard("Asche", () => AshStream.Setup(this, data));
         Guard("Drossel", () => Throttle.Setup(data));
         Guard("Modelle", () => ModelPlacer.PlaceAll(this, data));
+        Guard("Nebel", () => GasGiant.Setup(this, data));
+        Guard("Ferne Sonne", () => FarSun.Setup(this, data));
         Guard("Vulkane", () => MeteorAim.Setup(this, data));
         Guard("Funkfrequenz", () => LearnFrequency(data.signalBody));
     }
