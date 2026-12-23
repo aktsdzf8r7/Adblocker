@@ -44,7 +44,7 @@ class Stumm(RoundWorld):
     tile = {"base": ("asche", 9.0)}
     CITY = (24.0, 68.0)
     # name -> (east, north of the city's centre, level, flat radius, radius where it has blended into the land)
-    PLACES = {"gassen": (0, 0, 198.0, 38, 56), "markt": (-47, 8, 210.5, 15, 24), "schacht": (22, -30, 176.0, 14.5, 25), "landeplatz": (6, 70, 226.0, 17, 30)}
+    PLACES = {"gassen": (0, 0, 198.0, 38, 56), "markt": (-47, 8, 210.5, 15, 24), "schacht": (32, -44, 176.0, 20.0, 29), "landeplatz": (6, 70, 226.0, 17, 30)}
 
     def setup(self):
         self.n = Noise(301)
@@ -194,8 +194,11 @@ class Kern(RoundWorld):
     def setup(self):
         self.n = Noise(321)
         self.grains = SphereCells(26, 322, 0.05, 3.0)
+        # three directions 60 degrees apart in the plane of each grain, so the bands run straight across it
         rng = np.random.default_rng(323)
-        self.axes = unit(rng.normal(size=(26, 3, 3)))
+        east = unit(np.cross(self.grains.pts, rng.normal(size=(26, 3))))
+        north = np.cross(self.grains.pts, east)
+        self.axes = np.stack([east * math.cos(k * math.pi / 3) + north * math.sin(k * math.pi / 3) for k in range(3)], 1)
         self.sites["labor"] = Site(18, 0, 122.0, 30.0, 40.0)
         self.sites["kanone"] = Site(*spot(18, 0, 62, 6, 122.0), 121.0, 15.0, 22.0)
         self.sites["landung"] = Site(*spot(18, 0, -8, 56, 122.0), 121.5, 13.0, 20.0)

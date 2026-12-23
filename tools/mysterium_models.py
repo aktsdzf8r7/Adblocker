@@ -276,6 +276,27 @@ def tafel(M):
     return parts
 
 
+def textwand(M):
+    """A free-standing wall for Nomai writing (its field is 5.4 x 3.6 m, centred 3.0 m up): a dark slate between two
+    pillars, a copper frame, a pointed crown with the twins."""
+    parts = [lathe("stufe", [(0, -1.2), (1.0, -1.2), (1.0, 0.18), (0.8, 0.3), (0, 0.3)], M["hull"], 4, smooth=False)]  # noqa: F821
+    parts[0].data.transform(Matrix.Diagonal((5.9, 1.35, 1.0, 1.0)) @ Matrix.Rotation(math.pi / 4, 4, "Z"))  # noqa: F821
+    parts.append(eased(box("mauer", (6.9, 0.55, 5.0), (0, 0.12, 2.7), M["hull"]), 0.08))  # noqa: F821
+    parts.append(box("schiefer", (6.1, 0.12, 4.2), (0, -0.16, 3.0), M["dark"]))  # noqa: F821
+    F = frame_at((0, -0.2, 3.0), (0, -1, 0))  # noqa: F821
+    for z in (-2.12, 2.12):
+        parts.append(tube(f"leiste{z}", [F @ Vector((-3.1, 0.02, z)), F @ Vector((3.1, 0.02, z))], 0.08, M["copper"], res=1, bevel=2))  # noqa: F821
+    for s in (-1, 1):
+        parts.append(tube(f"seite{s}", [F @ Vector((s * 3.1, 0.02, -2.12)), F @ Vector((s * 3.1, 0.02, 2.12))], 0.08, M["copper"], res=1, bevel=2))  # noqa: F821
+        parts += pillar(f"wache{s}", (s * 3.75, 0.1, 0.1), 5.7, 0.36, M, M["nomai_glow"])  # noqa: F821
+        parts.append(tube(f"giebel{s}", [Vector((s * 3.45, 0.1, 5.1)), Vector((s * 2.0, 0.1, 5.75)), Vector((s * 0.62, 0.1, 6.2))], 0.14, M["copper"], res=8, bevel=3))  # noqa: F821
+        parts.append(nomai_spiral(f"ranke{s}", F @ Matrix.Translation((s * 1.55, 0.05, 2.55)), 0.26, M["copper"], turns=2.3, radius=0.03))  # noqa: F821
+    C = frame_at((0, 0.1, 6.45), (0, -1, 0))  # noqa: F821
+    parts += [torus("krone", 0.62, 0.09, 0, M["copper"], 40, 8, matrix=C @ FLAT), sphere("zank", 0.24, C @ Vector((0.27, 0, 0.1)), M["ember"], seg=14, rings=8), sphere("stumm", 0.24, C @ Vector((-0.27, 0, -0.1)), M["hull"], seg=14, rings=8)]  # noqa: F821
+    parts.append(eased(box("sims", (7.2, 0.8, 0.2), (0, 0.12, 5.2), M["hull"]), 0.05))  # noqa: F821
+    return parts
+
+
 def drei_geschwister(M, C, k):
     """Three worlds on a ring; the third one is only an outline, drawn into a big spiral."""
     parts = [torus("bahn", 0.62 * k, 0.018 * k, 0, M["copper"], 48, 5, matrix=C @ FLAT)]  # noqa: F821
@@ -695,7 +716,7 @@ MODELS = {
     "labor": lambda r: labor(K(), r), "tiefkammer": lambda r: tiefkammer(K(), r), "glutwarte": lambda r: glutwarte(K(), r), "landeplatz": lambda r: landeplatz(K()), "markthalle": lambda r: markthalle(K(), r),
     "brunnen": lambda r: brunnen(K()), "schule": lambda r: schule(K()), "turmhaus_1": lambda r: turmhaus(K(), 4.6, 25.0, 0), "turmhaus_2": lambda r: turmhaus(K(), 4.4, 21.0, 1, 6, 3),
     "haus_1": lambda r: haus(K(), "1"), "haus_2": lambda r: haus(K(), "2"), "haus_3": lambda r: haus(K(), "3"), "haus_4": lambda r: haus(K(), "4"),
-    "spitze": lambda r: spire("turm", (0, 0, 0), 30.0, 1.9, K(), rings=9), "nomailampe": nomailampe, "boje": lambda r: boje(K()), "tafel": lambda r: tafel(K()),  # noqa: F821
+    "spitze": lambda r: spire("turm", (0, 0, 0), 30.0, 1.9, K(), rings=9), "nomailampe": nomailampe, "boje": lambda r: boje(K()), "tafel": lambda r: tafel(K()), "textwand": lambda r: textwand(K()),  # noqa: F821
 }
 
 
