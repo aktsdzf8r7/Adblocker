@@ -558,6 +558,41 @@ def boje(M):
     return parts
 
 
+def windmesser(M):
+    """Distel's wind gauge on the core, 8 m tall, pointing up into the eye: a stepped foot, a mast in three pieces, a wheel of cups
+    with one arm torn off, a vane, and a ring of eight little sails that shows how the wind turns."""
+    parts = [lathe("fuss1", [(0.0, -0.5), (2.0, -0.5), (2.0, 0.22), (1.86, 0.32), (0.0, 0.32)], M["hull"], 8), lathe("fuss2", [(0.0, 0.2), (1.45, 0.2), (1.45, 0.62), (1.3, 0.74), (0.0, 0.74)], M["hull"], 8), torus("fussring", 1.62, 0.06, 0.34, M["nomai_glow"], 48, 6),  # noqa: F821
+             lathe("mast", [(0.0, 0.5), (0.5, 0.6), (0.34, 1.0), (0.24, 1.7), (0.2, 3.2), (0.27, 3.3), (0.27, 3.5), (0.16, 3.6), (0.13, 5.4), (0.2, 5.5), (0.2, 5.75), (0.1, 5.85), (0.08, 7.3), (0.0, 7.4)], M["copper"], 20)]  # noqa: F821
+    for k in range(4):
+        a = 45 + 90 * k
+        parts.append(tube(f"strebe{k}", [polar(1.2, a, 0.6), polar(0.75, a, 1.5), polar(0.16, a, 2.6)], 0.07, M["copper"], res=6, bevel=2))  # noqa: F821
+        parts.append(sphere(f"niete{k}", 0.13, polar(1.2, a, 0.68), M["hull"], seg=12, rings=8))  # noqa: F821
+    # the wheel of cups: four arms, the last one is a stump
+    for k in range(4):
+        a = 20 + 90 * k
+        end = 1.55 if k < 3 else 0.55
+        parts.append(tube(f"arm{k}", [polar(0.1, a, 5.62), polar(end * 0.6, a, 5.7), polar(end, a, 5.62 if k < 3 else 5.35)], 0.05, M["copper"], res=5, bevel=2))  # noqa: F821
+        if k < 3:
+            cup = lathe(f"schale{k}", [(0.0, -0.36), (0.2, -0.3), (0.34, -0.12), (0.38, 0.06), (0.33, 0.06), (0.29, -0.1), (0.16, -0.25), (0.0, -0.3)], M["hull"], 20)  # noqa: F821
+            cup.data.transform(Matrix.Rotation(math.pi / 2, 4, "X"))  # noqa: F821
+            parts.append(at(cup, tuple(polar(1.62, a, 5.62)), (0, 0, math.radians(a))))  # noqa: F821
+    # the ring of sails
+    parts.append(torus("segelring", 1.15, 0.05, 3.4, M["copper"], 56, 6))  # noqa: F821
+    for k in range(8):
+        a = 45 * k
+        if k % 2 == 0:
+            parts.append(tube(f"speiche{k}", [polar(0.2, a, 3.4), polar(1.15, a, 3.4)], 0.04, M["copper"], res=2, bevel=1))  # noqa: F821
+        if k != 5:
+            parts.append(fin(f"segel{k}", [(1.13, 3.42), (1.75, 3.3 + 0.05 * (k % 3)), (1.62, 4.15 - 0.12 * (k % 2)), (1.13, 4.0)], 0.05, a, M["hull" if k % 3 else "copper"]))  # noqa: F821
+    # the vane, and the light on top
+    parts += [fin("fahne", [(0.05, 6.35), (1.3, 6.1), (1.75, 6.55), (1.3, 7.0), (0.05, 6.75)], 0.06, 200, M["hull"]), fin("pfeil", [(0.05, 6.45), (0.7, 6.45), (0.7, 6.25), (1.1, 6.55), (0.7, 6.85), (0.7, 6.65), (0.05, 6.65)], 0.06, 20, M["copper"]),  # noqa: F821
+              sphere("auge", 0.2, (0, 0, 7.5), M["nomai_glow"], seg=18, rings=12), torus("augenring", 0.3, 0.04, 7.42, M["copper"], 28, 6)]  # noqa: F821
+    for k in range(3):
+        a = 120 * k + 15
+        parts.append(tube(f"halter{k}", [polar(0.05, a, 7.2), polar(0.3, a, 7.42)], 0.03, M["copper"], res=2, bevel=1))  # noqa: F821
+    return parts
+
+
 # ------------------------------------------------------------------------------------------ nature
 def eisenkristalle(rnd, n, h):
     """Blades of meteoric iron: flat crystals pushed through each other."""
@@ -574,6 +609,42 @@ def eisenkristalle(rnd, n, h):
     for i in range(n):
         a, r = rnd.uniform(0, TAU), rnd.uniform(0.35, 0.6) * h  # noqa: F821
         parts.append(at(boulder(f"brocken{i}", 0.09 * h, "Eisen", rnd, (1.2, 0.9, 0.7), cuts=14, sub=2, rough=0.05), (math.cos(a) * r, math.sin(a) * r, 0.0), (0, 0, a)))  # noqa: F821
+    return parts
+
+
+def ringbrocken(rnd, kind):
+    """A lump of the third sibling, about 2 m in radius and whole on every side: a crust of torn rock with dents from the others,
+    split open in one place so that the iron shows, and blades of iron that grew out of it."""
+    shape = ((1.3, 0.95, 0.8), (1.6, 0.75, 0.9), (1.0, 1.1, 0.95))[kind]
+    ball = lambda: Vector((rnd.gauss(0, 1), rnd.gauss(0, 1), rnd.gauss(0, 1))).normalized()  # noqa: E731,F821
+    o, gash = Vector((rnd.uniform(0, 99), rnd.uniform(0, 99), rnd.uniform(0, 99))), ball()  # noqa: F821
+    chips, dents = [(ball(), rnd.uniform(0.72, 1.0)) for _ in range(16)], [(ball(), rnd.uniform(0.16, 0.42)) for _ in range(9)]
+
+    def crust(name, r, slot, iron):
+        bm = bmesh.new()  # noqa: F821
+        bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0)  # noqa: F821
+        for v in bm.verts:
+            n = v.co.normalized()
+            h = 1 + 0.42 * noise.noise(n * 1.4 + o) + 0.24 * noise.noise(n * 3.3 + o) + 0.10 * noise.noise(n * 7.5 + o)  # noqa: F821
+            if not iron:
+                for d, w in dents:      # a bowl with a raised rim
+                    x = (n - d).length / w
+                    h -= 0.30 * w * max(0, 1 - x * x) - 0.10 * w * math.exp(-((x - 1.1) / 0.25) ** 2)
+                h -= 0.34 * max(0, 1 - ((n - gash).length / 0.62) ** 2) ** 0.5
+            q = n * h
+            for d, far in chips:
+                q -= d * max(0, q.dot(d) - far) * 0.9
+            v.co = Vector((q.x * shape[0], q.y * shape[1], q.z * shape[2])) * r  # noqa: F821
+        return link(name, bm, mat(slot), smooth=False)  # noqa: F821
+
+    parts = [crust("kruste", 1.75, "Basalt" if kind != 1 else "Fels", False), crust("eisen", 1.52, "Eisen", True)]
+    g = Vector((gash.x * shape[0], gash.y * shape[1], gash.z * shape[2]))  # noqa: F821
+    for i in range(5):
+        p, d = g * 0.9 + ball() * 0.45, (gash + ball() * 0.75).normalized()
+        parts.append(spike(f"klinge{i}", tuple(p), tuple(d), rnd.uniform(0.7, 1.5), rnd.uniform(0.13, 0.27), "Eisen" if i % 3 else "EisenRost", rnd, sides=4, tip=0.75))  # noqa: F821
+    for i in range(3 + kind):       # stones that came to rest on it
+        d = ball()
+        parts.append(at(boulder(f"stein{i}", rnd.uniform(0.2, 0.42), ("Basalt", "EisenRost", "Fels")[i % 3], rnd, (1.2, 0.9, 0.8), cuts=12, sub=2, rough=0.2, foot=9), (d.x * shape[0] * 1.6, d.y * shape[1] * 1.6, d.z * shape[2] * 1.6), (rnd.uniform(0, 3), 0, rnd.uniform(0, 3))))  # noqa: F821
     return parts
 
 
@@ -739,7 +810,7 @@ MODELS = {
     "brunnen": lambda r: brunnen(K()), "schule": lambda r: schule(K()), "turmhaus_1": lambda r: turmhaus(K(), 4.6, 25.0, 0), "turmhaus_2": lambda r: turmhaus(K(), 4.4, 21.0, 1, 6, 3),
     "haus_1": lambda r: haus(K(), "1"), "haus_2": lambda r: haus(K(), "2"), "haus_3": lambda r: haus(K(), "3"), "haus_4": lambda r: haus(K(), "4"),
     "turmhaus_3": lambda r: turmhaus(K(), 4.6, 25.0, 0, hollow=11.0), "spitze_2": lambda r: spire("turm", (0, 0, 0), 30.0, 1.9, K(), rings=9), "nomailampe_2": nomailampe,  # noqa: F821
-    "spitze": lambda r: spire("turm", (0, 0, 0), 30.0, 1.9, K(), rings=9), "nomailampe": nomailampe, "boje": lambda r: boje(K()), "tafel": lambda r: tafel(K()), "textwand": lambda r: textwand(K()),  # noqa: F821
+    "spitze": lambda r: spire("turm", (0, 0, 0), 30.0, 1.9, K(), rings=9), "nomailampe": nomailampe, "boje": lambda r: boje(K()), "windmesser": lambda r: windmesser(K()), **{f"ringbrocken_{k + 1}": (lambda k: lambda r: ringbrocken(r, k))(k) for k in range(3)}, "tafel": lambda r: tafel(K()), "textwand": lambda r: textwand(K()),  # noqa: F821
 }
 
 
@@ -785,9 +856,9 @@ def main():
         if name in RUIN:
             print(name)
             parts = ruin(parts, RUIN[name][0], random.Random(seed + 1), -0.25, RUIN[name][1])  # noqa: F821
-        if name in RUIN or name in ("spitze", "truemmer", "werk"):
+        if name in RUIN or name in ("spitze", "truemmer", "werk", "windmesser"):
             parts = fasten(parts, K()["copper"], -0.25)  # noqa: F821
-        ob = join(name, parts, 6.0)  # noqa: F821
+        ob = join(name, parts, 1.4 if name.startswith("ringbrocken") else 6.0)  # noqa: F821  lumps are scaled up a lot
         export(ob, name + ".obj")  # noqa: F821
         mtl = os.path.join(OUT, name + ".mtl")  # noqa: F821
         if os.path.exists(mtl):

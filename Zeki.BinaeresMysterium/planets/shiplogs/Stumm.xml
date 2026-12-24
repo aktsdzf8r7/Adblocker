@@ -17,6 +17,10 @@
       <Text>Eine Welt voller Asche. Nur die Spitzen von Türmen schauen heraus: Darunter liegt eine ganze Stadt, Grauwacht.</Text>
     </ExploreFact>
     <ExploreFact>
+      <ID>ZEKIBM_STUMM_STIMME</ID>
+      <Text>Auch Stumm ist auf der Frequenz „Klopfen“ zu hören: ein leises Flötenlied. Es hält denselben Takt wie das Klopfen.</Text>
+    </ExploreFact>
+    <ExploreFact>
       <ID>ZEKIBM_STUMM_ASCHE</ID>
       <Text>Als die Asche stieg, bauten die Nomai von Grauwacht in die Höhe, Stockwerk auf Stockwerk. Die ältesten Straßen liegen ganz unten.</Text>
     </ExploreFact>

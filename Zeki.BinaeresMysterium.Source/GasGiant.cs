@@ -16,7 +16,7 @@ public class GasGiant : MonoBehaviour
     private const int Beside = 11;          // shells drawn above and below the camera; more would be invisible
     private const int Segments = 48, Rings = 24;
     private const int RimAround = 96, RimFront = 20, RimBack = 13;
-    private const int GasQueue = 2900;      // after everything solid, before glass, cockpit displays and the like
+    public const int GasQueue = 2900;       // after everything solid, before glass, cockpit displays and the like
 
     private GasData _d;
     private List<float> _radii;
@@ -33,6 +33,12 @@ public class GasGiant : MonoBehaviour
     private Transform _sun;
     private bool _linear;
     private float _flash, _nextFlash;
+    private Storm _storm;
+    private Rings _rings;
+    private Tornado[] _tornadoes = System.Array.Empty<Tornado>();
+    private float _clear;       // 1: the camera is in the eye of the storm
+
+    public float FlashNow => _flash;
 
     public static void Setup(ZekiBinaeresMysterium mod, Placements data)
     {
@@ -51,6 +57,19 @@ public class GasGiant : MonoBehaviour
         g._glows = data.materials.Where(m => m.Value.kind == "leuchten").Select(m => ModelPlacer.Resolve(mod, m.Key)).ToArray();
         var folder = mod.ModHelper.Manifest.ModFolderPath;
         g.Build(Picture(folder, d.gasTexture), Picture(folder, d.hazeTexture), Picture(folder, d.wispTexture), Picture(folder, d.lampTexture));
+        // each on its own: without the storm there is still the fog
+        mod.Guard("Sturm", () =>
+        {
+            g._storm = new Storm(g, d, g.transform, Picture(folder, d.storm.discTexture), Picture(folder, d.storm.veilTexture), Picture(folder, d.storm.wallTexture), Picture(folder, d.gasTexture));
+            StormWind.Setup(mod, planet, d);
+        });
+        mod.Guard("Tornados", () =>
+        {
+            Texture2D wall = Picture(folder, d.storm.wallTexture), wisp = Picture(folder, d.wispTexture);
+            g._tornadoes = Enumerable.Range(0, d.tornadoes.Length).Select(i => new Tornado(mod, g, d, i, g.transform, wall, wisp)).ToArray();
+            TornadoWind.Setup(planet, g._tornadoes);
+        });
+        mod.Guard("Ringe", () => g._rings = new Rings(mod, g, d, g.transform, Picture(folder, d.ring.texture), Picture(folder, d.wispTexture)));
         // New Horizons lets the autopilot stop at twice the range of the giant's gravity, far behind the twins
         var frame = planet.transform.Find("RFVolume")?.GetComponent<ReferenceFrameVolume>()?._referenceFrame;
         if (frame != null) frame._autopilotArrivalDistance = d.arrival;
@@ -65,10 +84,10 @@ public class GasGiant : MonoBehaviour
         return t;
     }
 
-    private static Material Paint(Texture2D picture, int queue) =>
+    public static Material Paint(Texture2D picture, int queue) =>
         new(Shader.Find("Sprites/Default")) { name = "ZEKIBM_Gas", mainTexture = picture, renderQueue = queue };
 
-    private MeshRenderer Part(string name, Mesh mesh, Material material, Transform parent)
+    public MeshRenderer Part(string name, Mesh mesh, Material material, Transform parent)
     {
         var go = new GameObject("ZEKIBM_" + name);
         go.transform.SetParent(parent, false);
@@ -112,7 +131,7 @@ public class GasGiant : MonoBehaviour
         return m;
     }
 
-    private static Mesh Quads(int n)
+    public static Mesh Quads(int n)
     {
         var m = new Mesh { name = "ZEKIBM_Schwaden" };
         m.MarkDynamic();
@@ -183,9 +202,9 @@ public class GasGiant : MonoBehaviour
     }
 
     /// <summary>Unity turns material colours into linear light by itself, colours of a mesh it takes as they are.</summary>
-    private Color Vertex(Color c) => _linear ? c.linear : c;
+    public Color Vertex(Color c) => _linear ? c.linear : c;
 
-    private Color Tone(float r)
+    public Color Tone(float r)
     {
         Color C(float[] c) => new(c[0], c[1], c[2]);
         var deep = Color.Lerp(C(_d.coreColor), C(_d.deepColor), Gas.Smooth(_d.core, _d.core * 4f, r));
@@ -204,12 +223,20 @@ public class GasGiant : MonoBehaviour
         var sun = _sun == null ? Vector3.up : transform.InverseTransformPoint(_sun.position).normalized;
 
         Flash(inside);
+        _clear = _storm != null && inside ? _storm.Clear(eye) : 0f;
         var cosSun = Vector3.Dot(eye.normalized, sun);
         Shells(eye, r, inside, cosSun);
         Haze(eye, outside, sun);
         Rim(eye, r, outside, sun);
         Wisps(camera.transform, eye, r, !map && r < _d.cloud + 900f, cosSun);
         Lamps(camera.transform, eye, r, !map && r < 40000f);
+        _storm?.Show(eye, r, outside, inside, sun, _clear);
+        foreach (var t in _tornadoes)
+        {
+            t.Move(r < 1600f);
+            t.Show(eye, r, inside, camera.transform);
+        }
+        _rings?.Show(eye, sun, map, camera.transform);
         // seen through the gas the core's glowing parts are painted before it, so that it covers them; near them after it
         var behind = inside && r > _d.core * 1.9f;
         foreach (var m in _glows)
@@ -236,7 +263,7 @@ public class GasGiant : MonoBehaviour
             if (!on) continue;
             var spacing = i + 1 < _radii.Count ? _radii[i + 1] - _radii[i] : _radii[i] - _radii[i - 1];
             var c = Color.Lerp(Tone(_radii[i]) * Gas.UnderSun(_radii[i], _d.cloud, cosSun), new Color(0.72f, 0.76f, 0.9f), _flash * 0.3f);
-            c.a = Gas.ShellAlpha(spacing, Gas.Sight(_radii[i], _d.core, _d.cloud, _d.sightCore, _d.sight), _radii[i] - r);
+            c.a = Gas.ShellAlpha(spacing, Gas.Sight(_radii[i], _d.core, _d.cloud, _d.sightCore, _d.sight), _radii[i] - r) * (1f - 0.95f * _clear);
             _shells[i].sharedMaterial.color = c;
             // the far ones first
             _shells[i].sortingOrder = -(int)(Mathf.Abs(_radii[i] - r) / 10f) - 10;
@@ -252,6 +279,8 @@ public class GasGiant : MonoBehaviour
             var (renderer, mesh, radius, alpha) = _haze[k];
             if (renderer.enabled != outside) renderer.enabled = outside;
             if (!outside) continue;
+            // the higher the haze, the faster it drifts
+            renderer.transform.Rotate(Vector3.up, (0.03f + 0.02f * k) * Time.deltaTime, Space.Self);
             var turn = renderer.transform.localRotation;
             var a = alpha * Gas.Smooth(0f, 220f, Mathf.Abs(eye.magnitude - radius));
             for (var i = 0; i < _hazeDirections.Length; i++)
@@ -331,7 +360,7 @@ public class GasGiant : MonoBehaviour
         var up = transform.InverseTransformDirection(camera.up);
         // always the same way: turned with the camera's place, hours of wind would jump
         var wind = new Vector3(0.8f, 0.12f, 0.58f) * (_d.wind * Time.time);
-        var strength = _d.wispStrength * Mathf.Lerp(0.55f, 1f, Gas.Smooth(_d.core, _d.core * 2.5f, r)) * (1f - Gas.Smooth(_d.cloud + 350f, _d.cloud + 900f, r));
+        var strength = _d.wispStrength * Mathf.Lerp(0.55f, 1f, Gas.Smooth(_d.core, _d.core * 2.5f, r)) * (1f - Gas.Smooth(_d.cloud + 350f, _d.cloud + 900f, r)) * (1f - 0.7f * _clear);
         var tone = Color.Lerp(Tone(r) * (1.3f * Gas.UnderSun(r, _d.cloud, cosSun)), new Color(0.72f, 0.76f, 0.9f), _flash * 0.35f);
         for (var i = 0; i < n; i++)
         {

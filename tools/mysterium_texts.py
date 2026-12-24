@@ -76,6 +76,15 @@ text("Kanone_Flugbuch", "Rechner an der Gravitationskanone: beide Zeichen flogen
     "ANKUNFT IM LABOR: KEINE. SHUTTLE NACH ABLAUF DER FRIST SELBSTTÄTIG ZURÜCKGEHOLT. AN BORD BEI RÜCKKEHR: NIEMAND."),
     ("ZEKIBM_KANONE_FLUG", "2,3,4"), ("ZEKIBM_LANDEPLATZ_RUMOR", "2"), ("ZEKIBM_GLUTWARTE_RUMOR2", "3"))
 
+text("Auge_Distel", "Eisenkern, unter dem Auge des Sturms, Distels Aufnahme am Windmesser: was der Sturm und die Ringe sind", chain(
+    "DISTEL: Windbuch, letzter Eintrag. Die Bojen sind für Leute mit Geduld. Ich nehme das Auge: Außen reißt der Sturm alles mit, aber innen trägt er einen hinunter und setzt einen sanft hier ab.",
+    "DISTEL: Seit wir messen, steht dieser Sturm über derselben Stelle. Stürme wandern. Wunden nicht.",
+    "DISTEL: Hier ist die dritte Schwester hineingefallen. Schwermut dreht sich noch immer um das Loch, das sie gerissen hat.",
+    "DISTEL: Und die Ringe draußen? Ich habe einen Brocken mitgebracht, er liegt neben mir. Linde hat ihn geprüft: dasselbe Eisen wie unter unseren Füßen. Was Schwermut ihr beim Fallen abgerissen hat, kreist bis heute.",
+    "DISTEL: Der Sturm reicht bis hier herunter, seine Wand steht rings um mein Lager. Die kleinen Wirbel sind seine Kinder: Sie ziehen einen heran, als hätten sie einen gern, und dann werfen sie einen weg, so weit sie nur können.",
+    "DISTEL: Der einzige Weg hinaus ist die Wand. Lasst euch werfen und fürchtet euch nicht, das dichte Gas fängt einen wieder auf. Danach geht es dem Klopfen nach zum Labor. Akelei fragt jedes Mal, was mit meinen Haaren passiert ist. Ich sage jedes Mal: Wetter."),
+    ("ZEKIBM_STURM_WUNDE", "2,3"), ("ZEKIBM_RINGE_SCHWESTER", "4"), ("ZEKIBM_KERN_TORNADO", "5"), ("ZEKIBM_LABOR_RUMOR", "6"))
+
 # ================================================================================ Stumm: the city Grauwacht
 text("Landeplatz_Wand", "Grauwacht, Landeplatz, Schriftwand neben Zanks Zeichen: die Wartenden von Zank", [
     (1, None, "GINSTER: Wir sind da, Grauwacht! Wir haben euch Zanks Zeichen gebracht. Es war schwer, und Eibe hat die ganze Zeit gesungen."),
@@ -166,9 +175,23 @@ SCHWERMUT = (
         fact("ZEKIBM_SCHWERMUT_FOUND", "Ein riesiger Planet aus grauem und schwarzem Gas, sehr weit weg von der Sonne. Zwei kleine Welten umkreisen ihn und einander."),
         fact("ZEKIBM_SCHWERMUT_LOTSEN", "Lotsenbojen der Nomai führen durch das Gas hinab. Ihre Pfeile zeigen nach unten: Irgendwo dort drin muss fester Boden sein."),
     ], [
+        entry("ZEKIBM_STURM", "Das Auge des Sturms", [
+            rumor("ZEKIBM_STURM_RUMOR", "Ein Sturm, der stehen bleibt", "Auf Schwermut dreht sich ein riesiger Wirbelsturm. In seiner Mitte ist ein dunkles Loch.", "ZEKIBM_SCHWERMUT"),
+            rumor("ZEKIBM_STURM_RUMOR2", "Ein Pfeifen im Sturm", "Auf der Frequenz „Klopfen“ pfeift etwas, genau unter dem Auge des Sturms. Dort unten steht etwas Gebautes.", "ZEKIBM_SCHWERMUT"),
+            fact("ZEKIBM_STURM_FOUND", "Der Wirbelsturm ist über fünf Kilometer breit. Seine Wolken türmen sich rings um das Auge auf, und an der Wand reißt der Wind alles mit sich."),
+            fact("ZEKIBM_STURM_AUGE", "Im Auge ist die Luft klar. Ein Schacht führt durch das ganze Gas hinunter, und der Wind darin trägt mich zum Kern."),
+            fact("ZEKIBM_STURM_WUNDE", "Der Sturm wandert nie. Distel nennt ihn eine Wunde: Hier ist die dritte Schwester in Schwermut hineingefallen."),
+        ]),
+        entry("ZEKIBM_RINGE", "Die Ringe von Schwermut", [
+            rumor("ZEKIBM_RINGE_RUMOR", "Schräge Ringe", "Um Schwermut liegen breite Ringe, schräg zur Bahn der beiden kleinen Welten.", "ZEKIBM_SCHWERMUT"),
+            fact("ZEKIBM_RINGE_FOUND", "Die Ringe bestehen aus Staub und zerrissenen Brocken. In den Rissen glänzt blankes Eisen."),
+            fact("ZEKIBM_RINGE_SCHWESTER", "Das Eisen in den Ringen ist dasselbe wie im Kern. Schwermut hat es der dritten Schwester beim Fallen abgerissen."),
+        ]),
         entry("ZEKIBM_KERN", "Der Eisenkern", [
             rumor("ZEKIBM_KERN_RUMOR", "Etwas Festes im Gas", "Die Bojen in Schwermut zeigen alle auf dieselbe Stelle, tief im Inneren.", "ZEKIBM_SCHWERMUT"),
+            rumor("ZEKIBM_KERN_RUMOR2", "Wohin das Auge führt", "Der Schacht im Auge des Sturms führt gerade hinunter, bis zu etwas aus Eisen.", "ZEKIBM_STURM"),
             fact("ZEKIBM_KERN_FOUND", "Tief in Schwermut liegt eine Kugel aus blankem, reinem Eisen, so groß wie ein kleiner Mond."),
+            fact("ZEKIBM_KERN_TORNADO", "Über den Kern ziehen Tornados. Sie saugen alles an, wirbeln es einmal herum und schleudern es Hunderte Meter weit weg."),
             fact("ZEKIBM_KERN_DRITTE", "Der Eisenkern ist der Rest einer dritten Welt. Zank, Stumm und sie waren Geschwister, bis Schwermut sie verschluckt hat."),
         ]),
         entry("ZEKIBM_LABOR", "Das Gezeitenwerk", [
@@ -191,6 +214,7 @@ STUMM = (
     entry("ZEKIBM_STUMM", "Stumm", [
         rumor("ZEKIBM_STUMM_RUMOR", "Eine graue Welt", "Das Gezeitenwerk soll eine Stadt auf Stumm von der Asche befreien.", "ZEKIBM_LABOR"),
         fact("ZEKIBM_STUMM_FOUND", "Eine Welt voller Asche. Nur die Spitzen von Türmen schauen heraus: Darunter liegt eine ganze Stadt, Grauwacht."),
+        fact("ZEKIBM_STUMM_STIMME", "Auch Stumm ist auf der Frequenz „Klopfen“ zu hören: ein leises Flötenlied. Es hält denselben Takt wie das Klopfen."),
         fact("ZEKIBM_STUMM_ASCHE", "Als die Asche stieg, bauten die Nomai von Grauwacht in die Höhe, Stockwerk auf Stockwerk. Die ältesten Straßen liegen ganz unten."),
     ], [
         entry("ZEKIBM_LANDEPLATZ", "Der Landeplatz von Grauwacht", [
@@ -231,6 +255,7 @@ ZANK = (
     entry("ZEKIBM_ZANK", "Zank", [
         rumor("ZEKIBM_ZANK_RUMOR", "Eine glühende Welt", "Alles, was das Gezeitenwerk von Stumm hebt, soll nach Zank zurück.", "ZEKIBM_LABOR"),
         fact("ZEKIBM_ZANK_FOUND", "Eine Lavawelt voller Risse und Vulkane. Sie wirft ununterbrochen glühende Brocken auf ihre Schwester Stumm."),
+        fact("ZEKIBM_ZANK_STIMME", "Zank zupft und brummt auf der Frequenz „Klopfen“. Hört man Zank, Stumm und das Klopfen zugleich, wird ein einziges Lied daraus."),
         fact("ZEKIBM_ZANK_ESSEN", "Sechs von zehn Vulkanen stehen Stumm gegenüber. Eibe hat gezählt: Es gab nie eine Pause."),
         fact("ZEKIBM_ZANK_VULKANE", "Schwermuts Schwerkraft knetet Zank durch, deshalb speit sie. Linde: „Nicht aus Bosheit. Sie wird gequält.“"),
         fact("ZEKIBM_ZANK_HEIM", "Unter genug Asche erlischt eine Esse. Ginsters Einfall: Die Asche muss zurück nach Zank."),

@@ -27,14 +27,16 @@ import mysterium_texts as tx  # noqa: E402
 import schleier_build as sb  # noqa: E402
 from extraplanets_build import World, ambient, euler, from_to, glow, looking, matt, quat, random_unit, round_ground, stand, yaw_matrix  # noqa: E402
 import mysterium_gas as gas  # noqa: E402
+import mysterium_klang as klang  # noqa: E402
+import mysterium_sturm as whirl  # noqa: E402
 from nh_props import P  # noqa: E402
 from schleier_build import NH, color, direction, norm, vec, write_json  # noqa: E402
 
 MOD = sb.MOD = et.MOD
-VERSION = "0.1.3"
+VERSION = "0.1.4"
 eb.PREFIX = "ZEKIBM_"
 FREQUENCY = "Klopfen"
-KNOCK = "assets/audio/klopfen.wav"
+KNOCK, WIND = "assets/audio/klopfen.wav", "assets/audio/sturm.wav"
 CLOUD = gas.CLOUD                # radius of Schwermut's clouds
 # four and a half times as far out as Dark Bramble, and still within the 100 km up to which the game can target a planet
 SUN_DISTANCE, TWIN_ORBIT, TWIN_GAP = 90000, 15000, 1040
@@ -50,7 +52,7 @@ MATERIALS = {
     "Asche": matt("asche", (0.74, 0.72, 0.72)), "AscheDunkel": matt("asche", (0.5, 0.48, 0.47)), "Fels": matt("fels"), "FelsHell": matt("fels_hell"), "Basalt": matt("basalt"), "Kohle": matt("basalt", (0.6, 0.55, 0.55)),
 }
 AGED = ("Bruch", "Alt", "Patina", "Tot")     # Zeki.Gemeinsam/Alterung.cs makes these out of the slot in front of them
-DATA = {"materials": MATERIALS, "props": [], "lights": [], "signalBody": "Schwermut", "setsConditions": ["ZEKIBM_LABOR_GELOEST", "ZEKIBM_TIEFKAMMER_STILLE"]}
+DATA = {"materials": MATERIALS, "props": [], "lights": [], "signalBody": "Schwermut", "setsConditions": ["ZEKIBM_LABOR_GELOEST", "ZEKIBM_RINGE_FOUND", "ZEKIBM_KERN_TORNADO", "ZEKIBM_TIEFKAMMER_STILLE"]}
 eb.DATA = DATA
 CONFIGS = {}
 
@@ -70,6 +72,17 @@ eb.extent = extent
 class Place(World):
     """World with Nomai texts, buildings and the points inside them (given in the models' Blender coordinates)."""
     fits = []
+
+    def sound(self, name, radius, loud, priority=0, track="environment", layer=21):
+        """A sound that fills a ball around the world; the one with the higher priority silences the other of its layer."""
+        self.volume("audioVolumes", [0, 0, 0], radius, audio=f"assets/audio/{name}.ogg", track=track, volume=loud, loop=True, fadeSeconds=5, layer=layer, priority=priority, rename="ZEKIBM_" + name)
+
+    def music(self, name, radius, loud, priority=0):
+        self.sound(name, radius, loud, priority, "music", 22)
+
+    def voice(self, name, p, audio, heard, known, fact):
+        """A signal on the frequency of the knocking. Sisters.cs keeps their loops together."""
+        self.nh("signals", p, name=name, frequency=FREQUENCY, audio=f"assets/audio/{audio}.ogg", sourceRadius=60, detectionRadius=heard, identificationRadius=known, volume=1.0, onlyAudibleToScope=True, reveals=fact, rename="ZEKIBM_Stimme_" + name)
 
     def building(self, spot, e, n, model, toward=None, r=None, up=0.12, yaw=0.0, **kw):
         """Stands a building with its door towards (e, n) of `toward`; notes how even the ground under it is."""
@@ -189,14 +202,42 @@ def schwermut():
         w.light(q + up * 6, (0.66, 0.84, 1.0), 170, 1.6, "Boje")
     first = land + up * (CLOUD + 260 - base)
     w.reveal(first, 700, "ZEKIBM_SCHWERMUT_LOTSEN", "ZEKIBM_KERN_RUMOR")
-    w.reveal([0, 0, 0], CLOUD * 1.5, "ZEKIBM_SCHWERMUT_FOUND")
+    w.reveal([0, 0, 0], 14000, "ZEKIBM_SCHWERMUT_FOUND", "ZEKIBM_STURM_RUMOR", "ZEKIBM_RINGE_RUMOR")
+    # -- the storm: its sound, its ship log, and where Distel measured the wind, right under the eye
+    eye = whirl.AXIS
+    w.reveal(eye * (CLOUD + 300), 3300, "ZEKIBM_STURM_FOUND")
+    w.reveal(eye * 5200, 420, "ZEKIBM_STURM_AUGE", "ZEKIBM_KERN_RUMOR2")
+    for r_, near, far, loud in ((CLOUD + 150, 500, 3600, 0.75), (4300, 350, 2600, 0.6), (1900, 200, 1500, 0.4)):
+        w.nh("audioSources", eye * r_, audio=WIND, minDistance=near, maxDistance=far, volume=loud, track="environment", rename="ZEKIBM_Sturmklang")
+    for k, tornado in enumerate(whirl.TORNADOES):
+        near, far, loud = (30, 420, 0.8) if tornado["calm"] else (14, 230, 0.85)
+        w.nh("audioSources", np.array(list(tornado["axis"].values())) * 135, audio=WIND, minDistance=near, maxDistance=far, volume=loud, track="environment", rename=f"ZEKIBM_Tornadoklang_{k}")
+    mast = spot_frame(w, "auge", 0, 0, (30, 0))
+    w.put("windmesser", *mast, collider=True, take=3.2)
+    w.light(mast[0] + mast[1][:, 1] * 5.0, (0.62, 0.8, 1.0), 26, 1.2, "Windmesserlicht")
+    w.text("recorder", "Auge_Distel", *spot_frame(w, "auge", 3.6, -1.2, (12, -4), 0.05))
+    q, u = w.ground("auge", -4.6, 2.2)
+    w.put("ringbrocken_2", q + u * 0.55, stand(u, 70), "Distels_Brocken", scale=0.62, collider=True, take=2.0)
+    b = spot_frame(w, "auge", 4.6, 2.6, (0, 0))
+    w.vanilla("bench", *b)
+    for e, n in ((6.5, -4.5), (-2.5, -7.0)):
+        q, u = w.ground("auge", e, n)
+        w.on("auge", e, n, "nomailampe" if e > 0 else "nomailampe_2", 40 * e, collider=True, take=0.8)
+        w.light(q + u * 4.4, (0.62, 0.8, 1.0), 16, 0.9, "Augenlampe")
+    w.take(w.ground("auge")[0], 9)
+    # -- what one hears: wind in all of the gas, a rumble above the iron, music from the rings down to the laboratory
+    w.sound("gaswind", CLOUD + 800, 0.75)
+    w.sound("kernwind", 650, 0.8, 1)
+    w.music("musik_schwermut", 12500, 0.6)
+    w.music("musik_kern", 420, 0.65, 1)
+    w.voice("Windmesser", mast[0] + mast[1][:, 1] * 6, "stimme_windmesser", 14000, 90, "ZEKIBM_STURM_RUMOR2")
     w.reveal([0, 0, 0], 2500, "ZEKIBM_LABOR_RUMOR")
     w.reveal([0, 0, 0], 185, "ZEKIBM_KERN_FOUND")
     w.reveal(at(0, 0, 4), 18, "ZEKIBM_LABOR_FOUND")
     w.reveal(gun[0], 18, "ZEKIBM_KANONE_FOUND")
     w.nh("signals", at(0, 0, 4), name="Schwermut", frequency=FREQUENCY, audio=KNOCK, sourceRadius=220, detectionRadius=250000, identificationRadius=250000, volume=1.0,
          onlyAudibleToScope=True, reveals="ZEKIBM_SCHWERMUT_KLOPFEN", rename="ZEKIBM_Klopfen")
-    for eid, q in (("SCHWERMUT", up * (CLOUD + 400)), ("KERN", land + up * 3), ("LABOR", at(0, -13, 2)), ("KANONE", shuttle[0] + up * 2)):
+    for eid, q in (("SCHWERMUT", up * (CLOUD + 400)), ("KERN", land + up * 3), ("LABOR", at(0, -13, 2)), ("KANONE", shuttle[0] + up * 2), ("STURM", eye * (CLOUD + 900)), ("RINGE", whirl.point(0.55, 200.0))):
         w.nh("entryLocation", q, id="ZEKIBM_" + eid)
     DATA["throttle"] = {"body": "Schwermut", "zank": ZANK, "stumm": STUMM, "tones": [220.0, 246.9, 277.2, 293.7, 329.6, 370.0, 440.0, 493.9], "solvedFact": "ZEKIBM_LABOR_GELOEST"}
     clouds()
@@ -213,6 +254,13 @@ def schwermut():
         w.put("spitze", gun[0] + gun[1] @ np.array([x * 6.4, 0, z * 6.4]), from_to(UP, norm(gun[1] @ np.array([-x * 0.12, 1, -z * 0.12]))), scale=0.5)
     eb.CAMERAS[-1]["props"] = DATA["props"][own:]
     del DATA["props"][own:]
+    # the ship log pictures of storm and rings, taken from space (tools/mysterium_vorschau.py --gas)
+    side = norm(np.cross(UP, eye))
+    away = np.cross(eye, side)
+    sun, ring = direction(0, -105), whirl.point(0.60, 260.0)
+    for name, a, b, up_, fov in (("ZEKIBM_STURM", eye * 9900 + side * 1500 - away * 1300, eye * 7050 - side * 150, away, 62), ("ZEKIBM_RINGE", ring, ring * 0.55 + np.cross(whirl.NORMAL, ring) * 0.62, whirl.NORMAL, 66)):
+        eb.CAMERAS.append({"name": name, "body": w.name, "eye": list(map(float, a)), "look": list(map(float, b)), "up": list(map(float, up_)), "fov": fov, "sun": list(map(float, sun))})
+    w.shot("auge_unten", "auge", (-3, -14, 3.6), (0.5, 0, 3.2), 72)
     w.shot("ZEKIBM_KERN", "landung", (-70, 90, 70), (10, -40, -10), 60)
     w.look("innen_labor", at(-9, -9.5, 3), at(9, 7, 2.5), 90)
     w.look("innen_labor_tisch", at(5.5, 7.0, 3), at(-1.5, 14, 1.2), 90)
@@ -221,9 +269,11 @@ def schwermut():
         # the shader's sky begins at "size": right on the clouds, not above them. NH multiplies the fog's tint in twice over a grey ramp, so it has to be light
         "Atmosphere": {"size": CLOUD, "atmosphereTint": color(150, 153, 170), "atmosphereSunIntensity": 1.0, "fogTint": color(178, 180, 192, 255), "fogSize": CLOUD, "fogDensity": 0.9,
                        "clouds": {"cloudsPrefab": "basic", "texturePath": "planets/assets/wolken.jpg", "outerCloudRadius": CLOUD, "innerCloudRadius": CLOUD - 260, "tint": color(58, 59, 66),
-                                  "hasLightning": True, "fluidType": "cloud", "rotationSpeed": 0.25},
+                                  "hasLightning": True, "fluidType": "cloud"},
                        "hasShockLayer": True, "minShockSpeed": 350, "maxShockSpeed": 900},
-        "AmbientLights": [{"outerRadius": CLOUD * 1.3, "innerRadius": 200, "intensity": 0.6, "tint": color(120, 126, 150)}],
+        # the DLL shows its own ring up close; this one is for the map's far view and for whoever is beyond 50 km
+        "Rings": [{"innerRadius": whirl.RING["inner"], "outerRadius": whirl.RING["outer"], "inclination": 26, "longitudeOfAscendingNode": 82.5, "texture": "planets/assets/ringe_fern.png", "unlit": True, "rename": whirl.RING["farName"]}],
+        "AmbientLights": [{"outerRadius": CLOUD * 2, "innerRadius": 200, "intensity": 0.6, "tint": color(120, 126, 150)}],
         "ParticleFields": [{"type": "fog", "rename": "ZEKIBM_Gas"}, {"type": "rockMotes", "rename": "ZEKIBM_Eisenstaub"}],
         "ReferenceFrame": {"bracketRadius": CLOUD * 1.1, "targetColliderRadius": CLOUD * 1.4, "maxTargetDistance": 200000, "targetWhenClose": True},
     }, base={"soiOverride": 18000}, scale=2.6, column=0)
@@ -234,14 +284,22 @@ UPISH = np.array([0.31, 0.2, 0.93])
 
 
 def clouds():
-    """Bands of grey and black gas, wind sheared, with two dark eyes."""
+    """Bands of grey and black gas, wind sheared, with a dark eye and the great storm."""
     n = et.Noise(331)
     W = 4096
     LON, LAT = np.meshgrid((np.arange(W) + 0.5) / W * math.tau, (W // 2 - np.arange(W // 2) - 0.5) / (W // 2) * math.pi - math.pi / 2)
     d = np.stack([np.cos(LAT) * np.cos(LON), np.sin(LAT), np.cos(LAT) * np.sin(LON)], -1)
+    et.save(whirl.paint(d, bands(n, whirl.unwind(d))), "planets/assets/wolken.jpg", 88)
+    DATA["gas"] = gas.GAS
+    gas.pictures(MOD, et.Noise(977))
+    whirl.pictures(MOD, et.Noise(613), lambda q: bands(n, q))
+
+
+def bands(n, d):
+    """Colours of the clouds in these directions."""
     warp = 0.07 * n.fbm(d * [1, 2.8, 1], 5, 3.0) + 0.03 * n.fbm(d, 4, 11.0)
     eyes = []
-    for lat, lon, size in ((-19, 118, 7.0), (31, 300, 12.0)):
+    for lat, lon, size in ((41, 128, 9.0),):
         r = np.arccos(np.clip(d @ direction(lat, lon), -1, 1)) * size
         eyes.append(r)
         warp = warp + 0.10 * np.exp(-(r ** 2)) * np.sin(r * 5)
@@ -256,9 +314,7 @@ def clouds():
         inner = np.exp(-(r * 1.5) ** 2)
         col = et.mix(col, (10, 10, 14), inner * (0.72 + 0.28 * np.sin(r * 16)))
         col = et.mix(col, (170, 168, 170), np.exp(-((r - 1.05) / 0.16) ** 2) * 0.35)
-    et.save(col, "planets/assets/wolken.jpg", 88)
-    DATA["gas"] = gas.GAS
-    gas.pictures(MOD, et.Noise(977))
+    return col
 
 
 # ============================================================================================ Stumm
@@ -288,6 +344,9 @@ def stumm():
     q = houses["schule"]
     w.wall("Schule_Wand", *spot_frame(w, city, *ring(229, 13.5), (0, 0), 0.1))
     w.light(w.inside(q, 0, 0, 3.6), (1.0, 0.8, 0.55), 13, 1.1, "Schullicht")
+    w.voice("Stumm", w.inside(q, 0, 0, 3), "stimme_stumm", 22000, 420, "ZEKIBM_STUMM_STIMME")
+    w.sound("aschewind", 330, 0.7)
+    w.music("musik_stumm", 420, 0.6)
     top = houses["Turmhaus_Kresse"]
     w.reader("recorder", "Turm_Kresse", top, (0.9, 0.6, 25.36), (0, -3, 25.36))
     w.light(w.inside(top, 0, 0, 27.6), (1.0, 0.8, 0.55), 9, 1.1, "Stubenlicht")
@@ -415,6 +474,9 @@ def zank():
     s = t.sites["glutwarte"]
     e, n = -back @ s.east, -back @ s.north
     watch = w.building("glutwarte", 0, 0, "glutwarte", (e * 30, n * 30), r=14, up=0.3)
+    w.voice("Zank", w.inside(watch, 0, 0, 5), "stimme_zank", 22000, 420, "ZEKIBM_ZANK_STIMME")
+    w.sound("glutgrollen", 330, 0.8)
+    w.music("musik_zank", 420, 0.6)
     at = lambda x, y, z=0.0: w.inside(watch, x, y, z)     # noqa: E731
 
     def beside(x, y, look):
@@ -500,7 +562,7 @@ def config(w, size, gravity, orbit, tint, extra, base, scale, column):
 
 
 CARDS = {       # ship log, rumor mode: the tide work in the middle, Stumm left, Zank right, Schwermut above
-    "ZEKIBM_LABOR": (0, 0), "ZEKIBM_KERN": (-330, 330), "ZEKIBM_SCHWERMUT": (0, 620), "ZEKIBM_KANONE": (330, 330),
+    "ZEKIBM_LABOR": (0, 0), "ZEKIBM_KERN": (-330, 330), "ZEKIBM_SCHWERMUT": (0, 620), "ZEKIBM_KANONE": (330, 330), "ZEKIBM_STURM": (-470, 700), "ZEKIBM_RINGE": (470, 700),
     "ZEKIBM_STUMM": (-700, 60), "ZEKIBM_ZANK": (700, 60), "ZEKIBM_LANDEPLATZ": (-230, -360), "ZEKIBM_GLUTWARTE": (330, -360),
     "ZEKIBM_MARKT": (-960, -330), "ZEKIBM_SCHULE": (-1020, 380), "ZEKIBM_TIEFKAMMER": (-540, -680)}
 OFFSET = (4600, -1400)      # clear of the game's cards; the DLL moves the group further if something is there
@@ -545,6 +607,27 @@ def knock():
         f.writeframes((out * 32767).astype("<i2").tobytes())
 
 
+def howl():
+    """The storm: deep roaring that swells and sinks, with a thin whistle in it. Ten seconds, loops without a seam."""
+    rate, n = 22050, 220500
+    f, rng = np.fft.rfftfreq(n, 1 / rate), np.random.default_rng(19)
+
+    def noise(shape):
+        s = np.fft.irfft(shape * np.exp(2j * math.pi * rng.random(len(f))), n)
+        return s / s.std()
+    x = np.arange(n) / n * math.tau
+    gust = lambda *k: 1 + sum(a * np.sin(x * m + p) for m, a, p in k)      # noqa: E731
+    out = noise(np.where(f < 25, 0, 1 / (1 + (f / 90) ** 1.5))) * gust((1, 0.25, 0.3), (3, 0.15, 2.0))
+    out += 0.45 * noise(np.exp(-((f - 330) / 160) ** 2)) * gust((2, 0.45, 1.1), (5, 0.25, 0.4))
+    out += 0.10 * noise(np.exp(-((f - 880) / 45) ** 2)) * gust((1, 0.6, 4.0), (4, 0.35, 2.2))
+    out = np.tanh(out * 0.45)
+    with wave.open(os.path.join(MOD, WIND), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes((out / np.abs(out).max() * 0.55 * 32767).astype("<i2").tobytes())
+
+
 def manifests():
     write_json("manifest.json", {
         "$schema": "https://raw.githubusercontent.com/ow-mods/owml/master/schemas/manifest_schema.json",
@@ -577,13 +660,20 @@ def checks():
     for path in glob.glob(os.path.join(MOD, "planets/**/*.*"), recursive=True):
         if path.endswith((".json", ".xml")) and "shiplogs" not in path:
             told |= set(re.findall(r"ZEKIBM_[A-Z0-9]+(?:_[A-Z0-9]+)+", open(path, encoding="utf-8").read()))
-    told |= {DATA["throttle"]["solvedFact"], DATA["ash"]["doneFact"]}
+    told |= {whirl.RING["fact"], whirl.TORNADOES[0]["fact"], DATA["throttle"]["solvedFact"], DATA["ash"]["doneFact"]}
     facts = {f for _, fs in tx.cards().values() for f in fs}
     assert not facts - told, f"nie enthüllt: {facts - told}"
     spots = {e["id"] for c in CONFIGS.values() for e in c["Props"].get("entryLocation", [])}
     assert spots == set(tx.cards()), spots ^ set(tx.cards())
     texts = {os.path.basename(e["xmlFile"])[:-4] for c in CONFIGS.values() for e in c["Props"].get("translatorText", [])}
     assert texts == set(tx.TEXTS), texts ^ set(tx.TEXTS)
+    # no tornado ever reaches the laboratory, the cannon, the ship on its landing place or Distel's camp
+    sites = mt.Kern().sites
+    for t in whirl.TORNADOES[1:]:
+        for name, size in (("labor", 26), ("kanone", 22), ("landung", 16), ("auge", 28)):
+            arc = 122 * math.acos(float(np.clip(np.array(list(t["axis"].values())) @ sites[name].c, -1, 1)))
+            left = arc - size - t["foot"] - t["reach"] * 0.6 - math.radians(t["wander"]) * 122
+            assert left > 0, (name, t["axis"], round(left))
     # the puzzle: some plates sound, some stay silent, and the signs differ from both
     rule = [a ^ b for a, b in zip(ZANK, STUMM)]
     assert 2 < sum(rule) < 6 and rule not in (ZANK, STUMM)
@@ -602,6 +692,8 @@ def main():
         print(f"{build.__name__:10s} {len(DATA['props']) - before:4d} Modelle")
     system()
     knock()
+    howl()
+    klang.write_all(MOD)
     manifests()
     path = os.path.join(MOD, "assets/models/placements.json")
     with open(path, "w", encoding="utf-8", newline="\n") as f:

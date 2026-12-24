@@ -20,6 +20,54 @@
       <Text>Lotsenbojen der Nomai führen durch das Gas hinab. Ihre Pfeile zeigen nach unten: Irgendwo dort drin muss fester Boden sein.</Text>
     </ExploreFact>
     <Entry>
+      <ID>ZEKIBM_STURM</ID>
+      <Name>Das Auge des Sturms</Name>
+      <Curiosity>ZEKIBM_LABOR</Curiosity>
+      <RumorFact>
+        <ID>ZEKIBM_STURM_RUMOR</ID>
+        <SourceID>ZEKIBM_SCHWERMUT</SourceID>
+        <RumorName>Ein Sturm, der stehen bleibt</RumorName>
+        <Text>Auf Schwermut dreht sich ein riesiger Wirbelsturm. In seiner Mitte ist ein dunkles Loch.</Text>
+      </RumorFact>
+      <RumorFact>
+        <ID>ZEKIBM_STURM_RUMOR2</ID>
+        <SourceID>ZEKIBM_SCHWERMUT</SourceID>
+        <RumorName>Ein Pfeifen im Sturm</RumorName>
+        <Text>Auf der Frequenz „Klopfen“ pfeift etwas, genau unter dem Auge des Sturms. Dort unten steht etwas Gebautes.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIBM_STURM_FOUND</ID>
+        <Text>Der Wirbelsturm ist über fünf Kilometer breit. Seine Wolken türmen sich rings um das Auge auf, und an der Wand reißt der Wind alles mit sich.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_STURM_AUGE</ID>
+        <Text>Im Auge ist die Luft klar. Ein Schacht führt durch das ganze Gas hinunter, und der Wind darin trägt mich zum Kern.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_STURM_WUNDE</ID>
+        <Text>Der Sturm wandert nie. Distel nennt ihn eine Wunde: Hier ist die dritte Schwester in Schwermut hineingefallen.</Text>
+      </ExploreFact>
+    </Entry>
+    <Entry>
+      <ID>ZEKIBM_RINGE</ID>
+      <Name>Die Ringe von Schwermut</Name>
+      <Curiosity>ZEKIBM_LABOR</Curiosity>
+      <RumorFact>
+        <ID>ZEKIBM_RINGE_RUMOR</ID>
+        <SourceID>ZEKIBM_SCHWERMUT</SourceID>
+        <RumorName>Schräge Ringe</RumorName>
+        <Text>Um Schwermut liegen breite Ringe, schräg zur Bahn der beiden kleinen Welten.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIBM_RINGE_FOUND</ID>
+        <Text>Die Ringe bestehen aus Staub und zerrissenen Brocken. In den Rissen glänzt blankes Eisen.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_RINGE_SCHWESTER</ID>
+        <Text>Das Eisen in den Ringen ist dasselbe wie im Kern. Schwermut hat es der dritten Schwester beim Fallen abgerissen.</Text>
+      </ExploreFact>
+    </Entry>
+    <Entry>
       <ID>ZEKIBM_KERN</ID>
       <Name>Der Eisenkern</Name>
       <Curiosity>ZEKIBM_LABOR</Curiosity>
@@ -29,9 +77,19 @@
         <RumorName>Etwas Festes im Gas</RumorName>
         <Text>Die Bojen in Schwermut zeigen alle auf dieselbe Stelle, tief im Inneren.</Text>
       </RumorFact>
+      <RumorFact>
+        <ID>ZEKIBM_KERN_RUMOR2</ID>
+        <SourceID>ZEKIBM_STURM</SourceID>
+        <RumorName>Wohin das Auge führt</RumorName>
+        <Text>Der Schacht im Auge des Sturms führt gerade hinunter, bis zu etwas aus Eisen.</Text>
+      </RumorFact>
       <ExploreFact>
         <ID>ZEKIBM_KERN_FOUND</ID>
         <Text>Tief in Schwermut liegt eine Kugel aus blankem, reinem Eisen, so groß wie ein kleiner Mond.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_KERN_TORNADO</ID>
+        <Text>Über den Kern ziehen Tornados. Sie saugen alles an, wirbeln es einmal herum und schleudern es Hunderte Meter weit weg.</Text>
       </ExploreFact>
       <ExploreFact>
         <ID>ZEKIBM_KERN_DRITTE</ID>

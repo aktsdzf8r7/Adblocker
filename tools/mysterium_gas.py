@@ -17,7 +17,7 @@ GAS = {
     "sightCore": 330.0, "sight": 150.0, "lampSight": 420.0,
     "coreColor": [0.34, 0.35, 0.40], "deepColor": [0.24, 0.24, 0.275], "topColor": [0.47, 0.47, 0.51],
     "haze": [70.0, 200.0, 380.0, 620.0, 930.0, 1320.0, 1800.0, 2400.0], "hazeScale": 1000.0, "hazeStrength": 0.27,
-    "rimEnd": 1.5, "rimStrength": 0.96, "wisps": 110, "wispBox": 640.0, "wispStrength": 0.30, "wind": 9.0, "arrival": CLOUD * 1.55,
+    "rimEnd": 1.5, "rimStrength": 0.96, "wisps": 110, "wispBox": 640.0, "wispStrength": 0.30, "wind": 9.0, "arrival": 13600.0,
     "gasTexture": "assets/textures/gas.png", "hazeTexture": "assets/textures/dunst.png", "wispTexture": "assets/textures/schwaden.png", "lampTexture": "assets/textures/lampe.png",
 }
 

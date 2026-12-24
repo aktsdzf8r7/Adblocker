@@ -118,6 +118,55 @@ public class GasData
     /// <summary>Distance from the core at which the autopilot stops.</summary>
     public float arrival;
     public string gasTexture, hazeTexture, wispTexture, lampTexture;
+    public StormData storm;
+    public RingData ring;
+    public TornadoData[] tornadoes = System.Array.Empty<TornadoData>();
+}
+
+/// <summary>Schwermut's storm, see Storm. The numbers come from tools/mysterium_sturm.py.</summary>
+public class StormData
+{
+    public Vec axis = new();
+    /// <summary>Distances from the axis: edge of the clouds, eye, top of the wall around it; height of that wall.</summary>
+    public float radius, eye, wall, height;
+    /// <summary>The clear shaft: its radius at the clouds and at its lower end, where it ends, and where the wind lets go.</summary>
+    public float shaftTop, shaftBottom, bottom, end;
+    /// <summary>Radius of its lowest end, the great tornado that stands on the core.</summary>
+    public float foot;
+    /// <summary>Speed of the wind around the eye and down through it, strongest push in m/s².</summary>
+    public float windWall, windEye, windMax;
+    public float sight, spin;
+    public string discTexture, veilTexture, wallTexture;
+}
+
+/// <summary>One of the tornadoes on Schwermut's core, see Tornado.</summary>
+public class TornadoData
+{
+    public Vec axis = new();
+    /// <summary>It roams this many degrees around its place, once around in about `period` seconds.</summary>
+    public float wander, period;
+    /// <summary>Radius of the funnel on the ground and at its upper end, its height, and how far from the funnel it pulls.</summary>
+    public float foot, top, tall, reach;
+    /// <summary>Speed of the throw in m/s, seconds it holds on before, degrees per second.</summary>
+    public float throwSpeed, hold, spin;
+    /// <summary>Share of the funnel in which it is calm; 0: none.</summary>
+    public float calm;
+    public int debris;
+    public string fact;
+}
+
+/// <summary>Schwermut's rings, see Rings.</summary>
+public class RingData
+{
+    public Vec normal = new();
+    public float inner, outer, tilesAround, thickness;
+    public float[] color, density;
+    public string[] rocks;
+    /// <summary>Lumps: width of the cells they lie in and how far they are drawn, big and small ones.</summary>
+    public float cell, reach, smallCell, smallReach;
+    public int dust;
+    public float dustBox;
+    public string texture, farName, fact;
 }
 
 public class Vec

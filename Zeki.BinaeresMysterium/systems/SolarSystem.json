@@ -47,6 +47,20 @@
       }
     },
     {
+      "id": "ZEKIBM_STURM",
+      "position": {
+        "x": 4130,
+        "y": -700
+      }
+    },
+    {
+      "id": "ZEKIBM_RINGE",
+      "position": {
+        "x": 5070,
+        "y": -700
+      }
+    },
+    {
       "id": "ZEKIBM_STUMM",
       "position": {
         "x": 3900,

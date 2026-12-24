@@ -417,6 +417,25 @@
         "keepLoaded": true
       }
     ],
+    "signals": [
+      {
+        "position": {
+          "x": 80.057,
+          "y": 59.056,
+          "z": 174.702
+        },
+        "name": "Stumm",
+        "frequency": "Klopfen",
+        "audio": "assets/audio/stimme_stumm.ogg",
+        "sourceRadius": 60,
+        "detectionRadius": 22000,
+        "identificationRadius": 420,
+        "volume": 1.0,
+        "onlyAudibleToScope": true,
+        "reveals": "ZEKIBM_STUMM_STIMME",
+        "rename": "ZEKIBM_Stimme_Stumm"
+      }
+    ],
     "entryLocation": [
       {
         "position": {
@@ -461,6 +480,40 @@
     ]
   },
   "Volumes": {
+    "audioVolumes": [
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 330,
+        "audio": "assets/audio/aschewind.ogg",
+        "track": "environment",
+        "volume": 0.7,
+        "loop": true,
+        "fadeSeconds": 5,
+        "layer": 21,
+        "priority": 0,
+        "rename": "ZEKIBM_aschewind"
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 420,
+        "audio": "assets/audio/musik_stumm.ogg",
+        "track": "music",
+        "volume": 0.6,
+        "loop": true,
+        "fadeSeconds": 5,
+        "layer": 22,
+        "priority": 0,
+        "rename": "ZEKIBM_musik_stumm"
+      }
+    ],
     "revealVolumes": [
       {
         "position": {

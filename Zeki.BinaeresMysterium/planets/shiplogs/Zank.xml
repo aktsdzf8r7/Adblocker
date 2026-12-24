@@ -17,6 +17,10 @@
       <Text>Eine Lavawelt voller Risse und Vulkane. Sie wirft ununterbrochen glühende Brocken auf ihre Schwester Stumm.</Text>
     </ExploreFact>
     <ExploreFact>
+      <ID>ZEKIBM_ZANK_STIMME</ID>
+      <Text>Zank zupft und brummt auf der Frequenz „Klopfen“. Hört man Zank, Stumm und das Klopfen zugleich, wird ein einziges Lied daraus.</Text>
+    </ExploreFact>
+    <ExploreFact>
       <ID>ZEKIBM_ZANK_ESSEN</ID>
       <Text>Sechs von zehn Vulkanen stehen Stumm gegenüber. Eibe hat gezählt: Es gab nie eine Pause.</Text>
     </ExploreFact>

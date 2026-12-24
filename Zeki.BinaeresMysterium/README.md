@@ -7,6 +7,9 @@ Weit hinter allem, was du kennst, zieht ein Gasriese seine Bahn, so groß, dass 
 ## Die drei Welten
 
 - **Schwermut** ist der Riese: 7000 Meter dichtes graues und schwarzes Gas, in dem man nur ein paar hundert Meter weit sieht. Ganz innen liegt ein kleiner Kern aus reinem Eisen. Darauf stehen ein Nomai-Labor und eine Gravitationskanone mit Shuttle. Lotsenbojen weisen den Weg hinein, die oberste blinkt schon von weitem über den Wolken.
+  - Ein **Wirbelsturm**, über fünf Kilometer breit, steht immer über derselben Stelle. An seiner Wand reißt der Wind Schiff und Spieler mit. Im Auge ist die Luft klar, und ein Schacht führt bis zum Kern hinunter.
+  - Auf dem Kern ziehen **Tornados** umher. Sie saugen alles an, wirbeln es einmal herum und schleudern es bis zu mehrere Hundert Meter weit weg. Der größte ist das untere Ende des Sturms.
+  - Schräge **Ringe** aus Staub und Eisenbrocken liegen um den Riesen, mit seinem Schatten darauf. Die Brocken sind fest: Man kann darauf landen, aber auch dagegen fliegen.
 - **Stumm** ist die Aschewelt. Unter der Asche liegt die Stadt Grauwacht. Am Anfang ragen nur ihre höchsten Türme heraus.
 - **Zank** ist die Lavawelt. Ihre Vulkane bewerfen Stumm ohne Pause mit Gestein.
 
@@ -24,6 +27,16 @@ Die Nomai-Bauten stehen seit 281 000 Jahren leer, und so sehen sie auch aus: Dä
 
 1. Installiere **New Horizons** über den Outer Wilds Mod Manager.
 2. Entpacke die Zip in den Ordner `OWML/Mods`, sodass dort der Ordner `Zeki.BinaeresMysterium` liegt.
+
+## Neu in 0.1.4
+
+- **Schwermut hat einen Sturm.** Er besteht aus den Wolkenbändern des Planeten selbst, die sich um ein dunkles Auge aufwickeln. In der Wand blitzt es. Man kann hineinfliegen: Der Wind trägt einen durch den Schacht hinunter und setzt einen sanft auf dem Kern ab.
+- **Tornados auf dem Kern:** fünf kleine, die umherziehen, und ein großer unter dem Sturm. Sie ziehen einen an und schleudern einen dann heftig weg. Das dichte Gas bremst den Fall danach ab. Labor, Kanone und Landeplatz erreichen sie nie.
+- **Schwermut hat Ringe**, mit Lücken, Schatten und echten Brocken, sobald man nah dran ist.
+- **Klang:** Wind im Gas, Grollen über dem Eisenkern, trockener Wind auf Stumm, Brodeln auf Zank. Dazu leise Hintergrundmusik für jede Welt und für den Kern.
+- **Neue Signale** auf der Frequenz „Klopfen“: Zank, Stumm und ein Windmesser unter dem Sturm. Zank, Stumm und das Klopfen spielen im selben Takt und ergeben zusammen ein Lied.
+- Im Auge des großen Tornados steht ein alter Windmesser mit einer neuen Nomai-Aufnahme. Sie erklärt, woher Sturm und Ringe kommen. Dazu gibt es zwei neue Karten im Logbuch.
+- Der Autopilot hält jetzt außerhalb der Ringe an.
 
 ## Neu in 0.1.3
 
@@ -47,4 +60,4 @@ Die Nomai-Bauten stehen seit 281 000 Jahren leer, und so sehen sie auch aus: Dä
 
 ## Stand
 
-Version 0.1.1 wurde im Spiel ausprobiert. Die Änderungen von 0.1.2 und 0.1.3 sind mit Prüfprogrammen und Vorschaubildern getestet, aber **noch nicht im Spiel**.
+Version 0.1.1 wurde im Spiel ausprobiert. Die Änderungen von 0.1.2 bis 0.1.4 sind mit Prüfprogrammen und Vorschaubildern getestet, aber **noch nicht im Spiel**.

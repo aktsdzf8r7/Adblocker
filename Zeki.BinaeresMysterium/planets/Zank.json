@@ -359,6 +359,25 @@
         }
       }
     ],
+    "signals": [
+      {
+        "position": {
+          "x": 81.795,
+          "y": 189.936,
+          "z": 43.491
+        },
+        "name": "Zank",
+        "frequency": "Klopfen",
+        "audio": "assets/audio/stimme_zank.ogg",
+        "sourceRadius": 60,
+        "detectionRadius": 22000,
+        "identificationRadius": 420,
+        "volume": 1.0,
+        "onlyAudibleToScope": true,
+        "reveals": "ZEKIBM_ZANK_STIMME",
+        "rename": "ZEKIBM_Stimme_Zank"
+      }
+    ],
     "translatorText": [
       {
         "position": {
@@ -603,6 +622,40 @@
         "type": "heat",
         "damagePerSecond": 45,
         "rename": "ZEKIBM_Kraterhitze_10"
+      }
+    ],
+    "audioVolumes": [
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 330,
+        "audio": "assets/audio/glutgrollen.ogg",
+        "track": "environment",
+        "volume": 0.8,
+        "loop": true,
+        "fadeSeconds": 5,
+        "layer": 21,
+        "priority": 0,
+        "rename": "ZEKIBM_glutgrollen"
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 420,
+        "audio": "assets/audio/musik_zank.ogg",
+        "track": "music",
+        "volume": 0.6,
+        "loop": true,
+        "fadeSeconds": 5,
+        "layer": 22,
+        "priority": 0,
+        "rename": "ZEKIBM_musik_zank"
       }
     ],
     "revealVolumes": [

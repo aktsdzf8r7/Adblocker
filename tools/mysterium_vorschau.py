@@ -19,6 +19,7 @@ from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mysterium_gas as mg  # noqa: E402
+import mysterium_sturm as ms  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:]
 MOD, CAMS, OUT = (os.path.abspath(a) for a in ARGS[:3])
@@ -31,7 +32,7 @@ C = np.array([[-1.0, 0, 0], [0, 0, -1], [0, 1, 0]])      # Unity -> Blender (mir
 DATA = json.load(open(os.path.join(MOD, "assets/models/placements.json"), encoding="utf-8"))
 IMAGES, MATS, MESHES = {}, {}, {}
 
-VIEW = {"Stumm": (34, 80), "Zank": (30, 45), "Schwermut": (14, 40)}
+VIEW = {"Stumm": (34, 80), "Zank": (30, 45), "Schwermut": (4, -78)}
 AGED = {"Bruch": (0.45, 0.42, 0.38), "Alt": (0.78, 0.74, 0.7), "Patina": (0.3, 0.42, 0.33), "Tot": (0.12, 0.14, 0.18)}
 
 
@@ -298,6 +299,144 @@ def gas_part(name, P, uv, faces, colors, alphas, picture):
     bpy.context.collection.objects.link(ob)
 
 
+def grid(ny, nx):
+    i = np.arange((nx + 1) * (ny + 1)).reshape(ny + 1, nx + 1)
+    a, b, c, d = i[:-1, :-1].ravel(), i[:-1, 1:].ravel(), i[1:, 1:].ravel(), i[1:, :-1].ravel()
+    return np.concatenate([np.stack([a, d, b], -1), np.stack([b, d, c], -1)])
+
+
+def rings(eye, sun, near=True):
+    """The sheet of Rings.cs and the lumps around the camera."""
+    d, M, r = ms.RING, ms.basis(ms.NORMAL), np.linalg.norm(eye)
+    here = M.T @ eye
+    off = math.hypot(here[0], here[2])
+    within = float(mg.smooth(d["inner"] - 500, d["inner"] + 100, off) * (1 - mg.smooth(d["outer"] - 100, d["outer"] + 500, off)))
+    u, a = np.meshgrid(np.linspace(0, 1, 21), np.linspace(0, math.tau, 193), indexing="ij")
+    q = (d["inner"] + u * (d["outer"] - d["inner"])).ravel()[:, None] * np.stack([np.cos(a), a * 0, np.sin(a)], -1).reshape(-1, 3)
+    P = q @ M.T
+    alpha = 1 - 0.86 * within * (1 - float(mg.smooth(30, 420, abs(here[1]))))
+    gas_part("ring", P, np.stack([u, a / math.tau * d["tilesAround"]], -1).reshape(-1, 2), grid(20, 192), np.array(d["color"]) * ms.ring_light(P, sun)[:, None], np.full(len(P), alpha), d["texture"])
+    if not near or within <= 0 or abs(here[1]) > d["reach"] or r < mg.CLOUD:
+        return
+    rng = np.random.default_rng(4)
+    for cell, reach, least, most, often in ((d["cell"], d["reach"], 2.2, 17, 0.9), (d["smallCell"], d["smallReach"], 0.18, 0.95, 0.8)):
+        n = int(reach / cell)
+        for x in range(-n, n + 1):
+            for y in range(-n, n + 1):
+                p = np.array([(round(here[0] / cell) + x + rng.uniform(-0.4, 0.4)) * cell, (rng.random() + rng.random() - 1) * d["thickness"], (round(here[2] / cell) + y + rng.uniform(-0.4, 0.4)) * cell])
+                full, size, w, far = rng.random(), least + (most - least) * rng.random() ** 3, rng.normal(size=4), np.linalg.norm(p - here)
+                share = (math.hypot(p[0], p[2]) - d["inner"]) / (d["outer"] - d["inner"])
+                if 0 < share < 1 and full < often * d["density"][int(share * len(d["density"]))] and size * 2 < far < reach * 0.95:
+                    w = w / np.linalg.norm(w)
+                    size *= math.ceil(8 * (1 - float(mg.smooth(reach * 0.62, reach * 0.95, far)))) / 8
+                    place([{"model": d["rocks"][rng.integers(3)], "name": "ZEKIBM_x", "body": "Schwermut", "position": dict(zip("xyz", M @ p)), "rotation": dict(zip("xyzw", w)), "scale": size}], "Schwermut")
+
+
+def storm(eye, sun):
+    """The disc, the veil and the shaft of Storm.cs."""
+    d, M, R = ms.STORM, ms.basis(ms.AXIS), mg.CLOUD
+    r = np.linalg.norm(eye)
+    if r > R - 400:
+        s, b = np.meshgrid(np.linspace(0, 1, 37), np.linspace(0, math.tau, 97), indexing="ij")
+        off = d["radius"] * (0.55 * s + 0.45 * s * s)
+        side, ang = np.stack([np.cos(b), b * 0, np.sin(b)], -1), (off / R)[..., None]
+        up = side * np.sin(ang) + np.array([0, 1, 0]) * np.cos(ang)
+        slope = ((ms.height(off + 8) - ms.height(off - 8)) / 16)[..., None]
+        n = up - (side * np.cos(ang) - np.array([0, 1, 0]) * np.sin(ang)) * slope
+        n = (n / np.linalg.norm(n, axis=-1, keepdims=True)).reshape(-1, 3) @ M.T
+        up = up.reshape(-1, 3) @ M.T
+        for k, (name, picture, lift, bright) in enumerate((("sturm", d["discTexture"], 0, 1.12), ("schleier", d["veilTexture"], 75, 1.3))):
+            P = up * (R + ms.height(off) + lift * (0.15 + 0.85 * mg.smooth(d["eye"], d["wall"], off))).reshape(-1, 1)
+            col = mg.tone(R) * bright * (mg.day(up @ sun) * (0.45 + 0.75 * mg.day(n @ sun * 1.5)))[:, None]
+            through = np.ones(len(P))
+            for h in mg.GAS["haze"]:
+                if h < 430:
+                    through *= 1 - 0.72 * mg.GAS["hazeStrength"] * math.exp(-h / mg.GAS["hazeScale"]) * (1 - mg.smooth(h - 60, h + 60, np.linalg.norm(P, axis=1) - R))
+            k_ = ((1 - through) * mg.smooth(0, 1500, np.linalg.norm(P - eye, axis=1)))[:, None]
+            col = col * (1 - k_) + mg.tone(R) * mg.day(up @ sun)[:, None] * k_
+            al = (1 - mg.smooth(0.94, 1, off / d["radius"])).ravel() * mg.smooth(20, 500 if k else 160, np.linalg.norm(P - eye, axis=1))
+            gas_part(name, P, np.stack([b / math.tau, np.clip(off / d["radius"], 0.002, 0.998)], -1).reshape(-1, 2), grid(36, 96), col, al, picture)
+    if r < R + 150 and eye @ ms.AXIS > 0 and np.linalg.norm(np.cross(eye, ms.AXIS)) < 1500:
+        clear, day = ms.clear(eye), float(mg.day(ms.AXIS @ sun))
+        reach = mg.GAS["sight"] * 1.2 + (d["sight"] - mg.GAS["sight"] * 1.2) * clear
+        h, b = np.meshgrid(d["end"] - 4 + (R - 6 - d["end"]) * np.linspace(0, 1, 57) ** 2.4, np.linspace(0, math.tau, 49), indexing="ij")
+        wide = np.repeat([ms.shaft(x) for x in h[:, 0]], 49).reshape(h.shape)
+        melt = 12 + 128 * float(mg.smooth(300, d["bottom"], r))
+        tones = np.array([mg.tone(x) for x in h[:, 0]])
+        turns = np.concatenate([[0], np.cumsum(np.diff(h[:, 0]) / (math.tau * np.array([ms.shaft(x) for x in (h[1:, 0] + h[:-1, 0]) / 2])))])
+        for name, w, tiles, bright in (("dunkel", 1.22, 1, 0.42), ("wand", 1.10, 3, 0.72), ("wandschleier", 0.98, 2, 1.05)):
+            P = np.stack([np.cos(b) * wide * w, h, np.sin(b) * wide * w], -1).reshape(-1, 3) @ M.T
+            far = np.linalg.norm(P - eye, axis=1)
+            seen = np.exp(-far / reach)[:, None]
+            t = np.repeat(tones * (bright * (0.55 + 1.15 * day * mg.smooth(R * 0.35, R, h[:, 0]) + 0.45 * (1 - mg.smooth(300, 1800, h[:, 0]))))[:, None], 49, 0)
+            fog = np.repeat(tones * 0.8, 49, 0)
+            edge = mg.smooth(0, 0.55, np.abs((np.stack([np.cos(b), b * 0, np.sin(b)], -1).reshape(-1, 3) @ M.T * (eye - P)).sum(1) / far)) * (1 - clear) + clear
+            if name == "dunkel":
+                seen = seen * (0.75 + 0.25 * clear)
+            full = 1.0 if w > 1 else 0.35 + 0.65 * seen[:, 0]
+            gas_part(name, P, np.stack([b / math.tau * tiles, np.repeat(turns * tiles * 0.6, 49).reshape(h.shape)], -1).reshape(-1, 2), grid(56, 48), fog + (t - fog) * seen, edge * (seen[:, 0] * (1 - clear) + full * clear) * mg.smooth(melt * 0.1, melt, far), d["wallTexture"] if tiles > 1 else None)
+        for name, x, col, a, z, on in (("himmel", R - 290, mg.tone(R) * 1.75 * day, 60, 420, r < R - 300), ("grund", d["end"] + 60, mg.tone(d["bottom"]) * 0.35, 250, 1300, r > d["end"] + 200)):
+            if on and clear > 0.01:
+                w = ms.shaft(x) * 1.12
+                a_ = np.linspace(0, math.tau, 49)
+                P = np.concatenate([[[0, x, 0]], np.stack([np.cos(a_) * w, a_ * 0 + x, np.sin(a_) * w], -1)]) @ M.T
+                k = np.arange(48)
+                gas_part(name, P, np.concatenate([[[0.5, 0.5]], 0.5 + 0.35 * np.stack([np.cos(a_), np.sin(a_)], -1)]), np.stack([k * 0, k + 1, k + 2], -1), np.tile(col, (50, 1)) * np.where(np.arange(50) > 0, 0.5, 1)[:, None], np.full(50, clear * float(mg.smooth(a, z, abs(eye @ ms.AXIS - x)))), mg.GAS["gasTexture"] if name == "himmel" else None)
+
+
+def tornadoes(eye):
+    """The funnels and the dust of Tornado.cs, each at its home."""
+    g = mg.GAS
+    r, hash_ = np.linalg.norm(eye), np.random.default_rng(6)
+    if r > 1200:
+        return
+    reach = mg.sight(r) * 1.5
+    for k, t in enumerate(ms.TORNADOES):
+        ax = np.array(list(t["axis"].values()))
+        M, foot = ms.basis(ax), 121.5 if t["calm"] else 123.0
+        e = M.T @ (eye - ax * foot)
+        if np.linalg.norm(e) > 900:
+            continue
+
+        def lit(tone, seen):
+            c = mg.tone(foot + 40)
+            return c * 0.8 + (c * tone - c * 0.8) * np.asarray(seen)[:, None]
+        if not t["calm"]:
+            s, x = np.meshgrid(np.linspace(0, 1, 23), np.linspace(0, math.tau, 27), indexing="ij")
+            h = t["tall"] * s ** 1.5 - 4
+            lean = h * 0.09 * mg.smooth(0, 60, h)
+            for name, wide, tiles, tone, alpha in (("tkern", 0.72, 1, 0.22, 1.0), ("tornado", 1.0, 2, 1.20, 1.0), ("tschleier", 1.34, 1, 1.45, 0.6)):
+                w = ms.funnel(t, h) * wide * (1 + 0.10 * np.sin(3 * x + h * 0.05) + 0.06 * np.sin(5 * x))
+                P = np.stack([np.sin(h / 61 + k) * lean + np.cos(x) * w, h, np.cos(h / 83 + 2 * k) * lean + np.sin(x) * w], -1).reshape(-1, 3)
+                far = np.linalg.norm(P - e, axis=1)
+                seen = np.exp(-far / reach)
+                edge = mg.smooth(0, 0.45 if name == "tkern" else 0.5, np.abs((np.stack([np.cos(x), x * 0, np.sin(x)], -1).reshape(-1, 3) * (e - P)).sum(1) / far))
+                al = edge * alpha * (1 - mg.smooth(0.62, 1, s.ravel())) * seen * mg.smooth(1.5, 9, far) * (mg.smooth(0, 0.12, s.ravel()) if tiles == 1 and alpha < 1 else 1)
+                gas_part(f"{name}{k}", P @ M.T + ax * foot, np.stack([x / math.tau * tiles, s * 1.4], -1).reshape(-1, 2), grid(22, 26), lit(tone, seen) * (0.85 + 0.5 * s.ravel())[:, None], al, ms.STORM["wallTexture"])
+        way, view = math.copysign(1, t["spin"]), unit_(-e)
+        side = unit_(np.cross(view, [0, 1, 0]))
+        top, wide = np.cross(side, view), float(ms.funnel(t, 0))
+        for i in range(44):
+            u, b, turn = hash_.random(), hash_.random(), hash_.random() * math.tau
+            off, a = wide * 1.05 + t["reach"] * 0.8 * (1 - u) ** 1.6, math.tau * b + way * 5.5 * u * u
+            p = np.array([math.cos(a) * off, 1.2 + 9 * u ** 5 - off * off / (2 * foot), math.sin(a) * off])
+            size = (7.5 - 3 * u) * (0.7 + 0.6 * b) * min(max(wide / 7, 0.8), 1.7)
+            q, z = (side * math.cos(turn) + top * math.sin(turn)) * size, (top * math.cos(turn) - side * math.sin(turn)) * size * 0.6
+            far = np.linalg.norm(p - e)
+            P = np.array([p - q - z, p + q - z, p + q + z, p - q + z]) @ M.T + ax * foot
+            gas_part(f"tstaub{k}_{i}", P, np.array([[0, 0], [1, 0], [1, 1], [0, 1.0]]), np.array([[0, 2, 1], [0, 3, 2]]), lit(1.45, [math.exp(-far / reach)] * 4), 0.85 * math.sin(math.pi * min(u * 1.05, 1)) * math.exp(-far / reach) * float(mg.smooth(3, 14, far)), g["wispTexture"])
+        for i in range(t["debris"]):
+            a, b, c = hash_.random(3)
+            h = 2 + 0.16 * min(t["tall"], 260) * b
+            w = float(ms.funnel(t, h)) * (1.1 + 0.35 * a) + 0.6
+            q = hash_.normal(size=4)
+            place([{"model": ms.RING["rocks"][i % 3], "name": "ZEKIBM_x", "body": "Schwermut", "position": dict(zip("xyz", M @ np.array([math.cos(c * math.tau) * w, h, math.sin(c * math.tau) * w]) + ax * foot)),
+                    "rotation": dict(zip("xyzw", q / np.linalg.norm(q))), "scale": 0.16 + 0.46 * a * a}], "Schwermut")
+
+
+unit_ = lambda v: v / np.linalg.norm(v)      # noqa: E731
+
+
 def gas(eye, sun):
     """The fog of GasGiant.cs for a camera at this point (Unity coordinates, sun: direction)."""
     for ob in [o for o in bpy.data.objects if o.name.startswith("gas_")]:
@@ -313,6 +452,10 @@ def gas(eye, sun):
     F = np.concatenate([np.stack([a, d, b], -1), np.stack([b, d, c], -1)])
     uv = np.stack([u, v], -1).reshape(-1, 2)
     pole = mg.smooth(0.02, 0.3, np.sin(uv[:, 1] * math.pi))
+    clear = ms.clear(eye)
+    rings(eye, sun)
+    storm(eye, sun)
+    tornadoes(eye)
     radii = mg.shells()
     above = next((k for k, x in enumerate(radii) if x > r), len(radii))
     for k, x in enumerate(radii):
@@ -321,7 +464,7 @@ def gas(eye, sun):
         if r < R + 150 and above - 11 <= k < above + 11:
             step = radii[k + 1] - x if k + 1 < len(radii) else x - radii[k - 1]
             tiles = max(2, round(math.tau * x / g["tile"]))
-            gas_part(f"schicht{k}", D @ turn.T * x, uv * [tiles, max(1, round(tiles / 2))], F, mg.tone(x) * mg.under_sun(x, eye @ sun / r), mg.shell_alpha(step, mg.sight(x), x - r) * pole, g["gasTexture"])
+            gas_part(f"schicht{k}", D @ turn.T * x, uv * [tiles, max(1, round(tiles / 2))], F, mg.tone(x) * mg.under_sun(x, eye @ sun / r), mg.shell_alpha(step, mg.sight(x), x - r) * (1 - 0.95 * clear) * pole, g["gasTexture"])
     if r > R - 400:
         for h in g["haze"]:
             t = rng.random() * math.tau
@@ -329,6 +472,8 @@ def gas(eye, sun):
             ray = eye - n * (R + h)
             ray /= np.linalg.norm(ray, axis=1, keepdims=True)
             al = g["hazeStrength"] * math.exp(-h / g["hazeScale"]) * float(mg.smooth(0, 220, abs(r - R - h)))
+            if h < 430:     # the game paints the storm over the lower haze, whatever lies in its bowl
+                al = al * mg.smooth(ms.STORM["radius"] * 0.85, ms.STORM["radius"], np.arccos(np.clip(n @ ms.AXIS, -1, 1)) * R)
             gas_part(f"dunst{h:.0f}", n * (R + h), uv, F, mg.tone(R) * mg.day(n @ sun)[:, None], al * mg.limb((n * ray).sum(1)), g["hazeTexture"])
         k = g["rimStrength"] * float(mg.smooth(R * 1.06, R * 1.3, r))
         if k > 0.001:
@@ -363,7 +508,7 @@ def gas(eye, sun):
     if r < R + 900:
         n, box = g["wisps"], g["wispBox"]
         q = (rng.random((n, 3)) * box - eye + box / 2) % box - box / 2
-        force = g["wispStrength"] * (0.55 + 0.45 * float(mg.smooth(g["core"], g["core"] * 2.5, r))) * (1 - float(mg.smooth(R + 350, R + 900, r)))
+        force = g["wispStrength"] * (0.55 + 0.45 * float(mg.smooth(g["core"], g["core"] * 2.5, r))) * (1 - float(mg.smooth(R + 350, R + 900, r))) * (1 - 0.7 * clear)
         cards("schwaden", eye + q, 45 + 60 * rng.random(n), np.arange(n) * 2.4, mg.tone(r) * 1.3 * mg.under_sun(r, eye @ sun / r) * (0.8 + 0.4 * (np.arange(n) % 5)[:, None] / 4), force * mg.wisp_fade(np.linalg.norm(q, axis=1), box), g["wispTexture"])
     buoys = [p for p in DATA["props"] if p["model"] == "boje"]
     q = np.array([xyz(p["position"]) + rot(p["rotation"]) @ [0, 3.55 * p["scale"], 0] for p in buoys])
@@ -468,7 +613,14 @@ def main():
             R = max(pts)
             la, lo = (math.radians(a) for a in VIEW.get(body, (22, 40)))
             d = np.array([math.cos(la) * math.cos(lo), math.sin(la), math.cos(la) * math.sin(lo)])
-            aim(d * R / math.sin(math.radians(15)) * 1.02, (0, 0, 0), (0, 1, 0), 30)
+            if body == "Schwermut":     # with its rings and its storm, lit as in the game
+                R = ms.RING["outer"]
+                eye, sun = d * R / math.sin(math.radians(15)) * 1.02, ms.direction(0, -105)
+                bpy.context.scene.cycles.transparent_max_bounces = 32
+                rings(eye, sun, False), storm(eye, sun)
+                aim(eye, (0, 0, 0), (0, 1, 0), 30, Vector(C @ sun))
+            else:
+                aim(d * R / math.sin(math.radians(15)) * 1.02, (0, 0, 0), (0, 1, 0), 30)
             render(body, PX, PX)
         if "wolken" in bpy.data.objects and "--gas" not in REST:        # the shots below are deep inside them
             bpy.data.objects.remove(bpy.data.objects["wolken"])

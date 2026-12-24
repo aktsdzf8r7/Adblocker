@@ -3,7 +3,7 @@
 Ship log pictures and map icons of "Das Binäre Mysterium", made from the renders of tools/mysterium_vorschau.py
 (shots named like the cards, space views named like the bodies).
 
-Usage:  python tools/mysterium_logbuch.py path/to/renders [path/to/Zeki.BinaeresMysterium]
+Usage:  python tools/mysterium_logbuch.py path/to/renders [path/to/Zeki.BinaeresMysterium] [ZEKIBM_CARD ...]   (only these cards)
 """
 import os
 import sys
@@ -19,18 +19,19 @@ def main():
     base = os.path.join(MOD, "planets/assets/shiplog")
     for sub in ("map", "entries"):
         os.makedirs(os.path.join(base, sub), exist_ok=True)
-    ids = list(tx.cards())
+    ids = [i for i in tx.cards() if i in sys.argv[3:] or not sys.argv[3:]]
     for eid in ids:
         # a card named like a world without a shot of its own gets the view from space
         world = eid.replace("ZEKIBM_", "").capitalize()
         shot = not os.path.exists(os.path.join(el.SRC, eid + ".png"))
         el.WORLDS = {eid.replace("ZEKIEP_", ""): world} if shot else {}
         el.entry(eid).save(os.path.join(base, "entries", eid + ".png"), optimize=True)
-    for name in tx.WORLDS:
+    worlds = [n for n in tx.WORLDS if not sys.argv[3:] or f"ZEKIBM_{n.upper()}" in ids]
+    for name in worlds:
         a, b = el.icon(name)
         a.save(os.path.join(base, "map", name.lower() + ".png"), optimize=True)
         b.save(os.path.join(base, "map", name.lower() + "_umriss.png"), optimize=True)
-    print(len(ids), "Logbuchbilder,", len(tx.WORLDS), "Kartenbilder")
+    print(len(ids), "Logbuchbilder,", len(worlds), "Kartenbilder")
 
 
 main()

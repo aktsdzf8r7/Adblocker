@@ -123,6 +123,22 @@
         "type": "computer",
         "xmlFile": "planets/text/Kanone_Flugbuch.xml",
         "rename": "ZEKIBM_Text_Kanone_Flugbuch"
+      },
+      {
+        "position": {
+          "x": 42.306,
+          "y": -42.698,
+          "z": -105.709
+        },
+        "rotation": {
+          "x": 17.29,
+          "y": 63.5,
+          "z": -110.99
+        },
+        "alignRadial": false,
+        "type": "recorder",
+        "xmlFile": "planets/text/Auge_Distel.xml",
+        "rename": "ZEKIBM_Text_Auge_Distel"
       }
     ],
     "details": [
@@ -205,6 +221,22 @@
         "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_SimpleChair_NoSkeleton (1)",
         "scale": 1.0,
         "rename": "ZEKIBM_bench"
+      },
+      {
+        "position": {
+          "x": 43.68,
+          "y": -39.116,
+          "z": -106.559
+        },
+        "rotation": {
+          "x": 27.54,
+          "y": -99.06,
+          "z": 112.69
+        },
+        "alignRadial": false,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_SimpleChair_NoSkeleton (1)",
+        "scale": 1.0,
+        "rename": "ZEKIBM_bench"
       }
     ],
     "gravityCannons": [
@@ -268,7 +300,143 @@
         "rename": "ZEKIBM_Shuttle"
       }
     ],
+    "audioSources": [
+      {
+        "position": {
+          "x": 2297.966,
+          "y": -2445.444,
+          "z": -6313.609
+        },
+        "audio": "assets/audio/sturm.wav",
+        "minDistance": 500,
+        "maxDistance": 3600,
+        "volume": 0.75,
+        "track": "environment",
+        "rename": "ZEKIBM_Sturmklang"
+      },
+      {
+        "position": {
+          "x": 1381.993,
+          "y": -1470.687,
+          "z": -3796.996
+        },
+        "audio": "assets/audio/sturm.wav",
+        "minDistance": 350,
+        "maxDistance": 2600,
+        "volume": 0.6,
+        "track": "environment",
+        "rename": "ZEKIBM_Sturmklang"
+      },
+      {
+        "position": {
+          "x": 610.648,
+          "y": -649.838,
+          "z": -1677.742
+        },
+        "audio": "assets/audio/sturm.wav",
+        "minDistance": 200,
+        "maxDistance": 1500,
+        "volume": 0.4,
+        "track": "environment",
+        "rename": "ZEKIBM_Sturmklang"
+      },
+      {
+        "position": {
+          "x": 43.388,
+          "y": -46.173,
+          "z": -119.208
+        },
+        "audio": "assets/audio/sturm.wav",
+        "minDistance": 30,
+        "maxDistance": 420,
+        "volume": 0.8,
+        "track": "environment",
+        "rename": "ZEKIBM_Tornadoklang_0"
+      },
+      {
+        "position": {
+          "x": 109.217,
+          "y": 0.0,
+          "z": -79.351
+        },
+        "audio": "assets/audio/sturm.wav",
+        "minDistance": 14,
+        "maxDistance": 230,
+        "volume": 0.85,
+        "track": "environment",
+        "rename": "ZEKIBM_Tornadoklang_1"
+      },
+      {
+        "position": {
+          "x": -121.886,
+          "y": -11.766,
+          "z": 56.836
+        },
+        "audio": "assets/audio/sturm.wav",
+        "minDistance": 14,
+        "maxDistance": 230,
+        "volume": 0.85,
+        "track": "environment",
+        "rename": "ZEKIBM_Tornadoklang_2"
+      },
+      {
+        "position": {
+          "x": 83.819,
+          "y": -103.416,
+          "z": 22.459
+        },
+        "audio": "assets/audio/sturm.wav",
+        "minDistance": 14,
+        "maxDistance": 230,
+        "volume": 0.85,
+        "track": "environment",
+        "rename": "ZEKIBM_Tornadoklang_3"
+      },
+      {
+        "position": {
+          "x": -8.32,
+          "y": 95.459,
+          "z": -95.096
+        },
+        "audio": "assets/audio/sturm.wav",
+        "minDistance": 14,
+        "maxDistance": 230,
+        "volume": 0.85,
+        "track": "environment",
+        "rename": "ZEKIBM_Tornadoklang_4"
+      },
+      {
+        "position": {
+          "x": 15.069,
+          "y": 103.416,
+          "z": 85.458
+        },
+        "audio": "assets/audio/sturm.wav",
+        "minDistance": 14,
+        "maxDistance": 230,
+        "volume": 0.85,
+        "track": "environment",
+        "rename": "ZEKIBM_Tornadoklang_5"
+      }
+    ],
     "signals": [
+      {
+        "position": {
+          "x": 40.995,
+          "y": -43.626,
+          "z": -112.632
+        },
+        "name": "Windmesser",
+        "frequency": "Klopfen",
+        "audio": "assets/audio/stimme_windmesser.ogg",
+        "sourceRadius": 60,
+        "detectionRadius": 14000,
+        "identificationRadius": 90,
+        "volume": 1.0,
+        "onlyAudibleToScope": true,
+        "reveals": "ZEKIBM_STURM_RUMOR2",
+        "rename": "ZEKIBM_Stimme_Windmesser"
+      },
       {
         "position": {
           "x": 120.063,
@@ -319,6 +487,22 @@
           "z": 44.146
         },
         "id": "ZEKIBM_KANONE"
+      },
+      {
+        "position": {
+          "x": 2539.011,
+          "y": -2701.959,
+          "z": -6975.876
+        },
+        "id": "ZEKIBM_STURM"
+      },
+      {
+        "position": {
+          "x": -12055.66,
+          "y": 469.615,
+          "z": -3754.795
+        },
+        "id": "ZEKIBM_RINGE"
       }
     ]
   },
@@ -343,10 +527,37 @@
           "y": 0.0,
           "z": 0.0
         },
-        "radius": 10500.0,
+        "radius": 14000,
         "revealOn": "enter",
         "reveals": [
-          "ZEKIBM_SCHWERMUT_FOUND"
+          "ZEKIBM_SCHWERMUT_FOUND",
+          "ZEKIBM_STURM_RUMOR",
+          "ZEKIBM_RINGE_RUMOR"
+        ]
+      },
+      {
+        "position": {
+          "x": 2346.175,
+          "y": -2496.747,
+          "z": -6446.062
+        },
+        "radius": 3300,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_STURM_FOUND"
+        ]
+      },
+      {
+        "position": {
+          "x": 1671.248,
+          "y": -1778.505,
+          "z": -4591.716
+        },
+        "radius": 420,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_STURM_AUGE",
+          "ZEKIBM_KERN_RUMOR2"
         ]
       },
       {
@@ -397,6 +608,72 @@
           "ZEKIBM_KANONE_FOUND"
         ]
       }
+    ],
+    "audioVolumes": [
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 7800.0,
+        "audio": "assets/audio/gaswind.ogg",
+        "track": "environment",
+        "volume": 0.75,
+        "loop": true,
+        "fadeSeconds": 5,
+        "layer": 21,
+        "priority": 0,
+        "rename": "ZEKIBM_gaswind"
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 650,
+        "audio": "assets/audio/kernwind.ogg",
+        "track": "environment",
+        "volume": 0.8,
+        "loop": true,
+        "fadeSeconds": 5,
+        "layer": 21,
+        "priority": 1,
+        "rename": "ZEKIBM_kernwind"
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 12500,
+        "audio": "assets/audio/musik_schwermut.ogg",
+        "track": "music",
+        "volume": 0.6,
+        "loop": true,
+        "fadeSeconds": 5,
+        "layer": 22,
+        "priority": 0,
+        "rename": "ZEKIBM_musik_schwermut"
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 420,
+        "audio": "assets/audio/musik_kern.ogg",
+        "track": "music",
+        "volume": 0.65,
+        "loop": true,
+        "fadeSeconds": 5,
+        "layer": 22,
+        "priority": 1,
+        "rename": "ZEKIBM_musik_kern"
+      }
     ]
   },
   "HeightMap": {
@@ -442,16 +719,26 @@
         "a": 255
       },
       "hasLightning": true,
-      "fluidType": "cloud",
-      "rotationSpeed": 0.25
+      "fluidType": "cloud"
     },
     "hasShockLayer": true,
     "minShockSpeed": 350,
     "maxShockSpeed": 900
   },
+  "Rings": [
+    {
+      "innerRadius": 9100.0,
+      "outerRadius": 12900.0,
+      "inclination": 26,
+      "longitudeOfAscendingNode": 82.5,
+      "texture": "planets/assets/ringe_fern.png",
+      "unlit": true,
+      "rename": "ZEKIBM_Ringe"
+    }
+  ],
   "AmbientLights": [
     {
-      "outerRadius": 9100.0,
+      "outerRadius": 14000.0,
       "innerRadius": 200,
       "intensity": 0.6,
       "tint": {
