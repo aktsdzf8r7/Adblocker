@@ -12,7 +12,7 @@ Vorgabe: Das Binäre Mysterium hat höchste Priorität. Bis es fertig ist, wird 
 - [ ] Fertige DLL liegt schon bei (Glas nimmt das Material der echten Kanone).
 
 ## Verdornt
-- [ ] Modelle sind mit Alterung exportiert, DLL ist gebaut. Fehlt: ansehen, Version, Zip.
+- [x] Modelle mit Alterung ausgeliefert (0.2.4).
 - [ ] Props, Platzierung, Planeten und Lore deutlich besser machen.
 
 ## Schleiersystem
@@ -22,7 +22,12 @@ Vorgabe: Das Binäre Mysterium hat höchste Priorität. Bis es fertig ist, wird 
 ## Dornenlabyrinth
 - [ ] Props, Räume, Lore auf aktuellen Stand; Alterung für die Nomai-Teile.
 
+## Nach jedem neuen Export von Modellen (alle Mods)
+- `python3 tools/wand_check.py <Modelle>.obj --fix` ergänzt fehlende Rückseiten, danach ohne `--fix` prüfen.
+  Sonst sind Wände von hinten durchsichtig und durchlässig. Offene Teile vorher mit `seal()` (`tools/nomai_ruine.py`) schließen.
+
 ## Extra Planets
+- Einseitige Wände sind dort nicht repariert (stillgelegt).
 - Stillgelegt, bleibt in `releases/ausser_betrieb/`.
 
 ## Gebäude in allen Mods: kaputt, nicht nur dreckig

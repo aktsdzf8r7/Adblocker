@@ -81,6 +81,17 @@ def _volume(me):
     return v, bad
 
 
+def _outwards(me, what=""):
+    """Turns a closed body round whose faces look inwards: the game would show and feel it from inside only."""
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    if bm.faces and bm.calc_volume(signed=True) < -1e-4 and all(e.is_manifold for e in bm.edges):
+        print("    nach innen gekehrt:", what)
+        bmesh.ops.reverse_faces(bm, faces=bm.faces)
+        bm.to_mesh(me)
+    bm.free()
+
+
 def _chip(part_mesh, base, rnd, strength, budget, fallen):
     """Knocks chips and bites out of one closed piece of hull. Returns the new mesh or None."""
     bm = bmesh.new()
@@ -129,6 +140,7 @@ def _chip(part_mesh, base, rnd, strength, budget, fallen):
     m.object, m.operation, m.solver, m.material_mode = co, "DIFFERENCE", "EXACT", "TRANSFER"
     dg = bpy.context.evaluated_depsgraph_get()
     new = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    _outwards(new, "Abplatzer")
     bpy.data.objects.remove(ob)
     bpy.data.objects.remove(co)
     bm = bmesh.new()
@@ -169,6 +181,36 @@ def _bite(bm, faces, rnd, r, slot, crumple):
             f.material_index = slot
     for v in rim:
         v.co += Vector((rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.uniform(-1.3, 0.5))) * crumple
+
+
+def _fall_off(bm, part, others):
+    """After the bites: drops the ends of a torn piece that no longer hang on anything. others: BVH of the rest."""
+    seen, ends = set(), []
+    for start in part:
+        if not start.is_valid or start in seen:
+            continue
+        seen.add(start)
+        todo, end = [start], []
+        while todo:         # over all faces, so that the new caps of the torn ends go along
+            f = todo.pop()
+            end.append(f)
+            for v in f.verts:
+                for g in v.link_faces:
+                    if g not in seen:
+                        seen.add(g)
+                        todo.append(g)
+        ends.append(end)
+    if len(ends) < 2:
+        return
+    ends.sort(key=len, reverse=True)
+
+    def hangs(end):
+        return any((others.find_nearest(v.co, 0.1)[0] is not None) for f in end for v in f.verts)
+    keep = [e for e in ends if hangs(e)] or ends[:1]
+    gone = [f for e in ends if e not in keep for f in e]
+    if gone:
+        bmesh.ops.delete(bm, geom=gone, context="FACES")
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
 
 
 def _patches(p, wave, seed):
@@ -259,7 +301,14 @@ def altern(ob, strength=1.0, ground=None, keep=(), seed=None, breaks=1.0, rubble
             es = [e for e in es if e.is_valid]
             bmesh.ops.subdivide_edges(bm, edges=es, cuts=cuts, use_grid_fill=False)
     bm.faces.index_update()
-    for part in _islands(bm):
+    pieces, bitten = _islands(bm), []
+    whose, corners, sides = [], [], []       # everything before the bites, and which piece each face belongs to
+    for i, part in enumerate(pieces):
+        for f in part:
+            sides.append([len(corners) + j for j in range(len(f.verts))])
+            corners += [v.co.copy() for v in f.verts]
+            whose.append(i)
+    for number, part in enumerate(pieces):
         k = kind.get(part[0].material_index)
         if not k or k[0] == "hull":
             continue
@@ -279,6 +328,7 @@ def altern(ob, strength=1.0, ground=None, keep=(), seed=None, breaks=1.0, rubble
                     live = [f for f in part if f.is_valid]
                     if live:
                         _bite(bm, live, rnd, rnd.uniform(2.2, 5.0) * thick + 0.18 + unit * 0.5, green, thick * 0.35)
+                bitten.append(number)
         elif tag == "glow":
             dead = _slot(me, _alter_mat(base, "Tot"))
             lamp = box[2] < 2.2 and box[2] < 3.2 * max(box[0], 1e-3)
@@ -295,6 +345,10 @@ def altern(ob, strength=1.0, ground=None, keep=(), seed=None, breaks=1.0, rubble
                 live = [f for f in part if f.is_valid and f.calc_area() > 1e-4]
                 if live:
                     _bite(bm, live, rnd, rnd.uniform(0.12, 0.3), live[0].material_index, 0.02)
+            bitten.append(number)
+    for number in bitten:
+        rest = [s for s, w in zip(sides, whose) if w != number]
+        _fall_off(bm, pieces[number], _BVH.FromPolygons(corners, rest))
 
     # ---- rubble below the big bites
     if (ground is not None or rubble) and hulls:
@@ -314,6 +368,19 @@ def altern(ob, strength=1.0, ground=None, keep=(), seed=None, breaks=1.0, rubble
                     z = max(z, ground)
                 s = r * rnd.uniform(0.35, 0.75)
                 _rock(bm, Vector((p.x, p.y, z + s * 0.25)), s, rnd, broken if rnd.random() < 0.6 else whole)
+
+    # ---- whatever is still open gets closed: a surface without a back is see-through from behind (tools/wand_check.py)
+    rim = [e for e in bm.edges if e.is_boundary]
+    if rim:
+        slot = {v: e.link_faces[0].material_index for e in rim for v in e.verts}
+        for f in bmesh.ops.holes_fill(bm, edges=rim, sides=0)["faces"]:
+            f.material_index = slot.get(f.verts[0], 0)
+            near = next((e.link_faces for e in f.edges if len(e.link_faces) == 2), None)
+            if near:        # turned like its neighbours: along a shared edge the two run against each other
+                e = next(e for e in f.edges if len(e.link_faces) == 2)
+                a, b = [next(q for q in g.loops if q.edge == e).vert for g in e.link_faces]
+                if a == b:
+                    f.normal_flip()
 
     # ---- everything has settled a little (the same field for all pieces, so nothing comes apart)
     amp = min(0.035, 0.0022 * span) * strength

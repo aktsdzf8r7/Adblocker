@@ -25,6 +25,13 @@ Die Nomai-Bauten stehen seit 281 000 Jahren leer, und so sehen sie auch aus: Dä
 1. Installiere **New Horizons** über den Outer Wilds Mod Manager.
 2. Entpacke die Zip in den Ordner `OWML/Mods`, sodass dort der Ordner `Zeki.BinaeresMysterium` liegt.
 
+## Neu in 0.1.3
+
+- **Keine Falle mehr in den Ruinen.** Dächer, Turmschäfte und Rohre gab es nur von außen: Von innen konnte man hindurchsehen, hindurchlaufen und saß dann zwischen den Wänden fest. Jetzt hat alles eine Rückseite und eine Dicke.
+- **Die Turmhäuser haben echte Räume.** Wo die Wand aufgebrochen ist, sieht man in ein Stockwerk mit Boden, Decke und Stufen an der Wand. Wer durch das Loch passt, kommt dort auch wieder heraus.
+- Die Häuser haben innen eine Decke.
+- Stufen, Lichtringe, Lampen und Dachteile, die in der Luft hingen, sind jetzt mit Kupferhaltern befestigt.
+
 ## Neu in 0.1.2
 
 - Schwermut ist viel größer: Die Wolken reichen 7000 statt 3000 Meter hoch, und der Dunst darüber geht noch weiter.
@@ -40,4 +47,4 @@ Die Nomai-Bauten stehen seit 281 000 Jahren leer, und so sehen sie auch aus: Dä
 
 ## Stand
 
-Version 0.1.1 wurde im Spiel ausprobiert. Die Änderungen von 0.1.2 sind mit Prüfprogrammen und Vorschaubildern getestet, aber **noch nicht im Spiel**.
+Version 0.1.1 wurde im Spiel ausprobiert. Die Änderungen von 0.1.2 und 0.1.3 sind mit Prüfprogrammen und Vorschaubildern getestet, aber **noch nicht im Spiel**.

@@ -362,6 +362,9 @@ def nomai_house(name, at, r, door_az, M, sides=6, H=4.4, tiers=1, plinth=HUT_PLI
                                  closed=True, smooth=False), at, turn))
         out.append(_turned(flat_ring(f"{name}_{tag}_gesims_band", top + 0.46, top + 0.58, z0 + h + 0.06, 0.08, M["copper"], k, at=at), at, turn))
         out.append(torus(f"{name}_{tag}_licht", top * 0.55, 0.06, z0 + h - 0.35, M["nomai_glow"], 48, 6, matrix=Matrix.Translation(at)))
+        for i in range(6):      # the ring of light hangs from the ceiling on copper hooks
+            q = at + polar(top * 0.55, 60 * i + 30, z0 + h)
+            out.append(tube(f"{name}_{tag}_lichthaken{i}", [q + Vector((0, 0, -0.44)), q + Vector((0, 0, 0.4))], 0.045, M["copper"], res=1, bevel=2))
         return out, top
 
     walls, top = storey("halle", r, 0.0, H, True, True)

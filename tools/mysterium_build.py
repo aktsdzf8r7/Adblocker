@@ -31,7 +31,7 @@ from nh_props import P  # noqa: E402
 from schleier_build import NH, color, direction, norm, vec, write_json  # noqa: E402
 
 MOD = sb.MOD = et.MOD
-VERSION = "0.1.2"
+VERSION = "0.1.3"
 eb.PREFIX = "ZEKIBM_"
 FREQUENCY = "Klopfen"
 KNOCK = "assets/audio/klopfen.wav"

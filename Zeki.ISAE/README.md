@@ -12,6 +12,10 @@ Seit Beginn der Schleife meldet dein Schiff eine fremde Nomai-Energiesignatur. Z
 Und um Dark Bramble kreist neuerdings ein kleiner Dornensamen, der **Keimdorn**. In ihm liegt das Herz eines jeden Samens.
 
 
+## Neu in 1.7.1
+
+- **Wände haben jetzt zwei Seiten.** Manche Flächen gab es nur von einer Seite: Von hinten konnte man hindurchsehen und hindurchlaufen und saß dann im Hohlraum fest. Alle Modelle sind mit einem neuen Prüfprogramm vermessen und geschlossen.
+
 ## Neu in 1.7.0
 
 - **Die drei Module sind selbst gebaut und begehbar.** Vorher waren es Kopien eines Moduls der Sondenkanone. Jedes hat jetzt einen Landesteg, ein Portal, Maßwerkfenster, Wandreliefs und eigene Schwerkraft:

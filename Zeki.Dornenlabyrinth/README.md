@@ -1,6 +1,6 @@
 # Das Dornenlabyrinth
 
-*Eine New-Horizons-Mod für Outer Wilds. Version 0.1.0.*
+*Eine New-Horizons-Mod für Outer Wilds. Version 0.1.1.*
 
 Zwischen Giant's Deep und Dark Bramble treibt ein einzelner Dornensamen um die Sonne: der **Treibsamen**. Er ruft auf der Frequenz *Dornenrufe*. Wer hineinfliegt, landet in einem **unendlichen Labyrinth** aus Bramble-Dimensionen.
 
@@ -15,6 +15,10 @@ Vor dir war schon jemand hier: **Gneis**, ein Hearthianer, der mit seinem Schiff
 3. Spiel starten.
 
 Das DLC ist nicht nötig. Die Mod läuft neben *Verdornt*, *Die Aussendungseinheit* und dem *Schleiersystem*.
+
+## Neu in 0.1.1
+
+- **Wände haben jetzt zwei Seiten.** Manche Flächen gab es nur von einer Seite: Von hinten konnte man hindurchsehen und hindurchlaufen und saß dann im Hohlraum fest. Alle Modelle sind mit einem neuen Prüfprogramm vermessen und geschlossen.
 
 ## Die Farben
 

@@ -71,6 +71,7 @@ def _bool(o, cutter, how):
     m.use_self = True
     me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()))
     o.modifiers.remove(m)
+    _outwards(me, o.name + " " + how)
     return me
 
 
@@ -80,6 +81,25 @@ def _closed(me):
     ok = all(e.is_manifold for e in bm.edges)
     bm.free()
     return ok
+
+
+def seal(parts):
+    """Closes every open end: roofs get an underside, shafts a foot, bars their ends. A surface without a back is
+    see-through from behind in the game and lets the player through (tools/wand_check.py looks for that)."""
+    for o in parts:
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        rim = [e for e in bm.edges if e.is_boundary]
+        if rim:
+            mat = {e: e.link_faces[0].material_index for e in rim}
+            for f in bmesh.ops.holes_fill(bm, edges=rim, sides=0)["faces"]:
+                f.material_index = next((mat[e] for e in f.edges if e in mat), 0)
+                f.smooth = False
+            bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+            bm.to_mesh(o.data)
+            _outwards(o.data, o.name)
+        bm.free()
+    return parts
 
 
 def _pieces(objs):
@@ -96,39 +116,123 @@ def _pieces(objs):
                 for v in f.verts:
                     index.setdefault(v.index, len(index))
             co = [o.data.vertices[i].co.copy() for i in index]
-            tree = _BVH.FromPolygons(co, [[index[v.index] for v in f.verts] for f in part], epsilon=0.03)
+            sides = [[index[v.index] for v in f.verts] for f in part]
+            tree = _BVH.FromPolygons(co, sides, epsilon=0.03)
             lo, hi = Vector([min(p[i] for p in co) for i in range(3)]), Vector([max(p[i] for p in co) for i in range(3)])
-            out.append((o, set(index), tree, lo, hi, co))
+            out.append((o, set(index), tree, lo, hi, co, _BVH.FromPolygons(co, sides)))      # the last one without the margin
         bm.free()
     return out
+
+
+def _inside(tree, p):
+    """Is p inside the closed body? (odd number of walls on the way out)"""
+    way, n, at = Vector((0.31, 0.27, 0.912)).normalized(), 0, p
+    while n < 60:
+        hit = tree.ray_cast(at, way)
+        if hit[0] is None:
+            break
+        n += 1
+        at = hit[0] + way * 1e-4
+    return n % 2 == 1
+
+
+def _touch(pa, pb):
+    if any(pa[3][i] > pb[4][i] + 0.06 or pb[3][i] > pa[4][i] + 0.06 for i in range(3)):
+        return False
+    if pa[2].overlap(pb[2]):
+        return True
+    # one inside the other or nearly touching; a room inside its own wall belongs to it, however thick the wall
+    few, tree, exact = (pa[5], pb[2], pb[6]) if len(pa[5]) < len(pb[5]) else (pb[5], pa[2], pa[6])
+    for p in few[::max(1, len(few) // 40)]:
+        hit = tree.find_nearest(p, 3.0)
+        if hit[0] is not None and (hit[3] < 0.06 or hit[3] < (3.0 if pa[0] == pb[0] else 0.6) and _inside(exact, p)):
+            return True
+    return False
 
 
 def _held(pieces, level):
     """Indices of the pieces that rest on the ground, directly or through others."""
     n = len(pieces)
-
-    def touch(a, b):
-        pa, pb = pieces[a], pieces[b]
-        if any(pa[3][i] > pb[4][i] + 0.06 or pb[3][i] > pa[4][i] + 0.06 for i in range(3)):
-            return False
-        if pa[2].overlap(pb[2]):
-            return True
-        # one inside the other or nearly touching
-        few, tree = (pa[5], pb[2]) if len(pa[5]) < len(pb[5]) else (pb[5], pa[2])
-        for p in few[::max(1, len(few) // 40)]:
-            hit = tree.find_nearest(p, 3.0)
-            if hit[0] is not None and (hit[3] < 0.06 or (p - hit[0]).dot(hit[1]) < 0 and hit[3] < 0.6):
-                return True
-        return False
     held = {i for i in range(n) if pieces[i][3].z < level}
     todo = list(held)
     while todo:
         a = todo.pop()
         for b in range(n):
-            if b not in held and touch(a, b):
+            if b not in held and _touch(pieces[a], pieces[b]):
                 held.add(b)
                 todo.append(b)
     return held
+
+
+def fasten(parts, mat, ground=0.0):
+    """Nothing hangs in the air: what touches nothing that stands on the ground gets short copper holders to the nearest
+    part that does."""
+    level = max(min(_box(o)[0].z for o in parts) + 0.05, ground + 0.1)
+    pieces = _pieces(parts)
+    held = _held(pieces, level)
+    loose = [i for i in range(len(pieces)) if i not in held]
+    if not loose:
+        return parts
+    groups, fast = [], [i for i in range(len(pieces)) if i not in held]
+    while loose:
+        group, todo = [], [loose.pop(0)]
+        while todo:
+            a = todo.pop()
+            group.append(a)
+            for b in [b for b in loose if _touch(pieces[a], pieces[b])]:
+                loose.remove(b)
+                todo.append(b)
+        groups.append(group)
+    sides = {}
+    for o in parts:
+        for p in o.data.polygons:
+            sides.setdefault((o.name, p.vertices[0]), []).append(tuple(p.vertices))
+
+    def body(idx, verts, faces):
+        for i in idx:
+            o, own = pieces[i][0], pieces[i][1]
+            k = {v: len(verts) + q for q, v in enumerate(own)}
+            verts += [o.data.vertices[v].co.copy() for v in own]
+            for v in own:
+                faces += [[k[c] for c in f] for f in sides.get((o.name, v), ())]
+    verts, faces, n = [], [], 0
+    body(held, verts, faces)
+    limits = [0.5, 0.5, 1.0, 1.0, 2.0, 2.0, 3.0, 3.0, 3.0]
+    while groups and limits:        # the nearest first: a lamp hangs on its chain, the chain on the roof, the roof on the arches
+        limit, rest, wait = limits.pop(0), _BVH.FromPolygons(verts, faces), []
+        for group in groups:
+            pts = [p for i in group for p in pieces[i][5]]
+            size = (Vector([max(p[k] for p in pts) for k in range(3)]) - Vector([min(p[k] for p in pts) for k in range(3)])).length
+            near = sorted(((h[3], p, h[0]) for p in pts for h in [rest.find_nearest(p, limit)] if h[0] is not None), key=lambda x: x[0])
+            if not near:
+                wait.append(group)
+                continue
+            got = []
+            heavy = any("Huelle" in _main_mat(pieces[i][0]) for i in group) and size > 4
+            for d, p, h in near:
+                if d > near[0][0] * 1.7 + 0.15 or len(got) >= (8 if size > 3 else 3):
+                    break
+                if any((p - q).length < max(0.25, size * 0.24) for q in got):
+                    continue
+                way = (h - p).normalized() if d > 1e-4 else Vector((0, 0, 1))
+                got.append(p)
+                parts.append(tube(f"halter{n}", [p - way * 0.05, h + way * 0.07], 0.12 if heavy else min(0.05, 0.012 + size * 0.02), mat, res=1, bevel=2))  # noqa: F821
+                n += 1
+            body(group, verts, faces)
+        groups = wait
+    for o in {pieces[i][0] for g in groups for i in g}:       # too far from everything: it has fallen long ago
+        idx = {v for g in groups for i in g if pieces[i][0] == o for v in pieces[i][1]}
+        print("    ohne Halt entfernt:", o.name)
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        bm.verts.ensure_lookup_table()
+        bmesh.ops.delete(bm, geom=[bm.verts[i] for i in idx], context="VERTS")
+        bm.to_mesh(o.data)
+        bm.free()
+    parts = [o for o in parts if o.data.polygons]
+    seal([o for o in parts if o.name.startswith("halter")])
+    print(f"    {n} Halter gesetzt an:", ", ".join(sorted({pieces[g][0].name.rstrip("0123456789") for g in fast})))
+    return parts
 
 
 def _shards(me, rnd, count):
@@ -229,13 +333,14 @@ def ruin(parts, breaks, rnd, ground=0.0, clear=(), door=True):
     # ---- what has lost its hold
     now = _pieces(parts)
     held = _held(now, level)
-    lost, dropped = {}, 0
+    lost, dropped, names = {}, 0, []
     for i, p in enumerate(now):
         if i in held:
             continue
         if p[0].name in was:        # what never touched anything (paper worlds on threads) stays where it is
             lost.setdefault(p[0], set()).update(p[1])
             dropped += 1
+            names.append(p[0].name)
     for o, idx in lost.items():
         bm = bmesh.new()
         bm.from_mesh(o.data)
@@ -300,5 +405,5 @@ def ruin(parts, breaks, rnd, ground=0.0, clear=(), door=True):
             n += 1
             break
         q.free()
-    print(f"    {len(breaks)} Einstürze: {n} von {len(fall)} Brocken liegen, {dropped} Teile ohne Halt abgefallen")
+    print(f"    {len(breaks)} Einstürze: {n} von {len(fall)} Brocken liegen, {dropped} Teile ohne Halt abgefallen", *names)
     return parts

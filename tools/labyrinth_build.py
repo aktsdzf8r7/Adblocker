@@ -26,7 +26,7 @@ from schleier_build import NH, color, vec, write_json  # noqa: E402
 MOD = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..", "Zeki.Dornenlabyrinth"))
 sb.MOD = MOD
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 SYSTEM = "SolarSystem"
 ENTRANCE = "ZEKIDL_Treibsamen"
 FREQUENCY = "Dornenrufe"

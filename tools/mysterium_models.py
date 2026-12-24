@@ -368,8 +368,15 @@ def turmhaus(M, r=4.6, H=26.0, style=0, n=8, levels=4, hollow=None):
         r1 = r0 * 0.94
         turn = 180 / n + (k % 2) * 180 / n
         parts.append(_turned(lathe(f"schaft{k}", [(r0, z0 - 0.1), (r1, z1 - 0.7), (r1 + 0.5, z1 - 0.35), (r1 + 0.5, z1), (0, z1)], M["hull"], n, smooth=False), (0, 0, 0), turn))  # noqa: F821
-        if hollow is not None and z1 > hollow:      # where the tower has snapped one looks into its stairwell
-            cut(parts[-1], [cylinder(f"schacht{k}", r1 - 0.75, r1 - 0.75, max(hollow, z0 - 1.0), z1 + 1.0, M["hull"], 24)])  # noqa: F821
+        # a room on every floor: where the wall has broken one looks into it, and steps along its wall lead out again
+        seal(parts[-1:])  # noqa: F821
+        open_top = hollow is not None and z1 > hollow       # where the tower has snapped: its stairwell
+        lo, hi = (max(hollow, z0 - 1.0), z1 + 1.0) if open_top else (z0 + 0.25, z1 - 1.0)
+        cut(parts[-1], [_turned(lathe(f"raum{k}", [(0, lo), (r0 - 0.6, lo), (r1 - 0.6, hi), (0, hi)], M["hull"], n, smooth=False), (0, 0, 0), turn)])  # noqa: F821
+        lo, hi = max(lo, z0 + 0.25), min(hi, z1 - 1.0)
+        for i in range(int((hi - lo) / 0.45)):
+            b = turn + 180 / n + 110 * k + 24 * i
+            parts.append(box(f"stufe{k}{i}", (0.95, 0.42, 0.12), polar((r1 - 0.6) * math.cos(math.pi / n) - 0.3, b, lo + 0.4 + 0.45 * i), M["hull"], (0, 0, math.radians(b))))  # noqa: F821
         parts.append(_turned(flat_ring(f"schaftband{k}", r1 + 0.42, r1 + 0.62, z1 - 0.28, 0.12, M["copper"], n), (0, 0, 0), turn))  # noqa: F821
         apo = math.cos(math.pi / n)
         for i in range(n):
@@ -384,7 +391,8 @@ def turmhaus(M, r=4.6, H=26.0, style=0, n=8, levels=4, hollow=None):
         for i in range(9):
             a = -90 + 80 * k + i * 9
             zz = z0 + 0.4 + i * (z1 - z0 - 1.0) / 8
-            parts.append(box(f"tritt{k}{i}", (0.95, 0.36, 0.1), polar(r0 + 0.42, a, zz), M["copper"], (0, 0, math.radians(a))))  # noqa: F821
+            inner = r1 * apo - 0.18         # rooted in the wall, whether on a corner or in the middle of a side
+            parts.append(box(f"tritt{k}{i}", (r0 + 0.9 - inner, 0.36, 0.1), polar((r0 + 0.9 + inner) / 2, a, zz), M["copper"], (0, 0, math.radians(a))))  # noqa: F821
         z0, r0 = z1, r1
     parts += nomai_deck("altan", r0 + 2.6, M, z=H + 0.3, thick=0.7, inlays=(0.55, 0.85))  # noqa: F821
     for i in range(8):
@@ -423,7 +431,7 @@ def markthalle(M, rnd):
         parts.append(tube(f"kette{k}", [polar(5.0, a + 22.5, zr + 2.4), polar(5.0, a + 22.5, zr - 0.2)], 0.025, M["copper"], res=1, bevel=1))  # noqa: F821
         parts.append(sphere(f"ampel{k}", 0.2, polar(5.0, a + 22.5, zr - 0.4), M["nomai_glow"], scale=(1, 1, 1.4), seg=12, rings=8))  # noqa: F821
         parts.append(torus(f"ampelring{k}", 0.24, 0.035, zr - 0.4, M["copper"], 20, 5, matrix=Matrix.Translation(polar(5.0, a + 22.5))))  # noqa: F821
-    parts += [lathe("haube", [(3.3, zr + 5.5), (2.4, zr + 6.4), (0.6, zr + 7.2), (0.25, zr + 8.6), (0, zr + 8.9)], M["hull"], 8, smooth=False), torus("haubenlicht", 2.3, 0.09, zr + 5.45, M["nomai_glow"], 48, 6)]  # noqa: F821
+    parts += [solidify(lathe("haube", [(3.3, zr + 5.5), (2.4, zr + 6.4), (0.6, zr + 7.2), (0.25, zr + 8.6), (0, zr + 8.9)], M["hull"], 8, smooth=False), 0.18), torus("haubenlicht", 2.3, 0.09, zr + 5.45, M["nomai_glow"], 48, 6)]  # noqa: F821
     for i, a in enumerate((45, 135, 225 - 4, 315 + 4, 90)):      # stalls: a counter, goods and an awning
         F = Matrix.Translation(polar(6.7, a, 0.2)) @ Matrix.Rotation(math.radians(a - 90), 4, "Z")  # noqa: F821
         stall = [eased(box("theke", (3.0, 0.9, 0.12), (0, 0, 0.95), M["hull"]), 0.03), box("thekenband", (3.04, 0.94, 0.05), (0, 0, 0.88), M["copper"])]  # noqa: F821
@@ -773,10 +781,12 @@ def main():
         SLOTS.clear()  # noqa: F821
         seed = sum(ord(c) * 31 ** i for i, c in enumerate(name)) % 100003
         random.seed(seed)
-        parts = [o for o in MODELS[name](random.Random(seed)) if o is not None]
+        parts = seal([o for o in MODELS[name](random.Random(seed)) if o is not None])  # noqa: F821
         if name in RUIN:
             print(name)
             parts = ruin(parts, RUIN[name][0], random.Random(seed + 1), -0.25, RUIN[name][1])  # noqa: F821
+        if name in RUIN or name in ("spitze", "truemmer", "werk"):
+            parts = fasten(parts, K()["copper"], -0.25)  # noqa: F821
         ob = join(name, parts, 6.0)  # noqa: F821
         export(ob, name + ".obj")  # noqa: F821
         mtl = os.path.join(OUT, name + ".mtl")  # noqa: F821

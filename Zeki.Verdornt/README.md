@@ -1,6 +1,6 @@
 # Verdornt
 
-*Eine New-Horizons-Mod für Outer Wilds. Version 0.2.3: „Ankunft“ plus die Planeten und die Dornensprache.*
+*Eine New-Horizons-Mod für Outer Wilds. Version 0.2.4: „Ankunft“ plus die Planeten und die Dornensprache.*
 
 Zu Beginn der Schleife ist ein riesiger Dornensamen auf Timber Hearth eingeschlagen, gleich neben dem alten Krater. Er raucht noch, und er ist offen. Wer hineinfliegt, landet in **Dornenkranz**: einem fremden System, in dem die Dornen alles überwuchert haben. Vier Planeten, und dort, wo die Sonne sein sollte, ein Käfig aus Dornen um einen gefangenen Stern.
 
@@ -13,6 +13,11 @@ Drei Nomai vom Vessel sind in Dark Bramble falsch abgebogen und hier gestrandet:
 3. Spiel starten.
 
 Das DLC ist nicht nötig. Die Mod läuft neben *Die Aussendungseinheit* und dem *Schleiersystem*.
+
+## Neu in 0.2.4
+
+- **Wände haben jetzt zwei Seiten.** Manche Flächen gab es nur von einer Seite: Von hinten konnte man hindurchsehen und hindurchlaufen und saß dann im Hohlraum fest. Alle Modelle sind mit einem neuen Prüfprogramm vermessen und geschlossen.
+- **Die Nomai-Bauten sind gealtert:** abgeplatzte Kanten, Risse, Grünspan, Schmutz und tote Lichter.
 
 ## Neu in 0.2.3
 
