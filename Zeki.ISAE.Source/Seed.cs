@@ -89,7 +89,13 @@ public class SeedSystem : MonoBehaviour
         {
             _seedModel = Deep(_samenkammer, "Samenkern_Modell");
             _frame = Deep(_samenkammer, "Herzgeruest");
-            if (_frame != null) _frameHome = _frame.localPosition;
+            if (_frame != null)
+            {
+                _frameHome = _frame.localPosition;
+                // the turning rings run in the frame, so they shake with it
+                var rings = Deep(_samenkammer, "Herzringe");
+                if (rings != null) rings.SetParent(_frame, true);
+            }
             LinkBabyNode();
             SeatOnStand(Deep(_samenkammer, "Forschung_Warpkern"));
         }

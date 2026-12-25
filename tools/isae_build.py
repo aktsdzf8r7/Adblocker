@@ -39,7 +39,7 @@ MOD = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path
 sb.MOD = MOD  # the shared helpers write into this mod
 
 NAME = "Interstellare Sonden Aussendungseinheit"
-VERSION = "1.8.0"
+VERSION = "1.8.1"
 FOCUS_NAMES = (("A", "Alpha"), ("B", "Beta"), ("C", "Gamma"))
 MODULES = (("kontrolle", "Kontrolle"), ("start", "Start"), ("navigation", "Navigation"))
 
@@ -367,8 +367,7 @@ def samenkammer_config(A):
                      "holdOffset": vec([0, -0.1, 0.25]), "socketOffset": vec([0, 0, 0])}),
         placed(P["warp_particles"], herz, scale=0.7, rename="Samenkern_Glut", deactivationCondition=SAMEN_GENOMMEN, blinkWhenActiveChanged=True),
         # the research building: a Nomai shrine on the platform, Nomai technology around it
-        # the shrine itself is part of the platform model (a two-storey Nomai house); the copper eye floats over its lantern
-        placed(P["eye_symbol"], at(G["schrein"], 10.8), yaw(G["schrein"]), rename="Forschungsschrein_Auge"),
+        # the shrine itself is part of the platform model (a ruined two-storey Nomai house with its fallen copper eye)
         # the research warp core stands in the cup of its stand (the DLL seats it by its measured size, Seed.cs) and
         # can be taken along; its own item type, so it never fits the warp core sockets of the game
         placed(P["warpcore_vessel"], at(G["warpkern"]), yaw(G["warpkern"]), rename="Forschung_Warpkern", removeComponents=True,
@@ -407,7 +406,7 @@ def samenkammer_config(A):
             ],
             "signals": [{"frequency": "Energiesignaturen", "name": "Samenkern", "audio": "OW_NM_WhiteHoleAmbienceL",
                          "position": vec(herz), "sourceRadius": 2, "detectionRadius": 600, "identificationRadius": 120}],
-            "entryLocation": [{"id": "ZEKISAE_SAMENKAMMER", "position": vec(add(plat, (0, 4, 0)))},
+            "entryLocation": [{"id": "ZEKISAE_SAMENKAMMER", "position": vec(add(plat, (-8.5, 3, -3.1)))},
                               {"id": "ZEKISAE_SAMENKERN", "position": vec(herz)}],
         },
         "Volumes": {
@@ -512,7 +511,8 @@ def placements(A):
     G = A["keim"]
     keim = [
         {"model": "forschungsplattform", "name": "Forschungsplattform", "body": SAMENKAMMER, "collider": True, "position": G["plattform"]["position"]},
-        {"model": "herzgeruest", "name": "Herzgeruest", "body": SAMENKAMMER, "spin": 5, "position": G["herz"]["position"]},
+        {"model": "herzgeruest", "name": "Herzgeruest", "body": SAMENKAMMER, "collider": True, "position": G["herz"]["position"]},
+        {"model": "herzringe", "name": "Herzringe", "body": SAMENKAMMER, "spin": 5, "position": G["herz"]["position"]},
         # the heart itself hangs below the NH item, so it travels with the player
         {"model": "samenkern", "name": "Samenkern_Modell", "body": SAMENKAMMER, "parentPath": SAMENKERN, "spin": 40},
     ]

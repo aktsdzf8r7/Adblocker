@@ -4,7 +4,7 @@ Vorgabe: Das Binäre Mysterium hat höchste Priorität. Hier wird nur notiert, g
 
 ## Die Aussendungseinheit (Zeki.ISAE)
 - [x] Module groß und aus Glas (`glass_hall` in `tools/isae_module.py`), alle Modelle gealtert, `.netz` statt `.obj` (1.8.0).
-- [ ] Gebäude der Samenkammer auch kaputt, nicht nur gealtert (`tools/nomai_ruine.py`).
+- [x] Gebäude der Samenkammer auch kaputt, nicht nur gealtert (`tools/nomai_ruine.py`, 1.8.1).
 
 ## Verdornt
 - [x] Modelle mit Alterung ausgeliefert (0.2.4).

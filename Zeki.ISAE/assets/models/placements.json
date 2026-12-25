@@ -4568,6 +4568,23 @@
       "model": "herzgeruest",
       "name": "Herzgeruest",
       "body": "Samenkammer",
+      "collider": true,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": 1
+    },
+    {
+      "model": "herzringe",
+      "name": "Herzringe",
+      "body": "Samenkammer",
       "spin": 5,
       "position": {
         "x": 0,

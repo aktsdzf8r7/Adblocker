@@ -113,20 +113,6 @@
         "blinkWhenActiveChanged": true
       },
       {
-        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthUnderground/Sector_City/Lighting_City/Lights_EyeDistrict/Props_NOM_EyeSymbolCopper",
-        "position": {
-          "x": 3.759,
-          "y": 0.8,
-          "z": 61.368
-        },
-        "rotation": {
-          "x": 0.0,
-          "y": 250.0,
-          "z": 0.0
-        },
-        "rename": "Forschungsschrein_Auge"
-      },
-      {
         "path": "TowerTwin_Body/Sector_TowerTwin/Sector_TimeLoopInterior/Interactables_TimeLoopInterior/WarpCoreSocket/Prefab_NOM_WarpCoreVessel",
         "position": {
           "x": 2.084,
@@ -394,9 +380,9 @@
       {
         "id": "ZEKISAE_SAMENKAMMER",
         "position": {
-          "x": 0.0,
-          "y": -6.0,
-          "z": 60.0
+          "x": -8.5,
+          "y": -7.0,
+          "z": 56.9
         }
       },
       {

@@ -12,6 +12,16 @@ Seit Beginn der Schleife meldet dein Schiff eine fremde Nomai-Energiesignatur. Z
 Und um Dark Bramble kreist neuerdings ein kleiner Dornensamen, der **Keimdorn**. In ihm liegt das Herz eines jeden Samens.
 
 
+## Neu in 1.8.1
+
+- **Die Samenkammer ist jetzt eine echte Ruine:**
+  - Einer der drei Tragarme des Herzgerüsts ist abgebrochen und auf den Schrein gestürzt. Sein Ende steckt noch im Dach, das andere hat einen Krater in den Boden geschlagen.
+  - Das Obergeschoss ist aufgerissen, Wände und Dachkanten sind ausgebrochen, die Trümmer liegen darunter. Durch die Löcher kommst du auch hinein.
+  - Das kupferne Auge ist vom Dach gefallen und lehnt an der Wand. Vorher schwebte es über der Laterne.
+  - Ein Pylon ist abgeknickt, der Rand der Plattform ist ausgebrochen, und am Steg fehlen Stücke und Geländer. Er bleibt überall mindestens 1,7 Meter breit.
+- **Fehler behoben:** Das Herzgerüst drehte sich samt seinen Armen und riss sie dabei von den Pylonen los. Jetzt drehen sich nur noch die beiden inneren Ringe. Das Gerüst ist jetzt auch fest, du kannst also darauf stehen.
+- **Fehler behoben:** Der Ankunftspunkt der Samenkammer lag direkt über dem Türbogen des Schreins.
+
 ## Neu in 1.8.0
 
 - **Die drei Module sind jetzt große Hallen aus Glas**, nach dem Vorbild der Orbitalen Sondenkanone um Giant's Deep:
@@ -162,7 +172,7 @@ Seine Helferin **Linum** fand den Fehler: Ohne Supernova gibt es kein Aschezwill
 | **Navigationsmodul** | Zielcomputer, Pyes Verbot und eine leuchtende Sternkarte. Das Projektionsbecken zeigt die Samenkammer. |
 | **Kernkammer** im Panzer (Luke unter der ersten Schiene) | Hier findest du: <ul><li>das brennende Herz</li><li>Sedums Überreste und letzte Worte</li><li>den Streit über das Ziel</li><li>den **Pulskern** mit seinem Computer</li><li>ein eigenes Projektionsbecken</li></ul> |
 | **Fokuskanonen** Alpha, Beta, Gamma | je ein Computer und eine Aufzeichnung, Hinweise auf die Verstecke der Koppler. Auf Alpha steht ein Projektionsbecken. |
-| **Keimdorn → Samenkammer** | Tamarisks Forschungsstation: <ul><li>ein Schrein, ein Warpkern, ein Kristall und ein Sender</li><li>ihr Computer, ihre Aufzeichnung und eine Tafel</li><li>ein Projektionsbecken mit Blick in die Kernkammer der Einheit</li></ul> |
+| **Keimdorn → Samenkammer** | Tamarisks Forschungsstation: <ul><li>ein eingestürzter Schrein, ein Warpkern, ein Kristall und ein Sender</li><li>ihr Computer, ihre Aufzeichnung und eine Tafel</li><li>ein Projektionsbecken mit Blick in die Kernkammer der Einheit</li></ul> |
 | **Echte Orbitale Sondenkanone** | Sedums Notiz über seinen verbotenen Entwurf |
 | **Ember Twin, Attlerock, Giant's Deep (Kern), Brittle Hollow** | Spuren im Sonnensystem |
 

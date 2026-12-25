@@ -167,7 +167,7 @@ KEIM = (
             rumor('ZEKISAE_SAMENKAMMER_RUMOR', 'Eine Station im Samen',
                   'Tamarisk forschte in einer Station im Inneren des Keimdorns.', source='ZEKISAE_KEIMDORN'),
             fact('ZEKISAE_SAMENKAMMER_FOUND',
-                 'Im Keimdorn liegt eine kleine, grüne Dimension. Die Nomai haben dort eine Forschungsstation gebaut: eine Plattform mit einem Schrein, einem Warpkern und einem Steg zur Mitte.'),
+                 'Im Keimdorn liegt eine kleine, grüne Dimension. Die Nomai haben dort eine Forschungsstation gebaut: eine Plattform mit einem Schrein, einem Warpkern und einem Steg zur Mitte. Ein Tragarm ist abgebrochen und auf den Schrein gestürzt.'),
             fact('ZEKISAE_SAMENKERN_PLAN',
                  'Jeder Samen von Dark Bramble trägt einen Samenkern. In ihm liegt der ganze Plan des Gewächses.'),
             fact('ZEKISAE_BABYSAMEN',

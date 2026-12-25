@@ -5,6 +5,7 @@ Blender models of "Die Aussendungseinheit" (Zeki.ISAE). Run with Blender 4.2 LTS
     blender -b -P tools/isae_models.py -- path/to/Zeki.ISAE [path/to/previews]
     blender -b -P tools/isae_models.py -- path/to/Zeki.ISAE --nur modul_start,sonde     only these models; several runs side by side
     blender -b -P tools/isae_models.py -- path/to/Zeki.ISAE [previews] --bilder         only the pictures and the .blend, from the exported models
+                                                                            (with --bild KERN,START only those pictures)
 
 The centrepiece is built here: a huge, menacing descendant of the Orbital Probe Cannon in the style of the
 Nomai Vessel - an armoured core whose plates glow at the seams, a 1.2 km railgun of three serrated rails
@@ -33,6 +34,7 @@ the Vessel in game), VesselGlut (red-orange glow) and VesselLeuchten (blue glow)
 import json
 import math
 import os
+import random
 import sys
 
 import bmesh
@@ -267,7 +269,7 @@ def cut(ob, cutters):
 
 # settings of the wear pass; None: models stay new. In space nothing falls to the ground.
 _WHOLE = {"strength": 0.5, "breaks": 0.0}      # what turns, floats or belongs to a riddle stays whole
-ALTER, ALTER_FOR = {"strength": 0.9}, {**{n: _WHOLE for n in ("Laufringe", "Kernringe", "Pulsglut", "Samenkern", "Sternkarte", "Sonde", "Pulskern")},
+ALTER, ALTER_FOR = {"strength": 0.9}, {**{n: _WHOLE for n in ("Laufringe", "Kernringe", "Pulsglut", "Samenkern", "Sternkarte", "Sonde", "Pulskern", "Herzringe")},
                                        **{n: {"strength": 0.9, "rubble": True} for n in ("Modul_Kontrolle", "Modul_Navigation", "Modul_Start", "Kernkammer")}}
 
 
@@ -372,6 +374,11 @@ with open(_KIT, encoding="utf-8") as _kf:
 _ALTER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nomai_alter.py")
 with open(_ALTER, encoding="utf-8") as _kf:
     exec(compile(_kf.read(), _ALTER, "exec"))  # noqa: S102
+
+# real damage: holes, snapped columns and what fell out of them (called by the models that are ruins)
+_RUINE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nomai_ruine.py")
+with open(_RUINE, encoding="utf-8") as _kf:
+    exec(compile(_kf.read(), _RUINE, "exec"))  # noqa: S102
 
 
 # ------------------------------------------------------------------------------------------ the cannon
@@ -822,21 +829,69 @@ def samenkern(M):
     return join("Samenkern", parts, uv_size=0.5)
 
 
+def torn_pipe(name, a, b, r, M, rnd, ends=(True, True), wall=0.1, jag=0.9):
+    """A straight hull pipe from a to b whose ends are torn off: hollow, with long splinters, bent in and out. ends: which."""
+    n, rows = 36, 7
+    along = (b - a).normalized()
+    T = Matrix.Translation(a) @ along.to_track_quat("Z", "Y").to_matrix().to_4x4()
+    length = (b - a).length
+
+    def rim():      # how far the pipe reaches at every angle: a few long teeth, a deep notch, small splinters
+        teeth = [(rnd.uniform(0, 360), rnd.uniform(25, 60), rnd.uniform(0.4, 1.0)) for _ in range(4)]
+        return [jag * (max(max(0.0, 1 - abs((q * 360 / n - c + 180) % 360 - 180) / w) * h for c, w, h in teeth) + rnd.uniform(-0.12, 0.12)) for q in range(n)]
+    lo, hi = (rim() if e else [0.0] * n for e in ends)
+    bend = [[rnd.uniform(-0.05, 0.13) for _ in range(n)] for _ in range(2)]
+    bm = bmesh.new()
+
+    def skin(rad):
+        g = []
+        for i in range(rows):
+            t = (0.0, 0.06, 0.12, 0.5, 0.88, 0.94, 1.0)[i]
+            ring = []
+            for q in range(n):
+                z0, z1 = -lo[q], length + hi[q]
+                out = rad + (bend[0][q] if i == 0 and ends[0] else bend[1][q] if i == rows - 1 and ends[1] else 0.0)
+                w = TAU * q / n
+                ring.append(bm.verts.new(T @ Vector((out * math.cos(w), out * math.sin(w), z0 + (z1 - z0) * t))))
+            g.append(ring)
+        return g
+    outer, inner = skin(r), skin(r - wall)
+    for i in range(rows - 1):
+        for q in range(n):
+            w = (q + 1) % n
+            bm.faces.new((outer[i][q], outer[i][w], outer[i + 1][w], outer[i + 1][q]))
+            bm.faces.new((inner[i][q], inner[i + 1][q], inner[i + 1][w], inner[i][w])).material_index = 1
+    for i in (0, rows - 1):
+        for q in range(n):
+            w = (q + 1) % n
+            bm.faces.new((outer[i][q], inner[i][q], inner[i][w], outer[i][w])).material_index = 1
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return link_multi(name, bm, [M["hull"], _alter_mat("VesselHuelle", "Bruch")])
+
+
+def heart_ring(name, r, rot, M):
+    """One banded copper ring of the gyroscope around the seed heart. r: outer radius."""
+    band = lathe(name, [(r - 0.5, -0.32), (r, -0.32), (r, 0.32), (r - 0.5, 0.32)], M["copper"], 72, closed=True, smooth=False)
+    edges = [torus(f"{name}_kante{z}", r, 0.06, z, M["hull"], 72, 4) for z in (-0.36, 0.36)]
+    for o in (band, *edges):
+        o.data.transform(rot)
+    return [band, *edges]
+
+
+def herzringe(M):
+    """The two upright rings of the heart frame. They turn (the DLL spins them) inside the level ring of herzgeruest: the
+    glowing knots on their equator run along its inner side."""
+    parts = heart_ring("quer0", 4.66, Matrix.Rotation(math.pi / 2, 4, "X"), M) + heart_ring("quer1", 4.66, Matrix.Rotation(math.pi / 2, 4, "Y"), M)
+    for k, d in enumerate(((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))):
+        parts.append(sphere(f"knoten{k}", 0.42, Vector(d) * 4.5, M["seed"], seg=12, rings=8))
+    return join("Herzringe", parts, uv_size=3.0)
+
+
 def herzgeruest(M):
-    """Nomai containment frame around the seed heart in the middle of the dimension: three banded gyroscope rings,
-    an outer ring on copper spokes, and three arms anchoring it to the dimension."""
-    parts = []
-    for k, rot in enumerate((Matrix.Identity(4), Matrix.Rotation(math.pi / 2, 4, "X"), Matrix.Rotation(math.pi / 2, 4, "Y"))):
-        band = lathe(f"ring{k}", [(4.75, -0.32), (5.25, -0.32), (5.25, 0.32), (4.75, 0.32)], M["copper"], 72, closed=True, smooth=False)
-        band.data.transform(rot)
-        parts.append(band)
-        for z in (-0.36, 0.36):
-            edge = torus(f"ring{k}_kante{z}", 5.25, 0.06, z, M["hull"], 72, 4)
-            edge.data.transform(rot)
-            parts.append(edge)
-    for k in range(6):  # glowing knots where the rings cross
-        d = [Vector((1, 0, 0)), Vector((-1, 0, 0)), Vector((0, 1, 0)), Vector((0, -1, 0)), Vector((0, 0, 1)), Vector((0, 0, -1))][k]
-        parts.append(sphere(f"knoten{k}", 0.42, d * 5.0, M["seed"], seg=12, rings=8))
+    """Nomai containment frame around the seed heart in the middle of the dimension: a level ring the turning rings run in
+    (herzringe), an outer ring on copper spokes, and three arms anchoring it to the platform. A ruin: the outer ring has
+    a gap, one spoke is gone, and the longest arm has snapped (its end lies on the platform, on the shrine)."""
+    parts = heart_ring("ring0", 5.25, Matrix.Identity(4), M)
     parts.append(lathe("outer", [(8.05, -0.45), (8.95, -0.45), (8.95, 0.45), (8.05, 0.45)], M["hull"], 96, closed=True, smooth=False))
     parts.append(torus("outer_kante_o", 8.98, 0.1, 0.0, M["copper"], 96, 6))
     parts.append(torus("outer_kante_i", 8.02, 0.08, 0.0, M["copper"], 96, 6))
@@ -851,18 +906,42 @@ def herzgeruest(M):
         top = o + polar(22, a, KEIM_PYLON_H - 0.2)
         flat = Vector((top.x, top.y, 0)).normalized()
         start = flat * 8.6
+        snapped = k == 2
         c1 = flat * 22 + Vector((0, 0, 3))
         c2 = top + Vector((0, 0, 9))
         arm = [start * (1 - s) ** 3 + c1 * 3 * s * (1 - s) ** 2 + c2 * 3 * s * s * (1 - s) + top * s ** 3 for s in (i / 10 for i in range(11))]
+        if snapped:
+            arm = arm[:5]
+            tip = (arm[4] - arm[3]).normalized()
+            parts.append(torn_pipe("arm_bruch", arm[4] - tip * 0.6, arm[4] + tip * 1.6, 0.462, M, random.Random(8), ends=(False, True), jag=1.5))
         parts.append(tube(f"arm{k}", arm, 0.45, M["hull"]))
-        parts.append(tube(f"arm{k}_kamm", [p + Vector((0, 0, 0.42)) for p in arm[1:-1]], 0.09, M["copper"]))
-        for j, s in enumerate((2, 5, 8)):
+        parts.append(tube(f"arm{k}_kamm", [p + Vector((0, 0, 0.42)) for p in arm[1:(None if snapped else -1)]], 0.09, M["copper"]))
+        for j, s in enumerate((2,) if snapped else (2, 5, 8)):
             d = (arm[s + 1] - arm[s - 1]).normalized()
             parts.append(torus(f"arm{k}_band{j}", 0.52, 0.1, 0, M["copper"], 24, 6,
                                matrix=Matrix.Translation(arm[s]) @ d.to_track_quat("Z", "Y").to_matrix().to_4x4()))
         parts.append(sphere(f"arm{k}_griff", 0.75, start, M["copper"], seg=14, rings=8))
-        parts.append(torus(f"arm{k}_glut", 0.62, 0.08, 0, M["seed"], 24, 6, matrix=Matrix.Translation(top + Vector((0, 0, 0.5)))))
+        if not snapped:
+            parts.append(torus(f"arm{k}_glut", 0.62, 0.08, 0, M["seed"], 24, 6, matrix=Matrix.Translation(top + Vector((0, 0, 0.5)))))
+    gap = polar(8.5, 100)
+    parts = [o for o in parts if o.name.split(".")[0] not in ("spoke2", "spoke_knauf2")]
+    parts = ruin(seal(parts), [bruch(gap.x, gap.y, 0, 2.3, drop=False)], random.Random(41), ground=99.0)
     return join("Herzgeruest", parts, uv_size=3.0)
+
+
+def copper_eye(name, frame, M):
+    """The Eye of the Universe as the Nomai cast it for their shrines: a ring, the lids, the iris and rays. frame: matrix
+    whose x/z plane holds the emblem, the origin is its middle."""
+    parts = [torus(name + "_ring", 1.0, 0.075, 0, M["copper"], 48, 8, matrix=frame @ Matrix.Rotation(math.pi / 2, 4, "X"))]
+    for s in (-1, 1):
+        lid = [frame @ Vector((x, 0, s * 0.42 * (1 - (x / 0.98) ** 2))) for x in (i / 6 * 0.98 for i in range(-6, 7))]
+        parts.append(tube(f"{name}_lid{s}", lid, 0.05, M["copper"], res=2, bevel=2))
+        for x in (-0.45, 0.0, 0.45):
+            parts.append(tube(f"{name}_strahl{s}{x}", [frame @ Vector((x, 0, s * 0.42 * (1 - (x / 0.98) ** 2))), frame @ Vector((x * 1.35, 0, s * math.sqrt(1 - (x * 1.35) ** 2)))],
+                              0.035, M["copper"], res=1, bevel=2))
+    parts.append(torus(name + "_iris", 0.27, 0.05, 0, M["copper"], 24, 6, matrix=frame @ Matrix.Rotation(math.pi / 2, 4, "X")))
+    parts.append(tube(name + "_steg", [frame @ Vector((0, 0, -0.42)), frame @ Vector((0, 0, 0.42))], 0.035, M["copper"], res=1, bevel=2))
+    return parts
 
 
 def forschungsplattform(M):
@@ -906,6 +985,40 @@ def forschungsplattform(M):
     hut_at, look = polar(4, 200), polar(20, 20)
     door = math.degrees(math.atan2(look.y - hut_at.y, look.x - hut_at.x))
     parts += nomai_house("schrein", hut_at, 4.8, door, M, sides=6, H=4.2, tiers=2, style=1)
+
+    # 281,000 years later: the third arm of the heart frame has snapped (herzgeruest) and come down on the shrine. It broke
+    # the upper storey and a wall, its far end took the third pylon and a piece of the deck along
+    def by(r, a, z=0.0):
+        return hut_at + polar(r, a, z)
+    lee = lambda a: tuple(polar(1, a))[:2]      # noqa: E731
+    keep = [(0.6, 0.2, 2.4)] + [(q.x, q.y, r) for q, r in ((polar(14, 20), 2.0), (polar(14, 330), 2.4), (polar(11.4, 330), 1.6), (polar(15, 75), 2.0), (polar(15, 140), 3.6),
+                                                          (polar(13, 165), 1.4), (polar(12, 100), 1.3), (polar(12, 220), 1.4), (polar(12, 340), 1.8), (hut_at, 1.7))]
+    keep += [(*polar(21, a + 30)[:2], 0.9) for a in range(0, 360, 60)]
+    p3 = polar(22, KEIM_PYLONS[2])
+    mid = path[9]
+    breaks = [
+        bruch(*by(1.9, 300, 8.2), 2.9, out=lee(290)), bruch(*by(4.1, 297, 4.0), 2.35, out=lee(300)), bruch(*by(4.4, 142, 1.9), 1.55, out=lee(142)),
+        bruch(*by(4.6, 215, 5.2), 1.3, out=lee(215)),
+        # the front: the corner beside the door with its cornice, the wall under the window on the other side, the upper eaves
+        bruch(*by(4.7, 52, 4.7), 1.75, out=lee(58)), bruch(*by(4.3, 338, 2.9), 1.5, out=lee(332)), bruch(*by(2.9, 32, 7.9), 1.35, out=lee(40)),
+        bruch(3.6, -14.2, 0.35, 1.7, flat=0.45, drop=False), bruch(*polar(17.5, 200, 0.3), 2.2, flat=0.4, drop=False),
+        bruch(p3.x, p3.y, 8.6, 4.2, out=lee(135), jag=0.5),
+        bruch(*polar(24.6, 312, -0.4), 3.3, drop=False), bruch(*polar(24.4, 232, -0.3), 2.5, drop=False), bruch(*polar(24.6, 176, -0.5), 1.7, drop=False),
+        bruch(path[5].x + 1.9, path[5].y, path[5].z + 0.4, 1.5, drop=False), bruch(mid.x - 2.0, mid.y, mid.z + 0.3, 1.7, drop=False),
+        bruch(path[13].x + 1.8, path[13].y, path[13].z + 0.6, 1.3, drop=False),
+    ]
+    parts = ruin(seal(parts), breaks, random.Random(77), 0.0, keep, door=False)
+    # the end of the arm, from the broken storey down to the deck; the copper crest came off its last third
+    top, low = by(1.0, 122, 5.55), Vector((3.6, -14.2, 0.16))
+    along = (low - top).normalized()
+    parts.append(torn_pipe("balken", top, low, 0.45, M, random.Random(5), jag=1.1))
+    parts.append(tube("balken_kamm", [top.lerp(low, t) + Vector((0, 0, 0.44)) for t in (0.12, 0.4, 0.66)], 0.09, M["copper"], res=3))
+    for j, t in enumerate((0.3, 0.72)):
+        parts.append(torus(f"balken_band{j}", 0.52, 0.1, 0, M["copper"], 24, 6, matrix=Matrix.Translation(top.lerp(low, t)) @ along.to_track_quat("Z", "Y").to_matrix().to_4x4()))
+    # the copper eye that crowned the shrine: it fell with the lantern and leans on the wall, beside the way to the door
+    lean = frame_at(by(5.0, 80, HUT_PLINTH + 0.02), polar(1, 80)) @ Matrix.Rotation(math.radians(17), 4, "X") @ Matrix.Translation((0, 0, 1.05))
+    parts += copper_eye("auge", lean, M)
+    parts = fasten(parts, M["copper"], 0.0)
     obj = join("Forschungsplattform", parts, uv_size=6.0)
 
     o = Vector(KEIM_PLATFORM)
@@ -1125,6 +1238,8 @@ def scene_setup():
 
 
 def render(cam, path, cam_loc, target, size=(512, 512), lens=35, show=None, key_light=True):
+    if "--bild" in sys.argv and not any(n in os.path.basename(path) for n in sys.argv[sys.argv.index("--bild") + 1].split(",")):
+        return
     sun = bpy.data.objects["Sonne"]
     if key_light:  # light from over the camera's shoulder
         d = Vector(target) - (Vector(cam_loc) + Vector((0, 0, 0.3)) * (Vector(cam_loc) - Vector(target)).length
@@ -1182,6 +1297,7 @@ def main():
             "pulsglut": pulsglut(M),
             "samenkern": samenkern(M),
             "herzgeruest": herzgeruest(M),
+            "herzringe": herzringe(M),
             "forschungsplattform": forschungsplattform(M),
             "babysamen": babysamen(M),
             "wurzeln": wurzeln(M),
@@ -1241,9 +1357,10 @@ def main():
     baby = models["babysamen"]
     baby.location = polar(70, 250, 25)
     baby.scale = (3, 3, 3)
-    keim = [plattform.name, herz.name, kern.name, baby.name]
-    render(cam, os.path.join(E, "ZEKISAE_SAMENKAMMER.png"), (70, -95, 30), (0, -25, -15), lens=30, show=keim)
-    render(cam, os.path.join(E, "ZEKISAE_SAMENKERN.png"), (9, -14, 5), (0, 0, 0), lens=40, show=[herz.name, kern.name])
+    ringe = models["herzringe"]
+    keim = [plattform.name, herz.name, ringe.name, kern.name, baby.name]
+    render(cam, os.path.join(E, "ZEKISAE_SAMENKAMMER.png"), (9.5, -80, -4.6), (-0.6, -60, -5.0), lens=25, show=keim)
+    render(cam, os.path.join(E, "ZEKISAE_SAMENKERN.png"), (9, -14, 5), (0, 0, 0), lens=40, show=[herz.name, ringe.name, kern.name])
     roots = models["wurzeln"]
     rooted = ensemble[:6] + [roots.name]
     render(cam, os.path.join(E, "ZEKISAE_WURZELN.png"), (900, -800, 700), (0, 0, 250), lens=38, show=rooted)
@@ -1293,7 +1410,7 @@ def main():
         render(cam, os.path.join(PREVIEWS, "pulskern.png"), polar(PULS_AT[0] + 9, PULS_AT[1] + 40, CHAMBER_FLOOR + 5),
                polar(PULS_AT[0], PULS_AT[1], CHAMBER_FLOOR + 2), (1600, 1000), lens=28, show=kammer, key_light=False)
         render(cam, os.path.join(PREVIEWS, "samenkammer.png"), (70, -95, 30), (0, -25, -15), (1600, 1000), lens=30, show=keim)
-        render(cam, os.path.join(PREVIEWS, "samenkern.png"), (9, -14, 5), (0, 0, 0), (1600, 1000), lens=40, show=[herz.name, kern.name])
+        render(cam, os.path.join(PREVIEWS, "samenkern.png"), (9, -14, 5), (0, 0, 0), (1600, 1000), lens=40, show=[herz.name, ringe.name, kern.name])
         render(cam, os.path.join(PREVIEWS, "verwurzelt.png"), (900, -800, 700), (0, 0, 250), (1600, 1000), lens=38, show=rooted)
         render(cam, os.path.join(PREVIEWS, "sonde_wiege.png"), (60, -80, 830), (0, 0, 795), (1600, 1000), lens=32, show=ensemble[:6])
         stern = models["sternwurzeln"]
