@@ -189,27 +189,45 @@ def paint(d, col):
     return col * (1 + 0.35 * wall - 0.80 * eye)[..., None]
 
 
-# ------------------------------------------------------------------------------------------ tornadoes on the core
+# ------------------------------------------------------------------------------------------ tornadoes, from the core to the clouds
 def twister(lat, lon, wander, period, foot, top, tall, reach, throw, spin, **kw):
     return {"axis": dict(zip("xyz", direction(lat, lon).round(6).tolist())), "wander": wander, "period": period, "foot": foot, "top": top, "tall": tall, "reach": reach,
-            "throwSpeed": throw, "spin": spin, "calm": 0.0, "hold": 1.1, "debris": 9, "fact": "ZEKIBM_KERN_TORNADO", **kw}
+            "throwSpeed": throw, "spin": spin, "calm": 0.0, "hold": 1.1, "debris": 12, "fact": "ZEKIBM_KERN_TORNADO", **kw}
 
 
 # The first one is the great storm itself, which reaches down to the core: calm inside, its wall stands around Distel's
-# camp. The small ones roam the core. checks() makes sure that none comes near the laboratory, the cannon or the ship.
+# camp; above 560 m its wind is that of StormWind. The others stand on the core and end in the clouds, their feet roam.
+# checks() makes sure that none comes near the laboratory, the cannon, the ship or the splinters.
+TALL = CLOUD - STORM["end"] + 40.0
 TORNADOES = [
-    twister(*SPOT, 0.0, 60.0, STORM["foot"], 88.0, 600.0, 48.0, 85.0, -34.0, calm=0.72, hold=1.5, debris=16),
-    twister(0, -36, 5.0, 47.0, 5.0, 40.0, 210.0, 36.0, 58.0, -62.0),
-    twister(-5, 155, 24.0, 95.0, 7.5, 58.0, 290.0, 46.0, 68.0, -50.0),
-    twister(-50, 15, 21.0, 83.0, 6.0, 46.0, 240.0, 42.0, 62.0, -58.0),
-    twister(45, -95, 20.0, 88.0, 6.5, 50.0, 260.0, 42.0, 64.0, -55.0),
-    twister(50, 80, 13.0, 71.0, 4.5, 36.0, 190.0, 38.0, 58.0, -66.0),
+    twister(*SPOT, 0.0, 60.0, STORM["foot"], 88.0, 560.0, 48.0, 85.0, -34.0, calm=0.72, hold=1.5, debris=16),
+    twister(0, -36, 5.0, 47.0, 8.0, 260.0, TALL, 36.0, 62.0, -62.0),
+    twister(-5, 155, 22.0, 95.0, 14.0, 420.0, TALL, 52.0, 76.0, -44.0),
+    twister(-50, 15, 18.0, 83.0, 11.0, 340.0, TALL, 46.0, 70.0, -52.0),
+    twister(45, -95, 17.0, 88.0, 12.0, 360.0, TALL, 46.0, 72.0, -50.0),
+    twister(50, 80, 11.0, 71.0, 8.0, 280.0, TALL, 40.0, 64.0, -60.0),
 ]
 
 
 def funnel(t, h):
     """Radius of a tornado h metres above the ground."""
-    return t["foot"] + (t["top"] - t["foot"]) * (np.maximum(0, h) / t["tall"]) ** 1.15 + t["foot"] * 0.45 * np.exp(-np.maximum(0, h) / 5.0)
+    return t["foot"] + (t["top"] - t["foot"]) * (np.maximum(0, h) / t["tall"]) ** 0.8 + t["foot"] * 0.45 * np.exp(-np.maximum(0, h) / 5.0)
+
+
+def sway(h, which, time=0.0):
+    """How far the column bends to the side."""
+    h = np.maximum(0, h)
+    most = 42 * (1 - np.exp(-h * h / (h + 60) / 420))
+    turn = h / (61 + 0.06 * h)
+    return most * np.sin(turn - time * 0.55 + which), most * np.cos(turn * 0.77 - time * 0.43 + which * 2)
+
+
+def rung(t, low, eye, high):
+    """Heights of the drawn rings, close together at the camera's height."""
+    eye = max(low, min(high, eye))
+    below, above = math.log(1 + (eye - low) / 14), math.log(1 + (high - eye) / 14)
+    q = t * (below + above) - below
+    return eye + np.sign(q) * 14 * (np.exp(np.abs(q)) - 1)
 
 
 GAS["storm"], GAS["ring"], GAS["tornadoes"] = STORM, RING, TORNADOES

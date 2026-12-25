@@ -119,6 +119,8 @@ def zeichen(M, marks, lord):
             a = k * TAU / 9  # noqa: F821
             d, s = Vector((math.cos(a), 0, math.sin(a))), Vector((-math.sin(a), 0, math.cos(a)))  # noqa: F821
             parts.append(tube(f"zunge{k}", [C @ (d * 0.46), C @ (d * 0.6 + s * 0.07), C @ (d * (0.74 + 0.07 * (k % 2)) - s * 0.03)], 0.045, M["copper"], res=4, bevel=1, taper=True))  # noqa: F821
+    elif lord == "dritte":  # nobody knows what she looked like: a rim around a splinter of iron
+        parts += [torus("weltring", 0.52, 0.05, 0, M["copper"], 48, 6, matrix=C @ Matrix.Translation((0, 0.05, 0)) @ FLAT), sphere("welt", 0.15, C @ Vector((0, 0.05, 0)), M["iron"], scale=(1, 0.6, 1), seg=8, rings=5)]  # noqa: F821
     else:                   # a ball half sunk in ash: three level lines and a falling grain
         parts.append(sphere("welt", 0.46, C @ Vector((0, 0.03, 0)), M["hull"], scale=(1, 0.4, 1), seg=20, rings=12))  # noqa: F821
         parts.append(torus("weltring", 0.6, 0.035, 0, M["copper"], 40, 5, matrix=C @ Matrix.Translation((0, 0.06, 0)) @ FLAT))  # noqa: F821
@@ -842,6 +844,14 @@ RUIN = {
     "spitze_2": ([bruch(0.8, 0.3, 27.5, 11.0, out=(1, 0.4), jag=0.9)], []),  # noqa: F821
     "nomailampe_2": ([bruch(0.15, 0, 3.2, 1.6, out=(1, 0.2), jag=0.22)], []),  # noqa: F821
 }
+
+
+_H = os.path.join(HERE, "mysterium_horchen.py")
+with open(_H, encoding="utf-8") as _f:
+    exec(compile(_f.read(), _H, "exec"))  # noqa: S102
+MODELS.update(HORCHEN)  # noqa: F821
+RUIN.update(HORCHEN_RUIN)  # noqa: F821
+ALTER_FOR.update({"herztor": _FEST, "zeichen_dritte": ALTER_FOR["zeichen_zank"], "zeichen_dritte_zu": ALTER_FOR["zeichen_zank"]})
 
 
 def main():

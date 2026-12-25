@@ -168,6 +168,28 @@ def voice_gauge(mod):
     return r.save(mod, "stimme_windmesser.ogg", 0.11)
 
 
+def voice_station(mod, k):
+    """A listening station: the hum of its horn, and after every blow of the hammer the one tone it has caught"""
+    r, note = Ring(2 * BAR, 20 + k), (62, 59, 64)[k]
+    r.a += r.noise(lambda f: np.exp(-(np.log(f / (240 + 60 * k)) / 0.5) ** 2) / f ** 0.5, ((1, 0.35, k), (3, 0.3, 1)), 0.6) * 0.16
+    for bar in range(2):
+        r.put(bar * BAR + 1.2 + 0.75 * k, glass(note, 5.5), 1.0, -0.1).put(bar * BAR + 1.2 + 0.75 * k, pipe(note, 2.2, 0.12, k), 0.25, 0.2)
+        r.put(bar * BAR + 3.8 + 0.5 * k, glass(note + 12, 3), 0.14, 0.5)
+    return r.hall(3.5, 0.4).save(mod, f"stimme_warte_{k + 1}.ogg", 0.10)
+
+
+def voice_station_1(mod):
+    return voice_station(mod, 0)
+
+
+def voice_station_2(mod):
+    return voice_station(mod, 1)
+
+
+def voice_station_3(mod):
+    return voice_station(mod, 2)
+
+
 # ------------------------------------------------------------------------------------------ wind
 def wind_gas(mod):
     """In the gas of Schwermut: broad deep gusts, air that rushes past, now and then a howl far away"""
@@ -276,9 +298,9 @@ def music_zank(mod):
     return r.hall(2.8, 0.36, 2200).save(mod, "musik_zank.ogg", 0.085)
 
 
-ALL = [voice_stumm, voice_zank, voice_gauge, wind_gas, wind_core, wind_ash, heat_zank, music_schwermut, music_core, music_stumm, music_zank]
+ALL = [voice_stumm, voice_zank, voice_gauge, voice_station_1, voice_station_2, voice_station_3, wind_gas, wind_core, wind_ash, heat_zank, music_schwermut, music_core, music_stumm, music_zank]
 
-FILES = ["stimme_stumm.ogg", "stimme_zank.ogg", "stimme_windmesser.ogg", "gaswind.ogg", "kernwind.ogg", "aschewind.ogg", "glutgrollen.ogg", "musik_schwermut.ogg", "musik_kern.ogg", "musik_stumm.ogg", "musik_zank.ogg"]
+FILES = ["stimme_stumm.ogg", "stimme_zank.ogg", "stimme_windmesser.ogg", "stimme_warte_1.ogg", "stimme_warte_2.ogg", "stimme_warte_3.ogg", "gaswind.ogg", "kernwind.ogg", "aschewind.ogg", "glutgrollen.ogg", "musik_schwermut.ogg", "musik_kern.ogg", "musik_stumm.ogg", "musik_zank.ogg"]
 
 
 def write_all(mod):

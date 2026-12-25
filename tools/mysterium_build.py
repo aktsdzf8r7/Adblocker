@@ -33,26 +33,29 @@ from nh_props import P  # noqa: E402
 from schleier_build import NH, color, direction, norm, vec, write_json  # noqa: E402
 
 MOD = sb.MOD = et.MOD
-VERSION = "0.1.4"
+VERSION = "0.1.5"
 eb.PREFIX = "ZEKIBM_"
 FREQUENCY = "Klopfen"
 KNOCK, WIND = "assets/audio/klopfen.wav", "assets/audio/sturm.wav"
 CLOUD = gas.CLOUD                # radius of Schwermut's clouds
 # four and a half times as far out as Dark Bramble, and still within the 100 km up to which the game can target a planet
 SUN_DISTANCE, TWIN_ORBIT, TWIN_GAP = 90000, 15000, 1040
+# where the splinters float: distance from the core, from the chain of buoys and which way (checks() keeps them clear of the tornadoes)
+SPLINTERS = [(3900.0, 520.0, 160.0), (2200.0, 620.0, 305.0), (900.0, 520.0, 315.0)]
+ANSWER = [3, 1, 4]                # plates of the third sister's answer, outermost station first
 ZANK = [1, 0, 1, 1, 0, 0, 1, 0]
 STUMM = [0, 0, 1, 0, 1, 0, 1, 1]
 
 MATERIALS = {
     "NomaiHuelle": matt("nomai", nomai=0), "NomaiKupfer": matt("metall", (1.3, 0.78, 0.45), 0.5, 0.6, nomai=1), "NomaiLeuchten": glow(0.55, 0.85, 1.0),
-    "Dunkelmetall": matt("metall", (0.32, 0.32, 0.36), 0.4, 0.5), "Glut": glow(1.0, 0.40, 0.10), "Lava": glow(1.0, 0.42, 0.08),
+    "Dunkelmetall": matt("metall", (0.32, 0.32, 0.36), 0.4, 0.5), "Glut": glow(1.0, 0.40, 0.10), "Herzlicht": glow(1.0, 0.46, 0.16), "Lava": glow(1.0, 0.42, 0.08),
     "Eisen": matt("eisen", gloss=0.55, metal=0.7), "EisenRost": matt("eisen", (1.05, 0.62, 0.42), 0.25, 0.4),
     "Stoff": matt("stoff"), "StoffGrau": matt("stoff", (0.62, 0.7, 0.85)), "Rinde": matt("rinde", (0.55, 0.52, 0.52)), "Holz": matt("holz"),
     "Zeichenlicht": glow(1.0, 0.82, 0.45), "Zeichendunkel": matt(None, (0.05, 0.05, 0.07), 0.3), "Plattenlicht": glow(0.10, 0.12, 0.16),
     "Asche": matt("asche", (0.74, 0.72, 0.72)), "AscheDunkel": matt("asche", (0.5, 0.48, 0.47)), "Fels": matt("fels"), "FelsHell": matt("fels_hell"), "Basalt": matt("basalt"), "Kohle": matt("basalt", (0.6, 0.55, 0.55)),
 }
 AGED = ("Bruch", "Alt", "Patina", "Tot")     # Zeki.Gemeinsam/Alterung.cs makes these out of the slot in front of them
-DATA = {"materials": MATERIALS, "props": [], "lights": [], "signalBody": "Schwermut", "setsConditions": ["ZEKIBM_LABOR_GELOEST", "ZEKIBM_RINGE_FOUND", "ZEKIBM_KERN_TORNADO", "ZEKIBM_TIEFKAMMER_STILLE"]}
+DATA = {"materials": MATERIALS, "props": [], "lights": [], "signalBody": "Schwermut", "setsConditions": ["ZEKIBM_LABOR_GELOEST", "ZEKIBM_RINGE_FOUND", "ZEKIBM_KERN_TORNADO", "ZEKIBM_TIEFKAMMER_STILLE", "ZEKIBM_HERZ_OFFEN", "ZEKIBM_HERZ_STILLE", "ZEKIBM_HERZ_ZEICHEN"]}
 eb.DATA = DATA
 CONFIGS = {}
 
@@ -184,8 +187,9 @@ def schwermut():
         if w.free(q, 0.6):
             w.on("labor", e, n, "nomailampe_2" if e in (-16, 36, 50) else "nomailampe", 20 * e, collider=True, take=0.8)
             w.light(q + u * 4.4, (0.62, 0.8, 1.0), 16, 0.9, "Weglampe")
+    chamber(w)
     w.take(w.ground("landung")[0], 11)
-    for s_, r_ in (("labor", 24), ("kanone", 15)):
+    for s_, r_ in (("labor", 24), ("kanone", 15), ("herz", 31)):
         w.take(w.ground(s_)[0], r_)
     w.scatter(eb.anywhere(w), ["eisen_2"], 34, 1.0, 1.5, (0.8, 1.9), detail=False)
     w.scatter(eb.anywhere(w), ["eisen_1", "eisen_3"], 110, 1.1, 0.5, (0.5, 1.5), tilt=0.25)
@@ -201,6 +205,8 @@ def schwermut():
         w.put("boje", q, stand(up, 40 * k), f"Lotsenboje_{k + 1}", scale=4.0 if k == 0 else 2.2, collider=True, spin=6.0)
         w.light(q + up * 6, (0.66, 0.84, 1.0), 170, 1.6, "Boje")
     first = land + up * (CLOUD + 260 - base)
+    for k in range(3):
+        splinter(w, k, up, side, other)
     w.reveal(first, 700, "ZEKIBM_SCHWERMUT_LOTSEN", "ZEKIBM_KERN_RUMOR")
     w.reveal([0, 0, 0], 14000, "ZEKIBM_SCHWERMUT_FOUND", "ZEKIBM_STURM_RUMOR", "ZEKIBM_RINGE_RUMOR")
     # -- the storm: its sound, its ship log, and where Distel measured the wind, right under the eye
@@ -239,6 +245,7 @@ def schwermut():
          onlyAudibleToScope=True, reveals="ZEKIBM_SCHWERMUT_KLOPFEN", rename="ZEKIBM_Klopfen")
     for eid, q in (("SCHWERMUT", up * (CLOUD + 400)), ("KERN", land + up * 3), ("LABOR", at(0, -13, 2)), ("KANONE", shuttle[0] + up * 2), ("STURM", eye * (CLOUD + 900)), ("RINGE", whirl.point(0.55, 200.0))):
         w.nh("entryLocation", q, id="ZEKIBM_" + eid)
+    DATA["heart"] = {"song": ANSWER, "tones": [220.0, 246.9, 277.2, 293.7, 329.6], "pullRadius": 64.0, "pull": 6.0, "openFact": "ZEKIBM_HERZ_OFFEN", "calmFact": "ZEKIBM_HERZ_STILLE", "signFact": "ZEKIBM_HERZ_ZEICHEN"}
     DATA["throttle"] = {"body": "Schwermut", "zank": ZANK, "stumm": STUMM, "tones": [220.0, 246.9, 277.2, 293.7, 329.6, 370.0, 440.0, 493.9], "solvedFact": "ZEKIBM_LABOR_GELOEST"}
     clouds()
     w.shot("ZEKIBM_LABOR", "labor", (-24, 52, 16), (0, 0, 9))
@@ -277,6 +284,100 @@ def schwermut():
         "ParticleFields": [{"type": "fog", "rename": "ZEKIBM_Gas"}, {"type": "rockMotes", "rename": "ZEKIBM_Eisenstaub"}],
         "ReferenceFrame": {"bracketRadius": CLOUD * 1.1, "targetColliderRadius": CLOUD * 1.4, "maxTargetDistance": 200000, "targetWhenClose": True},
     }, base={"soiOverride": 18000}, scale=2.6, column=0)
+
+
+def splinter(w, k, up, side, other):
+    """One of the floating splinters with its listening station, and the buoys that lead there from the main chain."""
+    r, off, turn = SPLINTERS[k]
+    way = side * math.cos(math.radians(turn)) + other * math.sin(math.radians(turn))
+    d = norm(up * math.sqrt(r * r - off * off) + way * off)
+    p = d * r
+    m = looking(d, up * r - p)            # its front looks back to the chain of buoys
+    if "splitter" not in DATA:
+        DATA["splitter"] = []
+    DATA["splitter"].append(vec(p, 2))
+    at = lambda x, y, z=0.0: p + m @ np.array([-x, z, -y])      # noqa: E731
+    w.put(f"scherbe_{k + 1}", p, m, f"Splitter_{k + 1}", collider=True, role="scherbe")
+    # station, its plate, the text in its house, the free place for the ship
+    sx, sy = ((6.0, 5.0), (0.0, 8.0), (1.5, 6.5))[k]
+    w.put(f"horchwarte_{k + 1}", at(sx, sy), m, f"Horchwarte_{k + 1}", collider=True)
+    plate = ((-3.0, -4.6), (-4.2, -4.0), (0.6, -3.4))[k]
+    w.put(f"platte_{ANSWER[k] + 1}", at(*plate), m, f"Horchplatte_{k + 1}", role="ton", index=ANSWER[k], collider=True, triggerHeight=0.9, triggerRadius=1.25)
+    w.light(at(plate[0], plate[1], 3.2), (1.0, 0.78, 0.5), 12, 0.8, "Horchplattenlicht")
+    house = ((sx, sy + 1.6), (sx, sy), (sx - 6.0, sy + 2.4))[k]
+    if k == 1:
+        w.text("computer", "Warte_Fenchel", at(house[0] - 0.4, house[1] + 2.6, 0.42), looking(d, at(*house) - at(house[0], house[1] + 3)))
+    else:
+        w.text("recorder", ("Warte_Enzian", "", "Warte_Holunder")[k], at(house[0] + (0.9 if k else 1.2), house[1] - (0.6 if k else 0.9), 0.42), looking(d, at(house[0], house[1] - 4) - at(*house)))
+    w.light(at(house[0], house[1], 3.2), (1.0, 0.8, 0.55), 10, 1.1, "Wartenstube")
+    w.light(at(sx, sy - 7.5, 4.5), (0.62, 0.8, 1.0), 20, 1.0, "Wartenlicht")
+    for j, (x, y) in enumerate(((-13.5, -5.0), (5.5, -13.5), (-7.0, -16.0))):      # lamps around the landing place
+        lamp = "nomailampe_2" if j == (k + 1) % 3 else "nomailampe"
+        w.put(lamp, at(x, y, -0.35), m @ yaw_matrix(40 * j), "Splitterlampe", collider=True)
+        if lamp == "nomailampe":
+            w.light(at(x, y, 4.2), (0.62, 0.8, 1.0), 18, 1.0, "Splitterlicht")
+    w.voice("Horchwarte " + ("Enzian", "Fenchel", "Holunder")[k], at(sx, sy, 8), f"stimme_warte_{k + 1}", 14000, 120, "ZEKIBM_WARTEN_RUMOR2")
+    # the branch: buoys with a warm light, the last one beside the edge of the splinter
+    start = up * r
+    n = max(3, round((off - 60) / 125))
+    for j in range(n):
+        u = (60 + (off - 60 - 58) * j / (n - 1)) / off
+        q = norm(start * (1 - u) + p * u) * (r + 14 + 8 * math.sin(j * 1.9))
+        w.put("boje", q, stand(norm(q), 70 * j), f"Seitenboje_{k + 1}_{j + 1}", scale=1.5, collider=True, spin=-7.0)
+        w.light(q + norm(q) * 5, (1.0, 0.72, 0.36), 110, 1.4, "Seitenbojenlicht")
+    w.reveal(start, 150, "ZEKIBM_WARTEN_RUMOR2")
+    w.reveal(p, 34, "ZEKIBM_WARTEN_FOUND")
+    if k == 0:
+        w.nh("entryLocation", at(-4, -9, 2), id="ZEKIBM_WARTEN")
+    sun = direction(0, -105)
+    for name, eye, look_, fov in ((f"warte{k + 1}", at(-19, -31, 12), at(4, 2, 4.5), 62), (f"warte{k + 1}_nah", at(-9, -13, 2.4), at(sx * 0.6, sy, 5), 82), (f"warte{k + 1}_innen", at(house[0] + 0.2, house[1] - 2.2, 2.2), at(house[0] - 0.2, house[1] + 2.5, 1.3), 95),
+                                  (f"warte{k + 1}_unten", at(20, -52, -34), at(2, 0, -8), 70)):
+        eb.CAMERAS.append({"name": "ZEKIBM_WARTEN" if name == "warte2" else name, "body": w.name, "eye": list(map(float, eye)), "look": list(map(float, look_)), "up": list(map(float, d)), "fov": fov, "sun": list(map(float, sun))})
+
+
+def chamber(w):
+    """The house in the scar on the far side of the core: five plates, the door, the heart."""
+    house = w.building("herz", 0, 0, "herzkammer", (30, 12), r=12.5, up=0.3)
+    p, m = house
+    at = lambda x, y, z=0.0: w.inside(house, x, y, z)      # noqa: E731
+    apo = 11.0 * math.cos(math.pi / 12) - 0.3
+    w.put("herztor", at(0, -apo - 0.25), m, "Herztor", role="herztor", collider=True)
+    w.put("herz", at(0, 0, 3.4), m, "Herz", role="herz", collider=False, triggerHeight=0.0, triggerRadius=4.4)
+    # her sign at the back wall, once blind and once with open eyes (Heart.cs shows one of the two)
+    sign = (at(0, 7.4, 0.0), looking(m[:, 1], at(0, -8) - at(0, 7.4)))
+    for k, model in enumerate(("zeichen_dritte_zu", "zeichen_dritte")):
+        w.put(model, *sign, f"Zeichen_Trost_{k}", role="schwesterzeichen", index=k, scale=0.72, collider=k == 0)
+    w.light(at(0, 4.6, 5.2), (1.0, 0.85, 0.6), 9, 0.9, "Zeichenlampe")
+    w.reader("recorder", "Herz_Akelei", house, (3.7, -3.9, 0.02), (0, -10, 0))
+    for a in (30, 150, 210, 330):
+        q = np.array([math.cos(math.radians(a)), math.sin(math.radians(a))]) * 9.2
+        w.light(at(*q, 3.8), (0.62, 0.8, 1.0), 10, 0.8, "Kammerlampe")
+    # the five plates in an arc before the door, the wall beside them. The ground is level out to 24 m
+    s, middle = mt.Kern().sites["herz"], w.ground("herz")[0]
+
+    def flat(x, y):
+        q = at(x, y) - middle
+        return w.ground("herz", q @ s.east, q @ s.north)
+    for k in range(5):
+        q, u = flat((-8.7, -4.9, 0.0, 4.9, 8.7)[k], -(22.6, 20.7, 16.7)[abs(k - 2)])      # around the end of the path
+        away = q - at(0, 0)
+        w.put(f"platte_{k + 1}", q + u * 0.04, looking(u, away), f"Schlossplatte_{k + 1}", role="schlossplatte", index=k, collider=True, triggerHeight=0.9, triggerRadius=1.25)
+    q, u = flat(-13.2, -13.8)
+    w.wall("Herz_Wand", q + u * 0.1, looking(u, at(-1, -21) - q))
+    for x, y in ((11.8, -13.6), (9.5, -23.0), (-8.5, -22.5)):
+        q, u = flat(x, y)
+        lamp = "nomailampe_2" if 9 < x < 10 else "nomailampe"
+        w.put(lamp, q, stand(u, 30 * x), "Narbenlampe", collider=True, take=0.9)
+        if lamp == "nomailampe":
+            w.light(q + u * 4.4, (0.62, 0.8, 1.0), 17, 1.0, "Narbenlicht")
+    q, u = flat(0, -14.5)
+    w.light(q + u * 5.5, (1.0, 0.62, 0.36), 20, 1.0, "Torlicht")
+    w.reveal(p + m[:, 1] * 3, 40, "ZEKIBM_HERZ_FOUND")
+    w.nh("entryLocation", at(0, -20, 2.5), id="ZEKIBM_HERZ")
+    w.look("ZEKIBM_HERZ", at(-12, -33, 10), at(0.5, -6, 4.6), 66)
+    w.look("herz_platten", at(4.0, -30, 6.0), at(-1, -14, 1.2), 75)
+    w.look("herz_innen", at(-6.4, -7.2, 3.6), at(1.5, 3, 3.3), 92)
+    w.look("herz_tuer", at(2.2, -19.0, 2.6), at(0, 0, 3.0), 72)
 
 
 UP = np.array([0.0, 1, 0])
@@ -562,7 +663,7 @@ def config(w, size, gravity, orbit, tint, extra, base, scale, column):
 
 
 CARDS = {       # ship log, rumor mode: the tide work in the middle, Stumm left, Zank right, Schwermut above
-    "ZEKIBM_LABOR": (0, 0), "ZEKIBM_KERN": (-330, 330), "ZEKIBM_SCHWERMUT": (0, 620), "ZEKIBM_KANONE": (330, 330), "ZEKIBM_STURM": (-470, 700), "ZEKIBM_RINGE": (470, 700),
+    "ZEKIBM_LABOR": (0, 0), "ZEKIBM_KERN": (-330, 330), "ZEKIBM_SCHWERMUT": (0, 620), "ZEKIBM_KANONE": (330, 330), "ZEKIBM_STURM": (-470, 700), "ZEKIBM_RINGE": (470, 700), "ZEKIBM_WARTEN": (240, 1000), "ZEKIBM_HERZ": (-240, 1000),
     "ZEKIBM_STUMM": (-700, 60), "ZEKIBM_ZANK": (700, 60), "ZEKIBM_LANDEPLATZ": (-230, -360), "ZEKIBM_GLUTWARTE": (330, -360),
     "ZEKIBM_MARKT": (-960, -330), "ZEKIBM_SCHULE": (-1020, 380), "ZEKIBM_TIEFKAMMER": (-540, -680)}
 OFFSET = (4600, -1400)      # clear of the game's cards; the DLL moves the group further if something is there
@@ -660,7 +761,7 @@ def checks():
     for path in glob.glob(os.path.join(MOD, "planets/**/*.*"), recursive=True):
         if path.endswith((".json", ".xml")) and "shiplogs" not in path:
             told |= set(re.findall(r"ZEKIBM_[A-Z0-9]+(?:_[A-Z0-9]+)+", open(path, encoding="utf-8").read()))
-    told |= {whirl.RING["fact"], whirl.TORNADOES[0]["fact"], DATA["throttle"]["solvedFact"], DATA["ash"]["doneFact"]}
+    told |= {whirl.RING["fact"], whirl.TORNADOES[0]["fact"], DATA["throttle"]["solvedFact"], DATA["ash"]["doneFact"]} | {DATA["heart"][k] for k in ("openFact", "calmFact", "signFact")}
     facts = {f for _, fs in tx.cards().values() for f in fs}
     assert not facts - told, f"nie enthüllt: {facts - told}"
     spots = {e["id"] for c in CONFIGS.values() for e in c["Props"].get("entryLocation", [])}
@@ -670,15 +771,25 @@ def checks():
     # no tornado ever reaches the laboratory, the cannon, the ship on its landing place or Distel's camp
     sites = mt.Kern().sites
     for t in whirl.TORNADOES[1:]:
-        for name, size in (("labor", 26), ("kanone", 22), ("landung", 16), ("auge", 28)):
+        for name, size in (("labor", 26), ("kanone", 22), ("landung", 16), ("auge", 28), ("herz", 38)):
             arc = 122 * math.acos(float(np.clip(np.array(list(t["axis"].values())) @ sites[name].c, -1, 1)))
             left = arc - size - t["foot"] - t["reach"] * 0.6 - math.radians(t["wander"]) * 122
             assert left > 0, (name, t["axis"], round(left))
+    # nor do the columns come near a splinter, at any height it reaches down to
+    for spot in DATA["splitter"]:
+        q = np.array(list(spot.values()))
+        r = float(np.linalg.norm(q))
+        for t in whirl.TORNADOES:
+            a = np.array(list(t["axis"].values()))
+            off = r * math.sin(math.acos(np.clip(q @ a / r, -1, 1))) if q @ a > 0 else 1e9
+            wide = whirl.shaft(r) * 3 if t["calm"] else float(whirl.funnel(t, r - 122))
+            assert off - wide - t["reach"] - 0.3 * wide - math.radians(t["wander"]) * 122 - 42 > 150, (r, t["axis"], off)
+    assert ANSWER != sorted(ANSWER) and len(set(ANSWER)) == 3
     # the puzzle: some plates sound, some stay silent, and the signs differ from both
     rule = [a ^ b for a, b in zip(ZANK, STUMM)]
     assert 2 < sum(rule) < 6 and rule not in (ZANK, STUMM)
     names = [q["name"] for q in DATA["props"] if q.get("role")]
-    assert len(names) == 13, names
+    assert len(names) == 13 + 3 + 3 + 5 + 4, names
     for model, body, low, high in Place.fits:
         flag = "  <-- schief" if low < -0.8 or high > 0.6 else ""
         print(f"  Boden unter {model:12s} {low:+.2f} .. {high:+.2f} m{flag}")

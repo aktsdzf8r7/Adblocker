@@ -61,6 +61,15 @@ Kern bis zu den Wolken, Schwaden um die Kamera, Dunst und ein leuchtender Rand a
 und Bilder stehen in `tools/mysterium_gas.py`, die Rechnung in `Logic/Gas.cs`. Jenseits von 50 km schaltet New Horizons das
 Sonnenlicht ab; dort übernimmt `FarSun`. Die Supernova reicht nicht bis hierher, die Zeitschleife endet trotzdem.
 
+## Was zurückklopft (0.1.5, Grund zum Bleiben auf Schwermut)
+- Nach jedem Hammerschlag antwortet das Eisen der dritten Schwester mit drei Tönen. Jede Horchwarte hat genau einen davon aufgefangen.
+- Drei Splitter schweben bei 3900, 2200 und 900 m Abstand zum Kern, 520 bis 620 m neben der Lotsenkette. Je eine Reihe warmer Seitenbojen führt hin. Eigener Zug nach unten (6 m/s², 64 m Reichweite), weil Schwermuts Schwerkraft dort oben zu schwach zum Laufen ist.
+- Warten von außen nach innen: Enzian (vier Punkte), Fenchel (zwei Punkte), Holunder (fünf Punkte). Fenchels Rechner nennt die Regel: von außen nach innen lesen. Lösung: 4, 2, 5.
+- Herzkammer in der Narbe auf der Rückseite des Kerns (Breite −58, Länge −135): fünf Klangplatten, ein Tor ohne Griff. Drei Lampen am Tor zeigen, wie viele Töne es gehört hat. Nach drei falschen Tönen beginnt es neu.
+- Drinnen schlägt ein Herz aus Eisen. Wer nah herangeht, beruhigt Schwermut bis zum Ende der Zeitschleife: Der Nebel wird dünn, die umherziehenden Tornados legen sich.
+- Akelei hat die Tür wegen Farns Frage gebaut und die Schwester Trost genannt. Ihr Zeichen bleibt blind, bis die Drossel gelöst ist, denn es zeigt genau die Lösung der Platten im Labor.
+- Die Kammer darf nirgends ein Loch haben, durch das ein Spieler passt.
+
 ## Technik
 
 `FocalPoint`, `Sand`, `Funnel`, `Lava`, `volcanoes`, `gravityCannons`, `shuttles` von New Horizons. Eigene DLL: Modelle laden,

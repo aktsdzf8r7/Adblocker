@@ -6,7 +6,9 @@ tools/mysterium_build.py calls write_all().
 The story, in the order it happened:
   Schwermut swallowed a third sibling of Zank and Stumm; its iron core is what is left. Its tides knead Zank, Zank spits
   ash and stones at Stumm, and the city Grauwacht sinks. Akelei builds the tide work in the iron core: it pulls the ash
-  back. So that nobody is buried under it, a throttle only opens when both worlds agree. Both crews set out in the same
+  back. Its blows are answered: three listening stations on splinters of the swallowed sister each catch one tone of what
+  knocks back, and Akelei builds a house around it with a door, because a child asked why nobody opens to her.
+  So that nobody is buried under the ash, a throttle only opens when both worlds agree. Both crews set out in the same
   hour to bring the other their sign in person - and sat at each other's empty table when the ghost matter came.
 """
 import os
@@ -43,8 +45,9 @@ text("Labor_Rechner", "Labor im Kern, Werkrechner: was das Werk tut und warum es
     "ZEITPLAN DIESES DURCHLAUFS. ASCHESTRAHL BEGINNT: MINUTE 8. ASCHESTRAHL ENDET: MINUTE 26.",
     "WARNUNG: STERN DES SYSTEMS INSTABIL. ERWARTETER KOLLAPS: MINUTE 22. DAS WERK WIRD VIER MINUTEN ZU SPÄT FERTIG.",
     "URSACHE DER VERZÖGERUNG: DROSSEL GESCHLOSSEN. BEI OFFENER DROSSEL: SECHSFACHE GESCHWINDIGKEIT.",
-    "DROSSEL ÖFFNEN: ACHT PLATTEN STELLEN, DANN DIE SCHLAGPLATTE BETRETEN. BENÖTIGT: DIE ZEICHEN BEIDER WELTEN. VORHANDEN: KEINES."),
-    ("ZEKIBM_STUMM_RUMOR", "2"), ("ZEKIBM_ZANK_RUMOR", "2"), ("ZEKIBM_LABOR_UHR", "3,4"), ("ZEKIBM_LABOR_DROSSEL", "5,6"), ("ZEKIBM_TIEFKAMMER_RUMOR", "2,4"))
+    "DROSSEL ÖFFNEN: ACHT PLATTEN STELLEN, DANN DIE SCHLAGPLATTE BETRETEN. BENÖTIGT: DIE ZEICHEN BEIDER WELTEN. VORHANDEN: KEINES.",
+    "UNGEKLÄRT: NACH JEDEM SCHLAG KOMMT ETWAS ZURÜCK. ES IST KEIN ECHO. DREI HORCHWARTEN AUF SPLITTERN IM GAS HÖREN ZU. WEG DORTHIN: BOJEN MIT WARMEM LICHT, SIE ZWEIGEN VON DER BOJENKETTE AB."),
+    ("ZEKIBM_STUMM_RUMOR", "2"), ("ZEKIBM_ZANK_RUMOR", "2"), ("ZEKIBM_LABOR_UHR", "3,4"), ("ZEKIBM_LABOR_DROSSEL", "5,6"), ("ZEKIBM_TIEFKAMMER_RUMOR", "2,4"), ("ZEKIBM_WARTEN_RUMOR", "7"))
 
 text("Labor_Wand", "Labor im Kern, Schriftwand: der Fund der dritten Welt", [
     (1, None, "AKELEI: Wir haben den Kern von Schwermut vermessen. Er ist zu schwer, zu rein und zu jung für einen Gasriesen. Er ist nicht hier entstanden."),
@@ -85,6 +88,44 @@ text("Auge_Distel", "Eisenkern, unter dem Auge des Sturms, Distels Aufnahme am W
     "DISTEL: Der einzige Weg hinaus ist die Wand. Lasst euch werfen und fürchtet euch nicht, das dichte Gas fängt einen wieder auf. Danach geht es dem Klopfen nach zum Labor. Akelei fragt jedes Mal, was mit meinen Haaren passiert ist. Ich sage jedes Mal: Wetter."),
     ("ZEKIBM_STURM_WUNDE", "2,3"), ("ZEKIBM_RINGE_SCHWESTER", "4"), ("ZEKIBM_KERN_TORNADO", "5"), ("ZEKIBM_LABOR_RUMOR", "6"))
 
+# ================================================================================ Schwermut: what knocks back
+text("Warte_Enzian", "Äußere Horchwarte, Enzians Aufnahme im Haus: der erste Ton", chain(
+    "ENZIAN: Horchwarte eins, ganz außen. Unter mir ist nichts als Grau. Ich habe noch nie so gut gehört.",
+    "ENZIAN: Linde glaubt es nicht, also noch einmal fürs Protokoll: Der Hammer schlägt, und danach kommt etwas zurück. Ein Echo wiederholt. Das hier antwortet.",
+    "ENZIAN: Bis hier heraus kommt nur ein einziger Ton. Auf unserer Leiter ist es der mit den vier Punkten. Die Platte draußen spielt ihn nach jedem Schlag nach, auch wenn ich schlafe.",
+    "ENZIAN: Fenchel und Holunder sitzen tiefer im Gas, auch auf Splittern. Sie hören andere Töne als ich. Wir streiten noch, welcher davon der richtige ist."),
+    ("ZEKIBM_WARTEN_ANTWORT", "2"), ("ZEKIBM_WARTEN_TON1", "3"))
+
+text("Warte_Fenchel", "Mittlere Horchwarte, Rechner im Turm: der zweite Ton und die Reihenfolge", chain(
+    "HORCHWARTE ZWEI. BESATZUNG: FENCHEL. GEZÄHLTE ANTWORTEN: ZÄHLER VOLL.",
+    "TON DIESER WARTE: ZWEI PUNKTE. ABWEICHUNG SEIT BEGINN DER MESSUNG: KEINE.",
+    "REGEL, EINGEGEBEN VON FENCHEL: DER ERSTE TON IST DER KRÄFTIGSTE UND KOMMT AM WEITESTEN HINAUS. DER LETZTE SCHAFFT ES KAUM AUS DER TIEFE.",
+    "FOLGERUNG: ALLE DREI TÖNE SIND RICHTIG. WER IHRE GANZE ANTWORT WILL, LIEST DIE WARTEN VON AUSSEN NACH INNEN.",
+    "ANMERKUNG VON FENCHEL: ICH WEISS, DASS EISEN NICHT SPRICHT. ICH WEISS NUR NICHT, OB DAS EISEN DAS AUCH WEISS."),
+    ("ZEKIBM_WARTEN_TON2", "2"), ("ZEKIBM_WARTEN_REGEL", "3,4"))
+
+text("Warte_Holunder", "Innere Horchwarte, Holunders Aufnahme im Haus: der dritte Ton und woher er kommt", chain(
+    "HOLUNDER: Horchwarte drei. Wieder eine Saite gerissen. Sie reißen immer beim selben Ton, bei dem mit den fünf Punkten. Den hört niemand außer mir.",
+    "HOLUNDER: Ich habe die Harfe gedreht, bis ich wusste, woher er kommt. Nicht vom Labor. Von der Rückseite des Kerns, aus der großen Narbe im Eisen.",
+    "HOLUNDER: Akelei baut jetzt dort. Kein Labor, sagt Akelei, sondern ein Haus. Mit fünf Platten vor der Tür und ohne Griff.",
+    "HOLUNDER: Der Splitter unter mir gehört übrigens auch zu ihr. Er zieht einen noch ein wenig an sich, als wollte er nicht allein sein. Ich finde das angenehm."),
+    ("ZEKIBM_WARTEN_TON3", "1"), ("ZEKIBM_HERZ_RUMOR", "2,3"), ("ZEKIBM_WARTEN_SPLITTER", "4"))
+
+text("Herz_Wand", "Narbe im Eisenkern, Schriftwand vor dem Tor: wem es sich öffnet", [
+    (1, None, "AKELEI: Dieses Tor hat keinen Griff. Es öffnet sich nur für jemanden, der ihr zugehört hat. Drei Töne, so wie sie antwortet, vom ersten bis zum letzten."),
+    (2, 1, "ENZIAN: Und wer nur bei einer Warte war?"),
+    (3, 2, "AKELEI: Der soll auch die anderen besuchen. Zuhören dauert."),
+    (4, 1, "LINDE: Ich messe hinter dieser Wand einen Herzschlag in einem Klumpen Eisen. Das schreibe ich hierhin und in keinen einzigen Bericht.")],
+    ("ZEKIBM_HERZ_TOR", "1"), ("ZEKIBM_WARTEN_RUMOR3", "2,3"))
+
+text("Herz_Akelei", "Herzkammer, Akeleis Aufnahme: warum es eine Tür gibt und wie die dritte Schwester heißt", chain(
+    "AKELEI: Salbei hat mir geschrieben, was Farn beim Lied gefragt hat: Wenn sie klopft, warum macht ihr dann keiner auf? Ich wusste keine Antwort. Also habe ich eine Tür gebaut.",
+    "AKELEI: Alle denken, der Hammer hebt nur die Asche. Das tut er auch. Aber ich habe ihn auf ihren Takt gestimmt. Alle sechs Sekunden sagt er ihr: Wir sind hier.",
+    "AKELEI: Schwermut tobt, weil sie ruft und niemand kommt. Geh nah zu ihr hin. Enzian schwört, dass es draußen dann still wird.",
+    "AKELEI: Eine Welt braucht einen Namen. Sie heißt jetzt Trost. Zank, Stumm und Trost. Farn sagt, das reimt sich nicht. Ich habe gesagt: Noch nicht.",
+    "AKELEI: Ihr Zeichen dort ist noch blind. Es öffnet die Augen erst, wenn ihre Schwestern sich geeinigt haben. Nelke meint, sie sieht aus wie beide zusammen. Ich möchte es so gern sehen."),
+    ("ZEKIBM_HERZ_TUER", "1,2"), ("ZEKIBM_HERZ_NAME", "4"), ("ZEKIBM_HERZ_BLIND", "5"))
+
 # ================================================================================ Stumm: the city Grauwacht
 text("Landeplatz_Wand", "Grauwacht, Landeplatz, Schriftwand neben Zanks Zeichen: die Wartenden von Zank", [
     (1, None, "GINSTER: Wir sind da, Grauwacht! Wir haben euch Zanks Zeichen gebracht. Es war schwer, und Eibe hat die ganze Zeit gesungen."),
@@ -108,7 +149,7 @@ text("Schule_Wand", "Grauwacht, Schule, Schriftwand: das Spiel der Geschwister",
     (3, 2, "NELKE: Beide zu ist auch gleich! Das vergisst Farn immer!"),
     (4, 1, "SALBEI: Und nun das Lied: Drei Schwestern gingen im Kreis herum, die eine war laut, die andre war stumm, die dritte ging zu nah an den Riesen heran. Nun klopft sie von innen, so fest sie nur kann."),
     (5, 4, "FARN: Salbei, wenn sie klopft, warum macht ihr dann keiner auf?")],
-    ("ZEKIBM_SCHULE_SPIEL", "2,3"), ("ZEKIBM_SCHULE_LIED", "4"))
+    ("ZEKIBM_SCHULE_SPIEL", "2,3"), ("ZEKIBM_SCHULE_LIED", "4"), ("ZEKIBM_HERZ_RUMOR2", "5"))
 
 text("Turm_Kresse", "Grauwacht, oberste Stube eines Turmhauses: Kresses Nachricht an die Nachbarn", chain(
     "KRESSE: An alle, die mein Haus suchen: Ich bin mit Mohn nach Zank geflogen. Der Schlüssel liegt, wo er immer liegt.",
@@ -193,6 +234,30 @@ SCHWERMUT = (
             fact("ZEKIBM_KERN_FOUND", "Tief in Schwermut liegt eine Kugel aus blankem, reinem Eisen, so groß wie ein kleiner Mond."),
             fact("ZEKIBM_KERN_TORNADO", "Über den Kern ziehen Tornados. Sie saugen alles an, wirbeln es einmal herum und schleudern es Hunderte Meter weit weg."),
             fact("ZEKIBM_KERN_DRITTE", "Der Eisenkern ist der Rest einer dritten Welt. Zank, Stumm und sie waren Geschwister, bis Schwermut sie verschluckt hat."),
+        ]),
+        entry("ZEKIBM_WARTEN", "Die Horchwarten", [
+            rumor("ZEKIBM_WARTEN_RUMOR", "Etwas klopft zurück", "Laut Werkrechner kommt nach jedem Hammerschlag etwas zurück. Drei Horchwarten im Gas haben zugehört. Bojen mit warmem Licht führen hin.", "ZEKIBM_LABOR"),
+            rumor("ZEKIBM_WARTEN_RUMOR2", "Warmes Licht im Nebel", "Von der Bojenkette in Schwermut zweigen an drei Stellen Bojen mit warmem Licht ab.", "ZEKIBM_SCHWERMUT"),
+            rumor("ZEKIBM_WARTEN_RUMOR3", "Drei Töne hintereinander", "Das Tor in der Narbe will drei Töne hören. Jede Horchwarte kennt nur einen davon.", "ZEKIBM_HERZ"),
+            fact("ZEKIBM_WARTEN_FOUND", "Mitten im Gas schweben drei Splitter aus Eisen. Auf jedem steht eine Horchwarte der Nomai mit einer Platte, die nach jedem Hammerschlag einen Ton spielt."),
+            fact("ZEKIBM_WARTEN_ANTWORT", "Enzian war sicher: Was nach dem Hammerschlag zurückkommt, ist kein Echo. Es ist eine Antwort."),
+            fact("ZEKIBM_WARTEN_TON1", "Die äußere Warte hört den Ton mit vier Punkten."),
+            fact("ZEKIBM_WARTEN_TON2", "Die mittlere Warte hört den Ton mit zwei Punkten."),
+            fact("ZEKIBM_WARTEN_TON3", "Die innere Warte hört den Ton mit fünf Punkten."),
+            fact("ZEKIBM_WARTEN_REGEL", "Der erste Ton kommt am weitesten hinaus, der letzte kaum aus der Tiefe. Die Antwort liest man von außen nach innen."),
+            fact("ZEKIBM_WARTEN_SPLITTER", "Auch die Splitter sind Teile der dritten Schwester. Ihr Eisen zieht noch immer ein wenig."),
+        ]),
+        entry("ZEKIBM_HERZ", "Das Haus in der Narbe", [
+            rumor("ZEKIBM_HERZ_RUMOR", "Die Rückseite des Kerns", "Die Antwort kommt aus einer großen Narbe auf der Rückseite des Eisenkerns. Akelei hat dort ein Haus gebaut, mit fünf Platten vor der Tür.", "ZEKIBM_WARTEN"),
+            rumor("ZEKIBM_HERZ_RUMOR2", "Warum macht ihr keiner auf?", "Das Kind Farn fragte: Wenn die dritte Schwester klopft, warum macht ihr dann keiner auf?", "ZEKIBM_SCHULE"),
+            fact("ZEKIBM_HERZ_FOUND", "In einer Mulde auf der Rückseite des Kerns steht ein Nomai-Haus. Eisen ist darum herumgewachsen wie Finger."),
+            fact("ZEKIBM_HERZ_TOR", "Das Tor öffnet sich nur für jemanden, der zugehört hat: drei Töne, in der Reihenfolge, in der sie antwortet."),
+            fact("ZEKIBM_HERZ_OFFEN", "Ich habe ihre Antwort auf den fünf Platten gespielt. Das Tor hat sich geöffnet."),
+            fact("ZEKIBM_HERZ_TUER", "Akelei hat diese Tür wegen Farns Frage gebaut. Und der Hammer schlägt in ihrem Takt, damit sie weiß, dass jemand da ist."),
+            fact("ZEKIBM_HERZ_NAME", "Die dritte Schwester hat einen Namen bekommen: Trost."),
+            fact("ZEKIBM_HERZ_STILLE", "Im Haus schlägt ein Herz aus Eisen. Als ich bei ihm war, wurde es draußen ruhig: Die Tornados haben sich gelegt, und das Gas ist dünn geworden."),
+            fact("ZEKIBM_HERZ_BLIND", "In der Kammer steht das Zeichen der dritten Schwester. Es ist blind, solange Zank und Stumm sich nicht einig sind."),
+            fact("ZEKIBM_HERZ_ZEICHEN", "Seit die Drossel offen ist, sieht ihr Zeichen. Offen sind genau die Augen, in denen Zank und Stumm sich streiten: Es ist die Einstellung der Platten im Labor."),
         ]),
         entry("ZEKIBM_LABOR", "Das Gezeitenwerk", [
             rumor("ZEKIBM_LABOR_RUMOR", "Woher das Klopfen kommt", "Das Klopfen wird lauter, je tiefer man in Schwermut hineinfliegt.", "ZEKIBM_SCHWERMUT"),

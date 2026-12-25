@@ -226,6 +226,7 @@ class Kern(PlaneWorld):
         self.sites["kanone"] = Site(*spot(18, 0, 62, 6, 122.0), 121.0, 15.0, 22.0)
         self.sites["landung"] = Site(*spot(18, 0, -8, 56, 122.0), 121.5, 13.0, 20.0)
         self.sites["auge"] = Site(-20, -70, 121.5, 10.0, 17.0)       # under the eye of the storm, see mysterium_sturm.SPOT
+        self.sites["herz"] = Site(-58, -135, 113.0, 24.0, 40.0)      # a scar on the far side, with the chamber in it
 
     def lamellae(self, d):
         """0..1: the bands of the etched iron; every grain of the metal has its own three directions"""

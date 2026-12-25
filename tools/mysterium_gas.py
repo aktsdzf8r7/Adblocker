@@ -13,11 +13,12 @@ import numpy as np
 
 CLOUD = 7000.0              # radius of Schwermut's clouds
 GAS = {
-    "body": "Schwermut", "cloud": CLOUD, "core": 232.0, "fine": 42.0, "coarse": 115.0, "tile": 820.0,
-    "sightCore": 330.0, "sight": 150.0, "lampSight": 420.0,
+    "body": "Schwermut", "cloud": CLOUD, "core": 176.0, "fine": 38.0, "coarse": 115.0, "tile": 820.0,
+    "sightCore": 210.0, "sight": 105.0, "lampSight": 330.0,
+    "mistFirst": 15.0, "mistLast": 260.0, "mistLayers": 13, "mistCore": 125.0, "mist": 72.0,
     "coreColor": [0.34, 0.35, 0.40], "deepColor": [0.24, 0.24, 0.275], "topColor": [0.47, 0.47, 0.51],
     "haze": [70.0, 200.0, 380.0, 620.0, 930.0, 1320.0, 1800.0, 2400.0], "hazeScale": 1000.0, "hazeStrength": 0.27,
-    "rimEnd": 1.5, "rimStrength": 0.96, "wisps": 110, "wispBox": 640.0, "wispStrength": 0.30, "wind": 9.0, "arrival": 13600.0,
+    "rimEnd": 1.5, "rimStrength": 0.96, "wisps": 150, "wispBox": 460.0, "wispStrength": 0.42, "wind": 9.0, "arrival": 13600.0,
     "gasTexture": "assets/textures/gas.png", "hazeTexture": "assets/textures/dunst.png", "wispTexture": "assets/textures/schwaden.png", "lampTexture": "assets/textures/lampe.png",
 }
 
@@ -90,6 +91,14 @@ def shell_alpha(spacing, s, d):
     return (1 - math.exp(-spacing / s)) * float(smooth(0, spacing, abs(d)))
 
 
+def mist(r):
+    """Radii and opacities of the fog around the camera."""
+    g = GAS
+    s = g["mistCore"] + (g["mist"] - g["mistCore"]) * float(smooth(g["core"] * 1.3, g["core"] * 4, r))
+    q = [g["mistFirst"] * (g["mistLast"] / g["mistFirst"]) ** (i / (g["mistLayers"] - 1)) for i in range(g["mistLayers"])]
+    return q, [1 - math.exp(-(b - a) / s) for a, b in zip([0.0] + q, q)]
+
+
 def tone(r):
     g = GAS
     a, b, c = (np.array(g[k]) for k in ("coreColor", "deepColor", "topColor"))
@@ -121,4 +130,4 @@ def under_sun(r, cos_sun):
 
 
 def wisp_fade(d, box):
-    return smooth(38, 105, d) * (1 - smooth(box * 0.32, box * 0.5, d))
+    return smooth(27, 80, d) * (1 - smooth(box * 0.32, box * 0.5, d))

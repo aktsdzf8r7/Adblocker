@@ -61,6 +61,20 @@
       }
     },
     {
+      "id": "ZEKIBM_WARTEN",
+      "position": {
+        "x": 4840,
+        "y": -400
+      }
+    },
+    {
+      "id": "ZEKIBM_HERZ",
+      "position": {
+        "x": 4360,
+        "y": -400
+      }
+    },
+    {
       "id": "ZEKIBM_STUMM",
       "position": {
         "x": 3900,

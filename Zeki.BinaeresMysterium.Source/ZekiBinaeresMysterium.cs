@@ -48,6 +48,7 @@ public class ZekiBinaeresMysterium : ModBehaviour
         // every part on its own: if one fails, the rest still works
         Guard("Asche", () => AshStream.Setup(this, data));
         Guard("Drossel", () => Throttle.Setup(data));
+        Guard("Herz", () => Heart.Setup(data));
         Guard("Modelle", () => ModelPlacer.PlaceAll(this, data));
         Guard("Nebel", () => GasGiant.Setup(this, data));
         Guard("Ferne Sonne", () => FarSun.Setup(this, data));

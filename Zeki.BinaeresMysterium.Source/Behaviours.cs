@@ -12,6 +12,12 @@ public static class Behaviours
             case "platte": Trigger<SignPlate>(go, p).Index = p.index; break;
             case "schlagplatte": Trigger<HammerPlate>(go, p); break;
             case "hammer": go.AddComponent<TideHammer>(); break;
+            case "ton": Trigger<HeardPlate>(go, p).Index = p.index; break;
+            case "schlossplatte": Trigger<LockPlate>(go, p).Index = p.index; break;
+            case "herztor": go.AddComponent<HeartDoor>(); break;
+            case "herz": Trigger<IronHeart>(go, p); break;
+            case "schwesterzeichen": go.AddComponent<SisterSign>().Seeing = p.index == 1; break;
+            case "scherbe": IronPull.Attach(go, ZekiBinaeresMysterium.Instance.NewHorizons.GetPlanet(p.body).GetComponent<OWRigidbody>()); break;
             case "ring":
                 Object.Destroy(go.GetComponent<Spinner>());
                 go.AddComponent<TideRing>().Speed = p.spin;

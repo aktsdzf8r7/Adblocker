@@ -14,6 +14,7 @@ public class Placements
     public MeteorData meteors;
     public AshData ash;
     public ThrottleData throttle;
+    public HeartData heart;
     public GasData gas;
     public string signalBody;
 
@@ -99,6 +100,17 @@ public class ThrottleData
     public string solvedFact;
 }
 
+/// <summary>The third sister's answer and the chamber that opens to it, see Heart.</summary>
+public class HeartData
+{
+    /// <summary>The plates (0..4) that make her answer, first to last, and the tones of all five.</summary>
+    public int[] song;
+    public float[] tones;
+    /// <summary>The splinters' own gravity: metres it reaches, m/s².</summary>
+    public float pullRadius, pull;
+    public string openFact, calmFact, signFact;
+}
+
 /// <summary>Schwermut's fog, see GasGiant. The numbers come from tools/mysterium_gas.py.</summary>
 public class GasData
 {
@@ -107,6 +119,9 @@ public class GasData
     public float cloud, core, fine, coarse, tile;
     /// <summary>Metres after which a third of the light is left: near the core, in the gas, for the buoys' lamps.</summary>
     public float sightCore, sight, lampSight;
+    /// <summary>Fog around the camera: nearest and furthest layer, their number, and how far one sees in it near the core and in the gas.</summary>
+    public float mistFirst, mistLast, mistCore, mist;
+    public int mistLayers;
     public float[] coreColor, deepColor, topColor;
     /// <summary>Haze above the clouds: heights of its shells, height scale, opacity at the clouds.</summary>
     public float[] haze;
@@ -139,7 +154,7 @@ public class StormData
     public string discTexture, veilTexture, wallTexture;
 }
 
-/// <summary>One of the tornadoes on Schwermut's core, see Tornado.</summary>
+/// <summary>One of the tornadoes that stand on Schwermut's core, see Tornado.</summary>
 public class TornadoData
 {
     public Vec axis = new();

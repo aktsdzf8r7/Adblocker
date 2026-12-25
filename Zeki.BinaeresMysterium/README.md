@@ -6,9 +6,10 @@ Weit hinter allem, was du kennst, zieht ein Gasriese seine Bahn, so groß, dass 
 
 ## Die drei Welten
 
-- **Schwermut** ist der Riese: 7000 Meter dichtes graues und schwarzes Gas, in dem man nur ein paar hundert Meter weit sieht. Ganz innen liegt ein kleiner Kern aus reinem Eisen. Darauf stehen ein Nomai-Labor und eine Gravitationskanone mit Shuttle. Lotsenbojen weisen den Weg hinein, die oberste blinkt schon von weitem über den Wolken.
+- **Schwermut** ist der Riese: 7000 Meter dichtes graues und schwarzes Gas, in dem man oben gut hundert Meter weit sieht. Bojen und Lampen leuchten weiter. Ganz innen liegt ein kleiner Kern aus reinem Eisen. Darauf stehen ein Nomai-Labor und eine Gravitationskanone mit Shuttle. Lotsenbojen weisen den Weg hinein, die oberste blinkt schon von weitem über den Wolken.
   - Ein **Wirbelsturm**, über fünf Kilometer breit, steht immer über derselben Stelle. An seiner Wand reißt der Wind Schiff und Spieler mit. Im Auge ist die Luft klar, und ein Schacht führt bis zum Kern hinunter.
-  - Auf dem Kern ziehen **Tornados** umher. Sie saugen alles an, wirbeln es einmal herum und schleudern es bis zu mehrere Hundert Meter weit weg. Der größte ist das untere Ende des Sturms.
+  - Zwischen Kern und Wolken stehen **Tornados**, unten schmal und oben mehrere Hundert Meter breit. Sie saugen alles an, wirbeln es einmal herum und schleudern es bis zu mehrere Hundert Meter weit weg. Der größte ist das untere Ende des Sturms.
+  - Im Gas schweben drei **Splitter aus Eisen** mit alten Horchwarten der Nomai. Bojen mit warmem Licht führen hin.
   - Schräge **Ringe** aus Staub und Eisenbrocken liegen um den Riesen, mit seinem Schatten darauf. Die Brocken sind fest: Man kann darauf landen, aber auch dagegen fliegen.
 - **Stumm** ist die Aschewelt. Unter der Asche liegt die Stadt Grauwacht. Am Anfang ragen nur ihre höchsten Türme heraus.
 - **Zank** ist die Lavawelt. Ihre Vulkane bewerfen Stumm ohne Pause mit Gestein.
@@ -27,6 +28,15 @@ Die Nomai-Bauten stehen seit 281 000 Jahren leer, und so sehen sie auch aus: Dä
 
 1. Installiere **New Horizons** über den Outer Wilds Mod Manager.
 2. Entpacke die Zip in den Ordner `OWML/Mods`, sodass dort der Ordner `Zeki.BinaeresMysterium` liegt.
+
+## Neu in 0.1.5
+
+- **Schwermut hat ein eigenes Rätsel.** Nach jedem Hammerschlag klopft etwas zurück. Wer herausfinden will, was das ist, sucht drei Horchwarten im Gas und ein verschlossenes Haus auf der Rückseite des Kerns.
+- **Drei schwebende Splitter** aus Eisen mit je einer eigenen Horchwarte: ein Kran mit Trichter, ein Turm mit großer Schale und eine Harfe mit gerissenen Saiten. Auf den Splittern kann man landen und laufen.
+- **Eine Belohnung, die den Planeten verändert,** bis die Zeitschleife endet.
+- **Der Nebel ist viel dichter.** Er liegt jetzt auch rund um die Kamera und nicht nur zwischen oben und unten.
+- **Die Tornados reichen vom Kern bis zu den Wolken** und werden nach oben immer breiter. Auch weit oben im Gas packen sie zu.
+- Fünf neue Texte, zwei neue Karten im Logbuch und drei neue Signale auf der Frequenz „Klopfen“.
 
 ## Neu in 0.1.4
 

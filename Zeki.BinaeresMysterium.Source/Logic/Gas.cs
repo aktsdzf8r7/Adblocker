@@ -32,6 +32,20 @@ public static class Gas
     public static float ShellAlpha(float spacing, float sight, float cameraToShell) =>
         (1f - (float)Math.Exp(-spacing / sight)) * Smooth(0f, spacing, Math.Abs(cameraToShell));
 
+    /// <summary>
+    /// Radii of the fog around the camera. The shells lie level, so along them one would see for hundreds of metres; these
+    /// close the view on every side. Many thin layers: none of them may show as a line on the ground.
+    /// </summary>
+    public static float[] Mist(float first, float last, int count)
+    {
+        var radii = new float[count];
+        for (var i = 0; i < count; i++) radii[i] = first * (float)Math.Pow(last / first, i / (count - 1.0));
+        return radii;
+    }
+
+    /// <summary>Opacity of one layer of that fog. The rooms of the buildings, smaller than the first layer, stay clear.</summary>
+    public static float MistAlpha(float radius, float before, float sight) => 1f - (float)Math.Exp(-(radius - before) / sight);
+
     /// <summary>Haze above the clouds: opaque below, thin outside.</summary>
     public static float HazeAlpha(float height, float scale, float strength) => strength * (float)Math.Exp(-height / scale);
 
@@ -51,7 +65,7 @@ public static class Gas
     }
 
     /// <summary>Visibility of a wisp at this distance: none right in front of the eyes (or inside a building), none at the edge of the box.</summary>
-    public static float WispFade(float distance, float box) => Smooth(38f, 105f, distance) * (1f - Smooth(box * 0.32f, box * 0.5f, distance));
+    public static float WispFade(float distance, float box) => Smooth(27f, 80f, distance) * (1f - Smooth(box * 0.32f, box * 0.5f, distance));
 
     /// <summary>Where in the plane through the centre a ray passes that misses the centre by `b`, seen from `distance`.</summary>
     public static float PlaneRadius(float b, float distance) => b / (float)Math.Sqrt(Math.Max(1e-4, 1.0 - (double)b * b / ((double)distance * distance)));

@@ -30,6 +30,11 @@
     <ParentID>5</ParentID>
     <Text>DROSSEL ÖFFNEN: ACHT PLATTEN STELLEN, DANN DIE SCHLAGPLATTE BETRETEN. BENÖTIGT: DIE ZEICHEN BEIDER WELTEN. VORHANDEN: KEINES.</Text>
   </TextBlock>
+  <TextBlock>
+    <ID>7</ID>
+    <ParentID>6</ParentID>
+    <Text>UNGEKLÄRT: NACH JEDEM SCHLAG KOMMT ETWAS ZURÜCK. ES IST KEIN ECHO. DREI HORCHWARTEN AUF SPLITTERN IM GAS HÖREN ZU. WEG DORTHIN: BOJEN MIT WARMEM LICHT, SIE ZWEIGEN VON DER BOJENKETTE AB.</Text>
+  </TextBlock>
   <ShipLogConditions>
     <RevealFact>
       <FactID>ZEKIBM_STUMM_RUMOR</FactID>
@@ -50,6 +55,10 @@
     <RevealFact>
       <FactID>ZEKIBM_TIEFKAMMER_RUMOR</FactID>
       <Condition>2,4</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_WARTEN_RUMOR</FactID>
+      <Condition>7</Condition>
     </RevealFact>
   </ShipLogConditions>
 </NomaiObject>

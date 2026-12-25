@@ -97,6 +97,106 @@
       </ExploreFact>
     </Entry>
     <Entry>
+      <ID>ZEKIBM_WARTEN</ID>
+      <Name>Die Horchwarten</Name>
+      <Curiosity>ZEKIBM_LABOR</Curiosity>
+      <RumorFact>
+        <ID>ZEKIBM_WARTEN_RUMOR</ID>
+        <SourceID>ZEKIBM_LABOR</SourceID>
+        <RumorName>Etwas klopft zurück</RumorName>
+        <Text>Laut Werkrechner kommt nach jedem Hammerschlag etwas zurück. Drei Horchwarten im Gas haben zugehört. Bojen mit warmem Licht führen hin.</Text>
+      </RumorFact>
+      <RumorFact>
+        <ID>ZEKIBM_WARTEN_RUMOR2</ID>
+        <SourceID>ZEKIBM_SCHWERMUT</SourceID>
+        <RumorName>Warmes Licht im Nebel</RumorName>
+        <Text>Von der Bojenkette in Schwermut zweigen an drei Stellen Bojen mit warmem Licht ab.</Text>
+      </RumorFact>
+      <RumorFact>
+        <ID>ZEKIBM_WARTEN_RUMOR3</ID>
+        <SourceID>ZEKIBM_HERZ</SourceID>
+        <RumorName>Drei Töne hintereinander</RumorName>
+        <Text>Das Tor in der Narbe will drei Töne hören. Jede Horchwarte kennt nur einen davon.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIBM_WARTEN_FOUND</ID>
+        <Text>Mitten im Gas schweben drei Splitter aus Eisen. Auf jedem steht eine Horchwarte der Nomai mit einer Platte, die nach jedem Hammerschlag einen Ton spielt.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_WARTEN_ANTWORT</ID>
+        <Text>Enzian war sicher: Was nach dem Hammerschlag zurückkommt, ist kein Echo. Es ist eine Antwort.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_WARTEN_TON1</ID>
+        <Text>Die äußere Warte hört den Ton mit vier Punkten.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_WARTEN_TON2</ID>
+        <Text>Die mittlere Warte hört den Ton mit zwei Punkten.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_WARTEN_TON3</ID>
+        <Text>Die innere Warte hört den Ton mit fünf Punkten.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_WARTEN_REGEL</ID>
+        <Text>Der erste Ton kommt am weitesten hinaus, der letzte kaum aus der Tiefe. Die Antwort liest man von außen nach innen.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_WARTEN_SPLITTER</ID>
+        <Text>Auch die Splitter sind Teile der dritten Schwester. Ihr Eisen zieht noch immer ein wenig.</Text>
+      </ExploreFact>
+    </Entry>
+    <Entry>
+      <ID>ZEKIBM_HERZ</ID>
+      <Name>Das Haus in der Narbe</Name>
+      <Curiosity>ZEKIBM_LABOR</Curiosity>
+      <RumorFact>
+        <ID>ZEKIBM_HERZ_RUMOR</ID>
+        <SourceID>ZEKIBM_WARTEN</SourceID>
+        <RumorName>Die Rückseite des Kerns</RumorName>
+        <Text>Die Antwort kommt aus einer großen Narbe auf der Rückseite des Eisenkerns. Akelei hat dort ein Haus gebaut, mit fünf Platten vor der Tür.</Text>
+      </RumorFact>
+      <RumorFact>
+        <ID>ZEKIBM_HERZ_RUMOR2</ID>
+        <SourceID>ZEKIBM_SCHULE</SourceID>
+        <RumorName>Warum macht ihr keiner auf?</RumorName>
+        <Text>Das Kind Farn fragte: Wenn die dritte Schwester klopft, warum macht ihr dann keiner auf?</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIBM_HERZ_FOUND</ID>
+        <Text>In einer Mulde auf der Rückseite des Kerns steht ein Nomai-Haus. Eisen ist darum herumgewachsen wie Finger.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_HERZ_TOR</ID>
+        <Text>Das Tor öffnet sich nur für jemanden, der zugehört hat: drei Töne, in der Reihenfolge, in der sie antwortet.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_HERZ_OFFEN</ID>
+        <Text>Ich habe ihre Antwort auf den fünf Platten gespielt. Das Tor hat sich geöffnet.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_HERZ_TUER</ID>
+        <Text>Akelei hat diese Tür wegen Farns Frage gebaut. Und der Hammer schlägt in ihrem Takt, damit sie weiß, dass jemand da ist.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_HERZ_NAME</ID>
+        <Text>Die dritte Schwester hat einen Namen bekommen: Trost.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_HERZ_STILLE</ID>
+        <Text>Im Haus schlägt ein Herz aus Eisen. Als ich bei ihm war, wurde es draußen ruhig: Die Tornados haben sich gelegt, und das Gas ist dünn geworden.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_HERZ_BLIND</ID>
+        <Text>In der Kammer steht das Zeichen der dritten Schwester. Es ist blind, solange Zank und Stumm sich nicht einig sind.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_HERZ_ZEICHEN</ID>
+        <Text>Seit die Drossel offen ist, sieht ihr Zeichen. Offen sind genau die Augen, in denen Zank und Stumm sich streiten: Es ist die Einstellung der Platten im Labor.</Text>
+      </ExploreFact>
+    </Entry>
+    <Entry>
       <ID>ZEKIBM_LABOR</ID>
       <Name>Das Gezeitenwerk</Name>
       <IsCuriosity/>

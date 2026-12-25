@@ -34,5 +34,9 @@
       <FactID>ZEKIBM_SCHULE_LIED</FactID>
       <Condition>4</Condition>
     </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_HERZ_RUMOR2</FactID>
+      <Condition>5</Condition>
+    </RevealFact>
   </ShipLogConditions>
 </NomaiObject>

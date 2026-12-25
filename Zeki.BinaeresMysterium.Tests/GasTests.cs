@@ -7,7 +7,8 @@ using ZekiBinaeresMysterium.Logic;
 public class GasTests
 {
     // as in tools/mysterium_gas.py
-    private const float Core = 232f, Cloud = 7000f, Fine = 42f, Coarse = 115f, SightCore = 330f, Sight = 150f, Box = 640f;
+    private const float Core = 176f, Cloud = 7000f, Fine = 38f, Coarse = 115f, SightCore = 210f, Sight = 105f, Box = 460f;
+    private const float MistFirst = 15f, MistLast = 260f, MistCore = 125f, MistSight = 72f;
     private static readonly List<float> Radii = Gas.Shells(Core, Cloud, Fine, Coarse);
 
     /// <summary>Share of light that still comes through on the straight radial way from `from` to `to`, camera at `from`.</summary>
@@ -20,7 +21,14 @@ public class GasTests
             var spacing = i + 1 < Radii.Count ? Radii[i + 1] - Radii[i] : Radii[i] - Radii[i - 1];
             left *= 1 - Gas.ShellAlpha(spacing, Gas.Sight(Radii[i], Core, Cloud, SightCore, Sight), Radii[i] - from);
         }
-        return left;
+        return left * ThroughMist(Math.Abs(to - from), from);
+    }
+
+    /// <summary>The fog around the camera alone: what one sees along a shell, where none of them lies in between.</summary>
+    private static double ThroughMist(float distance, float r)
+    {
+        var radii = Gas.Mist(MistFirst, MistLast, 13);
+        return radii.Select((x, i) => x < distance ? 1.0 - Gas.MistAlpha(x, i == 0 ? 0f : radii[i - 1], Gas.Sight(r, Core, Cloud, MistCore, MistSight)) : 1.0).Aggregate(1.0, (a, b) => a * b);
     }
 
     [Fact]
@@ -36,19 +44,31 @@ public class GasTests
     [InlineData(1500f)]
     [InlineData(3333f)]
     [InlineData(6400f)]
-    public void DeepInTheGasNothingIsSeenAfterAKilometre(float r)
+    public void DeepInTheGasNothingIsSeenAfterAFewHundredMetres(float r)
     {
-        Assert.True(Through(r, r - 1000f) < 0.02);
-        Assert.True(Through(r, r + 550f) < 0.1);
-        Assert.True(Through(r, r - 60f) > 0.5);        // but not blind either
+        Assert.True(Through(r, r - 300f) < 0.03);
+        Assert.True(Through(r, r + 300f) < 0.03);
+        Assert.True(Through(r, r - 25f) > 0.5);        // but not blind either
     }
 
     [Fact]
     public void TheCoreAppearsInTimeToLand()
     {
-        Assert.True(Through(1100f, 135f) < 0.05);       // still hidden
-        Assert.InRange(Through(420f, 135f), 0.35, 0.8);     // 290 m above the ground: there it is, in the haze
-        Assert.True(Through(135f, 1100f) < 0.06);       // from the ground there is no sky
+        Assert.True(Through(700f, 135f) < 0.02);       // still hidden
+        Assert.InRange(Through(230f, 135f), 0.2, 0.7);     // 95 m above the ground: there it is, in the haze
+        Assert.True(Through(135f, 600f) < 0.02);       // from the ground there is no sky
+    }
+
+    [Fact]
+    public void TheFogIsJustAsThickSideways()
+    {
+        Assert.InRange(ThroughMist(300f, 3000f), 0.0, 0.05);
+        Assert.InRange(ThroughMist(40f, 3000f), 0.45, 0.8);
+        Assert.InRange(ThroughMist(45f, 125f), 0.6, 0.9);       // on the core one sees the next lamps
+        Assert.Equal(1.0, ThroughMist(14f, 125f));              // and rooms are clear
+        var radii = Gas.Mist(MistFirst, MistLast, 13);
+        for (var i = 1; i < 13; i++) Assert.True(Gas.MistAlpha(radii[i], radii[i - 1], MistSight) < 0.62, "one layer must not look like a wall");
+        Assert.Equal(MistLast, radii[12], 1);
     }
 
     [Fact]
@@ -75,7 +95,7 @@ public class GasTests
     public void WispsAreInvisibleWhereTheyJumpAndInsideRooms()
     {
         Assert.Equal(0f, Gas.WispFade(Box / 2f, Box));
-        Assert.Equal(0f, Gas.WispFade(30f, Box));
+        Assert.Equal(0f, Gas.WispFade(27f, Box));
         Assert.Equal(1f, Gas.WispFade(150f, Box), 2);
     }
 

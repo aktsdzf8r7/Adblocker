@@ -112,6 +112,8 @@ public class HammerPlate : PlayerTrigger
 public class TideHammer : MonoBehaviour
 {
     private static TideHammer _instance;
+    /// <summary>When the hammer last hit the anvil (Time.time).</summary>
+    public static float Struck = -99f;
     private Vector3 _rest;
     private float _phase;
 
@@ -132,7 +134,11 @@ public class TideHammer : MonoBehaviour
         var before = _phase;
         _phase += Time.deltaTime / (Throttle.Open ? 1.6f : 6f);
         // up for most of the beat, then down at once
-        if (before < 0.96f && _phase >= 0.96f) Tones.PlayAt(transform, 55f, 0.8f, 2.2f);
+        if (before < 0.96f && _phase >= 0.96f)
+        {
+            Struck = Time.time;
+            Tones.PlayAt(transform, 55f, 0.8f, 2.2f);
+        }
         if (_phase >= 1f) _phase -= 1f;
         var lift = _phase < 0.86f ? Mathf.SmoothStep(0f, 1f, _phase / 0.86f) : 1f - Mathf.Pow(Mathf.Clamp01((_phase - 0.86f) / 0.1f), 2f);
         transform.localPosition = _rest + transform.localRotation * Vector3.up * (2.6f * lift);
