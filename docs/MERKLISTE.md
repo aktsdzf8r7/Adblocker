@@ -1,15 +1,10 @@
 # Merkliste – kommt NACH „Das Binäre Mysterium“
 
-Vorgabe: Das Binäre Mysterium hat höchste Priorität. Bis es fertig ist, wird hier nur notiert, nichts gebaut.
+Vorgabe: Das Binäre Mysterium hat höchste Priorität. Hier wird nur notiert, gebaut wird auf ausdrücklichen Wunsch.
 
-## Die Aussendungseinheit (Zeki.ISAE) → 1.8.0
-- [ ] Module waren viel zu klein, eng und nicht aus Glas wie bei der Sondenkanone um Giant's Deep.
-      Der neue Entwurf steht in `tools/isae_module.py` (`glass_hall`: Radius 22–23 m, bis 28 m hoch, Glasfelder, zerbrochene
-      Scheiben). Probebilder waren gut. Noch zu tun: Rückseiten der inneren Pulte verzieren, Gesamtexport
-      (`tools/isae_models.py`), `tools/isae_build.py`, Prüfungen, Zip. `--nur modul_start,...` exportiert einzelne Modelle.
-- [ ] Alle Modelle mit Alterung neu exportieren (DLL kann es schon, `Zeki.Gemeinsam/Alterung.cs`).
-- [ ] Große Modelle als `.netz` (binär) statt `.obj` ausliefern, sonst lädt das Spiel zu lange.
-- [ ] Fertige DLL liegt schon bei (Glas nimmt das Material der echten Kanone).
+## Die Aussendungseinheit (Zeki.ISAE)
+- [x] Module groß und aus Glas (`glass_hall` in `tools/isae_module.py`), alle Modelle gealtert, `.netz` statt `.obj` (1.8.0).
+- [ ] Gebäude der Samenkammer auch kaputt, nicht nur gealtert (`tools/nomai_ruine.py`).
 
 ## Verdornt
 - [x] Modelle mit Alterung ausgeliefert (0.2.4).

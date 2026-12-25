@@ -12,7 +12,32 @@ import sys
 import numpy as np
 
 
+def straighten(path):
+    """Faces whose smoothed corner normals point away from them (caps of torn pipes, crumpled edges) get their own flat
+    normal, else the game lights them from the wrong side. Rewrites the OBJ; returns how many there were."""
+    lines = open(path, encoding="utf-8").read().split("\n")
+    v = np.array([ln.split()[1:4] for ln in lines if ln.startswith("v ")], float)
+    vn = np.array([ln.split()[1:4] for ln in lines if ln.startswith("vn ")], float)
+    at = [i for i, ln in enumerate(lines) if ln.startswith("f ")]
+    c = np.array([[p.split("/") for p in lines[i].split()[1:]] for i in at])
+    p, own = v[c[:, :, 0].astype(int) - 1], vn[c[:, :, 2].astype(int) - 1]
+    n = np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])
+    size = np.linalg.norm(n, axis=1)
+    bad = np.flatnonzero(((n * own.sum(1)).sum(1) <= 1e-4 * size) & (size > 1e-9))
+    extra = []
+    for k, b in enumerate(bad):
+        extra.append("vn %.4f %.4f %.4f" % tuple(n[b] / size[b]))
+        lines[at[b]] = "f " + " ".join("%s/%s/%d" % (q[0], q[1], len(vn) + k + 1) for q in c[b])
+    if extra:
+        # tools/wand_check.py adds normals behind the first faces, so all of them move up, in their order
+        normals, rest = [ln for ln in lines if ln.startswith("vn ")], [ln for ln in lines if not ln.startswith("vn ")]
+        first = next(i for i, ln in enumerate(rest) if ln.startswith("f "))
+        open(path, "w", encoding="utf-8", newline="\n").write("\n".join(rest[:first] + normals + extra + rest[first:]))
+    return len(extra)
+
+
 def convert(path):
+    straighten(path)
     v, vt, vn, corners, slots, slot_of = [], [], [], [], [], []
     slot = 0
     for ln in open(path, encoding="utf-8"):

@@ -12,6 +12,20 @@ Seit Beginn der Schleife meldet dein Schiff eine fremde Nomai-Energiesignatur. Z
 Und um Dark Bramble kreist neuerdings ein kleiner Dornensamen, der **Keimdorn**. In ihm liegt das Herz eines jeden Samens.
 
 
+## Neu in 1.8.0
+
+- **Die drei Module sind jetzt große Hallen aus Glas**, nach dem Vorbild der Orbitalen Sondenkanone um Giant's Deep:
+  - Rund 44 Meter breit und 24 bis 28 Meter hoch. Vorher waren es 26 Meter Breite und 13 bis 16 Meter Höhe.
+  - Vom Sims bis zum Dach sind die Wände aus Glas, mit Spitzbögen, Rosen und Lichtadern in den Pfeilern. Das Glas ist das Material der echten Sondenkanone.
+  - Nach 281.000 Jahren haben manche Scheiben Sprünge, andere sind ganz zerbrochen. Durch die Löcher kommst du auch ohne Tür hinein.
+- **Mehr zu sehen:**
+  - **Kontrollmodul:** drei zusätzliche Pulte um das Podest, ein Leuchter aus drei Ringen, ein größeres Modell der Kanone.
+  - **Startmodul:** eine größere Ersatzsonde in der Wiege, drei Führungsschienen bis ins Dach, das Segel hängt jetzt richtig am Kran.
+  - **Navigationsmodul:** eine Rampe führt auf die Galerie in 8 Metern Höhe. Die Sternkarte füllt ihr Becken, und zwei große Ringe umspannen die Kuppel.
+- **Die ganze Kanone ist gealtert:** Abplatzer, Risse, Grünspan, Schmutz und erloschene Lichter.
+- **Nichts schwebt mehr lose:** Linse, Düse, Strahlringe, die Ansätze der Module und die Emitter der Fokuskanonen sitzen an echten Haltern.
+- **Schnelleres Modellformat:** Die Modelle liegen jetzt als `.netz` statt als Text (`.obj`) bei.
+
 ## Neu in 1.7.1
 
 - **Wände haben jetzt zwei Seiten.** Manche Flächen gab es nur von einer Seite: Von hinten konnte man hindurchsehen und hindurchlaufen und saß dann im Hohlraum fest. Alle Modelle sind mit einem neuen Prüfprogramm vermessen und geschlossen.
@@ -192,7 +206,7 @@ Jedes Modul hat ein Projektionsbecken. Daneben liegt auf einem Ständer ein Proj
 
 Die Szene liegt in `Zeki.ISAE.Source/blender/ISAE.blend`, das Skript ist `tools/isae_models.py`.
 
-- **Hauptkanone:** ein riesiger Nachfahre der Sondenkanone im Vessel-Stil: gepanzerter Kern, Schienen, Ringe, Klauen, Heckklingen, Arme, jetzt mit einer **Sondenwiege** zwischen den Klauen.
+- **Hauptkanone:** ein riesiger Nachfahre der Sondenkanone im Vessel-Stil: gepanzerter Kern, Schienen, Ringe, Klauen, Heckklingen, Arme, mit einer **Sondenwiege** zwischen den Klauen.
 - **Kernkammer** und **Pulskern:** ein Käfig aus Kupferzinken um eine pulsierende Glut, mit einer Leitung zum Herz.
 - **Emitter-Gerüst** der Fokuskanonen.
 - **Die drei Module** (`tools/isae_module.py`) und die **Interstellare Sonde**.
@@ -229,8 +243,12 @@ Ein eigenes Unity-Projekt (Outer Wilds Unity Template, AssetBundle) war dafür n
 ## Für Entwickler
 
 ```bash
-pip install numpy pillow jsonschema lxml
+pip install numpy pillow jsonschema lxml scipy trimesh embreex
 blender -b -P tools/isae_models.py -- Zeki.ISAE   # Blender 4.2: Modelle, anchors.json, .blend, Logbuchbilder
+python tools/wand_check.py Zeki.ISAE/assets/models/modul_start.obj --fix   # für jedes Modell: fehlende Rückseiten
+blender -b -P tools/lose_check.py -- Zeki.ISAE/assets/models/modul_start.obj --fix   # lose Splitter; danach netz.py
+python tools/netz.py Zeki.ISAE/assets/models/modul_start.obj   # schreibt die .netz neu, die das Spiel lädt
+blender -b -P tools/isae_models.py -- Zeki.ISAE --bilder   # nur Bilder und .blend aus den fertigen Modellen
 python tools/isae_texts.py Zeki.ISAE              # 24 Nomai-Texte
 python tools/isae_shiplog.py Zeki.ISAE            # Logbücher (ISAE.xml, Keimdorn.xml)
 python tools/isae_build.py Zeki.ISAE              # Körper, Planeten-Lore, placements.json, Bilder, Manifeste
@@ -242,6 +260,8 @@ cd Zeki.ISAE.Source && dotnet build -c Release    # baut ZekiISAE.dll und kopier
 
 Alle Dateien sind gegen die offiziellen New-Horizons-Schemas geprüft. Die DLL baut ohne Warnungen gegen die echten Spielbibliotheken, und alle Meshes sind auf korrekte Ausrichtung geprüft. **Ich konnte die Mod nicht selbst in Outer Wilds starten.** Unsicher sind vor allem:
 
+- **Glas der Module:** Die DLL nimmt die Scheiben der echten Sondenkanone. Findet sie keine, gibt es ein schlichtes, leicht blaues Glas.
+- **Ladezeit und Bildrate:** Die drei Hallen haben je rund 400.000 Dreiecke.
 - **Projektionsbecken in den Modulen:** ob das Becken des Spiels gut in die gebaute Einfassung passt (freier Radius 3,3 m).
 - **Babysamen → Vessel:** Die Verbindung in die Vessel-Dimension baut die DLL selbst (New Horizons kann das nicht). Sie steht im Log.
 - **Keimdorn:** wie groß der Knoten mit den Dornen am Himmel wirkt, und ob die Bahn um Dark Bramble gut liegt.

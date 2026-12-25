@@ -4373,9 +4373,10 @@
       "name": "ISAE_Sternkarte",
       "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Navigation",
       "spin": 7,
+      "scale": 3.0,
       "position": {
         "x": 0,
-        "y": 3.6,
+        "y": 5.2,
         "z": 0
       },
       "body": "Interstellare Sonden Aussendungseinheit",
@@ -4383,8 +4384,7 @@
         "x": 0,
         "y": 0,
         "z": 0
-      },
-      "scale": 1
+      }
     },
     {
       "model": "modul_kontrolle",
@@ -4675,7 +4675,7 @@
       "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Kontrolle",
       "position": {
         "x": 0,
-        "y": 8.6,
+        "y": 11.6,
         "z": 0
       },
       "color": {
@@ -4683,8 +4683,8 @@
         "y": 0.84,
         "z": 0.66
       },
-      "range": 34,
-      "intensity": 1.7
+      "range": 75,
+      "intensity": 2.0
     },
     {
       "name": "Licht_Kontrolle_1",
@@ -4692,16 +4692,16 @@
       "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Kontrolle",
       "position": {
         "x": 0.0,
-        "y": 4.6,
-        "z": 9.5
+        "y": 5.6,
+        "z": 15.5
       },
       "color": {
         "x": 1.0,
         "y": 0.84,
         "z": 0.66
       },
-      "range": 18,
-      "intensity": 1.1
+      "range": 42,
+      "intensity": 1.4
     },
     {
       "name": "Licht_Start_0",
@@ -4709,33 +4709,33 @@
       "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Start",
       "position": {
         "x": 0,
-        "y": 7.6,
-        "z": -2.6
+        "y": 12.0,
+        "z": -6.0
       },
       "color": {
         "x": 1.0,
         "y": 0.84,
         "z": 0.66
       },
-      "range": 34,
-      "intensity": 1.7
+      "range": 75,
+      "intensity": 2.0
     },
     {
       "name": "Licht_Start_1",
       "body": "Interstellare Sonden Aussendungseinheit",
       "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Start",
       "position": {
-        "x": -1.563,
-        "y": 4.8,
-        "z": 8.863
+        "x": -2.518,
+        "y": 6.0,
+        "z": 14.28
       },
       "color": {
         "x": 1.0,
         "y": 0.84,
         "z": 0.66
       },
-      "range": 18,
-      "intensity": 1.1
+      "range": 42,
+      "intensity": 1.4
     },
     {
       "name": "Licht_Navigation_0",
@@ -4743,7 +4743,7 @@
       "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Navigation",
       "position": {
         "x": 0,
-        "y": 9.5,
+        "y": 14.5,
         "z": 0
       },
       "color": {
@@ -4751,8 +4751,8 @@
         "y": 0.84,
         "z": 0.66
       },
-      "range": 34,
-      "intensity": 1.7
+      "range": 75,
+      "intensity": 2.0
     },
     {
       "name": "Licht_Navigation_1",
@@ -4760,16 +4760,16 @@
       "parentPath": "Sector/ISAE_Ausrichtung/ISAE_Modul_Navigation",
       "position": {
         "x": 0.0,
-        "y": 4.0,
-        "z": 8.0
+        "y": 5.5,
+        "z": 12.0
       },
       "color": {
         "x": 1.0,
         "y": 0.84,
         "z": 0.66
       },
-      "range": 18,
-      "intensity": 1.1
+      "range": 42,
+      "intensity": 1.4
     },
     {
       "name": "Licht_Pulskern",
@@ -4860,19 +4860,19 @@
       "z": 0
     },
     "modul_kontrolle": {
-      "x": -147.224,
-      "y": -5.0,
-      "z": -85.0
+      "x": -156.751,
+      "y": -7.5,
+      "z": -90.5
     },
     "modul_start": {
-      "x": 147.224,
-      "y": -5.0,
-      "z": -85.0
+      "x": 156.751,
+      "y": -7.5,
+      "z": -90.5
     },
     "modul_navigation": {
       "x": 0.0,
-      "y": -5.0,
-      "z": 170.0
+      "y": -7.5,
+      "z": 181.0
     },
     "fokus_A": {
       "x": -420.0,

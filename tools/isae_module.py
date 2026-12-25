@@ -39,9 +39,10 @@ def bracket(name, p, az, M, h=0.55, reach=0.8, glow="nomai_glow"):
     return parts
 
 
-def console(name, r, az, width, M, rnd, z=0.0, kind=0):
+def console(name, r, az, width, M, rnd, z=0.0, kind=0, free=False):
     """A curved Nomai console against the wall: stepped foot, slanted desk with an orb track, glyph plates, a raised
-    back with a screen of light rings. r = radius of its front edge, width in degrees; it faces the centre."""
+    back with a screen of light rings. r = radius of its front edge, width in degrees; it faces the centre.
+    free: it stands in the room, so its back is worked too: framed panels, vents, pipes."""
     parts = []
     n = max(6, int(width / 4))
     prof = [(r + 0.35, 0.0), (r + 1.55, 0.0), (r + 1.55, 1.75), (r + 1.3, 1.9), (r + 1.12, 1.3), (r + 0.12, 1.0), (r, 0.9), (r + 0.12, 0.78), (r + 0.42, 0.7)]
@@ -100,6 +101,50 @@ def console(name, r, az, width, M, rnd, z=0.0, kind=0):
             H = frame_at(polar(r + 1.34, az + s * width * 0.3, z + 2.12), -polar(1, az + s * width * 0.3))
             parts.append(nomai_spiral(f"{name}_spirale{s}", H, 0.22, M["copper"], turns=2.2, radius=0.022))
             parts.append(tube(f"{name}_stiel{s}", [H @ Vector((0, 0, -0.35)), H @ Vector((0, 0, -0.18))], 0.03, M["copper"], res=1, bevel=1))
+    if free:
+        parts += console_back(name, r + 1.55, az, width, M, z, kind)
+        # the back of the big instrument: a cap with a boss and three clamps
+        cap = lathe(name + "_kappe", [(0, 0.2), (0.12, 0.19), (0.16, 0.12), (big * 0.7, 0.09), (big + 0.05, 0.0), (0, 0.0)], M["hull"], 28)
+        cap.data.transform(G @ upright @ Matrix.Translation((0, 0, 0.02)))
+        parts.append(cap)
+        for k in range(3):
+            a = math.radians(90 + k * 120)
+            parts.append(tube(f"{name}_klammer{k}", [G @ Vector((q * math.cos(a), -y, q * math.sin(a))) for q, y in ((0.1, 0.2), (big * 0.6, 0.16), (big + 0.14, 0.05))], 0.03, M["copper"], res=3, bevel=2))
+    return parts
+
+
+def console_back(name, r, az, width, M, z, kind):
+    """The back of a free-standing console (radius r, 1.75 m high): pilasters, arched panels, vents, a pipe with clamps."""
+    parts = []
+    fields = max(2, round(math.radians(width) * r / 1.5))
+    step = width / fields
+    arc = lambda h, off, m=0.0: [polar(r + off, az - width / 2 + m + (width - 2 * m) * i / 24, z + h) for i in range(25)]  # noqa: E731
+    parts.append(tube(name + "_sockelleiste", arc(0.12, 0.03), 0.07, M["copper"], res=1, bevel=2))
+    parts.append(tube(name + "_kopfleiste", arc(1.62, 0.02), 0.05, M["copper"], res=1, bevel=2))
+    parts.append(tube(name + "_leitung", arc(0.3, 0.09, 1.0), 0.045, M["hull"], res=1, bevel=2))
+    parts.append(tube(name + "_fuge", arc(1.5, 0.0, 1.0), 0.022, M["nomai_glow"], res=1, bevel=1))
+    for i in range(fields + 1):
+        a = az - width / 2 + step * i + (0.7 if i == 0 else -0.7 if i == fields else 0)
+        parts.append(tube(f"{name}_lisene{i}", [polar(r + 0.02, a, z + h) for h in (0.1, 0.8, 1.6)], 0.065, M["copper"], res=1, bevel=2))
+        parts.append(sphere(f"{name}_lisenenknauf{i}", 0.09, polar(r + 0.03, a, z + 1.62), M["copper"], seg=10, rings=6))
+        parts.append(torus(f"{name}_schelle{i}", 0.07, 0.022, 0, M["copper"], 12, 4, matrix=Matrix.Translation(polar(r + 0.09, a, z + 0.3)) @ Matrix.Rotation(math.radians(a), 4, "Z") @ Matrix.Rotation(math.pi / 2, 4, "X")))
+    for i in range(fields):
+        a = az - width / 2 + step * (i + 0.5)
+        H = frame_at(polar(r, a, z + 0.95), polar(1, a))
+        up = Matrix.Rotation(math.pi / 2, 4, "X")
+        if (i + kind) % 3 == 0:         # a grille
+            for k in range(6):
+                parts.append(box(f"{name}_lamelle{i}_{k}", (0.78, 0.05, 0.045), H @ Vector((0, 0.03, -0.35 + k * 0.13)), M["dark"], (0.5, 0, math.radians(a) - math.pi / 2)))
+            rim = [H @ Vector((x, 0.03, h)) for x, h in ((-0.46, -0.45), (0.46, -0.45), (0.46, 0.42), (-0.46, 0.42), (-0.46, -0.45))]
+            parts.append(tube(f"{name}_gitterrahmen{i}", rim, 0.03, M["copper"], res=1, bevel=1))
+        elif (i + kind) % 3 == 1:       # a spiral in a ring
+            parts.append(torus(f"{name}_rueckring{i}", 0.42, 0.035, 0, M["copper"], 32, 5, matrix=H @ Matrix.Translation((0, 0.03, 0)) @ up))
+            parts.append(nomai_spiral(f"{name}_rueckspirale{i}", H @ Matrix.Translation((0, 0.05, 0)), 0.31, M["copper"], turns=2.6, radius=0.025))
+        else:                           # a hatch under a pointed arch, with a handle and a sign of light
+            arch = [(-0.4, -0.5), (-0.4, 0.05), (-0.3, 0.27), (0, 0.45), (0.3, 0.27), (0.4, 0.05), (0.4, -0.5), (-0.4, -0.5)]
+            parts.append(tube(f"{name}_klappe{i}", [H @ Vector((x, 0.03, h)) for x, h in arch], 0.032, M["copper"], res=2, bevel=1))
+            parts.append(tube(f"{name}_griff{i}", [H @ Vector((-0.14, 0.01, -0.12)), H @ Vector((-0.1, 0.11, -0.12)), H @ Vector((0.1, 0.11, -0.12)), H @ Vector((0.14, 0.01, -0.12))], 0.022, M["dark"], res=3, bevel=1))
+            parts.append(torus(f"{name}_klappenlicht{i}", 0.09, 0.015, 0, M["nomai_glow"], 18, 4, matrix=H @ Matrix.Translation((0, 0.03, 0.13)) @ up))
     return parts
 
 
@@ -344,7 +389,8 @@ def glass_hall(name, R, prof, rows, M, rnd, ribs=20, seg=0, door=(4.4, 6.0), sol
             parts.append(strip(f"{name}_wand{k}_{j}", panel(k) - width / 2, panel(k) + width / 2, z0, z1, M["hull"], 0.7, 0.05, 4, 4))
         z = (rows[1] + rows[2]) / 2
         lean = math.atan2(wall_radius(prof, z + 0.5) - wall_radius(prof, z - 0.5), 1.0)
-        H = frame_at(P(panel(k), z, -0.8), -polar(1, panel(k))) @ Matrix.Rotation(lean, 4, "X") @ Matrix.Translation((0, 0.1, 0))
+        t = P(panel(k) + 1, z) - P(panel(k) - 1, z)
+        H = frame_at(P(panel(k), z, -0.66), Vector((-t.y, t.x, 0))) @ Matrix.Rotation(lean, 4, "X")
         up = Matrix.Rotation(math.pi / 2, 4, "X")
         parts.append(torus(f"{name}_reliefring{k}", 1.5, 0.07, 0, M["copper"], 48, 6, matrix=H @ up))
         parts.append(nomai_spiral(f"{name}_relief{k}", H, 1.15, M["copper"], turns=3.2, radius=0.06))
@@ -465,7 +511,7 @@ def glass_hall(name, R, prof, rows, M, rnd, ribs=20, seg=0, door=(4.4, 6.0), sol
         b.data.transform(axis)
         parts.append(b)
     for sx in (-1, 1):
-        parts.append(tube(f"{name}_strebe{sx}", [Vector((sx * 3.0, -L + 1.2, 2.6)), Vector((sx * 4.2, -L + 3.5, -1.6)), Vector((sx * 5.0, -R * 0.78, -3.4))], 0.45, M["copper"], res=8, bevel=3))
+        parts.append(tube(f"{name}_strebe{sx}", [Vector((sx * 2.6, -L + 0.8, 2.7)), Vector((sx * 4.2, -L + 3.5, -1.6)), Vector((sx * 4.4, -R - 2.0, -3.6)), Vector((sx * 3.4, -(R + 2.0) * 0.47, -4.2))], 0.45, M["copper"], res=8, bevel=3))
         parts.append(tube(f"{name}_strebe2{sx}", [Vector((sx * 4.2, -L + 2.2, 9.5)), Vector((sx * 6.0, -L + 4.5, 13.0)), P(270 + sx * 20, rows[2], 0.5)], 0.35, M["copper"], res=8, bevel=3))
     # the landing deck in front of the portal, with railings, two pylons and guide lights
     y0, y1, w = front - 0.2, R + 9.0, 7.0
@@ -522,22 +568,24 @@ def modul_kontrolle(M):
     for k in range(6):
         parts += petal(f"podest_kralle{k}", [(3.2, 0.2), (3.5, 1.0), (3.35, 2.0), (2.8, 2.7)], [(2.65, 2.45), (3.05, 1.8), (3.15, 1.0), (2.8, 0.25)], 0.32, 30 + k * 60, M, edge=0.12)
     # the ceiling lamp over it: rings hanging from the crown
+    def roof(r):      # just inside the shell above radius r
+        return max(z1 - (z1 - z0) * (r - r1) / max(r0 - r1, 1e-6) for (r0, z0), (r1, z1) in zip(prof, prof[1:]) if r1 <= r <= r0) - 0.2
     for k, (r, z) in enumerate(((2.2, 13.0), (3.8, 15.0), (5.4, 17.0))):
         parts.append(torus(f"luester{k}", r, 0.2, z, M["copper"], 48, 6))
         parts.append(torus(f"luester_licht{k}", r, 0.07, z - 0.16, M["nomai_glow"], 48, 5))
         for j in range(4):
             a = j * 90 + k * 30
-            parts.append(tube(f"luester_kette{k}_{j}", [polar(r, a, z), polar(r + 0.1, a, 22.75)], 0.05, M["copper"], res=1, bevel=1))
+            parts.append(tube(f"luester_kette{k}_{j}", [polar(r, a, z), polar(r + 0.1, a, roof(r))], 0.05, M["copper"], res=1, bevel=1))
     # consoles along the panes with the view, the big one at the back, and an inner ring around the pedestal
     for k, (az, wd) in enumerate(((270, 40), (216, 24), (324, 24), (186, 18), (354, 18), (22, 14))):
         parts += console(f"pult{k}", R - 3.4, az, wd, M, rnd, kind=k)
         parts += stool(f"hocker{k}", polar(R - 5.0, az + (4 if k % 2 else -4)), M)
     for k, az in enumerate((225, 315, 45)):
-        parts += console(f"innenpult{k}", 8.6, az, 42, M, rnd, kind=k + 3)
+        parts += console(f"innenpult{k}", 8.6, az, 42, M, rnd, kind=k + 3, free=True)
         parts += stool(f"innenhocker{k}", polar(7.0, az + 8), M)
     # low steps lead from the ring walk down to the pedestal
-    parts.append(flat_ring("laufring", 11.6, 11.9, 0.01, 0.05, M["copper"], 96))
-    parts.append(flat_ring("laufring_licht", 12.1, 12.18, 0.01, 0.05, M["nomai_glow"], 96))
+    parts.append(flat_ring("laufring", 10.45, 10.75, 0.01, 0.05, M["copper"], 96))
+    parts.append(flat_ring("laufring_licht", 10.92, 11.0, 0.01, 0.05, M["nomai_glow"], 96))
     for k, az in enumerate((66, 114, 200, 340)):
         parts += dead_plant(f"kuebel{k}", polar(R - 3.0, az), M, rnd)
     # the model of the cannon above the main console: hull, rails, the three modules and the focus cannons
@@ -550,6 +598,8 @@ def modul_kontrolle(M):
         model.append(sphere(f"km_modul{k}", 0.16, polar(1.05, k * 120 + 60, 0), M["nomai_glow"], seg=12, rings=8))
         model.append(tube(f"km_arm{k}", [polar(0.6, k * 120 + 60, 0), polar(1.0, k * 120 + 60, 0)], 0.04, M["copper"], res=1, bevel=1))
         model.append(sphere(f"km_fokus{k}", 0.13, polar(1.35, k * 120 + 20, 1.7), M["ember"], seg=12, rings=8))
+    for k in range(3):      # spokes from the rails to the circle of the focus cannons
+        model.append(tube(f"km_speiche{k}", [polar(0.28, k * 120, 1.7), polar(1.35, k * 120, 1.7)], 0.018, M["copper"], res=1, bevel=1))
     for k in range(5):
         model.append(torus(f"km_ring{k}", 0.42, 0.03, 0.9 + k * 0.5, M["copper"], 28, 5))
     model.append(torus("km_kreis", 1.35, 0.018, 1.7, M["ember"], 60, 4))
@@ -560,15 +610,15 @@ def modul_kontrolle(M):
         parts.append(tube(f"km_halter{s}", [c + Vector((s * 1.6, 0, 0.35)), c + Vector((s * 1.8, -1.2, 1.3)), polar(R + 0.9, 270 + s * 6, 8.6)], 0.06, M["copper"], res=5, bevel=2))
     # shelves at the closed wall, the pit
     parts += shelf("regal0", polar(R - 1.5, 249), 249, M, rnd, w=3.0) + shelf("regal1", polar(R - 1.5, 291), 291, M, rnd, w=3.0)
-    parts += pool_pit("becken", polar(14.6, 152), M)
-    parts += stone_stand("steinhalter", polar(14.6, 127), M)
+    parts += pool_pit("becken", polar(15.4, 152), M)
+    parts += stone_stand("steinhalter", polar(15.4, 127), M)
     obj = join("Modul_Kontrolle", parts, uv_size=6.0)
     G = "kontrolle"
     anchor(G, "schalter", (0, 0, 0.62), face=(0, 10, 0))
     anchor(G, "computer", polar(14.4, 288), face=(0, 0, 0))
     anchor(G, "recorder", polar(14.4, 252), face=(0, 0, 0))
-    anchor(G, "becken", polar(14.6, 152), face=(0, 0, 0))
-    anchor(G, "stein", polar(14.6, 127, 1.0), face=(0, 0, 0))
+    anchor(G, "becken", polar(15.4, 152), face=(0, 0, 0))
+    anchor(G, "stein", polar(15.4, 127, 1.0), face=(0, 0, 0))
     anchor(G, "licht0", (0, 0, 11.6))
     anchor(G, "licht1", polar(15.5, 270, 5.6))
     ANCHORS[G].update(radius=R, hoehe=23.0)
@@ -602,6 +652,10 @@ def probe_parts(M, tag="s", opened=False):
     parts.append(sphere(tag + "_herz", 0.82, (0, 0, 0), M["glow"], seg=28, rings=16))
     for k, (R, tilt) in enumerate(((1.0, 0.5), (1.12, -0.6))):
         parts.append(torus(f"{tag}_herzring{k}", R, 0.05, 0, M["copper"], 48, 6, matrix=Matrix.Rotation(k * 1.1, 4, "Z") @ Matrix.Rotation(tilt, 4, "X")))
+    parts.append(tube(tag + "_achse", [Vector((0, 0, -1.3)), Vector((0, 0, 1.3))], 0.07, M["copper"], res=1, bevel=2))
+    for k, (R, tilt) in enumerate(((1.0, 0.5), (1.12, -0.6))):
+        for s in (-1, 1):
+            parts.append(tube(f"{tag}_zapfen{k}{s}", [polar(s * 0.7, math.degrees(k * 1.1)), polar(s * (R + 0.03), math.degrees(k * 1.1))], 0.05, M["copper"], res=1, bevel=2))
     for z in (-1.28, 1.28):
         parts.append(torus(f"{tag}_kragen{z}", 1.46, 0.13, z, M["copper"], 48, 8))
         parts.append(torus(f"{tag}_kragenlicht{z}", 1.2, 0.05, z * 0.9, M["glow"], 48, 6))
@@ -629,6 +683,15 @@ def probe_parts(M, tag="s", opened=False):
         for s in (-0.5, 0, 0.5):
             rib = [polar(r + 0.05, mid + s * half_w(1 - i / (n - 1)), z) for i, (r, z) in enumerate(rows) if (2 if s == 0 else 5) <= i <= n - (2 if s == 0 else 7)]
             parts.append(tube(f"{tag}_ader{k}{s}", rib, 0.045 if s == 0 else 0.03, M["glow"], res=2, bevel=2))
+        if tag == "kransegel":      # it hangs open in the shed: ribs, stringers and light veins on its inner side
+            for s in (-0.62, -0.31, 0, 0.31, 0.62):
+                line = [polar(r - 0.12, mid + s * half_w(1 - i / (n - 1)), z) for i, (r, z) in enumerate(rows) if (1 if s == 0 else 4) <= i <= n - (2 if s == 0 else 6)]
+                parts.append(tube(f"{tag}_segel{k}_holm{s}", line, 0.07 if s == 0 else 0.045, M["copper"], res=2, bevel=2))
+            for i in range(3, n - 2, 3):
+                r, z = rows[i]
+                w = half_w(1 - i / (n - 1)) * 0.97
+                parts.append(tube(f"{tag}_segel{k}_spant{i}", [polar(r - 0.10, mid + w * t / 6, z) for t in range(-6, 7)], 0.05, M["copper"], res=1, bevel=2))
+                parts.append(sphere(f"{tag}_segel{k}_niete{i}", 0.12, polar(r - 0.14, mid, z), M["glow" if i % 2 else "copper"], seg=10, rings=6))
         F = frame_at(polar(2.74, mid + 10, 0.9), polar(1, mid + 10))
         parts.append(nomai_spiral(f"{tag}_segelspirale{k}", F, 0.27, M["copper"], y=0.05, radius=0.026))
         F = frame_at(polar(2.74, mid - 10, -1.2), polar(1, mid - 10))
@@ -711,12 +774,12 @@ def modul_start(M):
     leaf = [ob for ob in probe_parts(M, "kransegel") if any(w in ob.name for w in ("segel1", "segelrand1", "ader1", "segelspirale1", "segelspirale21", "segelspitze1"))]
     for ob in [o for o in bpy.data.objects if o.name.startswith("kransegel") and o not in leaf]:
         bpy.data.objects.remove(ob, do_unlink=True)
-    swing = Matrix.Translation(t - Vector((0, 0, 12.2))) @ Matrix.Rotation(math.radians(35), 4, "Z") @ Matrix.Rotation(0.06, 4, "X") @ Matrix.Scale(0.64, 4) @ Matrix.Translation(-polar(2.2, 210))
+    swing = Matrix.Translation(t - Vector((0, 0, 12.2))) @ Matrix.Rotation(math.radians(35), 4, "Z") @ Matrix.Rotation(0.06, 4, "X") @ Matrix.Scale(0.64, 4) @ Matrix.Translation(-polar(1.22, 210))
     for ob in leaf:
         ob.data.transform(swing)
     parts += leaf
     for k in range(3):
-        parts.append(tube(f"kran_gurt{k}", [t - Vector((0, 0, 6.5)), t - Vector((0, 0, 8.4)) + polar(0.19, k * 120 + 30)], 0.03, M["copper"], res=1, bevel=1))
+        parts.append(tube(f"kran_gurt{k}", [t - Vector((0, 0, 6.5)), swing @ polar((1.24, 1.42, 1.42)[k], 210 + (0, -8, 8)[k], (6.0, 5.5, 5.5)[k])], 0.03, M["copper"], res=1, bevel=1))
     # the launch rail through the roof: three guides from the cradle up into the lantern
     for k in range(3):
         a = k * 120 + 30
@@ -742,8 +805,12 @@ def modul_start(M):
         parts.append(torus(f"ersatznase_ring{s}", 0.62, 0.05, 0.05, M["hull"], 28, 5, matrix=Matrix.Translation(q)))
     for s in (-1, 1):
         parts.append(tube(f"gestell_bogen{s}", [F @ Vector((s * 2.4, -0.5, 0.3)), F @ Vector((s * 2.4, -0.5, 2.8)), F @ Vector((0, -0.5, 3.4))], 0.08, M["copper"], res=8, bevel=2))
+    for x in (-2.2, -0.75, 0.75, 2.2):
+        for y in (-0.45, 0.45):
+            parts.append(cylinder(f"gestell_fuss{x}{y}", 0.13, 0.09, -0.02, 0.22, M["copper"], 10, at=F @ Vector((x, y, 0))))
+    parts.append(tube("gestell_stange", [F @ Vector((-2.36, -0.5, 2.95)), F @ Vector((2.36, -0.5, 2.95))], 0.045, M["copper"], res=1, bevel=2))
     for k in range(5):
-        G = F @ Matrix.Translation((-1.6 + k * 0.8, -0.42, 2.72)) @ Matrix.Rotation(math.pi / 2, 4, "X")
+        G = F @ Matrix.Translation((-1.6 + k * 0.8, -0.5, 2.68)) @ Matrix.Rotation(math.pi / 2, 4, "X")
         parts.append(torus(f"spule{k}", 0.28, 0.05, 0, M["copper" if k % 2 else "hull"], 24, 6, matrix=G))
     parts += shelf("regal0", polar(R * apo - 1.7, 252), 252, M, rnd, w=2.8) + shelf("regal1", polar(R * apo - 1.7, 288), 288, M, rnd, w=2.8)
     parts += pool_pit("becken", polar(14.2, 150), M)
@@ -776,12 +843,14 @@ def modul_navigation(M):
         parts.append(band)
         for j in range(12):
             parts.append(sphere(f"armill_licht{k}_{j}", 0.26, rot @ polar(rr + 0.27, j * 30), M["nomai_glow"], seg=8, rings=6))
-    for k in range(4):
-        a = 45 + k * 90
-        rot0 = [R + 3.2, R + 4.2]
-        z0 = 14.6 + (rot0[0]) * math.sin(math.radians(a)) * math.sin(0.42)
-        parts.append(tube(f"armill_halter{k}", [polar(R + 0.1, a, 14.6), polar(R + 1.8, a, (14.6 + z0) / 2 + 0.5), polar(rot0[0] * math.sqrt(math.cos(math.radians(a)) ** 2 + (math.sin(math.radians(a)) * math.cos(0.42)) ** 2), a, z0)],
-                          0.22, M["copper"], res=6, bevel=2))
+        # brackets where the ring passes the beams of the hall
+        for z in (8.4, 14.6, 20.4):
+            t0 = math.degrees(math.asin((z - 14.6) / (rr * math.sin(tilt))))
+            for t in (t0, 180 - t0):
+                end = rot @ polar(rr, t)
+                az = math.degrees(math.atan2(end.y, end.x))
+                parts.append(tube(f"armill_halter{k}_{z}_{t > 90}", [polar(wall_radius(prof, z) - 0.05, az, z), end], 0.2, M["copper"], res=1, bevel=2))
+                parts.append(sphere(f"armill_schelle{k}_{z}_{t > 90}", 0.5, end, M["copper"], seg=12, rings=8))
     # the star basin: a rimmed bowl on a stepped foot; the hologram (sternkarte) floats above it
     basin = len(parts)
     parts.append(lathe("sternbecken", [(0, 0), (3.2, 0), (3.2, 0.2), (2.75, 0.2), (2.75, 0.4), (1.5, 0.5), (1.3, 0.8), (2.0, 1.15), (3.0, 1.4), (3.1, 1.52), (2.9, 1.52), (1.8, 1.24), (0, 1.12)], M["hull"], 64, smooth=False))
@@ -840,7 +909,7 @@ def modul_navigation(M):
         parts.append(tube(f"fernrohr_gabel{s}", [foot + Vector((0, 0, 1.2)), foot + side * s * 0.5 + Vector((0, 0, 1.5)), foot + side * s * 0.42 + Vector((0, 0, 2.2))], 0.07, M["copper"], res=5, bevel=2))
     # ground floor: desk with charts, shelves under the gallery, lamps, the pit
     for k, (az, wd) in enumerate(((270, 30), (306, 20), (342, 18))):
-        parts += console(f"pult{k}", R - 6.2, az, wd, M, rnd, kind=k + 2)
+        parts += console(f"pult{k}", R - 6.2, az, wd, M, rnd, kind=k + 2, free=True)
         parts += stool(f"hocker{k}", polar(R - 7.8, az + 3), M)
     parts += shelf("regal0", polar(R - 1.5, 248), 248, M, rnd, w=3.0) + shelf("regal1", polar(R - 1.5, 292), 292, M, rnd, w=3.0)
     for k, az in enumerate((66, 114, 216)):
@@ -849,7 +918,7 @@ def modul_navigation(M):
     parts += stone_stand("steinhalter", polar(12.6, 52), M)
     obj = join("Modul_Navigation", parts, uv_size=6.0)
     G = "navigation"
-    anchor(G, "karte", (0, 0, 4.6))
+    anchor(G, "karte", (0, 0, 5.2))
     anchor(G, "computer", polar(9.6, 284), face=(0, 0, 0))
     anchor(G, "recorder", polar(g_in + 1.9, 262, gz), face=(0, 0, gz))
     anchor(G, "becken", polar(11.9, 24), face=(0, 0, 0))

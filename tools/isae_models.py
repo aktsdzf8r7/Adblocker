@@ -3,6 +3,8 @@
 Blender models of "Die Aussendungseinheit" (Zeki.ISAE). Run with Blender 4.2 LTS:
 
     blender -b -P tools/isae_models.py -- path/to/Zeki.ISAE [path/to/previews]
+    blender -b -P tools/isae_models.py -- path/to/Zeki.ISAE --nur modul_start,sonde     only these models; several runs side by side
+    blender -b -P tools/isae_models.py -- path/to/Zeki.ISAE [previews] --bilder         only the pictures and the .blend, from the exported models
 
 The centrepiece is built here: a huge, menacing descendant of the Orbital Probe Cannon in the style of the
 Nomai Vessel - an armoured core whose plates glow at the seams, a 1.2 km railgun of three serrated rails
@@ -14,7 +16,8 @@ Everything small that exists in the game (projection pools, computers, recorders
 probe, lamps, archways) is NOT modelled; New Horizons copies those into the spots this script exports.
 
 Outputs
-  * <mod>/assets/models/*.obj (+.mtl)     - the DLL loads them at runtime (Models.cs), also on the title screen
+  * <mod>/assets/models/*.netz (+.alt)    - the DLL loads them at runtime (Models.cs), also on the title screen;
+                                            the *.obj beside them are only for the checks and are not shipped
   * <mod>/assets/models/anchors.json      - spots on the models (Unity coordinates) for isae_build.py
   * <mod>/planets/assets/shiplog/...       - ship log photos and the map sprite, rendered with Cycles
   * Zeki.ISAE.Source/blender/ISAE.blend   - the editable scene
@@ -36,7 +39,11 @@ import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import netz  # noqa: E402
+
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+ARGS = ARGS[:next((i for i, a in enumerate(ARGS) if a.startswith("--")), len(ARGS))]
 MOD = os.path.abspath(ARGS[0] if ARGS else os.path.join(os.path.dirname(__file__), "..", "Zeki.ISAE"))
 PREVIEWS = os.path.abspath(ARGS[1]) if len(ARGS) > 1 else None
 OUT = os.path.join(MOD, "assets", "models")
@@ -86,6 +93,12 @@ def material(name, color, metallic=0.0, rough=0.5, emission=None, strength=0.0):
     return m
 
 
+def glass(name, color):
+    m = material(name, color, 0.0, 0.05)
+    m.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.16
+    return m
+
+
 def materials():
     # preview colours close to the Vessel; in game the DLL uses the Vessel's own materials for the opaque ones
     return {
@@ -96,12 +109,40 @@ def materials():
         "nomai_glow": material("VesselLeuchten", (0.5, 0.82, 1.0), 0.0, 0.3, (0.4, 0.78, 1.0), 7.0),
         "ember": material("VesselGlut", (1.0, 0.35, 0.12), 0.0, 0.3, (1.0, 0.28, 0.06), 9.0),
         # bramble: bark of the Dark Bramble vines in game, and the pale green light of a seed
-        "glass": material("VesselGlas", (0.75, 0.9, 1.0), 0.0, 0.05),
+        "glass": glass("VesselGlas", (0.75, 0.9, 1.0)),
         "scratch": material("VesselSprung", (0.9, 0.95, 1.0), 0.0, 0.5),
         "wood": material("Duerrholz", (0.23, 0.18, 0.14), 0.0, 0.9),
         "bark": material("Dornranke", (0.075, 0.07, 0.045), 0.0, 0.9),
         "seed": material("Keimlicht", (0.7, 1.0, 0.75), 0.0, 0.3, (0.55, 1.0, 0.6), 8.0),
     }
+
+
+def reload(key, M):
+    """An exported model back as an object with the materials of this script (for the pictures)."""
+    bpy.ops.wm.obj_import(filepath=os.path.join(OUT, key + ".obj"), forward_axis="NEGATIVE_Z", up_axis="Y")
+    ob = bpy.context.view_layer.objects.active
+    ob.name = ob.data.name = key
+    select(ob)
+    bpy.ops.object.transform_apply(location=False, rotation=True, scale=False)
+    # the backs tools/wand_check.py has added lie exactly on their fronts: the game draws one of the two, Cycles stumbles. The added one
+    # is the side somebody sees
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    seen, twins = {}, []
+    for f in bm.faces:
+        spot = frozenset(tuple(round(c, 3) for c in v.co) for v in f.verts)
+        if spot in seen:
+            twins.append(seen[spot])
+        seen[spot] = f
+    bmesh.ops.delete(bm, geom=twins, context="FACES")
+    bm.to_mesh(ob.data)
+    bm.free()
+    known = {m.name.split(".")[0]: m for m in M.values()}
+    for slot in ob.material_slots:
+        name = slot.material.name.split(".")[0]
+        kind = next((k for k in ("Bruch", "Patina", "Tot", "Alt") if name.endswith(k)), "")
+        slot.material = known.get(name) or _alter_mat(name[:len(name) - len(kind)], kind)
+    return ob
 
 
 def link(name, bm, mat, smooth=True):
@@ -395,6 +436,8 @@ def barrel(M):
                            smooth=False))
         parts.append(torus(f"klammer_band{i}", 40.4, 0.8, z, M["copper"], 96, 6))
         parts.append(torus(f"beam_ring{i}", 7.8, 0.7, z, M["copper"], 32, 6))
+        for k, az in enumerate(RAIL_AZ):        # the clamp holds the ring that keeps the beam together
+            parts.append(tube(f"beam_halter{i}_{k}", [polar(8.0, az + 60, z), polar(16, az + 60, z)], 0.45, M["copper"], res=1, bevel=2))
     return parts
 
 
@@ -406,7 +449,9 @@ def muzzle(M):
     for k, az in enumerate(RAIL_AZ):
         parts.append(fin(f"blatt{k}", petal, 9, az, M["hull"]))
         parts.append(fin(f"blatt_kante{k}", edge, 10, az, M["copper"]))
-        parts.append(sphere(f"blatt_licht{k}", 1.6, polar(40, az, 760), M["glow"], scale=(1, 1, 1.8), seg=12, rings=8))
+        for side in (-1, 1):        # on both faces of the petal
+            parts.append(sphere(f"blatt_licht{k}{side}", 1.6, polar(42, az, 760) + polar(4.6 * side, az + 90), M["glow"], scale=(1, 1, 1.8), seg=12, rings=8))
+        parts.append(tube(f"linse_halter{k}", [polar(11.4, az, LENS_Z), polar(20, az, LENS_Z), polar(36, az, LENS_Z - 3)], 0.9, M["copper"], res=6, bevel=3))
     parts.append(lathe("krone", [(26, 694), (34, 698), (35, 706), (27, 710)], M["hull"], 96, closed=True, smooth=False))
     parts.append(torus("krone_band", 35.3, 0.9, 702, M["copper"], 96, 6))
     parts.append(sphere("lens", 12, (0, 0, LENS_Z), M["ember"], seg=40, rings=20))
@@ -415,7 +460,7 @@ def muzzle(M):
     # the cradle of the interstellar probe between the petals
     parts.append(torus("probe_cradle", 3.4, 0.45, PROBE_Z, M["copper"], 32, 8))
     for k, az in enumerate(RAIL_AZ):
-        parts.append(tube(f"cradle_strut{k}", [polar(3.6, az, PROBE_Z), polar(14, az, PROBE_Z - 6), polar(30, az, PROBE_Z - 4)], 0.5, M["copper"]))
+        parts.append(tube(f"cradle_strut{k}", [polar(3.6, az, PROBE_Z), polar(14, az, PROBE_Z - 6), polar(38, az, PROBE_Z - 4)], 0.5, M["copper"]))
     return parts
 
 
@@ -426,13 +471,15 @@ def tail(M):
     parts = [lathe("spine", prof, M["hull"], 64, smooth=False)]
     for r, z in ((34, -76), (30, -130), (25, -185), (19, -240)):
         parts.append(torus(f"spine_band{z}", r + 0.5, 1.0, z, M["copper"], 96, 6))
-        parts.append(torus(f"spine_licht{z}", r - 2.2, 0.45, z - 7, M["glow"], 96, 6))
+        # in the slope below the step
+        parts.append(torus(f"spine_licht{z}", r - (7 / 8) * (4 if r == 34 else 5 if r == 30 else 6) + 0.2, 0.45, z - 7, M["glow"], 96, 6))
     parts.append(lathe("duese", [(7, z1 + 1), (12, z1 - 4), (10, z1 - 9), (5, z1 - 4)], M["copper"], 48, closed=True, smooth=False))
-    parts.append(torus("exhaust", 8.2, 1.0, z1 - 5, M["ember"], 48, 8))
+    parts.append(torus("exhaust", 7.3, 0.9, z1 - 6.8, M["ember"], 48, 8))
     for k, az in enumerate(RAIL_AZ):
         parts.append(fin(f"flosse{k}", [(30, -60), (82, -150), (104, -262), (90, -300), (60, -250), (24, -190)], 7, az, M["hull"]))
         parts.append(fin(f"flosse_kante{k}", [(82, -150), (104, -262), (90, -300), (88, -296), (101.6, -261), (80, -153)], 8, az, M["copper"]))
-        parts.append(sphere(f"flosse_licht{k}", 1.5, polar(92, az, -270), M["glow"], seg=12, rings=8))
+        for side in (-1, 1):
+            parts.append(sphere(f"flosse_licht{k}{side}", 1.5, polar(88, az, -262) + polar(3.6 * side, az + 90), M["glow"], seg=12, rings=8))
     return parts
 
 
@@ -454,6 +501,9 @@ def arms(M):
             r0 += 14
         parts.append(torus(f"collar_{key}", 13, 2.6, 0, M["copper"], 48, 10, matrix=Matrix.Translation(polar(ARM_END - 3, az)) @ rot))
         parts.append(torus(f"collar_licht_{key}", 10.2, 0.6, 0, M["glow"], 48, 6, matrix=Matrix.Translation(polar(ARM_END - 4.5, az)) @ rot))
+        for k in range(4):      # the collar sits on the end of the boom
+            out = rot @ polar(1, 45 + k * 90)
+            parts.append(tube(f"collar_halter_{key}{k}", [polar(ARM_END - 4.2, az) + out * 3.6, polar(ARM_END - 4.2, az) + out * 12], 0.6, M["copper"], res=1, bevel=2))
         # the frame of the module: the centre of its floor, Unity -z away from the cannon (tools/isae_module.py)
         anchor("isae", f"modul_{key}", polar(ARM_END + MODUL_OUT, az, MODUL_FLOOR), face=(0, 0, 0), normal=polar(1, az))
     return parts
@@ -565,7 +615,7 @@ def reactor(M):
         parts.append(flat_ring(f"sockel_glut{k}", r - 0.1, r + 0.1, z - 0.04, 0.09, M["ember"], 96))
     parts.append(torus("sockel_hals", 2.65, 0.22, F + 4.6, M["copper"], 48, 8))
     parts.append(torus("sockel_hals2", 2.6, 0.12, F + 5.3, M["copper"], 48, 6))
-    parts.append(torus("wiege", 2.6, 0.3, -5.5, M["copper"], 48, 8))
+    parts.append(torus("wiege", 2.6, 0.3, F + 8.1, M["copper"], 48, 8))
     for k in range(12):   # ribs up the column
         a = k * 30.0 + 15
         parts.append(tube(f"sockel_rippe{k}", [polar(4.05, a, F + 2.35), polar(3.15, a, F + 3.6), polar(2.55, a, F + 5.4), polar(2.65, a, F + 6.6)],
@@ -577,6 +627,8 @@ def reactor(M):
     inner = [(7.7, 4.2), (8.2, 2.4), (8.1, -0.4), (7.2, -3.0), (5.4, -4.9), (3.0, -5.7)]
     for k in range(6):
         parts += petal(f"kelch{k}", outer, inner, 0.9, k * 60.0 + 30, M)
+    for k in range(3):      # every other petal holds the halo
+        parts.append(tube(f"halo_halter{k}", [polar(6.05, k * 120.0 + 30, 0), polar(8.4, k * 120.0 + 30, 0)], 0.09, M["copper"], res=1, bevel=2))
     parts.append(torus("kelch_ring", 6.4, 0.18, -5.3, M["copper"], 96, 6))
     # the column hanging from the top of the dome down towards the heart, with a thread of energy between them
     top = CHAMBER_R - 1.6
@@ -673,7 +725,7 @@ def fokusgeruest(M):
         # keel underneath: an inverted spire, so the floating cannon is not bare from below
         cylinder("keel", 0.8, 24, -66, -1.4, M["hull"], 48),
         torus("keel_glow", 16.5, 1.0, -22, M["ember"], 64, 8),
-        cylinder("keel_platform", 6, 6, -67.4, -66.2, M["hull"], 32),
+        cylinder("keel_platform", 6, 6, -67.4, -65.4, M["hull"], 32),
         torus("keel_platform_glow", 6, 0.2, -67.4, M["ember"], 48, 6),
         # emitter at the top, with a small platform below it
         sphere("emitter", 5, (0, 0, 113), M["ember"], seg=32, rings=16),
@@ -694,6 +746,9 @@ def fokusgeruest(M):
             q = prong[1].lerp(prong[2], t) if t > 0.3 else prong[0].lerp(prong[1], t * 3)
             parts.append(sphere(f"prong_band{k}_{i}", 3.0, q, M["copper"], scale=(1, 1, 0.35), seg=16, rings=6))
         parts.append(sphere(f"prong_licht{k}", 1.4, prong[1] + polar(2.4, a, 0), M["glow"], scale=(1, 1, 1.6), seg=12, rings=8))
+        # claws that hold the emitter, its crown and its halo
+        parts.append(tube(f"kralle{k}", [polar(8, a, 106.5), polar(9.6, a, 109.5), polar(9, a, 112)], 0.9, M["copper"], res=6, bevel=3))
+        parts.append(tube(f"kralle_quer{k}", [polar(4.7, a, 112), polar(12.2, a, 112)], 0.4, M["copper"], res=1, bevel=2))
         parts.append(tube(f"top_strut{k}", [polar(6.5, a, 99.6), polar(16, a, 100.4)], 0.6, M["copper"]))
         parts.append(fin(f"keel_fin{k}", [(10, -8), (30, -20), (26, -45), (6, -56)], 2.0, a + 60, M["hull"]))
         parts.append(fin(f"keel_fin_kante{k}", [(30, -20), (26, -45), (6, -56), (6.4, -54.6), (24.8, -44.4), (28.6, -20.6)], 2.4, a + 60, M["copper"]))
@@ -1027,6 +1082,7 @@ def export(obj, filename):
                           apply_modifiers=True, export_colors=False, path_mode="STRIP")
     tris = sum(len(p.vertices) - 2 for p in obj.data.polygons)
     dirt = write_alt(obj.name, os.path.join(OUT, os.path.splitext(filename)[0] + ".alt"))
+    netz.convert(os.path.join(OUT, filename))      # what the game loads; the OBJ stays for the checks
     print(f"  {filename:24s} {len(obj.data.vertices):7d} verts {tris:7d} tris {dirt:7d} dirt")
 
 
@@ -1107,34 +1163,42 @@ def main():
             json.dump(known, f, ensure_ascii=False, indent=2)
             f.write("\n")
         return
-    for f in os.listdir(OUT):
-        if f.endswith((".obj", ".mtl", ".alt")):
+    pictures = "--bilder" in sys.argv
+    for f in os.listdir(OUT) if not pictures else ():
+        if f.endswith((".obj", ".mtl", ".alt", ".netz")):
             os.remove(os.path.join(OUT, f))
-    models = {
-        "hauptkanone": hauptkanone(M),
-        "laufringe": laufringe(M),
-        "kernkammer": kernkammer(M),
-        "kernringe": kernringe(M),
-        "fokusgeruest": fokusgeruest(M),
-        "sternkarte": sternkarte(M),
-        "pulskern": pulskern(M),
-        "pulsglut": pulsglut(M),
-        "samenkern": samenkern(M),
-        "herzgeruest": herzgeruest(M),
-        "forschungsplattform": forschungsplattform(M),
-        "babysamen": babysamen(M),
-        "wurzeln": wurzeln(M),
-        "sternwurzeln": sternwurzeln(M),
-        "sonde": sonde(M),
-        "modul_kontrolle": modul_kontrolle(M),
-        "modul_start": modul_start(M),
-        "modul_navigation": modul_navigation(M),
-    }
+    if pictures:
+        models = {key: reload(key, M) for key in (n[:-4] for n in sorted(os.listdir(OUT)) if n.endswith(".obj"))}
+        models.update(wurzeln=wurzeln(M), sternwurzeln=sternwurzeln(M), babysamen=babysamen(M))
+    else:
+        models = {
+            "hauptkanone": hauptkanone(M),
+            "laufringe": laufringe(M),
+            "kernkammer": kernkammer(M),
+            "kernringe": kernringe(M),
+            "fokusgeruest": fokusgeruest(M),
+            "sternkarte": sternkarte(M),
+            "pulskern": pulskern(M),
+            "pulsglut": pulsglut(M),
+            "samenkern": samenkern(M),
+            "herzgeruest": herzgeruest(M),
+            "forschungsplattform": forschungsplattform(M),
+            "babysamen": babysamen(M),
+            "wurzeln": wurzeln(M),
+            "sternwurzeln": sternwurzeln(M),
+            "sonde": sonde(M),
+            "modul_kontrolle": modul_kontrolle(M),
+            "modul_start": modul_start(M),
+            "modul_navigation": modul_navigation(M),
+        }
     print("OBJ export:")
-    for key, obj in models.items():
+    for key, obj in models.items() if not pictures else ():
         # roots and seeds come from the game (real Dark Bramble vines and seed); only their paths are exported
         if key not in ("wurzeln", "sternwurzeln", "babysamen"):
             export(obj, key + ".obj")
+    if pictures:
+        with open(os.path.join(OUT, "anchors.json"), encoding="utf-8") as f:
+            ANCHORS.update(json.load(f))
     with open(os.path.join(OUT, "anchors.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(ANCHORS, f, ensure_ascii=False, indent=2)
         f.write("\n")
@@ -1185,9 +1249,9 @@ def main():
     render(cam, os.path.join(E, "ZEKISAE_WURZELN.png"), (900, -800, 700), (0, 0, 250), lens=38, show=rooted)
     mount(False)
     sun = bpy.data.objects["Sonne"].data
-    for (key, _, _), ob, eye, look in zip(MODULES, mods, ((0.5, 10.6, 2.6), (0.5, 11.0, 2.8), (6.5, 7.5, 3.0)), ((0, -6, 3.4), (-0.5, -4, 4.0), (-3, -5, 3.4))):
+    for (key, _, _), ob, eye, look in zip(MODULES, mods, ((7.5, 17, 3.2), (2.5, 19, 2.8), (19, 1, 10.4)), ((-3, 2, 4.2), (-1, -3, 6.2), (-6, -2, 8.8))):
         lamps = []
-        for spot, watt in (("licht0", 900), ("licht1", 350)):
+        for spot, watt in (("licht0", 5200), ("licht1", 1400)):
             p = ANCHORS[key][spot]["position"]
             lamp = bpy.data.objects.new(spot, bpy.data.lights.new(spot, "POINT"))
             lamp.data.energy, lamp.data.color, lamp.data.use_shadow, lamp.location = watt, (1.0, 0.86, 0.68), False, (-p["x"], -p["z"], p["y"])
@@ -1195,14 +1259,14 @@ def main():
             lamps.append(lamp)
         show = [ob.name]
         if key == "navigation":
-            models["sternkarte"].location = (0, 0, ANCHORS[key]["karte"]["position"]["y"])
+            models["sternkarte"].location, models["sternkarte"].scale = (0, 0, ANCHORS[key]["karte"]["position"]["y"]), (3, 3, 3)
             show.append(models["sternkarte"].name)
         sun.energy = 0.6
-        render(cam, os.path.join(E, dict(kontrolle="ZEKISAE_KONTROLLE", start="ZEKISAE_START", navigation="ZEKISAE_NAVI")[key] + ".png"), eye, look, lens=19, show=show, key_light=False)
+        render(cam, os.path.join(E, dict(kontrolle="ZEKISAE_KONTROLLE", start="ZEKISAE_START", navigation="ZEKISAE_NAVI")[key] + ".png"), eye, look, lens=17, show=show, key_light=False)
         sun.energy = 4.5
         for lamp in lamps:
             bpy.data.objects.remove(lamp, do_unlink=True)
-    models["sternkarte"].location = (5000, 5000, 5000)
+    models["sternkarte"].location, models["sternkarte"].scale = (5000, 5000, 5000), (1, 1, 1)
     mount(True)
     scn = bpy.context.scene
     scn.render.film_transparent = True
@@ -1243,6 +1307,13 @@ def main():
     for c in copies:
         bpy.data.objects.remove(c, do_unlink=True)
     models["sternkarte"].location = (0, 0, 0)
+    if pictures:      # normals and box-mapped UVs are most of the size, and Blender can work them out itself
+        for ob in models.values():
+            while ob.data.uv_layers:
+                ob.data.uv_layers.remove(ob.data.uv_layers[0])
+            select(ob)
+            bpy.ops.mesh.customdata_custom_splitnormals_clear()
+    bpy.data.orphans_purge(do_recursive=True)
     os.makedirs(os.path.dirname(BLEND), exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=BLEND, compress=True)
     print("saved", BLEND)

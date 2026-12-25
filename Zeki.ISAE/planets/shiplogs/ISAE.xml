@@ -47,7 +47,7 @@
       <Curiosity>ZEKISAE_ISAE</Curiosity>
       <ExploreFact>
         <ID>ZEKISAE_KONTROLLE_FOUND</ID>
-        <Text>Das Kontrollmodul ist eine Kopie der Module der Orbitalen Sondenkanone. Neben dem Computer und Linums Aufzeichnung ist ein Platz leer – dort erscheint später der Hauptschalter. Ein Projektionsstein zeigt die Kernkammer.</Text>
+        <Text>Das Kontrollmodul ist eine Halle aus Glas, nach dem Vorbild der Orbitalen Sondenkanone, nur viel größer. Einige Scheiben sind längst zerbrochen. Das Podest in der Mitte ist leer – dort erscheint später der Hauptschalter. Ein Projektionsstein zeigt die Kernkammer.</Text>
       </ExploreFact>
     </Entry>
     <Entry>
@@ -120,7 +120,7 @@
       </RumorFact>
       <ExploreFact>
         <ID>ZEKISAE_NAVI_FOUND</ID>
-        <Text>Im Navigationsmodul dreht sich eine leuchtende Sternkarte. Ein Projektionsstein dort zeigt eine grüne Kammer voller Dornen.</Text>
+        <Text>Unter der gläsernen Kuppel des Navigationsmoduls dreht sich eine leuchtende Sternkarte. Eine Rampe führt hinauf zu Fernrohr und Galerie. Ein Projektionsstein dort zeigt eine grüne Kammer voller Dornen.</Text>
       </ExploreFact>
       <ExploreFact>
         <ID>ZEKISAE_NAVI_ZIEL</ID>

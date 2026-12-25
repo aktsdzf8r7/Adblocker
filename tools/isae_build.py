@@ -224,7 +224,7 @@ def isae_config(A):
         relative(PIVOT, at(K["sedum"], 1), id="ZEKISAE_SEDUM"),
         relative(PIVOT, at(K["pulskern"], 2), id="ZEKISAE_PULSKERN"),
         relative(PIVOT, at(I["kern"], 120), id="ZEKISAE_WURZELN"),
-    ] + [relative(module_path(name), (0, 1.2, -9.5), id=entry) for (_, name), entry in zip(MODULES, ("ZEKISAE_KONTROLLE", "ZEKISAE_START", "ZEKISAE_NAVI"))]
+    ] + [relative(module_path(name), (0, 1.2, 6 - A[key]["radius"]), id=entry) for (key, name), entry in zip(MODULES, ("ZEKISAE_KONTROLLE", "ZEKISAE_START", "ZEKISAE_NAVI"))]
     for e in entries:
         e.pop("rotation", None)
 
@@ -484,7 +484,7 @@ def placements(A):
         {"model": "laufringe", "name": "ISAE_Laufringe", "parentPath": PIVOT, "spin": 6},
         {"model": "kernkammer", "name": "ISAE_Kernkammer", "parentPath": PIVOT, "collider": True},
         {"model": "kernringe", "name": "ISAE_Kernringe", "parentPath": PIVOT, "spin": 24},
-        {"model": "sternkarte", "name": "ISAE_Sternkarte", "parentPath": module_path("Navigation"), "spin": 7, "scale": 1.6, "position": A["navigation"]["karte"]["position"]},
+        {"model": "sternkarte", "name": "ISAE_Sternkarte", "parentPath": module_path("Navigation"), "spin": 7, "scale": 3.0, "position": A["navigation"]["karte"]["position"]},
     ]
     props += [{"model": f"modul_{key}", "name": f"Modul_{name}_Bau", "parentPath": module_path(name), "collider": True} for key, name in MODULES]
     props += [{"model": "fokusgeruest", "name": f"Fokus_{greek}_Geruest", "parentPath": focus_path(greek), "collider": True} for _, greek in FOCUS_NAMES]
@@ -499,7 +499,7 @@ def placements(A):
     lights += [{"name": f"Licht_Emitter_{greek}", "body": NAME, "parentPath": focus_path(greek), "position": F["emitter"]["position"],
                 "color": {"x": 1.0, "y": 0.4, "z": 0.18}, "range": 70, "intensity": 1.6} for _, greek in FOCUS_NAMES]
     lights += [{"name": f"Licht_{name}_{i}", "body": NAME, "parentPath": module_path(name), "position": A[key][f"licht{i}"]["position"],
-                "color": {"x": 1.0, "y": 0.84, "z": 0.66}, "range": (52, 28)[i], "intensity": (1.8, 1.2)[i]} for key, name in MODULES for i in (0, 1)]
+                "color": {"x": 1.0, "y": 0.84, "z": 0.66}, "range": (75, 42)[i], "intensity": (2.0, 1.4)[i]} for key, name in MODULES for i in (0, 1)]
     points = {k: I[k]["position"] for k in ("kern", "linse", "muendung", "heck")}
     points.update({f"modul_{key}": I[f"modul_{key}"]["position"] for key, _ in MODULES})
     points.update({f"fokus_{x}": I[f"fokus_{x}"]["position"] for x, _ in FOCUS_NAMES})

@@ -1,7 +1,6 @@
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.IO;
 using System.Linq;
 using UnityEngine;
@@ -58,8 +57,8 @@ public class Vector3Data
     public Vector3 ToVector() => new(x, y, z);
 }
 
-/// <summary>Minimal Wavefront OBJ reader for the meshes exported by tools/isae_models.py.</summary>
-public static class ObjLoader
+/// <summary>Reads the binary meshes of tools/netz.py.</summary>
+public static class ModelLoader
 {
     public class Model
     {
@@ -72,74 +71,47 @@ public static class ObjLoader
     public static Model Load(string path)
     {
         if (Cache.TryGetValue(path, out var cached) && cached.Mesh != null) return cached;
+        return Cache[path] = Read(path);
+    }
 
-        var positions = new List<Vector3>();
-        var uvs = new List<Vector2>();
-        var normals = new List<Vector3>();
-        var outPos = new List<Vector3>();
-        var outUv = new List<Vector2>();
-        var outNormal = new List<Vector3>();
-        var lookup = new Dictionary<string, int>();
-        var slots = new List<string>();
-        var triangles = new List<List<int>>();
-        List<int> current = null;
-
-        float F(string s) => float.Parse(s, CultureInfo.InvariantCulture);
-        int Vertex(string token)
+    private static Model Read(string path)
+    {
+        using var r = new BinaryReader(File.OpenRead(path));
+        if (new string(r.ReadChars(4)) != "NETZ") throw new InvalidDataException(path);
+        int count = r.ReadInt32(), slots = r.ReadInt32();
+        float[] Floats(int n)
         {
-            if (lookup.TryGetValue(token, out var index)) return index;
-            var parts = token.Split('/');
-            int Resolve(string s, int count) { var i = int.Parse(s, CultureInfo.InvariantCulture); return i < 0 ? count + i : i - 1; }
-            outPos.Add(positions[Resolve(parts[0], positions.Count)]);
-            outUv.Add(parts.Length > 1 && parts[1].Length > 0 ? uvs[Resolve(parts[1], uvs.Count)] : Vector2.zero);
-            outNormal.Add(parts.Length > 2 && parts[2].Length > 0 ? normals[Resolve(parts[2], normals.Count)] : Vector3.zero);
-            lookup[token] = outPos.Count - 1;
-            return outPos.Count - 1;
+            var f = new float[n];
+            Buffer.BlockCopy(r.ReadBytes(n * 4), 0, f, 0, n * 4);
+            return f;
         }
-
-        foreach (var raw in File.ReadAllLines(path))
+        Vector3[] Vectors(float[] f)
         {
-            var line = raw.Trim();
-            if (line.Length == 0 || line[0] == '#') continue;
-            var t = line.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
-            switch (t[0])
-            {
-                // Blender (right-handed) -> Unity (left-handed): mirror x and flip the winding below
-                case "v": positions.Add(new Vector3(-F(t[1]), F(t[2]), F(t[3]))); break;
-                case "vn": normals.Add(new Vector3(-F(t[1]), F(t[2]), F(t[3]))); break;
-                case "vt": uvs.Add(new Vector2(F(t[1]), F(t[2]))); break;
-                case "usemtl":
-                    var slot = slots.IndexOf(t[1]);
-                    if (slot < 0) { slots.Add(t[1]); triangles.Add(new List<int>()); slot = slots.Count - 1; }
-                    current = triangles[slot];
-                    break;
-                case "f":
-                    if (current == null) { slots.Add("VesselHuelle"); triangles.Add(new List<int>()); current = triangles[0]; }
-                    var first = Vertex(t[1]);
-                    for (var i = 2; i + 1 < t.Length; i++)
-                    {
-                        current.Add(first);
-                        current.Add(Vertex(t[i + 1]));
-                        current.Add(Vertex(t[i]));
-                    }
-                    break;
-            }
+            var v = new Vector3[count];
+            for (var i = 0; i < count; i++) v[i] = new Vector3(f[3 * i], f[3 * i + 1], f[3 * i + 2]);
+            return v;
         }
-
         var mesh = new Mesh { name = Path.GetFileNameWithoutExtension(path) };
-        if (outPos.Count > 65000) mesh.indexFormat = IndexFormat.UInt32;
-        mesh.SetVertices(outPos);
-        mesh.SetUVs(0, outUv);
-        mesh.SetNormals(outNormal);
-        mesh.subMeshCount = triangles.Count;
-        for (var i = 0; i < triangles.Count; i++) mesh.SetTriangles(triangles[i], i);
-        if (normals.Count == 0) mesh.RecalculateNormals();
+        if (count > 65000) mesh.indexFormat = IndexFormat.UInt32;
+        mesh.vertices = Vectors(Floats(count * 3));
+        mesh.normals = Vectors(Floats(count * 3));
+        var t = Floats(count * 2);
+        var uv = new Vector2[count];
+        for (var i = 0; i < count; i++) uv[i] = new Vector2(t[2 * i], t[2 * i + 1]);
+        mesh.uv = uv;
+        mesh.subMeshCount = slots;
+        var names = new string[slots];
+        for (var s = 0; s < slots; s++)
+        {
+            names[s] = System.Text.Encoding.UTF8.GetString(r.ReadBytes(r.ReadInt32()));
+            var size = r.ReadInt32();
+            var tri = new int[size];
+            Buffer.BlockCopy(r.ReadBytes(size * 4), 0, tri, 0, size * 4);
+            mesh.SetTriangles(tri, s);
+        }
         mesh.RecalculateBounds();
         mesh.RecalculateTangents();
-
-        var model = new Model { Mesh = mesh, MaterialSlots = slots.ToArray() };
-        Cache[path] = model;
-        return model;
+        return new Model { Mesh = mesh, MaterialSlots = names };
     }
 }
 
@@ -195,13 +167,13 @@ public static class ModelPlacer
     /// <summary>Creates the model of a placement below parent. simple = plain colours (title screen).</summary>
     public static GameObject Build(ZekiISAE mod, PropPlacement p, Transform parent, bool simple)
     {
-        var path = Path.Combine(mod.ModHelper.Manifest.ModFolderPath, "assets/models/" + p.model + ".obj");
+        var path = Path.Combine(mod.ModHelper.Manifest.ModFolderPath, "assets/models/" + p.model + ".netz");
         if (!File.Exists(path))
         {
             mod.Log($"Modell {path} fehlt.", true);
             return null;
         }
-        var model = ObjLoader.Load(path);
+        var model = ModelLoader.Load(path);
         var go = new GameObject(p.name ?? p.model);
         go.SetActive(false);
         go.layer = 0;

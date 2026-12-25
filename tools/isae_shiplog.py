@@ -46,7 +46,7 @@ LOG = (
     ], [
         entry('ZEKISAE_KONTROLLE', 'Das Kontrollmodul', [
             fact('ZEKISAE_KONTROLLE_FOUND',
-                 'Das Kontrollmodul ist eine Kopie der Module der Orbitalen Sondenkanone. Neben dem Computer und Linums Aufzeichnung ist ein Platz leer – dort erscheint später der Hauptschalter. Ein Projektionsstein zeigt die Kernkammer.'),
+                 'Das Kontrollmodul ist eine Halle aus Glas, nach dem Vorbild der Orbitalen Sondenkanone, nur viel größer. Einige Scheiben sind längst zerbrochen. Das Podest in der Mitte ist leer – dort erscheint später der Hauptschalter. Ein Projektionsstein zeigt die Kernkammer.'),
         ]),
         entry('ZEKISAE_KERN', 'Die Kernkammer', [
             rumor('ZEKISAE_KERN_RUMOR', 'Eine Luke im Panzer',
@@ -78,7 +78,7 @@ LOG = (
             rumor('ZEKISAE_NAVI_RUMOR', 'Ein berechnetes Ziel',
                   'Der Computer im Kontrollmodul meldet, das Ziel der Einheit sei im Navigationsmodul berechnet.', source='ZEKISAE_KONTROLLE'),
             fact('ZEKISAE_NAVI_FOUND',
-                 'Im Navigationsmodul dreht sich eine leuchtende Sternkarte. Ein Projektionsstein dort zeigt eine grüne Kammer voller Dornen.'),
+                 'Unter der gläsernen Kuppel des Navigationsmoduls dreht sich eine leuchtende Sternkarte. Eine Rampe führt hinauf zu Fernrohr und Galerie. Ein Projektionsstein dort zeigt eine grüne Kammer voller Dornen.'),
             fact('ZEKISAE_NAVI_ZIEL',
                  'Das Ziel ist der Heimatstern der Nomai. Er liegt hinter dem Nebel, aus dem das Signal des Auges kam.'),
             fact('ZEKISAE_NAVI_ENERGIE',

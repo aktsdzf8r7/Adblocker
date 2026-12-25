@@ -412,6 +412,8 @@ def spire(name, at, h, r, M, rings=4, glow="nomai_glow"):
         z = 1.6 + (h * 0.88 - 1.6) * (i + 0.5) / rings
         rr = r * (1.0 - 0.6 * z / h) + 0.25
         parts.append(torus(f"{name}_ring{i}", rr, 0.11, z, M["copper"], 32, 6, matrix=Matrix.Translation(at)))
+        for k in range(3):      # what carries the ring
+            parts.append(tube(f"{name}_ringarm{i}{k}", [at + polar(r * 0.15, k * 120 + i * 40, z - 0.12), at + polar(rr, k * 120 + i * 40, z)], 0.05, M["copper"], res=1, bevel=1))
     top = at + Vector((0, 0, h + 0.9))
     parts.append(sphere(name + "_licht", 0.55, top, M[glow], scale=(1, 1, 1.4), seg=16, rings=8))
     for k in range(3):
@@ -446,7 +448,7 @@ def nomai_deck(name, r, M, z=0.0, thick=1.4, keel=0.0, spokes=6, inlays=(0.42, 0
         parts.append(lathe(name + "_kiel", [(0, b), (r * 0.62, b), (r * 0.42, b - keel * 0.3), (r * 0.16, b - keel * 0.75), (0.4, b - keel),
                                             (0, b - keel - 0.6)], M["hull"], 48, at=at))
         parts.append(torus(name + "_kiel_licht", r * 0.36, 0.22, b - keel * 0.42, M[glow], 64, 6, matrix=Matrix.Translation(at)))
-        parts.append(torus(name + "_kiel_band", r * 0.5, 0.16, b - keel * 0.15, M["copper"], 64, 6, matrix=Matrix.Translation(at)))
+        parts.append(torus(name + "_kiel_band", r * 0.52, 0.16, b - keel * 0.15, M["copper"], 64, 6, matrix=Matrix.Translation(at)))
     return parts
 
 
