@@ -4,7 +4,7 @@
   "author": "Zeki",
   "name": "Das Binäre Mysterium",
   "uniqueName": "Zeki.BinaeresMysterium",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "owmlVersion": "2.15.5",
   "dependencies": [
     "xen.NewHorizons"

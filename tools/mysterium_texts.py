@@ -126,6 +126,15 @@ text("Herz_Akelei", "Herzkammer, Akeleis Aufnahme: warum es eine Tür gibt und w
     "AKELEI: Ihr Zeichen dort ist noch blind. Es öffnet die Augen erst, wenn ihre Schwestern sich geeinigt haben. Nelke meint, sie sieht aus wie beide zusammen. Ich möchte es so gern sehen."),
     ("ZEKIBM_HERZ_TUER", "1,2"), ("ZEKIBM_HERZ_NAME", "4"), ("ZEKIBM_HERZ_BLIND", "5"))
 
+# ================================================================================ Krume, the easter egg: no ship log, whoever finds it finds it
+text("Krume_Farn", "Krume, winziger Asteroid um Schwermut, Aufnahme neben den Stühlen: wem die Blume gehört", chain(
+    "DISTEL: Farn wollte eine Welt, die klein genug ist für eine einzige Blume. Ich habe am Rand der Ringe nachgesehen. Hier ist sie.",
+    "FARN: Sie heißt Krume! Sie hat drei Vulkane, und zwei gehen. Den dritten fege ich trotzdem. Vielleicht schläft er nur.",
+    "FARN: In der Kiste wohnt ein Tier. Man sieht es nicht, aber man merkt es. Bitte nicht aufmachen, sonst friert es.",
+    "DISTEL: Die Dornensprösslinge müssen jeden Morgen weg, sonst sprengen sie Krume. Leider ist hier jede Minute Morgen. Farn hat viel zu tun.",
+    "FARN: Ein Stuhl ist für abends und einer für morgens. Wenn die Sonne untergeht, macht die Blume ganz weit auf und singt. Aber nur, wenn einer da ist!",
+    "DISTEL: Beim dritten Sonnenuntergang habe ich aufgehört zu messen. Ich glaube, dafür ist diese Welt da."))
+
 # ================================================================================ Stumm: the city Grauwacht
 text("Landeplatz_Wand", "Grauwacht, Landeplatz, Schriftwand neben Zanks Zeichen: die Wartenden von Zank", [
     (1, None, "GINSTER: Wir sind da, Grauwacht! Wir haben euch Zanks Zeichen gebracht. Es war schwer, und Eibe hat die ganze Zeit gesungen."),

@@ -15,6 +15,7 @@ public class Placements
     public AshData ash;
     public ThrottleData throttle;
     public HeartData heart;
+    public KrumeData krume;
     public GasData gas;
     public string signalBody;
 
@@ -98,6 +99,17 @@ public class ThrottleData
     public int[] zank, stumm;
     public float[] tones;
     public string solvedFact;
+}
+
+/// <summary>What the flower on Krume sings, see Flower.</summary>
+public class KrumeData
+{
+    /// <summary>Notes of the children's song: when (in beats, 16 to a line) and which tone (hertz).</summary>
+    public float[] beats, tones;
+    /// <summary>Seconds of one beat.</summary>
+    public float beat;
+    /// <summary>After this many watched sunsets it stays open.</summary>
+    public int sunsets;
 }
 
 /// <summary>The third sister's answer and the chamber that opens to it, see Heart.</summary>

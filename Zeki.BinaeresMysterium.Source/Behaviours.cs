@@ -17,6 +17,9 @@ public static class Behaviours
             case "herztor": go.AddComponent<HeartDoor>(); break;
             case "herz": Trigger<IronHeart>(go, p); break;
             case "schwesterzeichen": go.AddComponent<SisterSign>().Seeing = p.index == 1; break;
+            case "blume": go.AddComponent<Flower>(); break;
+            case "bluetenblatt": go.AddComponent<Petal>().Index = p.index; break;
+            case "kiste": go.AddComponent<SheepBox>(); break;
             case "scherbe": IronPull.Attach(go, ZekiBinaeresMysterium.Instance.NewHorizons.GetPlanet(p.body).GetComponent<OWRigidbody>()); break;
             case "ring":
                 Object.Destroy(go.GetComponent<Spinner>());

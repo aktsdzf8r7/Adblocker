@@ -28,12 +28,13 @@ import schleier_build as sb  # noqa: E402
 from extraplanets_build import World, ambient, euler, from_to, glow, looking, matt, quat, random_unit, round_ground, stand, yaw_matrix  # noqa: E402
 import mysterium_gas as gas  # noqa: E402
 import mysterium_klang as klang  # noqa: E402
+import mysterium_krume as mk  # noqa: E402
 import mysterium_sturm as whirl  # noqa: E402
 from nh_props import P  # noqa: E402
 from schleier_build import NH, color, direction, norm, vec, write_json  # noqa: E402
 
 MOD = sb.MOD = et.MOD
-VERSION = "0.1.5"
+VERSION = "0.1.6"
 eb.PREFIX = "ZEKIBM_"
 FREQUENCY = "Klopfen"
 KNOCK, WIND = "assets/audio/klopfen.wav", "assets/audio/sturm.wav"
@@ -53,6 +54,7 @@ MATERIALS = {
     "Stoff": matt("stoff"), "StoffGrau": matt("stoff", (0.62, 0.7, 0.85)), "Rinde": matt("rinde", (0.55, 0.52, 0.52)), "Holz": matt("holz"),
     "Zeichenlicht": glow(1.0, 0.82, 0.45), "Zeichendunkel": matt(None, (0.05, 0.05, 0.07), 0.3), "Plattenlicht": glow(0.10, 0.12, 0.16),
     "Asche": matt("asche", (0.74, 0.72, 0.72)), "AscheDunkel": matt("asche", (0.5, 0.48, 0.47)), "Fels": matt("fels"), "FelsHell": matt("fels_hell"), "Basalt": matt("basalt"), "Kohle": matt("basalt", (0.6, 0.55, 0.55)),
+    "Krumenfels": matt("asche", (1.18, 1.04, 0.88), 0.06), "Bluete": matt("stoff", (1.5, 0.22, 0.26), 0.25), "Blattgruen": matt("stoff", (0.36, 0.62, 0.30), 0.2), "Glas": eb.glass(0.62, 0.82, 1.0, 0.13),
 }
 AGED = ("Bruch", "Alt", "Patina", "Tot")     # Zeki.Gemeinsam/Alterung.cs makes these out of the slot in front of them
 DATA = {"materials": MATERIALS, "props": [], "lights": [], "signalBody": "Schwermut", "setsConditions": ["ZEKIBM_LABOR_GELOEST", "ZEKIBM_RINGE_FOUND", "ZEKIBM_KERN_TORNADO", "ZEKIBM_TIEFKAMMER_STILLE", "ZEKIBM_HERZ_OFFEN", "ZEKIBM_HERZ_STILLE", "ZEKIBM_HERZ_ZEICHEN"]}
@@ -648,6 +650,98 @@ def zank():
     }, base={"soiOverride": 500}, scale=0.75, column=2)
 
 
+# ============================================================================================ Krume, the easter egg
+def krume():
+    """The smallest world: one flower, three knee-high volcanoes, a box, two chairs and a sunset every minute."""
+    v, _, _, faces = et.read_net("krume")
+    tri = v[faces["Krumenfels"]]
+    a, ab, ac = tri[:, 0], tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]
+
+    def height(d):
+        """Where a ray from the middle leaves the rock"""
+        p = np.cross(d, ac)
+        det = (ab * p).sum(1)
+        det = np.where(np.abs(det) < 1e-12, 1e-12, det)
+        u = -(a * p).sum(1) / det
+        q = np.cross(-a, ab)
+        w_, t = (q @ d) / det, (ac * q).sum(1) / det
+        return float(t[(u > -1e-6) & (w_ > -1e-6) & (u + w_ < 1 + 1e-6) & (t > 0)].max())
+
+    def ground(spot, e=0.0, n=0.0):
+        c = np.array(mk.way(spot)) if isinstance(spot, str) else np.asarray(spot, float)
+        east = norm(np.cross(c, UP))
+        d = norm(c * mk.RADIUS + east * e + np.cross(east, c) * n)
+        p = d * height(d)
+        # the level places are planes, so what stands on them stands straight
+        return p, (c if isinstance(spot, str) and math.hypot(e, n) < mk.SPOTS[spot][2] else d)
+    def tilt(deg):
+        """Lifts +z towards +y"""
+        c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+        return [[1, 0, 0], [0, c, s], [0, -s, c]]
+    w = Place("KRUME", "Krume", ground, 5)
+    w.put("krume", np.zeros(3), np.eye(3), "Krume", collider=True)
+    p, u = ground("blume")
+    m = looking(u, ground("blume", -0.3, -3)[0] - p)      # the hole in the bell looks at the chairs
+    w.put("blume", p, m, "Blume", role="blume")
+    w.put("glasglocke", p + u * 0.02, m, "Glasglocke", collider=True)
+    for k in range(12):     # seven petals outside, five inside
+        inner = k >= 7
+        turn = yaw_matrix(k * 360 / 7 if not inner else (k - 7) * 72 + 20)
+        w.put("bluetenblatt", p + u * (1.035 if inner else 1.02) + m @ turn @ np.array([0, 0, 0.045 if inner else 0.075]), m @ turn @ np.array(tilt(50 if inner else 20)), f"Bluetenblatt_{k}", role="bluetenblatt", index=k, scale=0.78 if inner else 1.0)
+    for model, e, n, to in (("kinderstuhl", 1.7, -1.9, 9), ("grosser_stuhl", -1.8, -2.1, -9)):
+        q = ground("blume", e, n)[0]
+        w.put(model, q, looking(u, ground("blume", to * 0.4, n)[0] - q), model.capitalize(), collider=True)
+    w.text("recorder", "Krume_Farn", *spot_frame(w, "blume", 0.0, -2.9, (0, 3), 0.02))
+    w.put("spross_1", *(lambda q: (q, stand(u, 40)))(ground("blume", 3.0, 1.9)[0]), "Spross_Blume")
+    for k in range(1, 4):
+        q, u = ground(f"vulkan_{k}")
+        w.put(f"vulkaechen_{k}", q, stand(u, 77 * k), f"Vulkaechen_{k}", collider=True)
+        if k < 3:
+            w.light(q + u * 1.3, (1.0, 0.45, 0.14), 6, 1.5, "Vulkanlicht")
+    q, u = ground("vulkan_3", 1.75, -0.3)
+    w.put("besen", q, looking(u, ground("vulkan_3")[0] - q) @ yaw_matrix(20), "Besen")
+    q, u = ground("blume", 1.25, 0.55)
+    w.put("giesskanne", q, stand(u, 160), "Giesskanne")
+    q, u = ground("kiste")
+    w.put("kiste", q, looking(u, ground("kiste", 3, -4)[0] - q), "Kiste", role="kiste", collider=True)
+    for k, (e, n, s) in enumerate(((0, 0, 1.25), (1.1, 0.5, 0.8), (-0.8, 1.0, 0.95), (-0.6, -1.1, 0.7), (0.9, -0.9, 1.05))):
+        q, u = ground("sprossen", e, n)
+        w.put(f"spross_{1 + k % 2}", q, stand(u, 83 * k), f"Spross_{k + 1}", scale=s)
+    q, u = ground("sprossen", 1.9, -0.2)
+    w.put("schaufel", q, stand(norm(u + 0.2 * norm(ground("sprossen", 0, 0)[0] - q)), 25), "Schaufel")
+    w.put("nomailampe_2", *(lambda c: (c[0], stand(c[1], 0)))(ground("landung", 0, 5.4)), "Krumenlampe", scale=0.5, collider=True)
+    w.light(ground("landung", 0, 5.4)[0] * 1.17, (0.62, 0.8, 1.0), 12, 0.9, "Krumenlicht")
+    w.nh("signals", p + (p / np.linalg.norm(p)) * 1.0, name="Krume", frequency=FREQUENCY, audio="assets/audio/stimme_krume.ogg", sourceRadius=8, detectionRadius=5000, identificationRadius=60, volume=1.0, onlyAudibleToScope=True, rename="ZEKIBM_Stimme_Krume")
+    beats = [(at_, note) for at_, _, note in klang.MELODY]
+    DATA["krume"] = {"beats": [float(b) for b, _ in beats], "tones": [round(klang.hertz(n_ + 12), 2) for _, n_ in beats], "beat": 0.55, "sunsets": 3}
+    # -- pictures: the flower at sunset, from each side, from far
+    f, up = p, norm(p)
+    east = norm(np.cross(up, UP))
+    north = np.cross(east, up)
+    red = norm(east + up * 0.10)
+
+    def view(name, eye, look_, fov, sun, u_=up):
+        eb.CAMERAS.append({"name": name, "body": "Krume", "eye": list(map(float, eye)), "look": list(map(float, look_)), "up": list(map(float, u_)), "fov": fov, "sun": list(map(float, sun))})
+    view("krume_blume", f + east * 0.35 - north * 2.5 + up * 1.75, f + up * 0.8, 52, norm(east * 0.7 - north * 0.6 + up * 0.7))
+    view("krume_abend", f - east * 5.2 - north * 3.4 + up * 2.0, f + up * 0.7 - north * 0.7, 70, red)
+    view("krume_ganz", norm(up + north * 0.35 + east * 0.5) * 44, np.zeros(3), 50, norm(up * 0.5 + east * 0.8 + north * 0.6))
+    view("krume_hinten", norm(-up + north * 0.3 + east * 0.6) * 42, np.zeros(3), 50, norm(-up * 0.6 + east * 0.8 + north * 0.5))
+    k_, ku = ground("vulkan_3")
+    view("krume_vulkan", k_ + ku * 1.7 + norm(np.cross(ku, UP)) * 3.4, k_ + ku * 0.4, 55, norm(ku + np.cross(ku, UP)), ku)
+    k_, ku = ground("kiste")
+    view("krume_kiste", k_ + ku * 1.5 + norm(ground("kiste", 3, -4)[0] - k_) * 2.6, k_ + ku * 0.3, 60, norm(ku + norm(ground("kiste", 3, -4)[0] - k_) * 0.8), ku)
+    s_, su = ground("sprossen")
+    view("krume_sprossen", s_ + su * 2.0 + east * 3.6, s_ + su * 0.2, 65, norm(su + east * 0.7 + UP * 0.4), su)
+    cfg = {**sb.body_header("Krume", "SolarSystem"), "canShowOnTitle": False,
+           "Base": {"surfaceSize": mk.RADIUS, "surfaceGravity": 8, "gravityFallOff": "linear", "soiOverride": 75},
+           "Orbit": {"primaryBody": "Schwermut", "semiMajorAxis": mk.ORBIT, "eccentricity": 0, "inclination": 7, "longitudeOfAscendingNode": 40, "trueAnomaly": 150, "siderealPeriod": mk.DAY, "isMoon": True, "showOrbitLine": False, "tint": color(150, 150, 160)},
+           # a secret: on no map, only to be found by whoever is near or listens
+           "ReferenceFrame": {"hideInMap": True, "maxTargetDistance": 3000, "targetColliderRadius": 60, "bracketRadius": 22}, "MapMarker": {"enabled": False}, "ShipLog": {"mapMode": {"remove": True}},
+           "AmbientLights": ambient(30, 0.45, (170, 180, 215)), "Props": w.props}
+    write_json("planets/Krume.json", cfg)
+    CONFIGS["Krume"] = cfg
+
+
 # ============================================================================================ configs
 def config(w, size, gravity, orbit, tint, extra, base, scale, column):
     key = w.key.lower()
@@ -789,7 +883,9 @@ def checks():
     rule = [a ^ b for a, b in zip(ZANK, STUMM)]
     assert 2 < sum(rule) < 6 and rule not in (ZANK, STUMM)
     names = [q["name"] for q in DATA["props"] if q.get("role")]
-    assert len(names) == 13 + 3 + 3 + 5 + 4, names
+    assert len(names) == 13 + 3 + 3 + 5 + 4 + 14, names
+    # Krume keeps clear of the rings and of the twins
+    assert whirl.RING["outer"] + 500 < mk.ORBIT < TWIN_ORBIT - TWIN_GAP / 2 - 240 - 500, mk.ORBIT
     for model, body, low, high in Place.fits:
         flag = "  <-- schief" if low < -0.8 or high > 0.6 else ""
         print(f"  Boden unter {model:12s} {low:+.2f} .. {high:+.2f} m{flag}")
@@ -797,7 +893,7 @@ def checks():
 
 def main():
     tx.write_all(MOD)
-    for build in (schwermut, stumm, zank):
+    for build in (schwermut, stumm, zank, krume):
         before = len(DATA["props"])
         build()
         print(f"{build.__name__:10s} {len(DATA['props']) - before:4d} Modelle")

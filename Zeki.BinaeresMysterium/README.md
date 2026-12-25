@@ -29,6 +29,10 @@ Die Nomai-Bauten stehen seit 281 000 Jahren leer, und so sehen sie auch aus: Dä
 1. Installiere **New Horizons** über den Outer Wilds Mod Manager.
 2. Entpacke die Zip in den Ordner `OWML/Mods`, sodass dort der Ordner `Zeki.BinaeresMysterium` liegt.
 
+## Neu in 0.1.6
+
+- Irgendwo zwischen den Ringen von Schwermut und den Zwillingen kreist etwas sehr Kleines. Es steht auf keiner Karte. Wer das Signalskop in der Nähe auf „Klopfen“ stellt, hört ein leises Lied.
+
 ## Neu in 0.1.5
 
 - **Schwermut hat ein eigenes Rätsel.** Nach jedem Hammerschlag klopft etwas zurück. Wer herausfinden will, was das ist, sucht drei Horchwarten im Gas und ein verschlossenes Haus auf der Rückseite des Kerns.

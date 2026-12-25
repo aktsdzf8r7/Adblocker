@@ -851,7 +851,11 @@ with open(_H, encoding="utf-8") as _f:
     exec(compile(_f.read(), _H, "exec"))  # noqa: S102
 MODELS.update(HORCHEN)  # noqa: F821
 RUIN.update(HORCHEN_RUIN)  # noqa: F821
-ALTER_FOR.update({"herztor": _FEST, "zeichen_dritte": ALTER_FOR["zeichen_zank"], "zeichen_dritte_zu": ALTER_FOR["zeichen_zank"]})
+_H = os.path.join(HERE, "mysterium_krume_modelle.py")
+with open(_H, encoding="utf-8") as _f:
+    exec(compile(_f.read(), _H, "exec"))  # noqa: S102
+MODELS.update(KRUME)  # noqa: F821
+ALTER_FOR.update({**{n: _FEST for n in ("blume", "bluetenblatt", "glasglocke", "kinderstuhl", "grosser_stuhl", "kiste", "schaufel", "besen", "giesskanne")}, "herztor": _FEST, "zeichen_dritte": ALTER_FOR["zeichen_zank"], "zeichen_dritte_zu": ALTER_FOR["zeichen_zank"]})
 
 
 def main():

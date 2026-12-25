@@ -190,6 +190,16 @@ def voice_station_3(mod):
     return voice_station(mod, 2)
 
 
+def voice_crumb(mod):
+    """Krume: a flower that hums the children's song to itself, very softly, with pauses"""
+    r = Ring(8 * BAR, 31)
+    for at, long_, note in MELODY:
+        start = at * BEAT * 1.1 + 0.02 * math.sin(at * 2.3)
+        r.put(start, glass(note + 12, 3.5), 0.6, 0.25 * math.sin(at))
+        r.put(start, pipe(note + 12, long_ * BEAT * 0.9, 0.09, 4), 0.16, -0.2)
+    return r.hall(2.8, 0.35, 4000).save(mod, "stimme_krume.ogg", 0.09)
+
+
 # ------------------------------------------------------------------------------------------ wind
 def wind_gas(mod):
     """In the gas of Schwermut: broad deep gusts, air that rushes past, now and then a howl far away"""
@@ -298,9 +308,9 @@ def music_zank(mod):
     return r.hall(2.8, 0.36, 2200).save(mod, "musik_zank.ogg", 0.085)
 
 
-ALL = [voice_stumm, voice_zank, voice_gauge, voice_station_1, voice_station_2, voice_station_3, wind_gas, wind_core, wind_ash, heat_zank, music_schwermut, music_core, music_stumm, music_zank]
+ALL = [voice_stumm, voice_zank, voice_gauge, voice_station_1, voice_station_2, voice_station_3, voice_crumb, wind_gas, wind_core, wind_ash, heat_zank, music_schwermut, music_core, music_stumm, music_zank]
 
-FILES = ["stimme_stumm.ogg", "stimme_zank.ogg", "stimme_windmesser.ogg", "stimme_warte_1.ogg", "stimme_warte_2.ogg", "stimme_warte_3.ogg", "gaswind.ogg", "kernwind.ogg", "aschewind.ogg", "glutgrollen.ogg", "musik_schwermut.ogg", "musik_kern.ogg", "musik_stumm.ogg", "musik_zank.ogg"]
+FILES = ["stimme_stumm.ogg", "stimme_zank.ogg", "stimme_windmesser.ogg", "stimme_warte_1.ogg", "stimme_warte_2.ogg", "stimme_warte_3.ogg", "stimme_krume.ogg", "gaswind.ogg", "kernwind.ogg", "aschewind.ogg", "glutgrollen.ogg", "musik_schwermut.ogg", "musik_kern.ogg", "musik_stumm.ogg", "musik_zank.ogg"]
 
 
 def write_all(mod):

@@ -70,6 +70,12 @@ Sonnenlicht ab; dort übernimmt `FarSun`. Die Supernova reicht nicht bis hierher
 - Akelei hat die Tür wegen Farns Frage gebaut und die Schwester Trost genannt. Ihr Zeichen bleibt blind, bis die Drossel gelöst ist, denn es zeigt genau die Lösung der Platten im Labor.
 - Die Kammer darf nirgends ein Loch haben, durch das ein Spieler passt.
 
+## Krume, das Easter Egg (0.1.6)
+- Asteroid mit 13 m Radius auf 13 600 m Abstand zu Schwermut, zwischen Ringen (bis 12 900 m) und Zwillingen (ab etwa 14 200 m). Keine Karte, kein Logbuch, nur ein leises Signal bis 5000 m und eine Zielmarke bis 3000 m.
+- Eine Umdrehung pro Minute, also jede Minute ein Sonnenuntergang.
+- Eine Blume unter einer zerbrochenen Glasglocke, drei kniehohe Vulkane (einer kalt), eine Kiste mit drei Löchern, Dornensprösslinge mit Schaufel, ein Stuhl für abends und einer für morgens. Verbeugung vor dem Kleinen Prinzen, mit eigener Geschichte: Distel hat die Welt für das Kind Farn gefunden.
+- Bei jedem Sonnenuntergang, den man bei der Blume erlebt, singt sie eine Zeile des Kinderlieds. Nach dem dritten bleibt sie offen. Die Kiste hüpft, wenn man nah herangeht.
+
 ## Technik
 
 `FocalPoint`, `Sand`, `Funnel`, `Lava`, `volcanoes`, `gravityCannons`, `shuttles` von New Horizons. Eigene DLL: Modelle laden,
