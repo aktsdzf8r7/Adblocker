@@ -12,6 +12,10 @@ Seit Beginn der Schleife meldet dein Schiff eine fremde Nomai-Energiesignatur. Z
 Und um Dark Bramble kreist neuerdings ein kleiner Dornensamen, der **Keimdorn**. In ihm liegt das Herz eines jeden Samens.
 
 
+## Neu in 1.8.2
+
+- Der Text auf der Tafel in der Samenkammer hat jetzt einen festen Platz, damit er nicht über den Rand läuft.
+
 ## Neu in 1.8.1
 
 - **Die Samenkammer ist jetzt eine echte Ruine:**

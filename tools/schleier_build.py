@@ -26,6 +26,7 @@ MOD = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path
 NH = "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/"
 SYSTEM = "Schleiersystem"
 
+import nomai_schrift  # noqa: E402
 from nh_props import GROUND, P, SCENE_PROPS  # noqa: E402,F401
 
 
@@ -259,6 +260,8 @@ class Body:
         if rename:
             t["rename"] = rename
         t.update(extra)
+        if kind == "whiteboard":
+            t.update(nomai_schrift.board(MOD, xml))
         self.texts.append(t)
         return t
 

@@ -223,7 +223,8 @@ class Kern(PlaneWorld):
         north = np.cross(self.grains.pts, east)
         self.axes = np.stack([east * math.cos(k * math.pi / 3) + north * math.sin(k * math.pi / 3) for k in range(3)], 1)
         self.sites["labor"] = Site(18, 0, 122.0, 30.0, 40.0)
-        self.sites["kanone"] = Site(*spot(18, 0, 62, 6, 122.0), 121.0, 15.0, 22.0)
+        self.sites["kanone"] = Site(*spot(18, 0, 66, 4, 122.0), 121.0, 19.0, 26.0)
+        self.sites["shuttle"] = Site(*spot(18, 0, 70, 46, 122.0), 121.0, 8.5, 14.0)     # well clear of the cannon's rim
         self.sites["landung"] = Site(*spot(18, 0, -8, 56, 122.0), 121.5, 13.0, 20.0)
         self.sites["auge"] = Site(-20, -70, 121.5, 10.0, 17.0)       # under the eye of the storm, see mysterium_sturm.SPOT
         self.sites["herz"] = Site(-58, -135, 113.0, 24.0, 40.0)      # a scar on the far side, with the chamber in it

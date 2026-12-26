@@ -32,6 +32,7 @@ import sys
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nomai_schrift  # noqa: E402
 import schleier_build as sb  # noqa: E402
 from schleier_build import NH, P, color, reveal, vec, write_json  # noqa: E402
 
@@ -39,7 +40,7 @@ MOD = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path
 sb.MOD = MOD  # the shared helpers write into this mod
 
 NAME = "Interstellare Sonden Aussendungseinheit"
-VERSION = "1.8.1"
+VERSION = "1.8.2"
 FOCUS_NAMES = (("A", "Alpha"), ("B", "Beta"), ("C", "Gamma"))
 MODULES = (("kontrolle", "Kontrolle"), ("start", "Start"), ("navigation", "Navigation"))
 
@@ -382,7 +383,7 @@ def samenkammer_config(A):
     texts = [
         placed("", at(G["computer"]), yaw(G["computer"]), type="computer", xmlFile="planets/text/Keim_Forschung.xml", rename="Computer_Forschung"),
         placed("", at(G["recorder"]), yaw(G["recorder"]), type="recorder", xmlFile="planets/text/Keim_Tamarisk.xml", rename="Recorder_Tamarisk"),
-        placed("", at(G["tafel"]), yaw(G["tafel"]), type="whiteboard", xmlFile="planets/text/Keim_Tafel.xml", rename="Tafel_Samenkern"),
+        placed("", at(G["tafel"]), yaw(G["tafel"]), type="whiteboard", xmlFile="planets/text/Keim_Tafel.xml", rename="Tafel_Samenkern", **nomai_schrift.board(sb.MOD, "Keim_Tafel.xml")),
     ]
     for t in texts:
         t.pop("path")

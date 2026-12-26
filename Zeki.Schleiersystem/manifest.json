@@ -4,7 +4,7 @@
 	"author": "Zeki",
 	"name": "SchleierSystem",
 	"uniqueName": "Zeki.SchleierSystem",
-	"version": "3.0.0",
+	"version": "3.0.1",
 	"owmlVersion": "2.15.1",
 	"dependencies": [
 		"xen.NewHorizons"

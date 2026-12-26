@@ -381,9 +381,9 @@
     "translatorText": [
       {
         "position": {
-          "x": 65.857,
-          "y": 192.283,
-          "z": 52.871
+          "x": 65.421,
+          "y": 191.271,
+          "z": 52.64
         },
         "type": "wall",
         "xmlFile": "planets/text/Glut_Wand.xml",
@@ -392,7 +392,55 @@
           "x": -0.6515,
           "y": 0.4245,
           "z": -0.6287
-        }
+        },
+        "seed": 3,
+        "arcInfo": [
+          {
+            "type": "adult",
+            "position": {
+              "x": 0.771,
+              "y": 0.007
+            },
+            "zRotation": 3.8,
+            "mirror": false
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": 1.064,
+              "y": 0.927
+            },
+            "zRotation": 43.1,
+            "mirror": false
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": 0.652,
+              "y": 1.994
+            },
+            "zRotation": 78.2,
+            "mirror": true
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": -0.512,
+              "y": 1.364
+            },
+            "zRotation": 86.3,
+            "mirror": true
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": -1.525,
+              "y": 0.863
+            },
+            "zRotation": 66.4,
+            "mirror": false
+          }
+        ]
       },
       {
         "position": {
@@ -428,9 +476,9 @@
       },
       {
         "position": {
-          "x": 37.733,
-          "y": -49.831,
-          "z": 195.494
+          "x": 37.506,
+          "y": -49.559,
+          "z": 194.426
         },
         "type": "wall",
         "xmlFile": "planets/text/Aussicht_Wand.xml",
@@ -439,7 +487,46 @@
           "x": 0.9794,
           "y": 0.0498,
           "z": -0.1955
-        }
+        },
+        "seed": 3,
+        "arcInfo": [
+          {
+            "type": "adult",
+            "position": {
+              "x": -2.062,
+              "y": 0.774
+            },
+            "zRotation": 308.4,
+            "mirror": false
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": -1.343,
+              "y": 1.075
+            },
+            "zRotation": 1.3,
+            "mirror": false
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": -0.636,
+              "y": 0.591
+            },
+            "zRotation": 279.9,
+            "mirror": false
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": -0.049,
+              "y": 0.57
+            },
+            "zRotation": 342.3,
+            "mirror": false
+          }
+        ]
       }
     ],
     "details": [

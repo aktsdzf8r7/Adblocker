@@ -808,7 +808,36 @@
         },
         "alignRadial": true,
         "rename": "Whiteboard_Geschwister",
-        "seed": 203
+        "seed": 3,
+        "arcInfo": [
+          {
+            "type": "adult",
+            "position": {
+              "x": 0.328,
+              "y": -0.333
+            },
+            "zRotation": 5.8,
+            "mirror": false
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": 0.462,
+              "y": 0.434
+            },
+            "zRotation": 58.6,
+            "mirror": true
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": -0.954,
+              "y": 0.395
+            },
+            "zRotation": 53.7,
+            "mirror": false
+          }
+        ]
       },
       {
         "type": "wall",
@@ -858,7 +887,36 @@
         },
         "alignRadial": true,
         "rename": "Whiteboard_Kapsel",
-        "seed": 204
+        "seed": 3,
+        "arcInfo": [
+          {
+            "type": "adult",
+            "position": {
+              "x": 0.328,
+              "y": -0.333
+            },
+            "zRotation": 5.8,
+            "mirror": false
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": 0.462,
+              "y": 0.434
+            },
+            "zRotation": 58.6,
+            "mirror": true
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": -0.954,
+              "y": 0.395
+            },
+            "zRotation": 53.7,
+            "mirror": false
+          }
+        ]
       },
       {
         "type": "wall",

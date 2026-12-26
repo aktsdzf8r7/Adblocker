@@ -69,6 +69,10 @@ X `1-0-5-4`, Y `2-5-3`, Z `0-3-4-1`. Wer mit dem Nomai-Schiff aus Dark Bramble h
 
 </details>
 
+## Was in Version 3.0.1 behoben wurde
+
+- Die Texte auf den sechs Tafeln haben jetzt feste Plätze, damit sie nicht über den Rand laufen.
+
 ## Was in Version 3.0 behoben wurde (Rückmeldungen aus dem Spiel)
 
 | Problem in 2.0 | Behebung |

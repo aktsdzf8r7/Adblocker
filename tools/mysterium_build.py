@@ -30,11 +30,12 @@ import mysterium_gas as gas  # noqa: E402
 import mysterium_klang as klang  # noqa: E402
 import mysterium_krume as mk  # noqa: E402
 import mysterium_sturm as whirl  # noqa: E402
+import nomai_schrift  # noqa: E402
 from nh_props import P  # noqa: E402
 from schleier_build import NH, color, direction, norm, vec, write_json  # noqa: E402
 
 MOD = sb.MOD = et.MOD
-VERSION = "0.1.6"
+VERSION = "0.1.7"
 eb.PREFIX = "ZEKIBM_"
 FREQUENCY = "Klopfen"
 KNOCK, WIND = "assets/audio/klopfen.wav", "assets/audio/sturm.wav"
@@ -109,6 +110,10 @@ class Place(World):
         return p + m @ np.array([-x, z, -y])
 
     def text(self, kind, xml, p, m, **kw):
+        if kind == "wall":      # every spiral gets its place, so that none runs over the frame
+            path, field = os.path.join(MOD, f"planets/text/{xml}.xml"), nomai_schrift.SLATE
+            kw["seed"], kw["arcInfo"] = nomai_schrift.arcs(path, field)
+            nomai_schrift.check(path, kw["arcInfo"], field)
         self.nh("translatorText", p, None if kind == "wall" else m, type=kind, xmlFile=f"planets/text/{xml}.xml", rename="ZEKIBM_Text_" + xml, **kw)
 
     def reader(self, kind, xml, frame, at, toward):
@@ -119,7 +124,7 @@ class Place(World):
     def wall(self, xml, p, m):
         """The writing wall with its text on the slate."""
         self.put("textwand", p, m, "Schriftwand_" + xml, collider=True, take=4.2)
-        q = p + m @ np.array([0, 3.0, 0.26])
+        q = p + m @ np.array([0, nomai_schrift.SLATE_UP, 0.26])
         self.text("wall", xml, q, m, normal=vec(m[:, 2], 4))
         self.light(p + m @ np.array([0, 3.2, 3.0]), (0.62, 0.78, 1.0), 9, 0.8, "Schriftlicht")
 
@@ -170,17 +175,24 @@ def schwermut():
         q = at(x, y, 0)
         w.vanilla(key, q, looking(m[:, 1], at(0, 0, 0) - q))
     # -- cannon and shuttle
-    gun = spot_frame(w, "kanone", 5, 0, (-60, -4))
-    w.take(gun[0], 9)
-    q = spot_frame(w, "kanone", -4.5, 7.5, (5, 0), 0.05)
-    k = spot_frame(w, "kanone", -4.5, -7.5, (5, 0), 0.05)
+    gun = spot_frame(w, "kanone", 0, 0, (-60, -4))
+    w.take(gun[0], 14)
+
+    def desk(turn, r=15.5):
+        """A place on the cannon's rim whose front looks away from it: whoever stands there sees the cannon behind the desk."""
+        e, n = r * math.cos(math.radians(turn)), r * math.sin(math.radians(turn))
+        f = spot_frame(w, "kanone", e, n, (e * 2, n * 2), 0.05)
+        assert f[1][:, 2] @ (f[0] - gun[0]) > 0.95 * r, turn
+        return f
+    q, k = desk(154), desk(206)
     w.nh("gravityCannons", gun[0] - gun[1][:, 1] * 0.3, gun[1], shuttleID="ZEKIBM_SHUTTLE", detailed=True, rename="ZEKIBM_Gravitationskanone",
          controls={"position": vec(q[0]), "rotation": vec(euler(q[1]), 2), "alignRadial": False},
          computer={"position": vec(k[0]), "rotation": vec(euler(k[1]), 2), "alignRadial": False})
-    shuttle = spot_frame(w, "kanone", -12, 0, (-60, -4), 0.1)
-    w.take(shuttle[0], 6)
+    shuttle = spot_frame(w, "shuttle", 0, 0, (-4, -42), 0.1)
+    assert np.linalg.norm(shuttle[0] - gun[0]) > 34, "das Shuttle steht im Rand der Kanone"
+    w.take(shuttle[0], 8)
     w.nh("shuttles", shuttle[0], shuttle[1], id="ZEKIBM_SHUTTLE", rename="ZEKIBM_Shuttle")
-    q = spot_frame(w, "kanone", 1, -12.5, (5, 0), 0.05)
+    q = desk(247)
     w.text("computer", "Kanone_Flugbuch", *q)
     w.take(q[0], 1.5)
     # -- way from the landing place to the door, lamps, iron
@@ -191,7 +203,7 @@ def schwermut():
             w.light(q + u * 4.4, (0.62, 0.8, 1.0), 16, 0.9, "Weglampe")
     chamber(w)
     w.take(w.ground("landung")[0], 11)
-    for s_, r_ in (("labor", 24), ("kanone", 15), ("herz", 31)):
+    for s_, r_ in (("labor", 24), ("kanone", 18), ("shuttle", 9), ("herz", 31)):
         w.take(w.ground(s_)[0], r_)
     w.scatter(eb.anywhere(w), ["eisen_2"], 34, 1.0, 1.5, (0.8, 1.9), detail=False)
     w.scatter(eb.anywhere(w), ["eisen_1", "eisen_3"], 110, 1.1, 0.5, (0.5, 1.5), tilt=0.25)
@@ -253,7 +265,7 @@ def schwermut():
     w.shot("ZEKIBM_LABOR", "labor", (-24, 52, 16), (0, 0, 9))
     w.shot("labor_werk", "labor", (-1.8, 12.6, 3.0), (1, -3, 5.0), 82)
     w.shot("labor_platten", "labor", (-9.5, 9.5, 8.5), (0, 1, 0.5), 82)
-    w.shot("ZEKIBM_KANONE", "kanone", (-26, 24, 12), (-3, 0, 3))
+    w.shot("ZEKIBM_KANONE", "kanone", (-34, 4, 15), (4, 14, 2), 74)
     # only for the picture: the game's cannon and shuttle are not at hand here
     own, taken = len(DATA["props"]), len(w.taken)
     w.put("landeplatz", gun[0], gun[1], scale=0.45)
@@ -440,7 +452,7 @@ def stumm():
     w.building(city, 0, 0, "brunnen", (0, -10), r=4.6)
     ring = lambda a, r: (r * math.cos(math.radians(a)), r * math.sin(math.radians(a)))     # noqa: E731
     houses = {}
-    for a, r, model, name in ((-3, 26.5, "haus_4", None), (34, 26, "turmhaus_1", "Turmhaus_Kresse"), (70, 25.5, "haus_1", None), (105, 26, "turmhaus_2", None), (139, 25.5, "haus_3", None),
+    for a, r, model, name in ((-3, 26.5, "haus_4", None), (34, 26, "turmhaus_1", "Turmhaus_Kresse"), (70, 25.5, "haus_1", None), (105, 26, "turmhaus_2", None), (141, 22, "haus_3", None),
                               (211, 25, "turmhaus_3", "Turmhaus_Sued"), (250, 25.5, "schule", None)):
         e, n = ring(a, r)
         houses[name or model] = w.building(city, e, n, model, (0, 0), r=min(8.3, extent(model)[0]), name=name)
@@ -865,7 +877,7 @@ def checks():
     # no tornado ever reaches the laboratory, the cannon, the ship on its landing place or Distel's camp
     sites = mt.Kern().sites
     for t in whirl.TORNADOES[1:]:
-        for name, size in (("labor", 26), ("kanone", 22), ("landung", 16), ("auge", 28), ("herz", 38)):
+        for name, size in (("labor", 26), ("kanone", 22), ("shuttle", 14), ("landung", 16), ("auge", 28), ("herz", 38)):
             arc = 122 * math.acos(float(np.clip(np.array(list(t["axis"].values())) @ sites[name].c, -1, 1)))
             left = arc - size - t["foot"] - t["reach"] * 0.6 - math.radians(t["wander"]) * 122
             assert left > 0, (name, t["axis"], round(left))

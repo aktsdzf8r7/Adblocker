@@ -29,6 +29,13 @@ Die Nomai-Bauten stehen seit 281 000 Jahren leer, und so sehen sie auch aus: Dä
 1. Installiere **New Horizons** über den Outer Wilds Mod Manager.
 2. Entpacke die Zip in den Ordner `OWML/Mods`, sodass dort der Ordner `Zeki.BinaeresMysterium` liegt.
 
+## Neu in 0.1.7
+
+- **Gravitationskanone:** Pult und Rechner zeigen jetzt zu dir statt zur Kanone. Wer davor steht, sieht die Kanone dahinter.
+- **Shuttle:** Es steht nicht mehr im Rand der Kanone, sondern auf einem eigenen ebenen Platz gut 40 Meter daneben.
+- **Schrifttafeln:** Kein Text läuft mehr über den Rahmen. Jeder Schriftzug hat jetzt einen festen, berechneten Platz.
+- **Grauwacht:** Ein Haus stand schief und steckte mit einer Ecke im Boden. Es steht jetzt gerade.
+
 ## Neu in 0.1.6
 
 - Irgendwo zwischen den Ringen von Schwermut und den Zwillingen kreist etwas sehr Kleines. Es steht auf keiner Karte. Wer das Signalskop in der Nähe auf „Klopfen“ stellt, hört ein leises Lied.

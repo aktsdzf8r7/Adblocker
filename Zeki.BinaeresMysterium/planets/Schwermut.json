@@ -47,8 +47,8 @@
     "translatorText": [
       {
         "position": {
-          "x": 120.625,
-          "y": 34.047,
+          "x": 119.555,
+          "y": 33.699,
           "z": 12.194
         },
         "type": "wall",
@@ -58,7 +58,55 @@
           "x": -0.1151,
           "y": 0.3543,
           "z": -0.928
-        }
+        },
+        "seed": 3,
+        "arcInfo": [
+          {
+            "type": "adult",
+            "position": {
+              "x": -1.499,
+              "y": 0.918
+            },
+            "zRotation": 311.9,
+            "mirror": true
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": -1.076,
+              "y": 1.875
+            },
+            "zRotation": 279.4,
+            "mirror": false
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": 0.238,
+              "y": 1.209
+            },
+            "zRotation": 274.3,
+            "mirror": false
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": 1.029,
+              "y": 1.007
+            },
+            "zRotation": 321.6,
+            "mirror": true
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": -1.152,
+              "y": 1.354
+            },
+            "zRotation": 65.5,
+            "mirror": true
+          }
+        ]
       },
       {
         "position": {
@@ -110,14 +158,14 @@
       },
       {
         "position": {
-          "x": 103.912,
-          "y": 26.505,
-          "z": 57.565
+          "x": 106.859,
+          "y": 22.591,
+          "z": 54.452
         },
         "rotation": {
-          "x": -64.6,
-          "y": -73.22,
-          "z": -42.37
+          "x": 61.45,
+          "y": 114.93,
+          "z": 51.26
         },
         "alignRadial": false,
         "type": "computer",
@@ -142,9 +190,9 @@
       },
       {
         "position": {
-          "x": -26.824,
-          "y": -102.087,
-          "z": -51.93
+          "x": -26.402,
+          "y": -101.133,
+          "z": -51.508
         },
         "type": "wall",
         "xmlFile": "planets/text/Herz_Wand.xml",
@@ -153,7 +201,46 @@
           "x": -0.485,
           "y": 0.5237,
           "z": -0.7003
-        }
+        },
+        "seed": 3,
+        "arcInfo": [
+          {
+            "type": "adult",
+            "position": {
+              "x": -0.084,
+              "y": -0.19
+            },
+            "zRotation": 10.8,
+            "mirror": true
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": -1.352,
+              "y": 0.53
+            },
+            "zRotation": 52.9,
+            "mirror": false
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": -1.231,
+              "y": 1.858
+            },
+            "zRotation": 247.2,
+            "mirror": true
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": -0.432,
+              "y": 0.507
+            },
+            "zRotation": 318.0,
+            "mirror": false
+          }
+        ]
       },
       {
         "position": {
@@ -321,14 +408,14 @@
     "gravityCannons": [
       {
         "position": {
-          "x": 98.226,
-          "y": 38.25,
-          "z": 59.03
+          "x": 99.851,
+          "y": 36.102,
+          "z": 57.409
         },
         "rotation": {
-          "x": 3.31,
-          "y": 150.39,
-          "z": 71.49
+          "x": 3.64,
+          "y": 148.96,
+          "z": 72.56
         },
         "alignRadial": false,
         "shuttleID": "ZEKIBM_SHUTTLE",
@@ -336,27 +423,27 @@
         "rename": "ZEKIBM_Gravitationskanone",
         "controls": {
           "position": {
-            "x": 100.959,
-            "y": 45.474,
-            "z": 49.703
+            "x": 105.301,
+            "y": 42.682,
+            "z": 44.476
           },
           "rotation": {
-            "x": 35.99,
-            "y": -14.46,
-            "z": -66.94
+            "x": -24.73,
+            "y": 158.4,
+            "z": 70.77
           },
           "alignRadial": false
         },
         "computer": {
           "position": {
-            "x": 105.136,
-            "y": 31.246,
-            "z": 51.971
+            "x": 108.846,
+            "y": 29.723,
+            "z": 46.511
           },
           "rotation": {
-            "x": -35.99,
-            "y": -42.55,
-            "z": -66.94
+            "x": 24.73,
+            "y": 141.8,
+            "z": 70.77
           },
           "alignRadial": false
         }
@@ -365,14 +452,14 @@
     "shuttles": [
       {
         "position": {
-          "x": 106.66,
-          "y": 38.373,
-          "z": 44.265
+          "x": 83.319,
+          "y": 66.653,
+          "z": 57.284
         },
         "rotation": {
-          "x": 4.64,
-          "y": 149.94,
-          "z": 71.46
+          "x": 56.22,
+          "y": 65.31,
+          "z": 8.18
         },
         "alignRadial": false,
         "id": "ZEKIBM_SHUTTLE",
@@ -422,9 +509,9 @@
       },
       {
         "position": {
-          "x": 108.129,
-          "y": 39.725,
-          "z": 44.146
+          "x": 84.787,
+          "y": 68.006,
+          "z": 57.165
         },
         "id": "ZEKIBM_KANONE"
       },
@@ -828,9 +915,9 @@
       },
       {
         "position": {
-          "x": 98.476,
-          "y": 38.345,
-          "z": 59.165
+          "x": 100.099,
+          "y": 36.192,
+          "z": 57.552
         },
         "radius": 18,
         "revealOn": "enter",
