@@ -94,6 +94,7 @@ public static class ModelPlacer
                 if (p.detail) parent = DetailRoot(parent, p.body);
                 var go = Build(mod, p.model, p.name, parent, p.position.V, p.rotation.Q, p.scale, p.collider, p.slots);
                 if (go == null) continue;
+                if (p.hidden) go.GetComponent<MeshRenderer>().enabled = false;
                 if (p.spin != 0f) go.AddComponent<Spinner>().DegreesPerSecond = p.spin;
                 Behaviours.Attach(go, p);
                 go.SetActive(true);
@@ -117,6 +118,7 @@ public static class ModelPlacer
             light.intensity = l.intensity;
             light.color = new Color(l.color.x, l.color.y, l.color.z);
             light.shadows = LightShadows.None;
+            if (l.stage > 0) go.AddComponent<ShipLamp>().Stage = l.stage;
         }
         mod.Log($"{count} von {data.props.Count} Modellen platziert.");
     }
@@ -167,7 +169,7 @@ public static class ModelPlacer
     public static Material Resolve(ZekiBinaeresMysterium mod, string slot)
     {
         if (Materials.TryGetValue(slot, out var known) && known != null) return known;
-        var aged = Alterung.Variant(slot, mod.ModHelper.Manifest.ModFolderPath, s => Resolve(mod, s));
+        var aged = _data.materials.ContainsKey(slot) ? null : Alterung.Variant(slot, mod.ModHelper.Manifest.ModFolderPath, s => Resolve(mod, s));
         if (aged != null) return Materials[slot] = aged;
         if (!_data.materials.TryGetValue(slot, out var d))
         {

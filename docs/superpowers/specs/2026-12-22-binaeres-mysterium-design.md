@@ -76,6 +76,15 @@ Sonnenlicht ab; dort übernimmt `FarSun`. Die Supernova reicht nicht bis hierher
 - Eine Blume unter einer zerbrochenen Glasglocke, drei kniehohe Vulkane (einer kalt), eine Kiste mit drei Löchern, Dornensprösslinge mit Schaufel, ein Stuhl für abends und einer für morgens. Verbeugung vor dem Kleinen Prinzen, mit eigener Geschichte: Distel hat die Welt für das Kind Farn gefunden.
 - Bei jedem Sonnenuntergang, den man bei der Blume erlebt, singt sie eine Zeile des Kinderlieds. Nach dem dritten bleibt sie offen. Die Kiste hüpft, wenn man nah herangeht.
 
+## Die Edelweiß (0.1.8)
+- Suchschiff eines anderen Nomai-Clans, gebaut vor dem Absturz, deshalb weiß, silbern und nachtblau. Eigener Entwurf (`props/edelweiss`), kein Nachbau.
+- Bahn: 17 000 m um Schwermut, 11° geneigt, außerhalb der Zwillinge (bis etwa 16 000 m) und innerhalb von Schwermuts Einfluss (18 000 m). Sie liegt die ganze Schleife über in der Sonne. Keine Karte, Signal „Edelweiß“ auf „Klopfen“ bis 30 km.
+- Geschichte: Arnika, Thymian, Steinbrech und Primel suchten das Schiff, das ohne Abschied gesprungen war, folgten dem Klopfen und kamen wenige Tage zu spät. Drei Steine von Zank trafen sie. Sie legten das Schiff schlafen und flogen im Beiboot zum Notsignal in den Dornen. Ihre Nachricht nach Hause ging nie hinaus.
+- Aufgabe: drei Bodenplatten in der Reihenfolge Maschinenraum, Oberdeck, Brücke. Jede weckt einen Teil des Schiffs. Danach geht die Nachricht hinaus, ein zweiter Rechner zeigt sie, und die Lampen antworten auf jeden Hammerschlag. Eine falsche Platte sagt, welches Deck zuerst dran ist.
+- Hinweise nach außen: Thymian auf Landeplatz und Glutwarte, Primel auf die Horchwarten. Hinweis zum Schiff: Aufnahme am Eingang des Labors.
+- Bordschwerkraft 7 m/s² aus zwei Kästen (`directionalVolumes`), der Körper selbst zieht nicht.
+- `tools/mysterium_edelweiss.py` macht die Spielmodelle, `edelweiss_stoss` ist die unsichtbare Kollision. `tools/mysterium_edelweiss_weg.py` läuft alle Wege mit 0,5 m Radius ab.
+
 ## Technik
 
 `FocalPoint`, `Sand`, `Funnel`, `Lava`, `volcanoes`, `gravityCannons`, `shuttles` von New Horizons. Eigene DLL: Modelle laden,

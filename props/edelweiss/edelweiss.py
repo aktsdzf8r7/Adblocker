@@ -296,7 +296,7 @@ def inside():
     g = [[Vector((x, (2 * j / 27 - 1) * wide(x), HELM)) for j in range(28)] for x in steps(-10.5, 3.8, 44)]
     sheet(FRAME, g, 0.24, lambda i, j: Vector((0, 0, 1)), lambda i, j: not hole_((g[i][j] + g[i + 1][j + 1]) / 2, 1.6), lambda i, j: 0.62 + 0.12 * ((int(g[i][j].x // 1.4) + int(g[i][j].y // 1.4)) % 2))
     # the winding stair through all three floors
-    drop(FRAME, 0, lambda p: hole_(p, 1.75) and 6.6 < p.z < HELM - 0.3)
+    drop(FRAME, 0, lambda p: hole_(p, 1.75) and 6.6 < p.z < HELM - 0.05)
     turned(WHITE, [(0.42, 0), (0.3, 0.2), (0.17, 0.4), (0.17, HELM - DECK + 0.9), (0.3, HELM - DECK + 1.1), (0.05, HELM - DECK + 1.5)], Matrix.Translation(STAIR + Vector((0, 0, DECK))), 16)
     hand = []
     for k in range(1, 31):

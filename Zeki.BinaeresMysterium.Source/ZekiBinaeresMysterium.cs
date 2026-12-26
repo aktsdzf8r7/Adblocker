@@ -50,6 +50,7 @@ public class ZekiBinaeresMysterium : ModBehaviour
         Guard("Drossel", () => Throttle.Setup(data));
         Guard("Herz", () => Heart.Setup(data));
         Guard("Krume", () => Flower.Setup(data));
+        Guard("Edelweiss", () => Edelweiss.Setup(this, data));
         Guard("Modelle", () => ModelPlacer.PlaceAll(this, data));
         Guard("Nebel", () => GasGiant.Setup(this, data));
         Guard("Ferne Sonne", () => FarSun.Setup(this, data));

@@ -29,6 +29,14 @@ Die Nomai-Bauten stehen seit 281 000 Jahren leer, und so sehen sie auch aus: Dä
 1. Installiere **New Horizons** über den Outer Wilds Mod Manager.
 2. Entpacke die Zip in den Ordner `OWML/Mods`, sodass dort der Ordner `Zeki.BinaeresMysterium` liegt.
 
+## Neu in 0.1.8
+
+- **Die Edelweiß:** Weit draußen um Schwermut, noch hinter den Zwillingen, treibt ein weißes Nomai-Raumschiff, rund 110 Meter lang und innen begehbar. Es ist selbst entworfen und älter als der Absturz.
+  - So findest du es: Stell das Signalskop auf „Klopfen“ und such die gläserne Stimme, die nicht von einer der drei Welten kommt. Im Labor auf dem Kern liegt außerdem ein Hinweis.
+  - Vor dem offenen Tor hängt ein Landeplatz. An Bord gibt es Schwerkraft, aber keine Luft.
+  - Das Schiff schläft. An Bord erfährst du, wer es geflogen hat, wie man es weckt und was dann passiert.
+- Vier neue Stimmen, sieben neue Texte, eine neue Logbuchkarte und eigene Musik.
+
 ## Neu in 0.1.7
 
 - **Gravitationskanone:** Pult und Rechner zeigen jetzt zu dir statt zur Kanone. Wer davor steht, sieht die Kanone dahinter.
@@ -81,4 +89,4 @@ Die Nomai-Bauten stehen seit 281 000 Jahren leer, und so sehen sie auch aus: Dä
 
 ## Stand
 
-Version 0.1.1 wurde im Spiel ausprobiert. Die Änderungen von 0.1.2 bis 0.1.4 sind mit Prüfprogrammen und Vorschaubildern getestet, aber **noch nicht im Spiel**.
+Version 0.1.1 wurde im Spiel ausprobiert. Die Änderungen ab 0.1.2 sind mit Prüfprogrammen und Vorschaubildern getestet, aber **noch nicht im Spiel**.

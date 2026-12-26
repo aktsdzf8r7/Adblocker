@@ -245,7 +245,7 @@ def ball(r, mat):
 
 def place(props, body):
     for q in props:
-        if q["body"] != body:
+        if q["body"] != body or q.get("hidden"):
             continue
         me, slots = load(q["model"])
         if not me.materials:

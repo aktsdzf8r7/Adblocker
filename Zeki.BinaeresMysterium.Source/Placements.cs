@@ -16,6 +16,7 @@ public class Placements
     public ThrottleData throttle;
     public HeartData heart;
     public KrumeData krume;
+    public EdelweissData edelweiss;
     public GasData gas;
     public string signalBody;
 
@@ -46,6 +47,8 @@ public class PropPlacement
     public Quat rotation = new();
     public float scale = 1f;
     public bool collider;
+    /// <summary>Only its collider counts, nobody sees it.</summary>
+    public bool hidden;
     /// <summary>Degrees per second around the prop's own up axis.</summary>
     public float spin;
     /// <summary>Material slots of the model that look different here.</summary>
@@ -67,6 +70,8 @@ public class LightPlacement
     public Vec color = new() { x = 1f, y = 1f, z = 1f };
     public float range = 10f;
     public float intensity = 1f;
+    /// <summary>Lamps of the Edelweiss: the stage that wakes them, see ShipLamp.</summary>
+    public int stage;
 }
 
 /// <summary>Zank's volcanoes: all of them throw at the target body.</summary>
@@ -99,6 +104,19 @@ public class ThrottleData
     public int[] zank, stumm;
     public float[] tones;
     public string solvedFact;
+}
+
+/// <summary>The sleeping ship, see Edelweiss.</summary>
+public class EdelweissData
+{
+    public string body;
+    /// <summary>Name of the computer that is only there once the ship is awake.</summary>
+    public string message;
+    public string wokenFact;
+    /// <summary>What the three plates sound like, from the stern to the bridge (hertz).</summary>
+    public float[] tones;
+    /// <summary>How bright its lamps are while it sleeps.</summary>
+    public float asleep = 0.2f;
 }
 
 /// <summary>What the flower on Krume sings, see Flower.</summary>

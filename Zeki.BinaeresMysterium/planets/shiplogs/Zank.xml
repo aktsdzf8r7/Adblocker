@@ -48,6 +48,12 @@
         <RumorName>Stumms Zeichen flog nach Zank</RumorName>
         <Text>Laut Flugbuch brachten Mohn und Kresse Stumms Zeichen zur Glutwarte auf Zank.</Text>
       </RumorFact>
+      <RumorFact>
+        <ID>ZEKIBM_GLUTWARTE_RUMOR3</ID>
+        <SourceID>ZEKIBM_EDELWEISS</SourceID>
+        <RumorName>Zwei andere, die warten</RumorName>
+        <Text>Thymian von der Edelweiß fand auch auf Zank zwei Nomai mit einer Tafel. Sie gehört zur anderen Welt.</Text>
+      </RumorFact>
       <ExploreFact>
         <ID>ZEKIBM_GLUTWARTE_FOUND</ID>
         <Text>Hinter einem Fächer aus Hitzeschilden steht eine Nomai-Warte. Daneben steht Stumms Zeichen, acht Augen, offen oder geschlossen.</Text>

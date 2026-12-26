@@ -113,6 +113,12 @@
         <Text>Von der Bojenkette in Schwermut zweigen an drei Stellen Bojen mit warmem Licht ab.</Text>
       </RumorFact>
       <RumorFact>
+        <ID>ZEKIBM_WARTEN_RUMOR4</ID>
+        <SourceID>ZEKIBM_EDELWEISS</SourceID>
+        <RumorName>Kleine Häuser mit großen Ohren</RumorName>
+        <Text>Auch Primel von der Edelweiß hat die drei leisen Töne nach dem Klopfen gehört und im Gas Häuser gesehen, die zuhören.</Text>
+      </RumorFact>
+      <RumorFact>
         <ID>ZEKIBM_WARTEN_RUMOR3</ID>
         <SourceID>ZEKIBM_HERZ</SourceID>
         <RumorName>Drei Töne hintereinander</RumorName>
@@ -229,6 +235,63 @@
       <ExploreFact>
         <ID>ZEKIBM_LABOR_GELOEST</ID>
         <Text>Ich habe die Drossel gelöst. Der Aschestrahl stürzt jetzt sechsmal so schnell nach Zank.</Text>
+      </ExploreFact>
+    </Entry>
+    <Entry>
+      <ID>ZEKIBM_EDELWEISS</ID>
+      <Name>Die Edelweiß</Name>
+      <Curiosity>ZEKIBM_LABOR</Curiosity>
+      <RumorFact>
+        <ID>ZEKIBM_EDELWEISS_RUMOR</ID>
+        <SourceID>ZEKIBM_LABOR</SourceID>
+        <RumorName>Es war noch jemand hier</RumorName>
+        <Text>Im Labor liegt eine Aufnahme von einem fremden Schiff. Es treibt weit draußen um Schwermut, noch hinter Zank und Stumm, und ruft auf der Frequenz „Klopfen“.</Text>
+      </RumorFact>
+      <RumorFact>
+        <ID>ZEKIBM_EDELWEISS_RUMOR2</ID>
+        <SourceID>ZEKIBM_SCHWERMUT</SourceID>
+        <RumorName>Eine Stimme von weit draußen</RumorName>
+        <Text>Auf der Frequenz „Klopfen“ ruft etwas, das nicht zu Schwermut, Zank oder Stumm gehört.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIBM_EDELWEISS_FOUND</ID>
+        <Text>Ein weißes Nomai-Raumschiff treibt um Schwermut. Drei Löcher klaffen darin. An seinem offenen Tor hängt ein Landeplatz, auf dem Platz für mein Schiff ist.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_EDELWEISS_SUCHE</ID>
+        <Text>Die Besatzung gehörte zu einem anderen Clan. Sie suchte ein Schiff, das vor vielen Generationen verschwunden war, und folgte dem Klopfen hierher.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_EDELWEISS_STEIN</ID>
+        <Text>In der Halle liegt ein Stein, der durch die Wand kam. Die Besatzung hat ihn Gast genannt.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_EDELWEISS_TREFFER</ID>
+        <Text>Drei Steine von Zank haben die Edelweiß getroffen. Springen kann sie nicht mehr. Sie flog schon, bevor das andere Schiff verschwand.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_EDELWEISS_SPAET</ID>
+        <Text>Sie kamen wenige Tage nach dem Ende an. Auf Zank und auf Stumm fanden sie je zwei Wartende.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_EDELWEISS_BEIBOOT</ID>
+        <Text>Alle vier flogen mit dem Beiboot zu einem alten Notsignal in den Dornen. Sie sind nie zurückgekommen.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_EDELWEISS_LAMPEN</ID>
+        <Text>Primel hat die Lampen des Schiffs auf den Hammer gestimmt. Ist es wach, leuchten sie bei jedem Schlag.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_EDELWEISS_WECKEN</ID>
+        <Text>Das Schiff schläft. Wecken geht von hinten nach vorn, mit drei Bodenplatten: erst Maschinenraum, dann Oberdeck, zuletzt Brücke.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_EDELWEISS_WACH</ID>
+        <Text>Ich habe die Edelweiß geweckt. Alle Lampen brennen, und auf der Brücke geht ihre Nachricht hinaus.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_EDELWEISS_NACHRICHT</ID>
+        <Text>„Wir haben sie gefunden. Sie waren nicht verloren. Wenn irgendwo jemand klopft, fliegt hin. Auch wenn es weit ist.“</Text>
       </ExploreFact>
     </Entry>
     <Entry>

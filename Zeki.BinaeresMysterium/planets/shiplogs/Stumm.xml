@@ -46,6 +46,12 @@
         <RumorName>Auf dem falschen Landeplatz</RumorName>
         <Text>Mohn und Kresse ahnten, dass Ginster und Eibe zur selben Zeit bei ihnen zu Hause warteten.</Text>
       </RumorFact>
+      <RumorFact>
+        <ID>ZEKIBM_LANDEPLATZ_RUMOR4</ID>
+        <SourceID>ZEKIBM_EDELWEISS</SourceID>
+        <RumorName>Zwei, die warten</RumorName>
+        <Text>Thymian von der Edelweiß fand auf Stumm zwei Nomai an einem Landeplatz, neben sich eine Tafel mit acht Augen.</Text>
+      </RumorFact>
       <ExploreFact>
         <ID>ZEKIBM_LANDEPLATZ_FOUND</ID>
         <Text>Hoch am Rand der Stadt, über der Asche, liegt ein Landeplatz mit einem großen Zeichen: Zanks Zeichen, acht Augen, offen oder geschlossen.</Text>

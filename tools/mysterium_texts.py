@@ -10,6 +10,9 @@ The story, in the order it happened:
   knocks back, and Akelei builds a house around it with a door, because a child asked why nobody opens to her.
   So that nobody is buried under the ash, a throttle only opens when both worlds agree. Both crews set out in the same
   hour to bring the other their sign in person - and sat at each other's empty table when the ghost matter came.
+  A few days later the Edelweiss arrived: a searching ship of another clan, older than the crash, that had followed the
+  knocking. Three stones of Zank hit it. Its crew found everybody dead, laid the ship to sleep and flew on in its boat, to an
+  old distress call in the thorns. They never came back, and the message they wanted to send home was never sent.
 """
 import os
 from xml.sax.saxutils import escape
@@ -125,6 +128,58 @@ text("Herz_Akelei", "Herzkammer, Akeleis Aufnahme: warum es eine Tür gibt und w
     "AKELEI: Eine Welt braucht einen Namen. Sie heißt jetzt Trost. Zank, Stumm und Trost. Farn sagt, das reimt sich nicht. Ich habe gesagt: Noch nicht.",
     "AKELEI: Ihr Zeichen dort ist noch blind. Es öffnet die Augen erst, wenn ihre Schwestern sich geeinigt haben. Nelke meint, sie sieht aus wie beide zusammen. Ich möchte es so gern sehen."),
     ("ZEKIBM_HERZ_TUER", "1,2"), ("ZEKIBM_HERZ_NAME", "4"), ("ZEKIBM_HERZ_BLIND", "5"))
+
+# ================================================================================ the Edelweiss, a searching ship of another clan
+text("Labor_Edelweiss", "Labor im Kern, fremde Aufnahme am Eingang: es war noch jemand hier", chain(
+    "ARNIKA: An alle, die hier wohnen. Wir sind von der Edelweiß, einem Schiff eines anderen Clans. Wir haben geklopft. Niemand hat aufgemacht.",
+    "ARNIKA: Euer Hammer schlägt noch, und alle eure Lampen brennen. Wir haben nichts angefasst. Primel hat den Boden gefegt.",
+    "ARNIKA: Unser Schiff treibt weit draußen, noch hinter den beiden kleinen Welten. Stellt euer Signalgerät auf das Klopfen, dann hört ihr es rufen. Wenn ihr zurückkommt, kommt uns bitte besuchen."),
+    ("ZEKIBM_EDELWEISS_RUMOR", "1,3"))
+
+text("Edel_Arnika", "Edelweiß, Halle, Arnikas Aufnahme neben dem Tor: wen sie suchten", chain(
+    "ARNIKA: Willkommen auf der Edelweiß. Das Tor bleibt offen, solange wir fort sind. Unser Clan sperrt keine Türen zu, hinter denen jemand Hilfe brauchen könnte.",
+    "ARNIKA: Vor vielen Generationen ist ein Schiff unseres Volkes gesprungen, ohne jemandem zu sagen, wohin. Meine Großeltern hatten an Bord Freunde. Seitdem suchen wir.",
+    "ARNIKA: Wir hatten schon aufgehört zu zählen, wie viele Sterne leer waren. Dann hörte Primel ein Klopfen. Alle sechs Sekunden, so regelmäßig wie ein Herz. Wer klopft, der lebt, haben wir gedacht.",
+    "ARNIKA: Der Stein in der Halle gehört nicht zur Einrichtung. Er kam bei der Ankunft durch die Wand. Thymian hat ihm einen Namen gegeben, damit sich niemand vor ihm fürchtet. Er heißt Gast."),
+    ("ZEKIBM_EDELWEISS_SUCHE", "2,3"), ("ZEKIBM_EDELWEISS_STEIN", "4"))
+
+text("Edel_Thymian", "Edelweiß, gläserne Kanzel, Thymians Aufnahme: was sie auf den beiden Welten fanden", chain(
+    "THYMIAN: Kanzelbuch. Wir waren unten. Auf der grauen Welt sitzen zwei an einem Landeplatz, auf der glühenden sitzen zwei in einer Warte. Alle vier sehen aus, als wären sie beim Warten eingeschlafen.",
+    "THYMIAN: Neben jedem Paar steht eine große Tafel mit acht Augen. Die Tafeln sind verschieden. Arnika hat verstanden, dass jede zur anderen Welt gehört.",
+    "THYMIAN: Sie haben sich also gegenseitig besucht und verpasst. Ich habe lange überlegt, ob ich die Tafeln tauschen soll. Aber es sind Geschenke. Geschenke bringt man nicht zurück.",
+    "THYMIAN: Wir kamen wenige Tage zu spät. Nach all den Generationen: wenige Tage."),
+    ("ZEKIBM_LANDEPLATZ_RUMOR4", "1,2"), ("ZEKIBM_GLUTWARTE_RUMOR3", "1,2"), ("ZEKIBM_EDELWEISS_SPAET", "3,4"))
+
+text("Edel_Primel", "Edelweiß, Oberdeck, Primels Aufnahme beim Pflanzbeet: was Primel nach dem Klopfen hört", chain(
+    "PRIMEL: Arnika sagt, ich soll schlafen. Aber zwischen den Schlägen ist noch etwas, und das hört man nur, wenn alle anderen schlafen.",
+    "PRIMEL: Erst klopft der Hammer. Dann kommen drei ganz leise Töne zurück. Thymian sagt, das ist ein Echo. Ein Echo sagt aber nicht jedes Mal etwas anderes als man selbst.",
+    "PRIMEL: Im Gas schweben kleine Häuser mit großen Ohren. Da hat also schon jemand vor mir zugehört. Das hat mich sehr gefreut.",
+    "PRIMEL: Ich habe unsere Lampen auf den Hammer gestimmt. Wenn das Schiff wach ist, leuchten sie bei jedem Schlag kurz auf. Dann weiß sie, dass hier auch noch jemand ist."),
+    ("ZEKIBM_WARTEN_RUMOR4", "2,3"), ("ZEKIBM_EDELWEISS_LAMPEN", "4"))
+
+text("Edel_Steinbrech", "Edelweiß, Maschinenraum, Steinbrechs Aufnahme: warum das Schiff schläft", chain(
+    "STEINBRECH: Wer das hört, steht in meinem Maschinenraum. Bitte nichts drehen. Außer der Platte im Boden, die ist dafür da.",
+    "STEINBRECH: Drei Treffer. Einer ging in die Halle, einer unter den Bug, einer hier hinten durch das Dach. Der große Antrieb ist hin. Springen kann sie nie wieder. Leuchten und rufen kann sie noch lange.",
+    "STEINBRECH: Ich habe sie schlafen gelegt, damit der Strom reicht, bis wir zurück sind. Wecken geht von hinten nach vorn: erst der Maschinenraum, dann das Oberdeck, zuletzt die Brücke. Auf jedem Boden liegt eine Platte mit unserer Blüte.",
+    "STEINBRECH: Sie ist älter als jeder von uns. Sie flog schon, bevor das andere Schiff verschwand. Weiß angestrichen hat man damals alle, die suchen gehen, damit man sie von weitem sieht."),
+    ("ZEKIBM_EDELWEISS_WECKEN", "3"), ("ZEKIBM_EDELWEISS_TREFFER", "2,4"))
+
+text("Edel_Bordbuch", "Edelweiß, Brücke, Bordrechner: der Stand der Dinge", chain(
+    "BORDRECHNER DER EDELWEISS. BETRIEBSART: SCHLAF. VERBLEIBENDER STROM: AUSREICHEND FÜR EINE SENDUNG.",
+    "LETZTER KURSWECHSEL AUF GEHÖR. QUELLE: KLOPFEN, ABSTAND SECHS SEKUNDEN. ENTFERNUNG BEI ERSTEM EMPFANG: SEHR GROSS.",
+    "ANKUNFT. DREI EINSCHLÄGE. HERKUNFT DER STEINE: DIE GLÜHENDE WELT. ABSICHT: KEINE ERKENNBAR.",
+    "BESATZUNG: ARNIKA, THYMIAN, STEINBRECH, PRIMEL. STATUS: VON BORD GEGANGEN MIT DEM BEIBOOT. ZIEL: DORNEN AM INNEREN HIMMEL. GRUND: VON DORT KOMMT EIN SEHR ALTES NOTSIGNAL.",
+    "RÜCKKEHR DES BEIBOOTS: AUSSTEHEND. WARTEZEIT: ZÄHLER VOLL.",
+    "EINE NACHRICHT LIEGT BEREIT. STATUS: NICHT GESENDET. ZUM SENDEN SCHIFF WECKEN. REIHENFOLGE: MASCHINENRAUM, OBERDECK, BRÜCKE."),
+    ("ZEKIBM_EDELWEISS_BEIBOOT", "4,5"), ("ZEKIBM_EDELWEISS_WECKEN", "6"))
+
+text("Edel_Nachricht", "Edelweiß, Brücke, zweiter Rechner, erst nach dem Wecken: die Nachricht", chain(
+    "SENDUNG LÄUFT. AN: ALLE SCHIFFE, DIE SUCHEN. VON: EDELWEISS. AUFGENOMMEN VON ARNIKA.",
+    "WIR HABEN SIE GEFUNDEN. SIE WAREN NICHT VERLOREN. SIE HATTEN HÄUSER, KINDER, EINE SCHULE UND NACHBARN, MIT DENEN SIE SICH VERTRAGEN WOLLTEN.",
+    "SIE HABEN EINER BEGRABENEN WELT EINE TÜR GEBAUT, WEIL EIN KIND DANACH GEFRAGT HAT. ICH GLAUBE, WIR HÄTTEN SIE SEHR GEMOCHT.",
+    "WIR SIND ZU SPÄT GEKOMMEN, UM IHNEN DAS ZU SAGEN. DARUM SAGEN WIR ES EUCH: WENN IRGENDWO JEMAND KLOPFT, FLIEGT HIN. AUCH WENN ES WEIT IST.",
+    "SENDUNG BEENDET. EMPFANGSBESTÄTIGUNGEN: KEINE. HINWEIS DES BORDRECHNERS: DAS SIGNAL IST UNTERWEGS. ES HAT KEINE EILE."),
+    ("ZEKIBM_EDELWEISS_NACHRICHT", "2,3,4"))
 
 # ================================================================================ Krume, the easter egg: no ship log, whoever finds it finds it
 text("Krume_Farn", "Krume, winziger Asteroid um Schwermut, Aufnahme neben den Stühlen: wem die Blume gehört", chain(
@@ -247,6 +302,7 @@ SCHWERMUT = (
         entry("ZEKIBM_WARTEN", "Die Horchwarten", [
             rumor("ZEKIBM_WARTEN_RUMOR", "Etwas klopft zurück", "Laut Werkrechner kommt nach jedem Hammerschlag etwas zurück. Drei Horchwarten im Gas haben zugehört. Bojen mit warmem Licht führen hin.", "ZEKIBM_LABOR"),
             rumor("ZEKIBM_WARTEN_RUMOR2", "Warmes Licht im Nebel", "Von der Bojenkette in Schwermut zweigen an drei Stellen Bojen mit warmem Licht ab.", "ZEKIBM_SCHWERMUT"),
+            rumor("ZEKIBM_WARTEN_RUMOR4", "Kleine Häuser mit großen Ohren", "Auch Primel von der Edelweiß hat die drei leisen Töne nach dem Klopfen gehört und im Gas Häuser gesehen, die zuhören.", "ZEKIBM_EDELWEISS"),
             rumor("ZEKIBM_WARTEN_RUMOR3", "Drei Töne hintereinander", "Das Tor in der Narbe will drei Töne hören. Jede Horchwarte kennt nur einen davon.", "ZEKIBM_HERZ"),
             fact("ZEKIBM_WARTEN_FOUND", "Mitten im Gas schweben drei Splitter aus Eisen. Auf jedem steht eine Horchwarte der Nomai mit einer Platte, die nach jedem Hammerschlag einen Ton spielt."),
             fact("ZEKIBM_WARTEN_ANTWORT", "Enzian war sicher: Was nach dem Hammerschlag zurückkommt, ist kein Echo. Es ist eine Antwort."),
@@ -277,6 +333,20 @@ SCHWERMUT = (
             fact("ZEKIBM_LABOR_REGEL", "„Wo Zank und Stumm einig sind, schweigt die Platte. Wo sie streiten, klingt sie.“ Gelesen wird vom Pfeil aus im Uhrzeigersinn."),
             fact("ZEKIBM_LABOR_GELOEST", "Ich habe die Drossel gelöst. Der Aschestrahl stürzt jetzt sechsmal so schnell nach Zank."),
         ], curiosity=True),
+        entry("ZEKIBM_EDELWEISS", "Die Edelweiß", [
+            rumor("ZEKIBM_EDELWEISS_RUMOR", "Es war noch jemand hier", "Im Labor liegt eine Aufnahme von einem fremden Schiff. Es treibt weit draußen um Schwermut, noch hinter Zank und Stumm, und ruft auf der Frequenz „Klopfen“.", "ZEKIBM_LABOR"),
+            rumor("ZEKIBM_EDELWEISS_RUMOR2", "Eine Stimme von weit draußen", "Auf der Frequenz „Klopfen“ ruft etwas, das nicht zu Schwermut, Zank oder Stumm gehört.", "ZEKIBM_SCHWERMUT"),
+            fact("ZEKIBM_EDELWEISS_FOUND", "Ein weißes Nomai-Raumschiff treibt um Schwermut. Drei Löcher klaffen darin. An seinem offenen Tor hängt ein Landeplatz, auf dem Platz für mein Schiff ist."),
+            fact("ZEKIBM_EDELWEISS_SUCHE", "Die Besatzung gehörte zu einem anderen Clan. Sie suchte ein Schiff, das vor vielen Generationen verschwunden war, und folgte dem Klopfen hierher."),
+            fact("ZEKIBM_EDELWEISS_STEIN", "In der Halle liegt ein Stein, der durch die Wand kam. Die Besatzung hat ihn Gast genannt."),
+            fact("ZEKIBM_EDELWEISS_TREFFER", "Drei Steine von Zank haben die Edelweiß getroffen. Springen kann sie nicht mehr. Sie flog schon, bevor das andere Schiff verschwand."),
+            fact("ZEKIBM_EDELWEISS_SPAET", "Sie kamen wenige Tage nach dem Ende an. Auf Zank und auf Stumm fanden sie je zwei Wartende."),
+            fact("ZEKIBM_EDELWEISS_BEIBOOT", "Alle vier flogen mit dem Beiboot zu einem alten Notsignal in den Dornen. Sie sind nie zurückgekommen."),
+            fact("ZEKIBM_EDELWEISS_LAMPEN", "Primel hat die Lampen des Schiffs auf den Hammer gestimmt. Ist es wach, leuchten sie bei jedem Schlag."),
+            fact("ZEKIBM_EDELWEISS_WECKEN", "Das Schiff schläft. Wecken geht von hinten nach vorn, mit drei Bodenplatten: erst Maschinenraum, dann Oberdeck, zuletzt Brücke."),
+            fact("ZEKIBM_EDELWEISS_WACH", "Ich habe die Edelweiß geweckt. Alle Lampen brennen, und auf der Brücke geht ihre Nachricht hinaus."),
+            fact("ZEKIBM_EDELWEISS_NACHRICHT", "„Wir haben sie gefunden. Sie waren nicht verloren. Wenn irgendwo jemand klopft, fliegt hin. Auch wenn es weit ist.“"),
+        ]),
         entry("ZEKIBM_KANONE", "Die Gravitationskanone im Kern", [
             fact("ZEKIBM_KANONE_FOUND", "Neben dem Labor steht eine Gravitationskanone mit einem Shuttle. So kamen die Nomai aus Schwermut heraus."),
             fact("ZEKIBM_KANONE_FLUG", "Das Flugbuch nennt zwei Flüge in derselben Stunde: Ginster und Eibe brachten Zanks Zeichen nach Stumm, Mohn und Kresse brachten Stumms Zeichen nach Zank. Niemand kam je im Labor an."),
@@ -295,6 +365,7 @@ STUMM = (
             rumor("ZEKIBM_LANDEPLATZ_RUMOR", "Zanks Zeichen flog nach Stumm", "Laut Flugbuch brachten Ginster und Eibe Zanks Zeichen zum Landeplatz von Grauwacht.", "ZEKIBM_KANONE"),
             rumor("ZEKIBM_LANDEPLATZ_RUMOR2", "Sie wollten es selbst bringen", "Ginster und Eibe haben die Glutwarte verlassen, um ihr Zeichen nach Stumm zu bringen.", "ZEKIBM_GLUTWARTE"),
             rumor("ZEKIBM_LANDEPLATZ_RUMOR3", "Auf dem falschen Landeplatz", "Mohn und Kresse ahnten, dass Ginster und Eibe zur selben Zeit bei ihnen zu Hause warteten.", "ZEKIBM_GLUTWARTE"),
+            rumor("ZEKIBM_LANDEPLATZ_RUMOR4", "Zwei, die warten", "Thymian von der Edelweiß fand auf Stumm zwei Nomai an einem Landeplatz, neben sich eine Tafel mit acht Augen.", "ZEKIBM_EDELWEISS"),
             fact("ZEKIBM_LANDEPLATZ_FOUND", "Hoch am Rand der Stadt, über der Asche, liegt ein Landeplatz mit einem großen Zeichen: Zanks Zeichen, acht Augen, offen oder geschlossen."),
             fact("ZEKIBM_LANDEPLATZ_ZEICHEN", f"Zanks Zeichen, vom Pfeil aus im Uhrzeigersinn: {eyes(AUGEN_ZANK)}."),
             fact("ZEKIBM_LANDEPLATZ_WARTEN", "Ginster und Eibe haben hier auf Mohn gewartet, damit alle vier zusammen zu Akelei fliegen. Mohn kam nicht."),
@@ -337,6 +408,7 @@ ZANK = (
         entry("ZEKIBM_GLUTWARTE", "Die Glutwarte", [
             rumor("ZEKIBM_GLUTWARTE_RUMOR", "Ginster auf Zank", "Akelei nennt Ginster: Auf Zank gab es Nomai, die Zanks Zeichen hüteten.", "ZEKIBM_LABOR"),
             rumor("ZEKIBM_GLUTWARTE_RUMOR2", "Stumms Zeichen flog nach Zank", "Laut Flugbuch brachten Mohn und Kresse Stumms Zeichen zur Glutwarte auf Zank.", "ZEKIBM_KANONE"),
+            rumor("ZEKIBM_GLUTWARTE_RUMOR3", "Zwei andere, die warten", "Thymian von der Edelweiß fand auch auf Zank zwei Nomai mit einer Tafel. Sie gehört zur anderen Welt.", "ZEKIBM_EDELWEISS"),
             fact("ZEKIBM_GLUTWARTE_FOUND", "Hinter einem Fächer aus Hitzeschilden steht eine Nomai-Warte. Daneben steht Stumms Zeichen, acht Augen, offen oder geschlossen."),
             fact("ZEKIBM_GLUTWARTE_ZEICHEN", f"Stumms Zeichen, vom Pfeil aus im Uhrzeigersinn: {eyes(AUGEN_STUMM)}."),
             fact("ZEKIBM_GLUTWARTE_ABFLUG", "Ginster und Eibe haben die Warte verlassen, um Zanks Zeichen selbst nach Stumm zu bringen."),

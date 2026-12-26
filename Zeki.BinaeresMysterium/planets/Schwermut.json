@@ -142,6 +142,22 @@
       },
       {
         "position": {
+          "x": 112.309,
+          "y": 49.934,
+          "z": 1.81
+        },
+        "rotation": {
+          "x": -15.04,
+          "y": -174.99,
+          "z": 71.34
+        },
+        "alignRadial": false,
+        "type": "recorder",
+        "xmlFile": "planets/text/Labor_Edelweiss.xml",
+        "rename": "ZEKIBM_Text_Labor_Edelweiss"
+      },
+      {
+        "position": {
           "x": 119.991,
           "y": 26.289,
           "z": 1.725

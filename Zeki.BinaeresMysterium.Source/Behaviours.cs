@@ -20,6 +20,8 @@ public static class Behaviours
             case "blume": go.AddComponent<Flower>(); break;
             case "bluetenblatt": go.AddComponent<Petal>().Index = p.index; break;
             case "kiste": go.AddComponent<SheepBox>(); break;
+            case "bordplatte": Trigger<ShipPlate>(go, p).Index = p.index; break;
+            case "bordlicht": go.AddComponent<ShipGlow>().Stage = p.index; break;
             case "scherbe": IronPull.Attach(go, ZekiBinaeresMysterium.Instance.NewHorizons.GetPlanet(p.body).GetComponent<OWRigidbody>()); break;
             case "ring":
                 Object.Destroy(go.GetComponent<Spinner>());

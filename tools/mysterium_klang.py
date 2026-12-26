@@ -201,6 +201,34 @@ def voice_crumb(mod):
 
 
 # ------------------------------------------------------------------------------------------ wind
+def voice_ship(mod):
+    """The Edelweiss calls: three glass notes upwards and a pause, over the hum of a sleeping ship"""
+    r = Ring(4 * BAR, 41)
+    for k in range(4):
+        r.put(k * BAR - 1, pad((47, 43, 50, 45)[k], BAR + 3, 2.5, k), 0.5, 0.3 * (-1) ** k)
+        for j, note in enumerate((66, 71, 78) if k % 2 == 0 else (67, 71, 74)):
+            r.put(k * BAR + 1.5 + 0.5 * j, glass(note, 5), 0.7 - 0.12 * j, -0.3 + 0.3 * j)
+    return r.hall(3.5, 0.4, 4200).save(mod, "stimme_edelweiss.ogg", 0.10)
+
+
+def music_ship(mod):
+    """Aboard the Edelweiss: the sisters' chords as somebody heard them who came from very far away, a creaking hull"""
+    r = Ring(12 * BAR, 42)
+    for k in range(6):
+        for j, note in enumerate(CHORDS[k][1][1:]):
+            r.put(k * 2 * BAR - 2, pad(note, 2 * BAR + 5, 3, k + 7), 0.34, (-0.6, 0.5, -0.2, 0.3)[j])
+    r.put(0, pad(35, 12 * BAR, 2), 0.7)
+    for bar, notes in ((0, (66, 71, 78)), (2, (67, 71, 74)), (4, (69, 74, 78)), (7, (66, 71, 78)), (9, (67, 71, 76)), (11, (66, 69, 73))):
+        for j, note in enumerate(notes):
+            r.put(bar * BAR + 1.5 + 1.5 * j, glass(note, 7), 0.42, -0.4 + 0.4 * j)
+    for at, long_, note in MELODY:
+        if at < 16:
+            r.put(5 * BAR + at * BEAT * 1.5, pipe(note, long_ * BEAT * 1.3, 0.1, 9), 0.09, 0.5)
+    for at, f in ((9.0, 61), (31.0, 54), (52.5, 66)):
+        r.put(at, thump(f, 1.8), 0.22, 0.6)
+    return r.hall(5, 0.45, 2600).save(mod, "musik_edelweiss.ogg", 0.08)
+
+
 def wind_gas(mod):
     """In the gas of Schwermut: broad deep gusts, air that rushes past, now and then a howl far away"""
     r = Ring(48, 4)
@@ -308,9 +336,9 @@ def music_zank(mod):
     return r.hall(2.8, 0.36, 2200).save(mod, "musik_zank.ogg", 0.085)
 
 
-ALL = [voice_stumm, voice_zank, voice_gauge, voice_station_1, voice_station_2, voice_station_3, voice_crumb, wind_gas, wind_core, wind_ash, heat_zank, music_schwermut, music_core, music_stumm, music_zank]
+ALL = [voice_ship, music_ship, voice_stumm, voice_zank, voice_gauge, voice_station_1, voice_station_2, voice_station_3, voice_crumb, wind_gas, wind_core, wind_ash, heat_zank, music_schwermut, music_core, music_stumm, music_zank]
 
-FILES = ["stimme_stumm.ogg", "stimme_zank.ogg", "stimme_windmesser.ogg", "stimme_warte_1.ogg", "stimme_warte_2.ogg", "stimme_warte_3.ogg", "stimme_krume.ogg", "gaswind.ogg", "kernwind.ogg", "aschewind.ogg", "glutgrollen.ogg", "musik_schwermut.ogg", "musik_kern.ogg", "musik_stumm.ogg", "musik_zank.ogg"]
+FILES = ["stimme_edelweiss.ogg", "musik_edelweiss.ogg", "stimme_stumm.ogg", "stimme_zank.ogg", "stimme_windmesser.ogg", "stimme_warte_1.ogg", "stimme_warte_2.ogg", "stimme_warte_3.ogg", "stimme_krume.ogg", "gaswind.ogg", "kernwind.ogg", "aschewind.ogg", "glutgrollen.ogg", "musik_schwermut.ogg", "musik_kern.ogg", "musik_stumm.ogg", "musik_zank.ogg"]
 
 
 def write_all(mod):

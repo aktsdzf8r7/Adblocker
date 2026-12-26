@@ -70,7 +70,12 @@ public static class Heart
 public abstract class TonePlate : PlayerTrigger
 {
     public int Index;
-    private static readonly Color Dark = new(0.10f, 0.12f, 0.16f), Bright = new(1f, 0.72f, 0.36f);
+    protected virtual Color Dark => new(0.10f, 0.12f, 0.16f);
+    protected virtual Color Bright => new(1f, 0.72f, 0.36f);
+    /// <summary>Hertz</summary>
+    protected virtual float Pitch => Heart.Tone(Index);
+    /// <summary>It never gets darker than this again.</summary>
+    protected virtual float Least => 0f;
     private Material[] _glow;
     private Light _light;
     private float _pressed = -99f, _shine;
@@ -98,14 +103,14 @@ public abstract class TonePlate : PlayerTrigger
 
     protected void Sound(float loud)
     {
-        Tones.PlayAt(transform, Heart.Tone(Index), loud, 2.6f);
+        Tones.PlayAt(transform, Pitch, loud, 2.6f);
         _shine = Mathf.Max(_shine, loud / 0.8f);
     }
 
     public virtual void Update()
     {
         if (_shine <= 0f) return;
-        _shine = Mathf.MoveTowards(_shine, 0f, Time.deltaTime * 0.55f);
+        _shine = Mathf.MoveTowards(_shine, Least, Time.deltaTime * 0.55f);
         foreach (var m in _glow) m.color = Color.Lerp(Dark, Bright, _shine);
         _light.intensity = 1.2f * _shine;
     }

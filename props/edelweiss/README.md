@@ -18,4 +18,4 @@ Drei große Löcher im Rumpf zeigen Spanten, Decks und Kabel.
 - `edelweiss.blend`: fertiges Modell für Blender 4.2 oder neuer, 1 Einheit = 1 m.
 - `edelweiss.py`: baut alles neu und rendert die Bilder; Aufruf steht oben in der Datei.
 
-Noch offen für den Einsatz in einem Spiel: Kollision, weniger Dreiecke in der Ferne (LOD) und gebackene Texturen, denn die Materialien sind reine Blender-Materialien.
+Im Spiel: seit Version 0.1.8 in „Das Binäre Mysterium“. `tools/mysterium_edelweiss.py` macht daraus die Modelle für die Mod, mit Landeplatz und Kollision.

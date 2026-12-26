@@ -35,7 +35,7 @@ from nh_props import P  # noqa: E402
 from schleier_build import NH, color, direction, norm, vec, write_json  # noqa: E402
 
 MOD = sb.MOD = et.MOD
-VERSION = "0.1.7"
+VERSION = "0.1.8"
 eb.PREFIX = "ZEKIBM_"
 FREQUENCY = "Klopfen"
 KNOCK, WIND = "assets/audio/klopfen.wav", "assets/audio/sturm.wav"
@@ -56,9 +56,13 @@ MATERIALS = {
     "Zeichenlicht": glow(1.0, 0.82, 0.45), "Zeichendunkel": matt(None, (0.05, 0.05, 0.07), 0.3), "Plattenlicht": glow(0.10, 0.12, 0.16),
     "Asche": matt("asche", (0.74, 0.72, 0.72)), "AscheDunkel": matt("asche", (0.5, 0.48, 0.47)), "Fels": matt("fels"), "FelsHell": matt("fels_hell"), "Basalt": matt("basalt"), "Kohle": matt("basalt", (0.6, 0.55, 0.55)),
     "Krumenfels": matt("asche", (1.18, 1.04, 0.88), 0.06), "Bluete": matt("stoff", (1.5, 0.22, 0.26), 0.25), "Blattgruen": matt("stoff", (0.36, 0.62, 0.30), 0.2), "Glas": eb.glass(0.62, 0.82, 1.0, 0.13),
+    # the Edelweiss: older than the crash, so white, silver and midnight blue instead of clay and copper
+    "WeissKeramik": matt("keramik", (0.96, 0.98, 1.0), 0.45), "Silber": matt("silber", gloss=0.55, metal=0.55), "Nachtblau": matt("emaille", (1.15, 1.2, 1.3), 0.6), "Bordspant": matt("silber", (0.74, 0.79, 0.86), 0.3, 0.1),
+    "WeissKeramikAlt": matt("keramik", (0.80, 0.84, 0.89), 0.3), "NachtblauAlt": matt("emaille", (0.95, 1.1, 1.25), 0.35), "Bordboden": matt("bordwand", (0.95, 1.0, 1.06), 0.3, 0.05),
+    "Bordwand": matt("bordwand", (1.15, 1.2, 1.26), 0.25, 0.05), "Bordlicht": glow(0.42, 0.98, 0.92), "Bordglas": eb.glass(0.45, 0.75, 0.85, 0.10),
 }
 AGED = ("Bruch", "Alt", "Patina", "Tot")     # Zeki.Gemeinsam/Alterung.cs makes these out of the slot in front of them
-DATA = {"materials": MATERIALS, "props": [], "lights": [], "signalBody": "Schwermut", "setsConditions": ["ZEKIBM_LABOR_GELOEST", "ZEKIBM_RINGE_FOUND", "ZEKIBM_KERN_TORNADO", "ZEKIBM_TIEFKAMMER_STILLE", "ZEKIBM_HERZ_OFFEN", "ZEKIBM_HERZ_STILLE", "ZEKIBM_HERZ_ZEICHEN"]}
+DATA = {"materials": MATERIALS, "props": [], "lights": [], "signalBody": "Schwermut", "setsConditions": ["ZEKIBM_LABOR_GELOEST", "ZEKIBM_RINGE_FOUND", "ZEKIBM_KERN_TORNADO", "ZEKIBM_TIEFKAMMER_STILLE", "ZEKIBM_HERZ_OFFEN", "ZEKIBM_HERZ_STILLE", "ZEKIBM_HERZ_ZEICHEN", "ZEKIBM_EDELWEISS_WACH"]}
 eb.DATA = DATA
 CONFIGS = {}
 
@@ -146,6 +150,22 @@ def spot_frame(w, spot, e, n, toward, up=0.0):
     return p + u * up, looking(u, w.ground(spot, *toward)[0] - p)
 
 
+GATE_X = -6.19
+
+
+def euler_matrix(axis, deg):
+    """A turn around any axis"""
+    a, (x, y, z) = math.radians(deg), norm(np.asarray(axis, float))
+    k = np.array([[0, -z, y], [z, 0, -x], [-y, x, 0]])
+    return np.eye(3) + math.sin(a) * k + (1 - math.cos(a)) * k @ k
+
+
+def orbit_place(r, inclination, node, anomaly):
+    """Where New Horizons puts a body at the start (OrbitalParameters.FromTrueAnomaly, a circle)"""
+    f, turn = math.radians(anomaly), euler_matrix(UP, node)
+    return r * euler_matrix(turn @ np.array([-1.0, 0, 0]), inclination) @ turn @ np.array([math.cos(f), 0, math.sin(f)])
+
+
 # ============================================================================================ Schwermut
 def schwermut():
     t = mt.Kern()
@@ -170,6 +190,7 @@ def schwermut():
     w.wall("Labor_Wand", q, looking(m[:, 1], at(0, 0, 0) - q))
     w.reader("computer", "Labor_Rechner", lab, (11.6 * -c, 11.6 * s, 0), (0, 0, 0))
     w.reader("recorder", "Labor_Linde", lab, (3.6, -12.4, 0), (0, -14, 0))
+    w.reader("recorder", "Labor_Edelweiss", lab, (-3.6, -12.4, 0), (0, -14, 0))
     w.reader("computer", "Labor_Akelei", lab, (0, 12.2, 0), (0, 0, 0))
     for key, x, y in (("vase_thick", 2.6, 13.8), ("treepot", -14.2, 4.6), ("treepot", 14.2, 4.6), ("vase_thin", -2.6, 13.8), ("bench", 0, 14.4)):
         q = at(x, y, 0)
@@ -754,6 +775,81 @@ def krume():
     CONFIGS["Krume"] = cfg
 
 
+# ============================================================================================ the Edelweiss
+DECK, UPPER, HELM, SHIP_ORBIT = -1.7, 3.2, 7.6, 17000.0      # the ship's three floors (tools/mysterium_edelweiss.py)
+SHIP_LIGHTS = [     # stage that wakes it (1 stern, 2 middle, 3 bow, bridge and stage; 0: always), place, reach, strength, warm?
+    (1, (29, 0, 2.2), 13, 1.0, 0), (1, (34.4, -3.2, 2.6), 11, 0.9, 1), (1, (38.2, 0, 3.6), 12, 1.2, 0), (1, (21.5, 0, 4.9), 16, 1.3, 0), (1, (21.5, 0, 1.4), 7, 0.6, 0),
+    (2, (-14, 0, 2.2), 12, 0.95, 1), (2, (-1, 2.6, 2.3), 14, 1.05, 0), (2, (3.6, -2.2, 1.6), 9, 0.9, 0), (2, (13.5, 0, 2.2), 12, 0.9, 1), (2, (-8.6, 1.2, 6.4), 11, 0.9, 1), (2, (6.4, 0.4, 6.3), 12, 1.0, 0), (2, (13.6, 0, 6.2), 9, 0.7, 1),
+    (3, (-6.4, 0.6, 10.1), 9, 0.9, 0), (3, (1.6, 0.4, 10.4), 9, 0.9, 1), (3, (-22.5, 0, 1.5), 9, 0.7, 0), (3, (-31.5, 0, 2.5), 13, 1.0, 1), (3, (-41.5, 0, 1.7), 11, 0.8, 0), (3, (-49.6, 0, 0.6), 8, 0.9, 0),
+    (3, (-8.8, -15.2, 1.6), 13, 1.1, 0), (3, (-3.0, -15.5, 1.2), 11, 0.8, 0), (3, (-6.19, -31.0, 0.6), 12, 0.7, 0)]
+
+
+def edelweiss():
+    """A white ship that has been waiting for its crew for 281,000 years, far outside the twins. It has its own gravity and sleeps
+    until somebody steps on its three plates, from the stern to the bridge; then it lights up and sends its message."""
+    where = orbit_place(SHIP_ORBIT, 11, 0, 200)
+    sun = -norm(orbit_place(SUN_DISTANCE, 4, 130, 205) + where)
+    # adrift: it leans, with the open gate towards the sun
+    up = norm(UP * math.cos(math.radians(24)) + norm(sun * [1, 0, 1]) * math.sin(math.radians(24)))
+    m = looking(up, euler_matrix(up, -38) @ sun)
+    w = Place("EDELWEISS", "Edelweiss", lambda *a: (np.zeros(3), up), 8)
+    ship = (np.zeros(3), m)
+    at = lambda x, y, z: w.inside(ship, x, y, z)        # noqa: E731
+    for part, stage in (("heck", 1), ("mitte", 2), ("bug", 3), ("anleger", 3)):
+        w.put("edelweiss_" + part, np.zeros(3), m, "Edelweiss_" + part.capitalize(), role="bordlicht", index=stage)
+    w.put("edelweiss_fein", np.zeros(3), m, "Edelweiss_Kleinteile", detail=True)
+    w.put("edelweiss_stoss", np.zeros(3), m, "Edelweiss_Stoss", collider=True, hidden=True)
+    w.put("edelweiss_stein", at(1.7, 5.3, DECK + 0.72), m @ yaw_matrix(35), "Gast", collider=True)
+    for k, (x, y, z, size) in enumerate(((34.3, 0, DECK, 1.0), (11.5, 0, UPPER, 1.0), (-5.9, 0.05, HELM, 0.8))):
+        w.put("bordplatte", at(x, y, z), m, f"Bordplatte_{k + 1}", role="bordplatte", index=k, scale=size, collider=True, triggerHeight=0.9, triggerRadius=1.1)
+    for stage, p, reach, strength, warm in SHIP_LIGHTS:
+        w.light(at(*p), (1.0, 0.88, 0.72) if warm else (0.66, 0.95, 1.0), reach, strength, f"Bordlampe_{stage}")
+        DATA["lights"][-1]["stage"] = stage
+    # -- texts
+    w.reader("recorder", "Edel_Arnika", ship, (-8.7, -4.9, DECK), (-6.2, -5.6, DECK))
+    w.reader("recorder", "Edel_Thymian", ship, (-44.0, 1.7, DECK), (-44.4, 0, DECK))
+    w.reader("recorder", "Edel_Primel", ship, (4.3, 1.0, UPPER), (3.0, 1.9, UPPER))
+    w.reader("recorder", "Edel_Steinbrech", ship, (35.2, 1.8, DECK), (34.0, 0.2, DECK))
+    w.reader("computer", "Edel_Bordbuch", ship, (-4.7, 2.7, HELM), (-4.9, 0.8, HELM))
+    w.reader("computer", "Edel_Nachricht", ship, (-1.4, 2.7, HELM), (-1.6, 0.8, HELM))
+    # -- its own gravity: one box around all decks, one over the landing stage; where both are, only the first one counts
+    turn = vec(euler(m), 2)
+    for name, middle, box, first in (("Decks", (-5.5, 0, 3.4), (89, 13.5, 21.5), 2), ("Anleger", (-6.19, -22.0, 7.0), (24, 20, 24), 1)):
+        w.volumes.setdefault("forces", {}).setdefault("directionalVolumes", []).append({
+            "position": vec(at(*middle)), "rotation": turn, "alignRadial": False, "normal": vec([0, -1, 0]), "force": 7.0, "priority": first, "alignmentPriority": first,
+            "shape": {"type": "box", "size": vec(box)}, "playGravityCrystalAudio": False, "rename": "ZEKIBM_Bordschwerkraft_" + name})
+    # -- found, heard
+    w.reveal([0, 0, 0], 130, "ZEKIBM_EDELWEISS_FOUND")
+    w.nh("entryLocation", at(GATE_X, -24, 1), id="ZEKIBM_EDELWEISS")
+    w.voice("Edelweiß", at(-2.5, 0.9, 16), "stimme_edelweiss", 30000, 400, "ZEKIBM_EDELWEISS_RUMOR2")
+    w.music("musik_edelweiss", 95, 0.6)
+    DATA["edelweiss"] = {"body": w.name, "message": "ZEKIBM_Text_Edel_Nachricht", "wokenFact": "ZEKIBM_EDELWEISS_WACH", "tones": [185.0, 246.9, 370.0], "asleep": 0.22}
+    # -- pictures
+    s_ = list(map(float, sun))
+
+    def view(name, eye, look_, fov):
+        eb.CAMERAS.append({"name": name, "body": w.name, "eye": list(map(float, at(*eye))), "look": list(map(float, at(*look_))), "up": list(map(float, up)), "fov": fov, "sun": s_})
+    view("ZEKIBM_EDELWEISS", (-72, -84, 26), (-17, -4, 0.5), 60)
+    view("edel_anflug", (-34, -62, 26), (-5, -12, 0), 50)
+    view("edel_anleger", (-19.5, -33, 6.5), (-5.5, -14, 0.5), 66)
+    view("edel_unten", (-24, -40, -14), (-5, -12, -2), 55)
+    view("edel_tor", (-6.19, -17.5, 0.1), (-6.19, 0, 0.2), 78)
+    view("edel_halle", (-9.6, 2.2, 0.1), (6, 0.5, -0.4), 88)
+    view("edel_gast", (-2.8, 1.0, 0.2), (3.0, 7, -0.6), 82)
+    view("edel_heck", (27.0, 1.4, 0.2), (38, -0.6, -0.2), 82)
+    view("edel_oberdeck", (13.6, 1.4, 5.0), (-4, -0.6, 4.2), 86)
+    view("edel_bruecke", (1.9, 1.9, 9.6), (-8, -0.2, 8.7), 90)
+    view("edel_kanzel", (-40.5, 0.3, 0.1), (-54, 0, -0.6), 82)
+    view("edel_port", (8, 58, 14), (0, 0, 1), 55)
+    cfg = {**sb.body_header("Edelweiss", "SolarSystem"), "canShowOnTitle": False,
+           "Base": {"surfaceSize": 40, "surfaceGravity": 0, "gravityFallOff": "linear", "soiOverride": 110},
+           "Orbit": {"primaryBody": "Schwermut", "semiMajorAxis": SHIP_ORBIT, "eccentricity": 0, "inclination": 11, "longitudeOfAscendingNode": 0, "trueAnomaly": 200, "isMoon": True, "showOrbitLine": False, "tint": color(190, 215, 225)},
+           "ReferenceFrame": {"hideInMap": True, "maxTargetDistance": 20000, "targetColliderRadius": 90, "bracketRadius": 62}, "MapMarker": {"enabled": False}, "ShipLog": {"mapMode": {"remove": True}},
+           "AmbientLights": ambient(60, 0.6, (165, 190, 215)), "Props": w.props, "Volumes": w.volumes}
+    write_json("planets/Edelweiss.json", cfg)
+    CONFIGS["Edelweiss"] = cfg
+
+
 # ============================================================================================ configs
 def config(w, size, gravity, orbit, tint, extra, base, scale, column):
     key = w.key.lower()
@@ -771,7 +867,7 @@ def config(w, size, gravity, orbit, tint, extra, base, scale, column):
 CARDS = {       # ship log, rumor mode: the tide work in the middle, Stumm left, Zank right, Schwermut above
     "ZEKIBM_LABOR": (0, 0), "ZEKIBM_KERN": (-330, 330), "ZEKIBM_SCHWERMUT": (0, 620), "ZEKIBM_KANONE": (330, 330), "ZEKIBM_STURM": (-470, 700), "ZEKIBM_RINGE": (470, 700), "ZEKIBM_WARTEN": (240, 1000), "ZEKIBM_HERZ": (-240, 1000),
     "ZEKIBM_STUMM": (-700, 60), "ZEKIBM_ZANK": (700, 60), "ZEKIBM_LANDEPLATZ": (-230, -360), "ZEKIBM_GLUTWARTE": (330, -360),
-    "ZEKIBM_MARKT": (-960, -330), "ZEKIBM_SCHULE": (-1020, 380), "ZEKIBM_TIEFKAMMER": (-540, -680)}
+    "ZEKIBM_EDELWEISS": (700, 380), "ZEKIBM_MARKT": (-960, -330), "ZEKIBM_SCHULE": (-1020, 380), "ZEKIBM_TIEFKAMMER": (-540, -680)}
 OFFSET = (4600, -1400)      # clear of the game's cards; the DLL moves the group further if something is there
 
 
@@ -867,7 +963,7 @@ def checks():
     for path in glob.glob(os.path.join(MOD, "planets/**/*.*"), recursive=True):
         if path.endswith((".json", ".xml")) and "shiplogs" not in path:
             told |= set(re.findall(r"ZEKIBM_[A-Z0-9]+(?:_[A-Z0-9]+)+", open(path, encoding="utf-8").read()))
-    told |= {whirl.RING["fact"], whirl.TORNADOES[0]["fact"], DATA["throttle"]["solvedFact"], DATA["ash"]["doneFact"]} | {DATA["heart"][k] for k in ("openFact", "calmFact", "signFact")}
+    told |= {whirl.RING["fact"], whirl.TORNADOES[0]["fact"], DATA["throttle"]["solvedFact"], DATA["ash"]["doneFact"], DATA["edelweiss"]["wokenFact"]} | {DATA["heart"][k] for k in ("openFact", "calmFact", "signFact")}
     facts = {f for _, fs in tx.cards().values() for f in fs}
     assert not facts - told, f"nie enthüllt: {facts - told}"
     spots = {e["id"] for c in CONFIGS.values() for e in c["Props"].get("entryLocation", [])}
@@ -895,9 +991,11 @@ def checks():
     rule = [a ^ b for a, b in zip(ZANK, STUMM)]
     assert 2 < sum(rule) < 6 and rule not in (ZANK, STUMM)
     names = [q["name"] for q in DATA["props"] if q.get("role")]
-    assert len(names) == 13 + 3 + 3 + 5 + 4 + 14, names
+    assert len(names) == 13 + 3 + 3 + 5 + 4 + 14 + 4 + 3, names
     # Krume keeps clear of the rings and of the twins
     assert whirl.RING["outer"] + 500 < mk.ORBIT < TWIN_ORBIT - TWIN_GAP / 2 - 240 - 500, mk.ORBIT
+    # the Edelweiss stays outside the twins and inside Schwermut's reach
+    assert TWIN_ORBIT + TWIN_GAP / 2 + 240 + 600 < SHIP_ORBIT < 18000 - 600
     for model, body, low, high in Place.fits:
         flag = "  <-- schief" if low < -0.8 or high > 0.6 else ""
         print(f"  Boden unter {model:12s} {low:+.2f} .. {high:+.2f} m{flag}")
@@ -905,7 +1003,7 @@ def checks():
 
 def main():
     tx.write_all(MOD)
-    for build in (schwermut, stumm, zank, krume):
+    for build in (schwermut, stumm, zank, krume, edelweiss):
         before = len(DATA["props"])
         build()
         print(f"{build.__name__:10s} {len(DATA['props']) - before:4d} Modelle")
