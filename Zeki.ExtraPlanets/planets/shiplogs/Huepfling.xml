@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logbuch von Extra Planets (tools/extraplanets_texts.py) -->
+<AstroObjectEntry xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/shiplog_schema.xsd">
+  <ID>ZEKIEP_WELT_HUEPFLING</ID>
+  <Entry>
+    <ID>ZEKIEP_HUEPFLING</ID>
+    <Name>Hüpfling</Name>
+    <Curiosity>ZEKIEP_LISTE</Curiosity>
+    <RumorFact>
+      <ID>ZEKIEP_HUEPFLING_RUMOR_LISTE</ID>
+      <SourceID>ZEKIEP_LISTE</SourceID>
+      <RumorName>Ein Eintrag auf der Liste</RumorName>
+      <Text>Auf Quarz' Liste steht ein Mond von Giant's Deep. Daneben steht nur: Hui.</Text>
+    </RumorFact>
+    <RumorFact>
+      <ID>ZEKIEP_HUEPFLING_RUMOR_WEG</ID>
+      <SourceID>ZEKIEP_KEHRSEITE</SourceID>
+      <RumorName>Etwas zum Lachen</RumorName>
+      <Text>Quarz erwähnt einen lustigen Mond von Giant's Deep.</Text>
+    </RumorFact>
+    <ExploreFact>
+      <ID>ZEKIEP_HUEPFLING_FOUND</ID>
+      <Text>Um Giant's Deep kreist ein weicher Mond aus Moos und Pilzen.</Text>
+    </ExploreFact>
+    <ExploreFact>
+      <ID>ZEKIEP_HUEPFLING_QUARZ</ID>
+      <Text>Die Pilze werfen einen hoch. Wer sofort wieder auf einem landet, fliegt noch höher, bis zu fünfmal.</Text>
+    </ExploreFact>
+    <Entry>
+      <ID>ZEKIEP_RIESENPILZ</ID>
+      <Name>Der Riesenpilz</Name>
+      <Curiosity>ZEKIEP_LISTE</Curiosity>
+      <RumorFact>
+        <ID>ZEKIEP_RIESENPILZ_RUMOR</ID>
+        <SourceID>ZEKIEP_HUEPFLING</SourceID>
+        <RumorName>Ganz nach oben hüpfen</RumorName>
+        <Text>Quarz wollte ohne Stufen auf den Riesenpilz von Hüpfling, nur mit Sprüngen.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIEP_RIESENPILZ_OBEN</ID>
+        <Text>Ich stehe auf dem Hut des Riesenpilzes, 34 Meter hoch. Quarz war auch hier. Mehrmals.</Text>
+      </ExploreFact>
+    </Entry>
+  </Entry>
+</AstroObjectEntry>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Edelweiß, Maschinenraum, Steinbrechs Aufnahme: warum das Schiff schläft -->
+<NomaiObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/text_schema.xsd">
+  <TextBlock>
+    <ID>1</ID>
+    <Text>STEINBRECH: Wer das hört, steht in meinem Maschinenraum. Bitte nichts drehen. Außer der Platte im Boden, die ist dafür da.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>2</ID>
+    <ParentID>1</ParentID>
+    <Text>STEINBRECH: Drei Treffer. Einer ging in die Halle, einer unter den Bug, einer hier hinten durch das Dach. Der große Antrieb ist hin. Springen kann sie nie wieder. Leuchten und rufen kann sie noch lange.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>3</ID>
+    <ParentID>2</ParentID>
+    <Text>STEINBRECH: Ich habe sie schlafen gelegt, damit der Strom reicht, bis wir zurück sind. Wecken geht von hinten nach vorn: erst der Maschinenraum, dann das Oberdeck, zuletzt die Brücke. Auf jedem Boden liegt eine Platte mit unserer Blüte.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>4</ID>
+    <ParentID>3</ParentID>
+    <Text>STEINBRECH: Sie ist älter als jeder von uns. Sie flog schon, bevor das andere Schiff verschwand. Weiß angestrichen hat man damals alle, die suchen gehen, damit man sie von weitem sieht.</Text>
+  </TextBlock>
+  <ShipLogConditions>
+    <RevealFact>
+      <FactID>ZEKIBM_EDELWEISS_WECKEN</FactID>
+      <Condition>3</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_EDELWEISS_TREFFER</FactID>
+      <Condition>2,4</Condition>
+    </RevealFact>
+  </ShipLogConditions>
+</NomaiObject>

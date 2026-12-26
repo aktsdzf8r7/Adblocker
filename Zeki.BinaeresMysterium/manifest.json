@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ow-mods/owml/master/schemas/manifest_schema.json",
+  "filename": "ZekiBinaeresMysterium.dll",
+  "author": "Zeki",
+  "name": "Das Binäre Mysterium",
+  "uniqueName": "Zeki.BinaeresMysterium",
+  "version": "0.1.8",
+  "owmlVersion": "2.15.5",
+  "dependencies": [
+    "xen.NewHorizons"
+  ]
+}

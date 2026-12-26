@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mittlere Horchwarte, Rechner im Turm: der zweite Ton und die Reihenfolge -->
+<NomaiObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/text_schema.xsd">
+  <TextBlock>
+    <ID>1</ID>
+    <Text>HORCHWARTE ZWEI. BESATZUNG: FENCHEL. GEZÄHLTE ANTWORTEN: ZÄHLER VOLL.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>2</ID>
+    <ParentID>1</ParentID>
+    <Text>TON DIESER WARTE: ZWEI PUNKTE. ABWEICHUNG SEIT BEGINN DER MESSUNG: KEINE.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>3</ID>
+    <ParentID>2</ParentID>
+    <Text>REGEL, EINGEGEBEN VON FENCHEL: DER ERSTE TON IST DER KRÄFTIGSTE UND KOMMT AM WEITESTEN HINAUS. DER LETZTE SCHAFFT ES KAUM AUS DER TIEFE.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>4</ID>
+    <ParentID>3</ParentID>
+    <Text>FOLGERUNG: ALLE DREI TÖNE SIND RICHTIG. WER IHRE GANZE ANTWORT WILL, LIEST DIE WARTEN VON AUSSEN NACH INNEN.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>5</ID>
+    <ParentID>4</ParentID>
+    <Text>ANMERKUNG VON FENCHEL: ICH WEISS, DASS EISEN NICHT SPRICHT. ICH WEISS NUR NICHT, OB DAS EISEN DAS AUCH WEISS.</Text>
+  </TextBlock>
+  <ShipLogConditions>
+    <RevealFact>
+      <FactID>ZEKIBM_WARTEN_TON2</FactID>
+      <Condition>2</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_WARTEN_REGEL</FactID>
+      <Condition>3,4</Condition>
+    </RevealFact>
+  </ShipLogConditions>
+</NomaiObject>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Narbe im Eisenkern, Schriftwand vor dem Tor: wem es sich öffnet -->
+<NomaiObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/text_schema.xsd">
+  <TextBlock>
+    <ID>1</ID>
+    <Text>AKELEI: Dieses Tor hat keinen Griff. Es öffnet sich nur für jemanden, der ihr zugehört hat. Drei Töne, so wie sie antwortet, vom ersten bis zum letzten.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>2</ID>
+    <ParentID>1</ParentID>
+    <Text>ENZIAN: Und wer nur bei einer Warte war?</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>3</ID>
+    <ParentID>2</ParentID>
+    <Text>AKELEI: Der soll auch die anderen besuchen. Zuhören dauert.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>4</ID>
+    <ParentID>1</ParentID>
+    <Text>LINDE: Ich messe hinter dieser Wand einen Herzschlag in einem Klumpen Eisen. Das schreibe ich hierhin und in keinen einzigen Bericht.</Text>
+  </TextBlock>
+  <ShipLogConditions>
+    <RevealFact>
+      <FactID>ZEKIBM_HERZ_TOR</FactID>
+      <Condition>1</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_WARTEN_RUMOR3</FactID>
+      <Condition>2,3</Condition>
+    </RevealFact>
+  </ShipLogConditions>
+</NomaiObject>

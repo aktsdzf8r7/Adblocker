@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logbuch von Extra Planets (tools/extraplanets_texts.py) -->
+<AstroObjectEntry xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/shiplog_schema.xsd">
+  <ID>ZEKIEP_WELT_KLINGSTEIN</ID>
+  <Entry>
+    <ID>ZEKIEP_KLINGSTEIN</ID>
+    <Name>Klingstein</Name>
+    <Curiosity>ZEKIEP_LISTE</Curiosity>
+    <RumorFact>
+      <ID>ZEKIEP_KLINGSTEIN_RUMOR_LISTE</ID>
+      <SourceID>ZEKIEP_LISTE</SourceID>
+      <RumorName>Ein Eintrag auf der Liste</RumorName>
+      <Text>Auf Quarz' Liste steht eine Welt voller Glocken, steil über allen Bahnen.</Text>
+    </RumorFact>
+    <RumorFact>
+      <ID>ZEKIEP_KLINGSTEIN_RUMOR_WEG</ID>
+      <SourceID>ZEKIEP_KRINGEL</SourceID>
+      <RumorName>Glocken in der Nacht</RumorName>
+      <Text>Auf Kringel hört Quarz nachts Glocken von einer Welt, die steil über die anderen Bahnen fliegt.</Text>
+    </RumorFact>
+    <ExploreFact>
+      <ID>ZEKIEP_KLINGSTEIN_FOUND</ID>
+      <Text>Eine Welt aus Kristall, die steil über die Bahnen aller anderen fliegt. Auf einem ebenen Platz stehen fünf Glocken um einen Dom.</Text>
+    </ExploreFact>
+    <ExploreFact>
+      <ID>ZEKIEP_KLINGSTEIN_QUARZ</ID>
+      <Text>Aus dem Dom spielt immer wieder dieselbe Melodie, und die Glocken leuchten der Reihe nach dazu auf.</Text>
+    </ExploreFact>
+    <Entry>
+      <ID>ZEKIEP_DOM</ID>
+      <Name>Der Kristalldom</Name>
+      <Curiosity>ZEKIEP_LISTE</Curiosity>
+      <RumorFact>
+        <ID>ZEKIEP_DOM_RUMOR</ID>
+        <SourceID>ZEKIEP_KLINGSTEIN</SourceID>
+        <RumorName>Eine Melodie zum Nachspielen</RumorName>
+        <Text>Quarz glaubt, dass sich der Dom öffnet, wenn man seine Melodie auf den Glocken nachspielt.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIEP_DOM_OFFEN</ID>
+        <Text>Ich habe die Melodie auf den fünf Glocken nachgespielt, und der Dom hat sich geöffnet wie eine Blüte.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIEP_DOM_SPEICHER</ID>
+        <Text>Klingstein ist ein Speicher: Jeder Ton, der je hier erklang, bleibt im Kristall erhalten.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIEP_DOM_LIED</ID>
+        <Text>Die Melodie ist ein Wiegenlied, das Tarax hier hinterlegt hat. Ich war der erste Besuch.</Text>
+      </ExploreFact>
+    </Entry>
+  </Entry>
+</AstroObjectEntry>

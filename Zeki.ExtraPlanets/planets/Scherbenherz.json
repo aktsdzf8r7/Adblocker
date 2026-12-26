@@ -1,0 +1,183 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/body_schema.json",
+  "name": "Scherbenherz",
+  "starSystem": "SolarSystem",
+  "canShowOnTitle": false,
+  "Base": {
+    "surfaceSize": 100,
+    "surfaceGravity": 7,
+    "gravityFallOff": "linear"
+  },
+  "Orbit": {
+    "eccentricity": 0,
+    "tint": {
+      "r": 255,
+      "g": 110,
+      "b": 80,
+      "a": 255
+    },
+    "primaryBody": "SUN",
+    "semiMajorAxis": 4000,
+    "inclination": -14,
+    "longitudeOfAscendingNode": 150,
+    "trueAnomaly": 310
+  },
+  "MapMarker": {
+    "enabled": true
+  },
+  "ShipLog": {
+    "xmlFile": "planets/shiplogs/Scherbenherz.xml",
+    "spriteFolder": "planets/assets/shiplog/entries",
+    "mapMode": {
+      "revealedSprite": "planets/assets/shiplog/map/scherbenherz.png",
+      "outlineSprite": "planets/assets/shiplog/map/scherbenherz_umriss.png",
+      "manualPosition": {
+        "x": -1300,
+        "y": -800
+      },
+      "manualNavigationPosition": {
+        "x": 0,
+        "y": 12
+      },
+      "scale": 0.9
+    }
+  },
+  "Props": {
+    "campfires": [
+      {
+        "position": {
+          "x": 34.381,
+          "y": 74.116,
+          "z": -58.993
+        },
+        "rotation": {
+          "x": 9.01,
+          "y": 71.58,
+          "z": -41.56
+        },
+        "alignRadial": false,
+        "initialState": "smoldering",
+        "rename": "ZEKIEP_Lagerfeuer"
+      }
+    ],
+    "dialogue": [
+      {
+        "position": {
+          "x": 32.92,
+          "y": 76.788,
+          "z": -58.391
+        },
+        "xmlFile": "planets/dialogue/Quarz_Scherbenherz.xml",
+        "radius": 0.9,
+        "range": 2.5,
+        "rename": "ZEKIEP_Notiz_Quarz_Scherbenherz"
+      }
+    ],
+    "signals": [
+      {
+        "position": {
+          "x": 31.426,
+          "y": 80.256,
+          "z": -61.458
+        },
+        "name": "Scherbenherz",
+        "frequency": "Quarz' Funkbaken",
+        "audio": "assets/audio/funkbake.wav",
+        "sourceRadius": 3,
+        "detectionRadius": 350,
+        "identificationRadius": 60,
+        "volume": 0.6,
+        "rename": "ZEKIEP_Funkbake",
+        "reveals": "ZEKIEP_SCHERBENHERZ_FOUND"
+      }
+    ],
+    "entryLocation": [
+      {
+        "position": {
+          "x": 32.977,
+          "y": 75.975,
+          "z": -60.894
+        },
+        "id": "ZEKIEP_SCHERBENHERZ"
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 46.0,
+          "z": 0.0
+        },
+        "id": "ZEKIEP_HERZ"
+      }
+    ],
+    "translatorText": [
+      {
+        "position": {
+          "x": -34.532,
+          "y": -47.344,
+          "z": 88.395
+        },
+        "rotation": {
+          "x": 25.89,
+          "y": 83.5,
+          "z": 120.11
+        },
+        "alignRadial": false,
+        "type": "computer",
+        "xmlFile": "planets/text/Scherbenherz_Restrechner.xml",
+        "rename": "ZEKIEP_Rechner_Scherbenherz_Restrechner"
+      }
+    ]
+  },
+  "Volumes": {
+    "hazardVolumes": [
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 37,
+        "type": "heat",
+        "damagePerSecond": 30,
+        "rename": "ZEKIEP_Herzhitze"
+      }
+    ],
+    "revealVolumes": [
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 240,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIEP_SCHERBENHERZ_FOUND"
+        ]
+      }
+    ]
+  },
+  "Atmosphere": {
+    "size": 160,
+    "useAtmosphereShader": false
+  },
+  "AmbientLights": [
+    {
+      "outerRadius": 208.0,
+      "innerRadius": 130,
+      "intensity": 0.7,
+      "tint": {
+        "r": 255,
+        "g": 170,
+        "b": 140,
+        "a": 255
+      }
+    }
+  ],
+  "ParticleFields": [
+    {
+      "type": "embers",
+      "rename": "ZEKIEP_Funken"
+    }
+  ]
+}

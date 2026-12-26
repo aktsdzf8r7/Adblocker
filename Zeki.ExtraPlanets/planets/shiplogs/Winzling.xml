@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logbuch von Extra Planets (tools/extraplanets_texts.py) -->
+<AstroObjectEntry xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/shiplog_schema.xsd">
+  <ID>ZEKIEP_WELT_WINZLING</ID>
+  <Entry>
+    <ID>ZEKIEP_LISTE</ID>
+    <Name>Quarz' Weltenliste</Name>
+    <IsCuriosity/>
+    <RumorFact>
+      <ID>ZEKIEP_LISTE_RUMOR_KANTSTEIN</ID>
+      <SourceID>ZEKIEP_KANTSTEIN</SourceID>
+      <RumorName>Wer ist Quarz?</RumorName>
+      <Text>Quarz aus unserem Dorf auf Timber Hearth reist mit Zelt und Teekessel von Welt zu Welt und zeichnet eine Karte.</Text>
+    </RumorFact>
+    <RumorFact>
+      <ID>ZEKIEP_LISTE_RUMOR_HUEPFLING</ID>
+      <SourceID>ZEKIEP_HUEPFLING</SourceID>
+      <RumorName>Eine Karte der unbekannten Welten</RumorName>
+      <Text>Quarz führt über die besuchten Welten Buch.</Text>
+    </RumorFact>
+    <RumorFact>
+      <ID>ZEKIEP_LISTE_RUMOR_SCHERBENHERZ</ID>
+      <SourceID>ZEKIEP_SCHERBENHERZ</SourceID>
+      <RumorName>Quarz wohnt ganz klein</RumorName>
+      <Text>Quarz wohnt auf der allerkleinsten Welt.</Text>
+    </RumorFact>
+    <ExploreFact>
+      <ID>ZEKIEP_WINZLING_FOUND</ID>
+      <Text>Um Brittle Hollow kreist Winzling, eine Welt, kaum größer als ein Haus. Darauf steht: ein Haus.</Text>
+    </ExploreFact>
+    <ExploreFact>
+      <ID>ZEKIEP_LISTE_GELESEN</ID>
+      <Text>Quarz hat zehn Welten gefunden, die auf keiner Karte aus dem Dorf stehen, und sucht jetzt eine elfte.</Text>
+    </ExploreFact>
+    <Entry>
+      <ID>ZEKIEP_UHR</ID>
+      <Name>Die Planetenuhr</Name>
+      <Curiosity>ZEKIEP_LISTE</Curiosity>
+      <RumorFact>
+        <ID>ZEKIEP_UHR_RUMOR</ID>
+        <SourceID>ZEKIEP_LISTE</SourceID>
+        <RumorName>Zehn Kugeln</RumorName>
+        <Text>Auf der anderen Seite von Winzling steht Quarz' Planetenuhr. Für jede besuchte Welt wacht eine Kugel auf.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIEP_UHR_FOUND</ID>
+        <Text>Die Planetenuhr hat zehn Arme mit zehn Kugeln, für jede Welt auf der Liste eine.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIEP_UHR_FERTIG</ID>
+        <Text>Alle zehn Kugeln sind wach, und in der Mitte leuchtet ein Stein. Ich habe jede Welt auf Quarz' Liste besucht.</Text>
+      </ExploreFact>
+    </Entry>
+  </Entry>
+</AstroObjectEntry>

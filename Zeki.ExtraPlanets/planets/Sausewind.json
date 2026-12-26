@@ -1,0 +1,219 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/body_schema.json",
+  "name": "Sausewind",
+  "starSystem": "SolarSystem",
+  "canShowOnTitle": false,
+  "Base": {
+    "surfaceSize": 225,
+    "surfaceGravity": 6,
+    "gravityFallOff": "linear",
+    "soiOverride": 1100
+  },
+  "Orbit": {
+    "eccentricity": 0,
+    "tint": {
+      "r": 240,
+      "g": 200,
+      "b": 160,
+      "a": 255
+    },
+    "primaryBody": "SUN",
+    "semiMajorAxis": 29000,
+    "inclination": 14,
+    "longitudeOfAscendingNode": 250,
+    "trueAnomaly": 110
+  },
+  "MapMarker": {
+    "enabled": true
+  },
+  "ShipLog": {
+    "xmlFile": "planets/shiplogs/Sausewind.xml",
+    "spriteFolder": "planets/assets/shiplog/entries",
+    "mapMode": {
+      "revealedSprite": "planets/assets/shiplog/map/sausewind.png",
+      "outlineSprite": "planets/assets/shiplog/map/sausewind_umriss.png",
+      "manualPosition": {
+        "x": 1040,
+        "y": -800
+      },
+      "manualNavigationPosition": {
+        "x": 9,
+        "y": 12
+      },
+      "scale": 1.7
+    }
+  },
+  "Props": {
+    "campfires": [
+      {
+        "position": {
+          "x": 246.41,
+          "y": -88.885,
+          "z": -2.067
+        },
+        "rotation": {
+          "x": -18.75,
+          "y": 172.9,
+          "z": 111.17
+        },
+        "alignRadial": false,
+        "initialState": "smoldering",
+        "rename": "ZEKIEP_Lagerfeuer"
+      }
+    ],
+    "dialogue": [
+      {
+        "position": {
+          "x": 246.532,
+          "y": -91.912,
+          "z": -1.385
+        },
+        "xmlFile": "planets/dialogue/Quarz_Sausewind.xml",
+        "radius": 0.9,
+        "range": 2.5,
+        "rename": "ZEKIEP_Notiz_Quarz_Sausewind"
+      },
+      {
+        "position": {
+          "x": 258.182,
+          "y": 245.204,
+          "z": 18.364
+        },
+        "xmlFile": "planets/dialogue/Quarz_Wetterbuch.xml",
+        "radius": 0.9,
+        "range": 2.5,
+        "rename": "ZEKIEP_Notiz_Quarz_Wetterbuch"
+      }
+    ],
+    "signals": [
+      {
+        "position": {
+          "x": 249.793,
+          "y": -94.354,
+          "z": 1.272
+        },
+        "name": "Sausewind",
+        "frequency": "Quarz' Funkbaken",
+        "audio": "assets/audio/funkbake.wav",
+        "sourceRadius": 3,
+        "detectionRadius": 350,
+        "identificationRadius": 60,
+        "volume": 0.6,
+        "rename": "ZEKIEP_Funkbake",
+        "reveals": "ZEKIEP_SAUSEWIND_FOUND"
+      }
+    ],
+    "entryLocation": [
+      {
+        "position": {
+          "x": 248.079,
+          "y": -90.293,
+          "z": 0.0
+        },
+        "id": "ZEKIEP_SAUSEWIND"
+      },
+      {
+        "position": {
+          "x": 259.016,
+          "y": 247.922,
+          "z": 18.589
+        },
+        "id": "ZEKIEP_WARTE"
+      }
+    ]
+  },
+  "Volumes": {
+    "revealVolumes": [
+      {
+        "position": {
+          "x": 255.408,
+          "y": 244.469,
+          "z": 18.33
+        },
+        "radius": 24,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIEP_WARTE_FOUND",
+          "ZEKIEP_WARTE_RUMOR"
+        ]
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 480,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIEP_SAUSEWIND_FOUND"
+        ]
+      }
+    ],
+    "destructionVolumes": [
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 150,
+        "deathType": "crushed",
+        "rename": "ZEKIEP_Tiefe"
+      }
+    ]
+  },
+  "Atmosphere": {
+    "size": 400,
+    "atmosphereTint": {
+      "r": 240,
+      "g": 200,
+      "b": 170,
+      "a": 255
+    },
+    "hasOxygen": true,
+    "hasTrees": true,
+    "fogTint": {
+      "r": 226,
+      "g": 176,
+      "b": 140,
+      "a": 200
+    },
+    "fogSize": 235,
+    "fogDensity": 0.8,
+    "clouds": {
+      "cloudsPrefab": "basic",
+      "texturePath": "planets/assets/wolken.jpg",
+      "outerCloudRadius": 225,
+      "innerCloudRadius": 200,
+      "tint": {
+        "r": 196,
+        "g": 132,
+        "b": 104,
+        "a": 255
+      },
+      "hasLightning": true,
+      "fluidType": "cloud",
+      "rotationSpeed": 0.8
+    }
+  },
+  "AmbientLights": [
+    {
+      "outerRadius": 528.0,
+      "innerRadius": 240,
+      "intensity": 0.8,
+      "tint": {
+        "r": 245,
+        "g": 225,
+        "b": 210,
+        "a": 255
+      }
+    }
+  ],
+  "ParticleFields": [
+    {
+      "type": "leaves",
+      "rename": "ZEKIEP_Blaetter"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logbuch von Extra Planets (tools/extraplanets_texts.py) -->
+<AstroObjectEntry xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/shiplog_schema.xsd">
+  <ID>ZEKIEP_WELT_KANTSTEIN</ID>
+  <Entry>
+    <ID>ZEKIEP_KANTSTEIN</ID>
+    <Name>Kantstein</Name>
+    <Curiosity>ZEKIEP_LISTE</Curiosity>
+    <RumorFact>
+      <ID>ZEKIEP_KANTSTEIN_RUMOR_LISTE</ID>
+      <SourceID>ZEKIEP_LISTE</SourceID>
+      <RumorName>Ein Eintrag auf der Liste</RumorName>
+      <Text>Auf Quarz' Liste steht ein Würfel hinter Dark Bramble.</Text>
+    </RumorFact>
+    <RumorFact>
+      <ID>ZEKIEP_KANTSTEIN_RUMOR_WEG</ID>
+      <SourceID>ZEKIEP_KLINGSTEIN</SourceID>
+      <RumorName>Eine Welt mit Ecken</RumorName>
+      <Text>Von Klingstein aus hat Quarz weit draußen eine eckige Welt entdeckt.</Text>
+    </RumorFact>
+    <ExploreFact>
+      <ID>ZEKIEP_KANTSTEIN_FOUND</ID>
+      <Text>Weit hinter Dark Bramble fliegt ein Würfel. Jede seiner sechs Seiten ist eine eigene Landschaft mit eigener Schwerkraft.</Text>
+    </ExploreFact>
+    <ExploreFact>
+      <ID>ZEKIEP_KANTSTEIN_QUARZ</ID>
+      <Text>Geht man über eine Kante, wird die Wand zum Boden.</Text>
+    </ExploreFact>
+    <Entry>
+      <ID>ZEKIEP_STADT</ID>
+      <Name>Die Würfelstadt</Name>
+      <Curiosity>ZEKIEP_LISTE</Curiosity>
+      <RumorFact>
+        <ID>ZEKIEP_STADT_RUMOR</ID>
+        <SourceID>ZEKIEP_KANTSTEIN</SourceID>
+        <RumorName>Eine Stadt auf dem Würfel</RumorName>
+        <Text>Auf einer Seite von Kantstein steht eine Nomai-Stadt, in der noch ein Rechner läuft.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIEP_STADT_FOUND</ID>
+        <Text>Auf einer Seite von Kantstein stehen Häuser und Türme der Nomai um einen Brunnen, über dem ein kleiner Würfel schwebt.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIEP_STADT_FORMEN</ID>
+        <Text>Die Nomai untersuchten hier Körper mit ungewöhnlicher Schwerkraft. Der Würfel selbst ist gewachsen, nicht gebaut.</Text>
+      </ExploreFact>
+    </Entry>
+  </Entry>
+</AstroObjectEntry>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Zank, Aussicht: warum Zank speit und wohin -->
+<NomaiObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/text_schema.xsd">
+  <TextBlock>
+    <ID>1</ID>
+    <Text>EIBE: Zählung der Essen: zehn. Sechs davon stehen Stumm gegenüber, und jede hat heute dorthin geworfen. Keine Pause seit Beginn der Zählung.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>2</ID>
+    <ParentID>1</ParentID>
+    <Text>GINSTER: Schwermut zieht an ihr, Stumm zieht an ihr. Irgendwo muss es hinaus. Ich würde auch werfen.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>3</ID>
+    <ParentID>1</ParentID>
+    <Text>EIBE: Was am großen Krater landet, bleibt liegen: Dort fällt die alte Asche zurück. Wo genug davon liegt, ist die Esse darunter erloschen.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>4</ID>
+    <ParentID>3</ParentID>
+    <Text>GINSTER: Dann ist das die Lösung! Nicht wir müssen Zank zum Schweigen bringen. Die Asche muss heim.</Text>
+  </TextBlock>
+  <ShipLogConditions>
+    <RevealFact>
+      <FactID>ZEKIBM_ZANK_ESSEN</FactID>
+      <Condition>1,2</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_ZANK_HEIM</FactID>
+      <Condition>3,4</Condition>
+    </RevealFact>
+  </ShipLogConditions>
+</NomaiObject>

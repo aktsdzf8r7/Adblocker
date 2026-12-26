@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Labor im Kern, Schriftwand: der Fund der dritten Welt -->
+<NomaiObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/text_schema.xsd">
+  <TextBlock>
+    <ID>1</ID>
+    <Text>AKELEI: Wir haben den Kern von Schwermut vermessen. Er ist zu schwer, zu rein und zu jung für einen Gasriesen. Er ist nicht hier entstanden.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>2</ID>
+    <ParentID>1</ParentID>
+    <Text>LINDE: Das Eisen trägt dieselben Spuren wie das Eisen in Zank und in Stumm. Ich habe es dreimal geprüft, weil ich es nicht glauben wollte.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>3</ID>
+    <ParentID>2</ParentID>
+    <Text>AKELEI: Dann waren sie zu dritt. Schwermut hat eine von ihnen verschluckt, und wir stehen auf dem, was übrig ist.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>4</ID>
+    <ParentID>3</ParentID>
+    <Text>SALBEI: Unsere Kinder singen seit jeher von drei Geschwistern. Wir dachten, das reimt sich nur besser.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>5</ID>
+    <ParentID>1</ParentID>
+    <Text>LINDE: Das erklärt auch Zank. Jeder Umlauf an Schwermut vorbei knetet sie durch. Sie speit nicht aus Bosheit. Sie wird gequält.</Text>
+  </TextBlock>
+  <ShipLogConditions>
+    <RevealFact>
+      <FactID>ZEKIBM_KERN_DRITTE</FactID>
+      <Condition>1,2,3</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_ZANK_VULKANE</FactID>
+      <Condition>5</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_SCHULE_RUMOR</FactID>
+      <Condition>4</Condition>
+    </RevealFact>
+  </ShipLogConditions>
+</NomaiObject>

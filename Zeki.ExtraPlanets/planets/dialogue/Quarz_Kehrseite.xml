@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DialogueTree xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/dialogue_schema.xsd">
+  <NameField>Notiz von Quarz</NameField>
+  <DialogueNode>
+    <Name>START</Name>
+    <EntryCondition>DEFAULT</EntryCondition>
+    <Dialogue>
+      <Page>WELT NUMMER 8: KEHRSEITE.</Page>
+      <Page>Draußen: Steine. Drinnen: ALLES ANDERE.</Page>
+      <Page>Flieg durch das große Loch neben dem Lager. In der Wand schwebst du einen Moment, dann zieht es dich nach außen, und du stehst auf der Innenseite. Mit dem Kopf zur Sonne. Zu einer eigenen, kleinen Sonne!</Page>
+      <Page>Drinnen gibt es Bäume, einen See und keinen Horizont. Wenn man nach oben sieht, stehen da Bäume auf dem Kopf.</Page>
+      <Page>Die Sonne in der Mitte ist gebaut, nicht gewachsen. Drei Ringe drehen sich darum. Im Haus daneben steht ein Nomai-Rechner.</Page>
+      <Page>Jetzt brauche ich etwas zum Lachen. HÜPFLING kreist um Giant's Deep.</Page>
+      <Page>– Quarz</Page>
+    </Dialogue>
+    <RevealFacts>
+      <FactID>ZEKIEP_KEHRSEITE_FOUND</FactID>
+      <FactID>ZEKIEP_KEHRSEITE_QUARZ</FactID>
+      <FactID>ZEKIEP_HUEPFLING_RUMOR_WEG</FactID>
+      <FactID>ZEKIEP_SONNE_RUMOR</FactID>
+    </RevealFacts>
+  </DialogueNode>
+</DialogueTree>

@@ -1,0 +1,205 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/body_schema.json",
+  "name": "Scheuling",
+  "starSystem": "SolarSystem",
+  "canShowOnTitle": false,
+  "Base": {
+    "surfaceSize": 94,
+    "surfaceGravity": 6,
+    "gravityFallOff": "linear"
+  },
+  "Orbit": {
+    "eccentricity": 0,
+    "tint": {
+      "r": 120,
+      "g": 110,
+      "b": 200,
+      "a": 255
+    },
+    "primaryBody": "SUN",
+    "semiMajorAxis": 33000,
+    "inclination": 6,
+    "longitudeOfAscendingNode": 20,
+    "trueAnomaly": 280
+  },
+  "MapMarker": {
+    "enabled": true
+  },
+  "ShipLog": {
+    "xmlFile": "planets/shiplogs/Scheuling.xml",
+    "spriteFolder": "planets/assets/shiplog/entries",
+    "mapMode": {
+      "revealedSprite": "planets/assets/shiplog/map/scheuling.png",
+      "outlineSprite": "planets/assets/shiplog/map/scheuling_umriss.png",
+      "manualPosition": {
+        "x": 1300,
+        "y": -800
+      },
+      "manualNavigationPosition": {
+        "x": 10,
+        "y": 12
+      },
+      "scale": 0.7
+    }
+  },
+  "Props": {
+    "campfires": [
+      {
+        "position": {
+          "x": 73.292,
+          "y": 57.262,
+          "z": -2.2
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 180.0,
+          "z": 52.0
+        },
+        "alignRadial": false,
+        "initialState": "smoldering",
+        "rename": "ZEKIEP_Lagerfeuer"
+      }
+    ],
+    "dialogue": [
+      {
+        "position": {
+          "x": 75.676,
+          "y": 56.079,
+          "z": -0.6
+        },
+        "xmlFile": "planets/dialogue/Quarz_Scheuling.xml",
+        "radius": 0.9,
+        "range": 2.5,
+        "rename": "ZEKIEP_Notiz_Quarz_Scheuling"
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 108.247,
+          "z": 0.0
+        },
+        "xmlFile": "planets/dialogue/Quarz_Nadel.xml",
+        "radius": 1.2,
+        "range": 2.5,
+        "rename": "ZEKIEP_Notiz_Quarz_Nadel"
+      }
+    ],
+    "signals": [
+      {
+        "position": {
+          "x": 78.872,
+          "y": 58.322,
+          "z": 2.3
+        },
+        "name": "Scheuling",
+        "frequency": "Quarz' Funkbaken",
+        "audio": "assets/audio/funkbake.wav",
+        "sourceRadius": 3,
+        "detectionRadius": 350,
+        "identificationRadius": 60,
+        "volume": 0.6,
+        "rename": "ZEKIEP_Funkbake",
+        "reveals": "ZEKIEP_SCHEULING_FOUND"
+      }
+    ],
+    "entryLocation": [
+      {
+        "position": {
+          "x": 74.907,
+          "y": 58.524,
+          "z": 0.0
+        },
+        "id": "ZEKIEP_SCHEULING"
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 111.247,
+          "z": 0.0
+        },
+        "id": "ZEKIEP_NADEL"
+      }
+    ]
+  },
+  "Volumes": {
+    "revealVolumes": [
+      {
+        "position": {
+          "x": 0.0,
+          "y": 108.247,
+          "z": 0.0
+        },
+        "radius": 5.5,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIEP_NADEL_FOUND",
+          "ZEKIEP_NADEL_RUMOR"
+        ]
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 200,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIEP_SCHEULING_FOUND"
+        ]
+      }
+    ]
+  },
+  "HeightMap": {
+    "heightMap": "planets/assets/terrain/scheuling_height.png",
+    "textureMap": "planets/assets/terrain/scheuling_farbe.jpg",
+    "minHeight": 66.0,
+    "maxHeight": 112.0,
+    "resolution": 204,
+    "smoothness": 0.08,
+    "emissionMap": "planets/assets/terrain/scheuling_glut.jpg",
+    "baseTile": {
+      "size": 6.0,
+      "textureTile": "planets/assets/tiles/dunkelfels.jpg",
+      "normalTile": "planets/assets/tiles/dunkelfels_n.jpg",
+      "normalStrength": 0.8
+    },
+    "emissionColor": {
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    }
+  },
+  "Atmosphere": {
+    "size": 150,
+    "useAtmosphereShader": false,
+    "fogTint": {
+      "r": 40,
+      "g": 36,
+      "b": 76,
+      "a": 170
+    },
+    "fogSize": 140,
+    "fogDensity": 0.35
+  },
+  "AmbientLights": [
+    {
+      "outerRadius": 176.0,
+      "innerRadius": 110,
+      "intensity": 0.35,
+      "tint": {
+        "r": 150,
+        "g": 140,
+        "b": 230,
+        "a": 255
+      }
+    }
+  ],
+  "ParticleFields": [
+    {
+      "type": "fireflies",
+      "rename": "ZEKIEP_Gluehwuermchen"
+    }
+  ]
+}

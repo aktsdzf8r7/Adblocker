@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Das Binäre Mysterium, geschrieben von tools/mysterium_texts.py -->
+<AstroObjectEntry xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/shiplog_schema.xsd">
+  <ID>ZEKIBM_WELT_STUMM</ID>
+  <Entry>
+    <ID>ZEKIBM_STUMM</ID>
+    <Name>Stumm</Name>
+    <Curiosity>ZEKIBM_LABOR</Curiosity>
+    <RumorFact>
+      <ID>ZEKIBM_STUMM_RUMOR</ID>
+      <SourceID>ZEKIBM_LABOR</SourceID>
+      <RumorName>Eine graue Welt</RumorName>
+      <Text>Das Gezeitenwerk soll eine Stadt auf Stumm von der Asche befreien.</Text>
+    </RumorFact>
+    <ExploreFact>
+      <ID>ZEKIBM_STUMM_FOUND</ID>
+      <Text>Eine Welt voller Asche. Nur die Spitzen von Türmen schauen heraus: Darunter liegt eine ganze Stadt, Grauwacht.</Text>
+    </ExploreFact>
+    <ExploreFact>
+      <ID>ZEKIBM_STUMM_STIMME</ID>
+      <Text>Auch Stumm ist auf der Frequenz „Klopfen“ zu hören: ein leises Flötenlied. Es hält denselben Takt wie das Klopfen.</Text>
+    </ExploreFact>
+    <ExploreFact>
+      <ID>ZEKIBM_STUMM_ASCHE</ID>
+      <Text>Als die Asche stieg, bauten die Nomai von Grauwacht in die Höhe, Stockwerk auf Stockwerk. Die ältesten Straßen liegen ganz unten.</Text>
+    </ExploreFact>
+    <Entry>
+      <ID>ZEKIBM_LANDEPLATZ</ID>
+      <Name>Der Landeplatz von Grauwacht</Name>
+      <Curiosity>ZEKIBM_LABOR</Curiosity>
+      <RumorFact>
+        <ID>ZEKIBM_LANDEPLATZ_RUMOR</ID>
+        <SourceID>ZEKIBM_KANONE</SourceID>
+        <RumorName>Zanks Zeichen flog nach Stumm</RumorName>
+        <Text>Laut Flugbuch brachten Ginster und Eibe Zanks Zeichen zum Landeplatz von Grauwacht.</Text>
+      </RumorFact>
+      <RumorFact>
+        <ID>ZEKIBM_LANDEPLATZ_RUMOR2</ID>
+        <SourceID>ZEKIBM_GLUTWARTE</SourceID>
+        <RumorName>Sie wollten es selbst bringen</RumorName>
+        <Text>Ginster und Eibe haben die Glutwarte verlassen, um ihr Zeichen nach Stumm zu bringen.</Text>
+      </RumorFact>
+      <RumorFact>
+        <ID>ZEKIBM_LANDEPLATZ_RUMOR3</ID>
+        <SourceID>ZEKIBM_GLUTWARTE</SourceID>
+        <RumorName>Auf dem falschen Landeplatz</RumorName>
+        <Text>Mohn und Kresse ahnten, dass Ginster und Eibe zur selben Zeit bei ihnen zu Hause warteten.</Text>
+      </RumorFact>
+      <RumorFact>
+        <ID>ZEKIBM_LANDEPLATZ_RUMOR4</ID>
+        <SourceID>ZEKIBM_EDELWEISS</SourceID>
+        <RumorName>Zwei, die warten</RumorName>
+        <Text>Thymian von der Edelweiß fand auf Stumm zwei Nomai an einem Landeplatz, neben sich eine Tafel mit acht Augen.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIBM_LANDEPLATZ_FOUND</ID>
+        <Text>Hoch am Rand der Stadt, über der Asche, liegt ein Landeplatz mit einem großen Zeichen: Zanks Zeichen, acht Augen, offen oder geschlossen.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_LANDEPLATZ_ZEICHEN</ID>
+        <Text>Zanks Zeichen, vom Pfeil aus im Uhrzeigersinn: 1 offen, 2 zu, 3 offen, 4 offen, 5 zu, 6 zu, 7 offen, 8 zu.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_LANDEPLATZ_WARTEN</ID>
+        <Text>Ginster und Eibe haben hier auf Mohn gewartet, damit alle vier zusammen zu Akelei fliegen. Mohn kam nicht.</Text>
+      </ExploreFact>
+    </Entry>
+    <Entry>
+      <ID>ZEKIBM_MARKT</ID>
+      <Name>Der Markt von Grauwacht</Name>
+      <Curiosity>ZEKIBM_LABOR</Curiosity>
+      <RumorFact>
+        <ID>ZEKIBM_MARKT_RUMOR</ID>
+        <SourceID>ZEKIBM_STUMM</SourceID>
+        <RumorName>Unter der sinkenden Asche</RumorName>
+        <Text>Wenn der Strahl die Asche von Stumm abträgt, kommt nach den Dächern zuerst der Markt zum Vorschein.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIBM_MARKT_FOUND</ID>
+        <Text>Ein achteckiger Markt mit Ständen und Tüchern, auf einer Terrasse über den Gassen.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_MARKT_RAT</ID>
+        <Text>Der Rat hat beschlossen: Bevor Stumms Zeichen die Stadt verlässt, gehen alle hinunter in die Tiefkammer.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_MARKT_MOHN</ID>
+        <Text>Mohn wollte Stumms Zeichen selbst nach Zank tragen: „So etwas schickt man nicht.“</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_MARKT_KRESSE</ID>
+        <Text>Kresse flog mit. Kresse wollte am nächsten Tag durch die eigene Haustür gehen, die ganz unten.</Text>
+      </ExploreFact>
+    </Entry>
+    <Entry>
+      <ID>ZEKIBM_SCHULE</ID>
+      <Name>Die Schule von Grauwacht</Name>
+      <Curiosity>ZEKIBM_LABOR</Curiosity>
+      <RumorFact>
+        <ID>ZEKIBM_SCHULE_RUMOR</ID>
+        <SourceID>ZEKIBM_KERN</SourceID>
+        <RumorName>Ein Lied von drei Geschwistern</RumorName>
+        <Text>Salbei sagt, die Kinder von Grauwacht singen seit jeher von drei Geschwistern.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIBM_SCHULE_FOUND</ID>
+        <Text>In den Gassen liegt eine Schule. Papierwelten hängen von der Decke, und eine Tafel zeigt drei Planeten statt zwei.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_SCHULE_SPIEL</ID>
+        <Text>Das Spiel Einig-oder-Streit: Sind beide Hände gleich, ob offen oder zu, ist es still. Sind sie verschieden, schreien alle.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_SCHULE_LIED</ID>
+        <Text>„Die dritte ging zu nah an den Riesen heran. Nun klopft sie von innen, so fest sie nur kann.“</Text>
+      </ExploreFact>
+    </Entry>
+    <Entry>
+      <ID>ZEKIBM_TIEFKAMMER</ID>
+      <Name>Die Tiefkammer</Name>
+      <Curiosity>ZEKIBM_LABOR</Curiosity>
+      <RumorFact>
+        <ID>ZEKIBM_TIEFKAMMER_RUMOR</ID>
+        <SourceID>ZEKIBM_LABOR</SourceID>
+        <RumorName>Zu tief für diese Schleife</RumorName>
+        <Text>Das Gezeitenwerk legt Grauwacht frei, aber der tiefste Ort kommt erst nach der Supernova zum Vorschein. Es muss schneller gehen.</Text>
+      </RumorFact>
+      <RumorFact>
+        <ID>ZEKIBM_TIEFKAMMER_RUMOR2</ID>
+        <SourceID>ZEKIBM_LANDEPLATZ</SourceID>
+        <RumorName>Wo sind alle?</RumorName>
+        <Text>Eibe glaubte, die Bewohner von Grauwacht säßen schon in der Tiefkammer.</Text>
+      </RumorFact>
+      <RumorFact>
+        <ID>ZEKIBM_TIEFKAMMER_RUMOR3</ID>
+        <SourceID>ZEKIBM_MARKT</SourceID>
+        <RumorName>Alle hinunter</RumorName>
+        <Text>Die ganze Stadt sollte in die Tiefkammer am Grund des Schachts gehen.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIBM_TIEFKAMMER_FOUND</ID>
+        <Text>Am Grund des Schachts, unter der letzten Asche, steht die Tiefkammer. An der Rückwand ist ein Bild der drei Geschwister.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_TIEFKAMMER_ENDE</ID>
+        <Text>Alle Bewohner bis auf Mohn und Kresse haben hier auf das Ende des Strahls gewartet. Dann kam in einem Augenblick das Ende für alle.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_TIEFKAMMER_BRIEFE</ID>
+        <Text>Salbei und die Kinder schrieben Briefe an Mohn und Kresse. Das Bild sollte fertig sein, wenn beide zurückkommen.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_TIEFKAMMER_BITTE</ID>
+        <Text>Akelei bittet, noch einmal hinauszugehen und nach oben zu sehen: Zank müsste jetzt still sein.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_TIEFKAMMER_STILLE</ID>
+        <Text>Die letzte Asche ist auf Zank angekommen und hat die Vulkane erstickt. Zum ersten Mal wirft Zank nicht mehr nach Stumm.</Text>
+      </ExploreFact>
+    </Entry>
+  </Entry>
+</AstroObjectEntry>
