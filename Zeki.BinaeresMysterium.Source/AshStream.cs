@@ -21,6 +21,8 @@ public class AshStream : MonoBehaviour
     private MonoBehaviour _funnel;
     private float _next, _giveUp;
     private bool _finished;
+    /// <summary>The glow out of Zank's rifts: each light, how far it is from the middle, how bright it is.</summary>
+    private List<(Light light, float height, float full)> _rifts;
 
     public static void Setup(ZekiBinaeresMysterium mod, Placements data)
     {
@@ -40,6 +42,8 @@ public class AshStream : MonoBehaviour
         s._from = from.GetComponentInChildren<SandLevelController>(true);
         s._into = into.GetComponentInChildren<SandLevelController>(true);
         s._funnel = FindFunnel(from);
+        s._rifts = into.GetComponentsInChildren<Light>(true).Where(l => l.name == "ZEKIBM_Rissglut")
+            .Select(l => (l, Vector3.Distance(l.transform.position, into.transform.position), l.intensity)).ToList();
         s._giveUp = Time.time + 20f;
         if (s._from == null || s._into == null) mod.Log("Eine der beiden Aschekugeln fehlt.", true);
         s.Apply();
@@ -70,6 +74,10 @@ public class AshStream : MonoBehaviour
             if (_funnel != null) Apply();
             else if (Time.time > _giveUp - 0.6f) _mod.Log("Der Aschestrahl wurde nicht gefunden.", true);
         }
+        // where ash lies over the lava it does not shine any more
+        var ash = _clock.Level(_data.intoRadius, TimeLoop.GetMinutesElapsed());
+        foreach (var (light, height, full) in _rifts)
+            if (light != null) light.intensity = full * Mathf.Clamp01((height - ash) / 4f);
         if (_finished || TimeLoop.GetMinutesElapsed() < _clock.Finished) return;
         _finished = true;
         ZekiBinaeresMysterium.Notify("DIE LETZTE ASCHE HAT STUMM VERLASSEN");

@@ -29,6 +29,10 @@ Die Nomai-Bauten stehen seit 281 000 Jahren leer, und so sehen sie auch aus: Dä
 1. Installiere **New Horizons** über den Outer Wilds Mod Manager.
 2. Entpacke die Zip in den Ordner `OWML/Mods`, sodass dort der Ordner `Zeki.BinaeresMysterium` liegt.
 
+## Neu in 0.1.9
+
+- **Zank wird jetzt wirklich von Asche bedeckt.** Bisher stieg sie zwölf Meter unter der Lava los, deshalb sah man bis Minute 17 nichts davon. Jetzt verschwindet die Lava schon in den ersten Sekunden des Strahls, die Glut in den Rissen erlischt, und am Ende schauen nur noch Vulkane und Höhen heraus. Glutwarte und Aussicht bleiben frei.
+
 ## Neu in 0.1.8
 
 - **Die Edelweiß:** Weit draußen um Schwermut, noch hinter den Zwillingen, treibt ein weißes Nomai-Raumschiff, rund 110 Meter lang und innen begehbar. Es ist selbst entworfen und älter als der Absturz.

@@ -57,6 +57,14 @@ public class AshClock
         return result;
     }
 
+    /// <summary>How high the ash lies at a minute of the loop, for a curve of [minute, radius] over the undisturbed course.</summary>
+    public float Level(float[][] points, float minute)
+    {
+        var keys = new List<(float, float)>();
+        foreach (var p in points) keys.Add((p[0], p[1]));
+        return Value(keys, At(minute));
+    }
+
     public static float Value(IReadOnlyList<(float time, float value)> keys, float t)
     {
         if (t <= keys[0].time) return keys[0].value;

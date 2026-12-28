@@ -10,7 +10,7 @@ der Aschestrahl stammen wörtlich vom Nutzer. Jeder Ort dient dem Rätsel; keine
 | **Schwermut** | Gasriese, graue und schwarze Wolken, sehr dichte Atmosphäre | Wolkenradius 7000, 90 000 m von der Sonne |
 | (Kern von Schwermut) | reiner Eisenkern mit Labor, Gezeitenwerk, Gravitationskanone und Shuttle | Radius 120 |
 | **Stumm** | Aschewelt, unter der Asche die Stadt Grauwacht | Radius ~200, Asche 222 → 171 |
-| **Zank** | Lavawelt, Ritzen, Vulkane, die ununterbrochen Stumm beschießen | Radius ~190, Asche steigt |
+| **Zank** | Lavawelt, Ritzen, Vulkane, die ununterbrochen Stumm beschießen | Radius ~190, Asche steigt ab Minute 8 von 177,6 m (knapp unter der Lava) auf 200 m |
 
 Stumm und Zank kreisen um einen gemeinsamen Schwerpunkt, dieser in 15 000 m um Schwermut. Beide wenden einander immer
 dieselbe Seite zu. Der Strahl trifft Zanks größten Krater.

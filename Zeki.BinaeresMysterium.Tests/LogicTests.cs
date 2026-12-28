@@ -9,6 +9,18 @@ public class AshClockTests
     private static float Level(AshClock c, float minute) => AshClock.Value(c.Curve(Ash), minute);
 
     [Fact]
+    public void TheAshOnZankRisesFasterOnceTheThrottleIsReleased()
+    {
+        float[][] zank = { new[] { 0f, 177.6f }, new[] { 8f, 177.6f }, new[] { 26f, 200f } };
+        var clock = new AshClock(8f, 26f, 6f);
+        Assert.Equal(177.6f, clock.Level(zank, 5f), 3);
+        Assert.Equal(188.8f, clock.Level(zank, 17f), 3);
+        clock.Release(17f);
+        Assert.Equal(188.8f, clock.Level(zank, 17f), 3);
+        Assert.Equal(200f, clock.Level(zank, 18.6f), 3);
+    }
+
+    [Fact]
     public void LeftAloneItEndsFourMinutesAfterTheSupernova()
     {
         var c = new AshClock(8f, 26f, 6f);

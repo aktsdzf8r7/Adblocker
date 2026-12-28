@@ -35,7 +35,7 @@ from nh_props import P  # noqa: E402
 from schleier_build import NH, color, direction, norm, vec, write_json  # noqa: E402
 
 MOD = sb.MOD = et.MOD
-VERSION = "0.1.8"
+VERSION = "0.1.9"
 eb.PREFIX = "ZEKIBM_"
 FREQUENCY = "Klopfen"
 KNOCK, WIND = "assets/audio/klopfen.wav", "assets/audio/sturm.wav"
@@ -554,7 +554,7 @@ def stumm():
     z0, z1 = mt.ASH_ZANK
     # what the ash does left alone: slow first, so the market is free by minute 12 and the lanes by minute 17
     DATA["ash"] = {"start": 8, "end": 26, "speed": 6, "from": "Stumm", "into": "Zank", "tint": [0.42, 0.42, 0.45], "doneFact": "ZEKIBM_TIEFKAMMER_STILLE",
-                   "fromRadius": [[0, a0], [8, a0], [12, 210], [16.5, 197], [22, 184.5], [26, a1]], "intoRadius": [[0, z0], [8, z0], [26, z1]],
+                   "fromRadius": [[0, a0], [8, a0], [12, 210], [16.5, 197], [22, 184.5], [26, a1]], "intoRadius": [[0, z0], [8, z0], [12, 186], [16.5, 191.5], [22, 196.5], [26, z1]],
                    "stream": [[0, 0], [8, 0], [8.4, 1], [25.6, 1], [26, 0]]}
     w.shot("ZEKIBM_STUMM", city, (70, 60, 90), (0, -4, 0), 62)
     w.sign("ZEKIBM_LANDEPLATZ", zank_sign, "ZEKIBM_LANDEPLATZ_ZEICHEN")
@@ -994,6 +994,13 @@ def checks():
     assert len(names) == 13 + 3 + 3 + 5 + 4 + 14 + 4 + 3, names
     # Krume keeps clear of the rings and of the twins
     assert whirl.RING["outer"] + 500 < mk.ORBIT < TWIN_ORBIT - TWIN_GAP / 2 - 240 - 500, mk.ORBIT
+    # the ash covers the lava from its first minute on, but never a text, a house or a bench of Zank
+    zank_ = CONFIGS["Zank"]
+    level = DATA["ash"]["intoRadius"]
+    assert level[1][1] < zank_["Lava"]["size"] < level[1][1] + (level[2][1] - level[1][1]) / 4 and level[-1][1] == zank_["Sand"]["size"], level
+    for kind in ("translatorText", "details"):
+        for it in zank_["Props"][kind]:
+            assert math.dist((0, 0, 0), it["position"].values()) > level[-1][1] + 1.5, it
     # the Edelweiss stays outside the twins and inside Schwermut's reach
     assert TWIN_ORBIT + TWIN_GAP / 2 + 240 + 600 < SHIP_ORBIT < 18000 - 600
     for model, body, low, high in Place.fits:

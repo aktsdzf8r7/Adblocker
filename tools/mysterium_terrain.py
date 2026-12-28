@@ -28,7 +28,7 @@ from schleier_build import direction, norm, ramp, smoothstep  # noqa: E402
 TAU = math.tau
 # radius of the ash on Stumm and on Zank: before the stream starts and after it has ended
 ASH_STUMM = (222.0, 171.0)
-ASH_ZANK = (166.0, 189.5)
+ASH_ZANK = (177.6, 200.0)      # starts right below the lava (178) and ends below the lookout (202)
 
 
 def spot(lat, lon, e, n, R):
