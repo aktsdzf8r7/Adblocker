@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Grauwacht, Markt, Schriftwand: der Beschluss des Rates -->
+<NomaiObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/text_schema.xsd">
+  <TextBlock>
+    <ID>1</ID>
+    <Text>RAT VON GRAUWACHT: Zu entscheiden ist, ob das Gezeitenwerk mit offener Drossel laufen darf. Dies ist die elfte Schicht Asche in meinem Leben, sagt die Älteste. Ich möchte keine zwölfte.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>2</ID>
+    <ParentID>1</ParentID>
+    <Text>KRESSE: Mein Haus hat sieben Stockwerke. In fünf davon war ich noch nie. Dort wohnten meine Großeltern, jetzt wohnt dort Asche.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>3</ID>
+    <ParentID>1</ParentID>
+    <Text>MOHN: Wenn der Strahl sechsmal so stark zieht, bleibt niemand auf der Straße stehen. Wir müssen vorher hinunter. Alle, auch die Alten.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>4</ID>
+    <ParentID>3</ParentID>
+    <Text>RAT VON GRAUWACHT: Beschlossen. Die Stadt geht in die Tiefkammer unter dem Schacht. Erst dann verlässt unser Zeichen die Stadt.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>5</ID>
+    <ParentID>4</ParentID>
+    <Text>MOHN: Ich bringe es selbst nach Zank. So etwas schickt man nicht. So etwas trägt man hin.</Text>
+  </TextBlock>
+  <ShipLogConditions>
+    <RevealFact>
+      <FactID>ZEKIBM_MARKT_RAT</FactID>
+      <Condition>1,4</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_MARKT_MOHN</FactID>
+      <Condition>5</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_TIEFKAMMER_RUMOR3</FactID>
+      <Condition>4</Condition>
+    </RevealFact>
+  </ShipLogConditions>
+</NomaiObject>

@@ -1,0 +1,205 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/body_schema.json",
+  "name": "Hüpfling",
+  "starSystem": "SolarSystem",
+  "canShowOnTitle": false,
+  "Base": {
+    "surfaceSize": 70,
+    "surfaceGravity": 4.5,
+    "gravityFallOff": "linear"
+  },
+  "Orbit": {
+    "eccentricity": 0,
+    "tint": {
+      "r": 170,
+      "g": 230,
+      "b": 150,
+      "a": 255
+    },
+    "primaryBody": "GIANTS_DEEP",
+    "isMoon": true,
+    "semiMajorAxis": 1700,
+    "inclination": 28,
+    "longitudeOfAscendingNode": 70,
+    "trueAnomaly": 200
+  },
+  "MapMarker": {
+    "enabled": true
+  },
+  "ShipLog": {
+    "xmlFile": "planets/shiplogs/Huepfling.xml",
+    "spriteFolder": "planets/assets/shiplog/entries",
+    "mapMode": {
+      "revealedSprite": "planets/assets/shiplog/map/huepfling.png",
+      "outlineSprite": "planets/assets/shiplog/map/huepfling_umriss.png",
+      "manualPosition": {
+        "x": 260,
+        "y": -800
+      },
+      "manualNavigationPosition": {
+        "x": 6,
+        "y": 12
+      },
+      "scale": 0.6
+    }
+  },
+  "Props": {
+    "campfires": [
+      {
+        "position": {
+          "x": 51.726,
+          "y": 22.351,
+          "z": 41.558
+        },
+        "rotation": {
+          "x": 46.04,
+          "y": 117.82,
+          "z": 60.48
+        },
+        "alignRadial": false,
+        "initialState": "smoldering",
+        "rename": "ZEKIEP_Lagerfeuer"
+      }
+    ],
+    "dialogue": [
+      {
+        "position": {
+          "x": 50.794,
+          "y": 22.447,
+          "z": 44.518
+        },
+        "xmlFile": "planets/dialogue/Quarz_Huepfling.xml",
+        "radius": 0.9,
+        "range": 2.5,
+        "rename": "ZEKIEP_Notiz_Quarz_Hüpfling"
+      },
+      {
+        "position": {
+          "x": -14.734,
+          "y": -11.127,
+          "z": 104.838
+        },
+        "xmlFile": "planets/dialogue/Quarz_Riesenpilz.xml",
+        "radius": 0.9,
+        "range": 2.5,
+        "rename": "ZEKIEP_Notiz_Quarz_Riesenpilz"
+      }
+    ],
+    "signals": [
+      {
+        "position": {
+          "x": 51.757,
+          "y": 25.747,
+          "z": 47.959
+        },
+        "name": "Hüpfling",
+        "frequency": "Quarz' Funkbaken",
+        "audio": "assets/audio/funkbake.wav",
+        "sourceRadius": 3,
+        "detectionRadius": 350,
+        "identificationRadius": 60,
+        "volume": 0.6,
+        "rename": "ZEKIEP_Funkbake",
+        "reveals": "ZEKIEP_HUEPFLING_FOUND"
+      }
+    ],
+    "entryLocation": [
+      {
+        "position": {
+          "x": 51.852,
+          "y": 24.636,
+          "z": 43.509
+        },
+        "id": "ZEKIEP_HUEPFLING"
+      },
+      {
+        "position": {
+          "x": -15.094,
+          "y": -11.399,
+          "z": 107.398
+        },
+        "id": "ZEKIEP_RIESENPILZ"
+      }
+    ]
+  },
+  "Volumes": {
+    "revealVolumes": [
+      {
+        "position": {
+          "x": -14.679,
+          "y": -11.085,
+          "z": 104.444
+        },
+        "radius": 5,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIEP_RIESENPILZ_RUMOR"
+        ]
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 170,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIEP_HUEPFLING_FOUND"
+        ]
+      }
+    ]
+  },
+  "HeightMap": {
+    "heightMap": "planets/assets/terrain/huepfling_height.png",
+    "textureMap": "planets/assets/terrain/huepfling_farbe.jpg",
+    "minHeight": 58.0,
+    "maxHeight": 84.0,
+    "resolution": 204,
+    "smoothness": 0.08,
+    "baseTile": {
+      "size": 5.0,
+      "textureTile": "planets/assets/tiles/gras.jpg",
+      "normalTile": "planets/assets/tiles/gras_n.jpg",
+      "normalStrength": 0.8
+    }
+  },
+  "Atmosphere": {
+    "size": 130,
+    "atmosphereTint": {
+      "r": 170,
+      "g": 220,
+      "b": 190,
+      "a": 255
+    },
+    "hasOxygen": true,
+    "hasTrees": true,
+    "fogTint": {
+      "r": 170,
+      "g": 215,
+      "b": 190,
+      "a": 90
+    },
+    "fogSize": 110,
+    "fogDensity": 0.18
+  },
+  "AmbientLights": [
+    {
+      "outerRadius": 144.0,
+      "innerRadius": 90,
+      "intensity": 0.8,
+      "tint": {
+        "r": 210,
+        "g": 235,
+        "b": 210,
+        "a": 255
+      }
+    }
+  ],
+  "ParticleFields": [
+    {
+      "type": "pollen",
+      "rename": "ZEKIEP_Sporen"
+    }
+  ]
+}

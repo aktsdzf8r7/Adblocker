@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Labor im Kern, Lindes Aufnahme neben den Platten: die Regel der Drossel -->
+<NomaiObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/text_schema.xsd">
+  <TextBlock>
+    <ID>1</ID>
+    <Text>LINDE: Für alle, die das Werk nach mir bedienen. Die Platten gehorchen einer einzigen Regel, und Akelei wollte sie so.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>2</ID>
+    <ParentID>1</ParentID>
+    <Text>LINDE: Wo Zank und Stumm einig sind, schweigt die Platte. Wo sie streiten, klingt sie.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>3</ID>
+    <ParentID>2</ParentID>
+    <Text>LINDE: Jede Welt hat acht Augen, offen oder geschlossen. Beginnt beim Pfeil und lest im Lauf der Uhr. Die Punkte zählen mit, auf den Zeichen wie auf den Platten.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>4</ID>
+    <ParentID>3</ParentID>
+    <Text>LINDE: Ob ihr es richtig habt, sagt euch nur der Hammer. Schlagt ihn, so oft ihr wollt. Er nimmt es niemandem übel.</Text>
+  </TextBlock>
+  <ShipLogConditions>
+    <RevealFact>
+      <FactID>ZEKIBM_LABOR_REGEL</FactID>
+      <Condition>2,3</Condition>
+    </RevealFact>
+  </ShipLogConditions>
+</NomaiObject>

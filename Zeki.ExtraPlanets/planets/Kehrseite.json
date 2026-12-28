@@ -1,0 +1,199 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/body_schema.json",
+  "name": "Kehrseite",
+  "starSystem": "SolarSystem",
+  "canShowOnTitle": false,
+  "Base": {
+    "surfaceSize": 130,
+    "surfaceGravity": 7,
+    "gravityFallOff": "linear"
+  },
+  "Orbit": {
+    "eccentricity": 0,
+    "tint": {
+      "r": 150,
+      "g": 200,
+      "b": 120,
+      "a": 255
+    },
+    "primaryBody": "SUN",
+    "semiMajorAxis": 26500,
+    "inclination": 9,
+    "longitudeOfAscendingNode": 300,
+    "trueAnomaly": 200
+  },
+  "MapMarker": {
+    "enabled": true
+  },
+  "ShipLog": {
+    "xmlFile": "planets/shiplogs/Kehrseite.xml",
+    "spriteFolder": "planets/assets/shiplog/entries",
+    "mapMode": {
+      "revealedSprite": "planets/assets/shiplog/map/kehrseite.png",
+      "outlineSprite": "planets/assets/shiplog/map/kehrseite_umriss.png",
+      "manualPosition": {
+        "x": 780,
+        "y": -800
+      },
+      "manualNavigationPosition": {
+        "x": 8,
+        "y": 12
+      },
+      "scale": 1.0
+    }
+  },
+  "Props": {
+    "campfires": [
+      {
+        "position": {
+          "x": 76.407,
+          "y": 101.995,
+          "z": 29.315
+        },
+        "rotation": {
+          "x": 28.14,
+          "y": 23.2,
+          "z": -26.67
+        },
+        "alignRadial": false,
+        "initialState": "smoldering",
+        "rename": "ZEKIEP_Lagerfeuer"
+      }
+    ],
+    "dialogue": [
+      {
+        "position": {
+          "x": 74.746,
+          "y": 104.605,
+          "z": 29.572
+        },
+        "xmlFile": "planets/dialogue/Quarz_Kehrseite.xml",
+        "radius": 0.9,
+        "range": 2.5,
+        "rename": "ZEKIEP_Notiz_Quarz_Kehrseite"
+      }
+    ],
+    "signals": [
+      {
+        "position": {
+          "x": 75.847,
+          "y": 109.126,
+          "z": 28.152
+        },
+        "name": "Kehrseite",
+        "frequency": "Quarz' Funkbaken",
+        "audio": "assets/audio/funkbake.wav",
+        "sourceRadius": 3,
+        "detectionRadius": 350,
+        "identificationRadius": 60,
+        "volume": 0.6,
+        "rename": "ZEKIEP_Funkbake",
+        "reveals": "ZEKIEP_KEHRSEITE_FOUND"
+      }
+    ],
+    "entryLocation": [
+      {
+        "position": {
+          "x": 76.829,
+          "y": 104.648,
+          "z": 27.964
+        },
+        "id": "ZEKIEP_KEHRSEITE"
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": -15.0,
+          "z": 0.0
+        },
+        "id": "ZEKIEP_SONNE"
+      }
+    ],
+    "translatorText": [
+      {
+        "position": {
+          "x": -32.923,
+          "y": 42.883,
+          "z": -98.3
+        },
+        "rotation": {
+          "x": 40.97,
+          "y": -90.54,
+          "z": -119.74
+        },
+        "alignRadial": false,
+        "type": "computer",
+        "xmlFile": "planets/text/Kehrseite_Innenrechner.xml",
+        "rename": "ZEKIEP_Rechner_Kehrseite_Innenrechner"
+      }
+    ]
+  },
+  "Volumes": {
+    "hazardVolumes": [
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 10,
+        "type": "heat",
+        "damagePerSecond": 30,
+        "rename": "ZEKIEP_Sonnenhitze"
+      }
+    ],
+    "revealVolumes": [
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 100,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIEP_SONNE_FOUND",
+          "ZEKIEP_SONNE_RUMOR",
+          "ZEKIEP_KEHRSEITE_FOUND"
+        ]
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 260,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIEP_KEHRSEITE_FOUND"
+        ]
+      }
+    ]
+  },
+  "Atmosphere": {
+    "size": 145,
+    "useAtmosphereShader": false,
+    "hasOxygen": true,
+    "hasTrees": true
+  },
+  "AmbientLights": [
+    {
+      "outerRadius": 240.0,
+      "innerRadius": 150,
+      "intensity": 0.55,
+      "tint": {
+        "r": 235,
+        "g": 225,
+        "b": 205,
+        "a": 255
+      }
+    }
+  ],
+  "ParticleFields": [
+    {
+      "type": "fireflies",
+      "rename": "ZEKIEP_Gluehwuermchen"
+    }
+  ]
+}

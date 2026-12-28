@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Herzkammer, Akeleis Aufnahme: warum es eine Tür gibt und wie die dritte Schwester heißt -->
+<NomaiObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/text_schema.xsd">
+  <TextBlock>
+    <ID>1</ID>
+    <Text>AKELEI: Salbei hat mir geschrieben, was Farn beim Lied gefragt hat: Wenn sie klopft, warum macht ihr dann keiner auf? Ich wusste keine Antwort. Also habe ich eine Tür gebaut.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>2</ID>
+    <ParentID>1</ParentID>
+    <Text>AKELEI: Alle denken, der Hammer hebt nur die Asche. Das tut er auch. Aber ich habe ihn auf ihren Takt gestimmt. Alle sechs Sekunden sagt er ihr: Wir sind hier.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>3</ID>
+    <ParentID>2</ParentID>
+    <Text>AKELEI: Schwermut tobt, weil sie ruft und niemand kommt. Geh nah zu ihr hin. Enzian schwört, dass es draußen dann still wird.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>4</ID>
+    <ParentID>3</ParentID>
+    <Text>AKELEI: Eine Welt braucht einen Namen. Sie heißt jetzt Trost. Zank, Stumm und Trost. Farn sagt, das reimt sich nicht. Ich habe gesagt: Noch nicht.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>5</ID>
+    <ParentID>4</ParentID>
+    <Text>AKELEI: Ihr Zeichen dort ist noch blind. Es öffnet die Augen erst, wenn ihre Schwestern sich geeinigt haben. Nelke meint, sie sieht aus wie beide zusammen. Ich möchte es so gern sehen.</Text>
+  </TextBlock>
+  <ShipLogConditions>
+    <RevealFact>
+      <FactID>ZEKIBM_HERZ_TUER</FactID>
+      <Condition>1,2</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_HERZ_NAME</FactID>
+      <Condition>4</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_HERZ_BLIND</FactID>
+      <Condition>5</Condition>
+    </RevealFact>
+  </ShipLogConditions>
+</NomaiObject>

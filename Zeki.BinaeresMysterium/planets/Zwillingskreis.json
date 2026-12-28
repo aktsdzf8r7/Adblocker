@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/body_schema.json",
+  "name": "Zwillingskreis",
+  "starSystem": "SolarSystem",
+  "canShowOnTitle": false,
+  "FocalPoint": {
+    "primary": "Zank",
+    "secondary": "Stumm"
+  },
+  "Base": {
+    "surfaceSize": 1,
+    "surfaceGravity": 0,
+    "gravityFallOff": "linear"
+  },
+  "ReferenceFrame": {
+    "enabled": false,
+    "hideInMap": true
+  },
+  "MapMarker": {
+    "enabled": false
+  },
+  "Orbit": {
+    "primaryBody": "Schwermut",
+    "semiMajorAxis": 15000,
+    "eccentricity": 0,
+    "inclination": 0,
+    "trueAnomaly": 40,
+    "tint": {
+      "r": 150,
+      "g": 150,
+      "b": 160,
+      "a": 255
+    }
+  }
+}

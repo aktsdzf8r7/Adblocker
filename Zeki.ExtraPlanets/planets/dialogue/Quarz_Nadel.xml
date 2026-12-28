@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DialogueTree xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/dialogue_schema.xsd">
+  <NameField>Zettel an der Laterne</NameField>
+  <DialogueNode>
+    <Name>START</Name>
+    <EntryCondition>DEFAULT</EntryCondition>
+    <Dialogue>
+      <Page>Ich bin oben. Zitternd, aber oben.</Page>
+      <Page>In der Laterne wohnt ein Licht, das nicht wegläuft, wenn man es ansieht. Alle anderen Lichter hier haben sich vor mir versteckt, dieses nicht.</Page>
+      <Page>Die Nomai haben das Dach darüber gebaut. Nicht um es einzusperren, die Seiten sind ja offen. Ich glaube, damit es nicht hineinregnet.</Page>
+      <Page>– Quarz</Page>
+    </Dialogue>
+    <RevealFacts>
+      <FactID>ZEKIEP_NADEL_LICHT</FactID>
+    </RevealFacts>
+  </DialogueNode>
+</DialogueTree>

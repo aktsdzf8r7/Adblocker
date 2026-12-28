@@ -1,0 +1,58 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/body_schema.json",
+  "name": "Test 3",
+  "starSystem": "SolarSystem",
+  "canShowOnTitle": false,
+  "Base": {
+    "surfaceSize": 14.0,
+    "surfaceGravity": 4.0,
+    "gravityFallOff": "inverseSquared",
+    "soiOverride": 42
+  },
+  "Orbit": {
+    "primaryBody": "Test Mitte",
+    "isMoon": true,
+    "semiMajorAxis": 55.0,
+    "eccentricity": 0,
+    "inclination": 0,
+    "trueAnomaly": 240,
+    "siderealPeriod": 2.2,
+    "showOrbitLine": true,
+    "tint": {
+      "r": 92,
+      "g": 120,
+      "b": 166,
+      "a": 255
+    }
+  },
+  "HeightMap": {
+    "heightMap": "planets/assets/test3_height.png",
+    "textureMap": "planets/assets/test3.jpg",
+    "minHeight": 11.277,
+    "maxHeight": 16.547,
+    "resolution": 128
+  },
+  "AmbientLights": [
+    {
+      "outerRadius": 40,
+      "innerRadius": 0,
+      "intensity": 0.35,
+      "tint": {
+        "r": 190,
+        "g": 200,
+        "b": 220,
+        "a": 255
+      }
+    }
+  ],
+  "ReferenceFrame": {
+    "bracketRadius": 20,
+    "targetColliderRadius": 32,
+    "maxTargetDistance": 5000
+  },
+  "ShipLog": {
+    "mapMode": {
+      "remove": true
+    }
+  }
+}

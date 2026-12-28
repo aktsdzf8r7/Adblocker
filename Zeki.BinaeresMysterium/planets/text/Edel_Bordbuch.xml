@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Edelweiß, Brücke, Bordrechner: der Stand der Dinge -->
+<NomaiObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/text_schema.xsd">
+  <TextBlock>
+    <ID>1</ID>
+    <Text>BORDRECHNER DER EDELWEISS. BETRIEBSART: SCHLAF. VERBLEIBENDER STROM: AUSREICHEND FÜR EINE SENDUNG.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>2</ID>
+    <ParentID>1</ParentID>
+    <Text>LETZTER KURSWECHSEL AUF GEHÖR. QUELLE: KLOPFEN, ABSTAND SECHS SEKUNDEN. ENTFERNUNG BEI ERSTEM EMPFANG: SEHR GROSS.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>3</ID>
+    <ParentID>2</ParentID>
+    <Text>ANKUNFT. DREI EINSCHLÄGE. HERKUNFT DER STEINE: DIE GLÜHENDE WELT. ABSICHT: KEINE ERKENNBAR.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>4</ID>
+    <ParentID>3</ParentID>
+    <Text>BESATZUNG: ARNIKA, THYMIAN, STEINBRECH, PRIMEL. STATUS: VON BORD GEGANGEN MIT DEM BEIBOOT. ZIEL: DORNEN AM INNEREN HIMMEL. GRUND: VON DORT KOMMT EIN SEHR ALTES NOTSIGNAL.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>5</ID>
+    <ParentID>4</ParentID>
+    <Text>RÜCKKEHR DES BEIBOOTS: AUSSTEHEND. WARTEZEIT: ZÄHLER VOLL.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>6</ID>
+    <ParentID>5</ParentID>
+    <Text>EINE NACHRICHT LIEGT BEREIT. STATUS: NICHT GESENDET. ZUM SENDEN SCHIFF WECKEN. REIHENFOLGE: MASCHINENRAUM, OBERDECK, BRÜCKE.</Text>
+  </TextBlock>
+  <ShipLogConditions>
+    <RevealFact>
+      <FactID>ZEKIBM_EDELWEISS_BEIBOOT</FactID>
+      <Condition>4,5</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_EDELWEISS_WECKEN</FactID>
+      <Condition>6</Condition>
+    </RevealFact>
+  </ShipLogConditions>
+</NomaiObject>

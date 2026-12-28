@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DialogueTree xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/dialogue_schema.xsd">
+  <NameField>Notiz von Quarz</NameField>
+  <DialogueNode>
+    <Name>START</Name>
+    <EntryCondition>DEFAULT</EntryCondition>
+    <Dialogue>
+      <Page>WELT NUMMER 5: KANTSTEIN.</Page>
+      <Page>Sechs Seiten, sechs Landschaften. Wiese, Wüste, Eis, eine rote Schlucht, ein Kristallfeld. Und eine Stadt. Eine Nomai-Stadt!</Page>
+      <Page>Geht man über eine Kante, kippt die Welt, und die Wand ist der Boden. Beim ersten Mal habe ich mich am Rand festgehalten wie an einer Leiter.</Page>
+      <Page>Die Nomai haben das hier nicht gebaut, glaube ich. Sie sind gekommen, weil es das schon gab. In der Stadt läuft noch ein Rechner.</Page>
+      <Page>Kleiner Rat: Merk dir, auf welcher Seite dein Schiff steht. Ich habe meines eine Stunde gesucht. Es stand einmal um die Ecke.</Page>
+      <Page>Die letzte Welt da draußen ist kaum zu sehen. SCHEULING. Sie mag kein Licht.</Page>
+      <Page>– Quarz</Page>
+    </Dialogue>
+    <RevealFacts>
+      <FactID>ZEKIEP_KANTSTEIN_FOUND</FactID>
+      <FactID>ZEKIEP_KANTSTEIN_QUARZ</FactID>
+      <FactID>ZEKIEP_SCHEULING_RUMOR_WEG</FactID>
+      <FactID>ZEKIEP_STADT_RUMOR</FactID>
+      <FactID>ZEKIEP_LISTE_RUMOR_KANTSTEIN</FactID>
+    </RevealFacts>
+  </DialogueNode>
+</DialogueTree>

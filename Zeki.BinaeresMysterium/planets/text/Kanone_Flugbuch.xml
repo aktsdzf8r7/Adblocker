@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rechner an der Gravitationskanone: beide Zeichen flogen zur selben Stunde -->
+<NomaiObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/text_schema.xsd">
+  <TextBlock>
+    <ID>1</ID>
+    <Text>FLUGBUCH DER GRAVITATIONSKANONE. DIE LETZTEN ZWEI EINTRÄGE STAMMEN VOM SELBEN TAG.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>2</ID>
+    <ParentID>1</ParentID>
+    <Text>GEMELDETER FLUG 1: ZANK NACH STUMM, LANDEPLATZ GRAUWACHT. AN BORD: GINSTER, EIBE. LADUNG: ZEICHENTAFEL ZANK.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>3</ID>
+    <ParentID>2</ParentID>
+    <Text>GEMELDETER FLUG 2: STUMM NACH ZANK, GLUTWARTE. AN BORD: MOHN, KRESSE. LADUNG: ZEICHENTAFEL STUMM.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>4</ID>
+    <ParentID>3</ParentID>
+    <Text>HINWEIS: BEIDE FLÜGE STARTETEN IN DERSELBEN STUNDE. KEINE BESATZUNG WUSSTE VON DER ANDEREN.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>5</ID>
+    <ParentID>4</ParentID>
+    <Text>ANKUNFT IM LABOR: KEINE. SHUTTLE NACH ABLAUF DER FRIST SELBSTTÄTIG ZURÜCKGEHOLT. AN BORD BEI RÜCKKEHR: NIEMAND.</Text>
+  </TextBlock>
+  <ShipLogConditions>
+    <RevealFact>
+      <FactID>ZEKIBM_KANONE_FLUG</FactID>
+      <Condition>2,3,4</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_LANDEPLATZ_RUMOR</FactID>
+      <Condition>2</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_GLUTWARTE_RUMOR2</FactID>
+      <Condition>3</Condition>
+    </RevealFact>
+  </ShipLogConditions>
+</NomaiObject>

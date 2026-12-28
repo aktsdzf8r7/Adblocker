@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Eisenkern, unter dem Auge des Sturms, Distels Aufnahme am Windmesser: was der Sturm und die Ringe sind -->
+<NomaiObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/text_schema.xsd">
+  <TextBlock>
+    <ID>1</ID>
+    <Text>DISTEL: Windbuch, letzter Eintrag. Die Bojen sind für Leute mit Geduld. Ich nehme das Auge: Außen reißt der Sturm alles mit, aber innen trägt er einen hinunter und setzt einen sanft hier ab.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>2</ID>
+    <ParentID>1</ParentID>
+    <Text>DISTEL: Seit wir messen, steht dieser Sturm über derselben Stelle. Stürme wandern. Wunden nicht.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>3</ID>
+    <ParentID>2</ParentID>
+    <Text>DISTEL: Hier ist die dritte Schwester hineingefallen. Schwermut dreht sich noch immer um das Loch, das sie gerissen hat.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>4</ID>
+    <ParentID>3</ParentID>
+    <Text>DISTEL: Und die Ringe draußen? Ich habe einen Brocken mitgebracht, er liegt neben mir. Linde hat ihn geprüft: dasselbe Eisen wie unter unseren Füßen. Was Schwermut ihr beim Fallen abgerissen hat, kreist bis heute.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>5</ID>
+    <ParentID>4</ParentID>
+    <Text>DISTEL: Der Sturm reicht bis hier herunter, seine Wand steht rings um mein Lager. Die kleinen Wirbel sind seine Kinder: Sie ziehen einen heran, als hätten sie einen gern, und dann werfen sie einen weg, so weit sie nur können.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>6</ID>
+    <ParentID>5</ParentID>
+    <Text>DISTEL: Der einzige Weg hinaus ist die Wand. Lasst euch werfen und fürchtet euch nicht, das dichte Gas fängt einen wieder auf. Danach geht es dem Klopfen nach zum Labor. Akelei fragt jedes Mal, was mit meinen Haaren passiert ist. Ich sage jedes Mal: Wetter.</Text>
+  </TextBlock>
+  <ShipLogConditions>
+    <RevealFact>
+      <FactID>ZEKIBM_STURM_WUNDE</FactID>
+      <Condition>2,3</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_RINGE_SCHWESTER</FactID>
+      <Condition>4</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_KERN_TORNADO</FactID>
+      <Condition>5</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_LABOR_RUMOR</FactID>
+      <Condition>6</Condition>
+    </RevealFact>
+  </ShipLogConditions>
+</NomaiObject>

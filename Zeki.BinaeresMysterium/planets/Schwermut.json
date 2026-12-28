@@ -1,0 +1,1101 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/body_schema.json",
+  "name": "Schwermut",
+  "starSystem": "SolarSystem",
+  "canShowOnTitle": false,
+  "Base": {
+    "surfaceSize": 122,
+    "surfaceGravity": 13,
+    "gravityFallOff": "linear",
+    "soiOverride": 18000
+  },
+  "Orbit": {
+    "eccentricity": 0,
+    "tint": {
+      "r": 120,
+      "g": 122,
+      "b": 130,
+      "a": 255
+    },
+    "primaryBody": "SUN",
+    "semiMajorAxis": 90000,
+    "inclination": 4,
+    "longitudeOfAscendingNode": 130,
+    "trueAnomaly": 205
+  },
+  "MapMarker": {
+    "enabled": true
+  },
+  "ShipLog": {
+    "xmlFile": "planets/shiplogs/Schwermut.xml",
+    "spriteFolder": "planets/assets/shiplog/entries",
+    "mapMode": {
+      "revealedSprite": "planets/assets/shiplog/map/schwermut.png",
+      "outlineSprite": "planets/assets/shiplog/map/schwermut_umriss.png",
+      "manualPosition": {
+        "x": 900,
+        "y": -900
+      },
+      "manualNavigationPosition": {
+        "x": 0,
+        "y": 13
+      },
+      "scale": 2.6
+    }
+  },
+  "Props": {
+    "translatorText": [
+      {
+        "position": {
+          "x": 119.555,
+          "y": 33.699,
+          "z": 12.194
+        },
+        "type": "wall",
+        "xmlFile": "planets/text/Labor_Wand.xml",
+        "rename": "ZEKIBM_Text_Labor_Wand",
+        "normal": {
+          "x": -0.1151,
+          "y": 0.3543,
+          "z": -0.928
+        },
+        "seed": 3,
+        "arcInfo": [
+          {
+            "type": "adult",
+            "position": {
+              "x": -1.499,
+              "y": 0.918
+            },
+            "zRotation": 311.9,
+            "mirror": true
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": -1.076,
+              "y": 1.875
+            },
+            "zRotation": 279.4,
+            "mirror": false
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": 0.238,
+              "y": 1.209
+            },
+            "zRotation": 274.3,
+            "mirror": false
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": 1.029,
+              "y": 1.007
+            },
+            "zRotation": 321.6,
+            "mirror": true
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": -1.152,
+              "y": 1.354
+            },
+            "zRotation": 65.5,
+            "mirror": true
+          }
+        ]
+      },
+      {
+        "position": {
+          "x": 118.473,
+          "y": 30.963,
+          "z": -9.125
+        },
+        "rotation": {
+          "x": -35.96,
+          "y": -13.63,
+          "z": -67.56
+        },
+        "alignRadial": false,
+        "type": "computer",
+        "xmlFile": "planets/text/Labor_Rechner.xml",
+        "rename": "ZEKIBM_Text_Labor_Rechner"
+      },
+      {
+        "position": {
+          "x": 112.623,
+          "y": 48.965,
+          "z": -5.317
+        },
+        "rotation": {
+          "x": -30.35,
+          "y": -10.97,
+          "z": -69.02
+        },
+        "alignRadial": false,
+        "type": "recorder",
+        "xmlFile": "planets/text/Labor_Linde.xml",
+        "rename": "ZEKIBM_Text_Labor_Linde"
+      },
+      {
+        "position": {
+          "x": 112.309,
+          "y": 49.934,
+          "z": 1.81
+        },
+        "rotation": {
+          "x": -15.04,
+          "y": -174.99,
+          "z": 71.34
+        },
+        "alignRadial": false,
+        "type": "recorder",
+        "xmlFile": "planets/text/Labor_Edelweiss.xml",
+        "rename": "ZEKIBM_Text_Labor_Edelweiss"
+      },
+      {
+        "position": {
+          "x": 119.991,
+          "y": 26.289,
+          "z": 1.725
+        },
+        "rotation": {
+          "x": -70.3,
+          "y": -114.81,
+          "z": 23.52
+        },
+        "alignRadial": false,
+        "type": "computer",
+        "xmlFile": "planets/text/Labor_Akelei.xml",
+        "rename": "ZEKIBM_Text_Labor_Akelei"
+      },
+      {
+        "position": {
+          "x": 106.859,
+          "y": 22.591,
+          "z": 54.452
+        },
+        "rotation": {
+          "x": 61.45,
+          "y": 114.93,
+          "z": 51.26
+        },
+        "alignRadial": false,
+        "type": "computer",
+        "xmlFile": "planets/text/Kanone_Flugbuch.xml",
+        "rename": "ZEKIBM_Text_Kanone_Flugbuch"
+      },
+      {
+        "position": {
+          "x": -43.797,
+          "y": -93.503,
+          "z": -46.975
+        },
+        "rotation": {
+          "x": 4.98,
+          "y": 126.98,
+          "z": -148.35
+        },
+        "alignRadial": false,
+        "type": "recorder",
+        "xmlFile": "planets/text/Herz_Akelei.xml",
+        "rename": "ZEKIBM_Text_Herz_Akelei"
+      },
+      {
+        "position": {
+          "x": -26.402,
+          "y": -101.133,
+          "z": -51.508
+        },
+        "type": "wall",
+        "xmlFile": "planets/text/Herz_Wand.xml",
+        "rename": "ZEKIBM_Text_Herz_Wand",
+        "normal": {
+          "x": -0.485,
+          "y": 0.5237,
+          "z": -0.7003
+        },
+        "seed": 3,
+        "arcInfo": [
+          {
+            "type": "adult",
+            "position": {
+              "x": -0.084,
+              "y": -0.19
+            },
+            "zRotation": 10.8,
+            "mirror": true
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": -1.352,
+              "y": 0.53
+            },
+            "zRotation": 52.9,
+            "mirror": false
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": -1.231,
+              "y": 1.858
+            },
+            "zRotation": 247.2,
+            "mirror": true
+          },
+          {
+            "type": "adult",
+            "position": {
+              "x": -0.432,
+              "y": 0.507
+            },
+            "zRotation": 318.0,
+            "mirror": false
+          }
+        ]
+      },
+      {
+        "position": {
+          "x": 2487.769,
+          "y": 2981.248,
+          "z": -369.493
+        },
+        "rotation": {
+          "x": 36.77,
+          "y": 70.44,
+          "z": -17.73
+        },
+        "alignRadial": false,
+        "type": "recorder",
+        "xmlFile": "planets/text/Warte_Enzian.xml",
+        "rename": "ZEKIBM_Text_Warte_Enzian"
+      },
+      {
+        "position": {
+          "x": 1836.591,
+          "y": 1155.641,
+          "z": 365.223
+        },
+        "rotation": {
+          "x": -37.05,
+          "y": -163.02,
+          "z": 48.58
+        },
+        "alignRadial": false,
+        "type": "computer",
+        "xmlFile": "planets/text/Warte_Fenchel.xml",
+        "rename": "ZEKIBM_Text_Warte_Fenchel"
+      },
+      {
+        "position": {
+          "x": 818.367,
+          "y": 218.107,
+          "z": 305.849
+        },
+        "rotation": {
+          "x": -55.16,
+          "y": -178.45,
+          "z": 64.3
+        },
+        "alignRadial": false,
+        "type": "recorder",
+        "xmlFile": "planets/text/Warte_Holunder.xml",
+        "rename": "ZEKIBM_Text_Warte_Holunder"
+      },
+      {
+        "position": {
+          "x": 42.306,
+          "y": -42.698,
+          "z": -105.709
+        },
+        "rotation": {
+          "x": 17.29,
+          "y": 63.5,
+          "z": -110.99
+        },
+        "alignRadial": false,
+        "type": "recorder",
+        "xmlFile": "planets/text/Auge_Distel.xml",
+        "rename": "ZEKIBM_Text_Auge_Distel"
+      }
+    ],
+    "details": [
+      {
+        "position": {
+          "x": 120.594,
+          "y": 24.433,
+          "z": -0.622
+        },
+        "rotation": {
+          "x": -71.83,
+          "y": -81.83,
+          "z": -7.77
+        },
+        "alignRadial": false,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_VaseThick",
+        "scale": 1.0,
+        "rename": "ZEKIBM_vase_thick"
+      },
+      {
+        "position": {
+          "x": 117.046,
+          "y": 35.354,
+          "z": 14.708
+        },
+        "rotation": {
+          "x": -9.33,
+          "y": -176.94,
+          "z": 71.75
+        },
+        "alignRadial": false,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_Treepot",
+        "scale": 1.0,
+        "rename": "ZEKIBM_treepot"
+      },
+      {
+        "position": {
+          "x": 118.287,
+          "y": 31.534,
+          "z": -13.407
+        },
+        "rotation": {
+          "x": -24.71,
+          "y": -8.6,
+          "z": -70.11
+        },
+        "alignRadial": false,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_Treepot",
+        "scale": 1.0,
+        "rename": "ZEKIBM_treepot"
+      },
+      {
+        "position": {
+          "x": 120.367,
+          "y": 25.132,
+          "z": 4.525
+        },
+        "rotation": {
+          "x": -64.2,
+          "y": -137.77,
+          "z": 44.76
+        },
+        "alignRadial": false,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_VaseThin",
+        "scale": 1.0,
+        "rename": "ZEKIBM_vase_thin"
+      },
+      {
+        "position": {
+          "x": 120.664,
+          "y": 24.217,
+          "z": 2.036
+        },
+        "rotation": {
+          "x": -70.3,
+          "y": -114.81,
+          "z": 23.52
+        },
+        "alignRadial": false,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_SimpleChair_NoSkeleton (1)",
+        "scale": 1.0,
+        "rename": "ZEKIBM_bench"
+      },
+      {
+        "position": {
+          "x": 43.68,
+          "y": -39.116,
+          "z": -106.559
+        },
+        "rotation": {
+          "x": 27.54,
+          "y": -99.06,
+          "z": 112.69
+        },
+        "alignRadial": false,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_SimpleChair_NoSkeleton (1)",
+        "scale": 1.0,
+        "rename": "ZEKIBM_bench"
+      }
+    ],
+    "gravityCannons": [
+      {
+        "position": {
+          "x": 99.851,
+          "y": 36.102,
+          "z": 57.409
+        },
+        "rotation": {
+          "x": 3.64,
+          "y": 148.96,
+          "z": 72.56
+        },
+        "alignRadial": false,
+        "shuttleID": "ZEKIBM_SHUTTLE",
+        "detailed": true,
+        "rename": "ZEKIBM_Gravitationskanone",
+        "controls": {
+          "position": {
+            "x": 105.301,
+            "y": 42.682,
+            "z": 44.476
+          },
+          "rotation": {
+            "x": -24.73,
+            "y": 158.4,
+            "z": 70.77
+          },
+          "alignRadial": false
+        },
+        "computer": {
+          "position": {
+            "x": 108.846,
+            "y": 29.723,
+            "z": 46.511
+          },
+          "rotation": {
+            "x": 24.73,
+            "y": 141.8,
+            "z": 70.77
+          },
+          "alignRadial": false
+        }
+      }
+    ],
+    "shuttles": [
+      {
+        "position": {
+          "x": 83.319,
+          "y": 66.653,
+          "z": 57.284
+        },
+        "rotation": {
+          "x": 56.22,
+          "y": 65.31,
+          "z": 8.18
+        },
+        "alignRadial": false,
+        "id": "ZEKIBM_SHUTTLE",
+        "rename": "ZEKIBM_Shuttle"
+      }
+    ],
+    "entryLocation": [
+      {
+        "position": {
+          "x": -34.71,
+          "y": -94.258,
+          "z": -60.972
+        },
+        "id": "ZEKIBM_HERZ"
+      },
+      {
+        "position": {
+          "x": 2501.523,
+          "y": 2970.922,
+          "z": -376.438
+        },
+        "id": "ZEKIBM_WARTEN"
+      },
+      {
+        "position": {
+          "x": 5432.59,
+          "y": 5005.314,
+          "z": -440.225
+        },
+        "id": "ZEKIBM_SCHWERMUT"
+      },
+      {
+        "position": {
+          "x": 91.439,
+          "y": 84.247,
+          "z": -7.41
+        },
+        "id": "ZEKIBM_KERN"
+      },
+      {
+        "position": {
+          "x": 114.184,
+          "y": 50.632,
+          "z": -1.838
+        },
+        "id": "ZEKIBM_LABOR"
+      },
+      {
+        "position": {
+          "x": 84.787,
+          "y": 68.006,
+          "z": 57.165
+        },
+        "id": "ZEKIBM_KANONE"
+      },
+      {
+        "position": {
+          "x": 2539.011,
+          "y": -2701.959,
+          "z": -6975.876
+        },
+        "id": "ZEKIBM_STURM"
+      },
+      {
+        "position": {
+          "x": -12055.66,
+          "y": 469.615,
+          "z": -3754.795
+        },
+        "id": "ZEKIBM_RINGE"
+      }
+    ],
+    "signals": [
+      {
+        "position": {
+          "x": 2493.32,
+          "y": 2986.32,
+          "z": -371.184
+        },
+        "name": "Horchwarte Enzian",
+        "frequency": "Klopfen",
+        "audio": "assets/audio/stimme_warte_1.ogg",
+        "sourceRadius": 60,
+        "detectionRadius": 14000,
+        "identificationRadius": 120,
+        "volume": 1.0,
+        "onlyAudibleToScope": true,
+        "reveals": "ZEKIBM_WARTEN_RUMOR2",
+        "rename": "ZEKIBM_Stimme_Horchwarte Enzian"
+      },
+      {
+        "position": {
+          "x": 1842.504,
+          "y": 1160.97,
+          "z": 364.218
+        },
+        "name": "Horchwarte Fenchel",
+        "frequency": "Klopfen",
+        "audio": "assets/audio/stimme_warte_2.ogg",
+        "sourceRadius": 60,
+        "detectionRadius": 14000,
+        "identificationRadius": 120,
+        "volume": 1.0,
+        "onlyAudibleToScope": true,
+        "reveals": "ZEKIBM_WARTEN_RUMOR2",
+        "rename": "ZEKIBM_Stimme_Horchwarte Fenchel"
+      },
+      {
+        "position": {
+          "x": 827.348,
+          "y": 218.837,
+          "z": 303.503
+        },
+        "name": "Horchwarte Holunder",
+        "frequency": "Klopfen",
+        "audio": "assets/audio/stimme_warte_3.ogg",
+        "sourceRadius": 60,
+        "detectionRadius": 14000,
+        "identificationRadius": 120,
+        "volume": 1.0,
+        "onlyAudibleToScope": true,
+        "reveals": "ZEKIBM_WARTEN_RUMOR2",
+        "rename": "ZEKIBM_Stimme_Horchwarte Holunder"
+      },
+      {
+        "position": {
+          "x": 40.995,
+          "y": -43.626,
+          "z": -112.632
+        },
+        "name": "Windmesser",
+        "frequency": "Klopfen",
+        "audio": "assets/audio/stimme_windmesser.ogg",
+        "sourceRadius": 60,
+        "detectionRadius": 14000,
+        "identificationRadius": 90,
+        "volume": 1.0,
+        "onlyAudibleToScope": true,
+        "reveals": "ZEKIBM_STURM_RUMOR2",
+        "rename": "ZEKIBM_Stimme_Windmesser"
+      },
+      {
+        "position": {
+          "x": 120.063,
+          "y": 39.011,
+          "z": 0.0
+        },
+        "name": "Schwermut",
+        "frequency": "Klopfen",
+        "audio": "assets/audio/klopfen.wav",
+        "sourceRadius": 220,
+        "detectionRadius": 250000,
+        "identificationRadius": 250000,
+        "volume": 1.0,
+        "onlyAudibleToScope": true,
+        "reveals": "ZEKIBM_SCHWERMUT_KLOPFEN",
+        "rename": "ZEKIBM_Klopfen"
+      }
+    ],
+    "audioSources": [
+      {
+        "position": {
+          "x": 2297.966,
+          "y": -2445.444,
+          "z": -6313.609
+        },
+        "audio": "assets/audio/sturm.wav",
+        "minDistance": 500,
+        "maxDistance": 3600,
+        "volume": 0.75,
+        "track": "environment",
+        "rename": "ZEKIBM_Sturmklang"
+      },
+      {
+        "position": {
+          "x": 1381.993,
+          "y": -1470.687,
+          "z": -3796.996
+        },
+        "audio": "assets/audio/sturm.wav",
+        "minDistance": 350,
+        "maxDistance": 2600,
+        "volume": 0.6,
+        "track": "environment",
+        "rename": "ZEKIBM_Sturmklang"
+      },
+      {
+        "position": {
+          "x": 610.648,
+          "y": -649.838,
+          "z": -1677.742
+        },
+        "audio": "assets/audio/sturm.wav",
+        "minDistance": 200,
+        "maxDistance": 1500,
+        "volume": 0.4,
+        "track": "environment",
+        "rename": "ZEKIBM_Sturmklang"
+      },
+      {
+        "position": {
+          "x": 43.388,
+          "y": -46.173,
+          "z": -119.208
+        },
+        "audio": "assets/audio/sturm.wav",
+        "minDistance": 30,
+        "maxDistance": 420,
+        "volume": 0.8,
+        "track": "environment",
+        "rename": "ZEKIBM_Tornadoklang_0"
+      },
+      {
+        "position": {
+          "x": 109.217,
+          "y": 0.0,
+          "z": -79.351
+        },
+        "audio": "assets/audio/sturm.wav",
+        "minDistance": 14,
+        "maxDistance": 230,
+        "volume": 0.85,
+        "track": "environment",
+        "rename": "ZEKIBM_Tornadoklang_1"
+      },
+      {
+        "position": {
+          "x": -121.886,
+          "y": -11.766,
+          "z": 56.836
+        },
+        "audio": "assets/audio/sturm.wav",
+        "minDistance": 14,
+        "maxDistance": 230,
+        "volume": 0.85,
+        "track": "environment",
+        "rename": "ZEKIBM_Tornadoklang_2"
+      },
+      {
+        "position": {
+          "x": 83.819,
+          "y": -103.416,
+          "z": 22.459
+        },
+        "audio": "assets/audio/sturm.wav",
+        "minDistance": 14,
+        "maxDistance": 230,
+        "volume": 0.85,
+        "track": "environment",
+        "rename": "ZEKIBM_Tornadoklang_3"
+      },
+      {
+        "position": {
+          "x": -8.32,
+          "y": 95.459,
+          "z": -95.096
+        },
+        "audio": "assets/audio/sturm.wav",
+        "minDistance": 14,
+        "maxDistance": 230,
+        "volume": 0.85,
+        "track": "environment",
+        "rename": "ZEKIBM_Tornadoklang_4"
+      },
+      {
+        "position": {
+          "x": 15.069,
+          "y": 103.416,
+          "z": 85.458
+        },
+        "audio": "assets/audio/sturm.wav",
+        "minDistance": 14,
+        "maxDistance": 230,
+        "volume": 0.85,
+        "track": "environment",
+        "rename": "ZEKIBM_Tornadoklang_5"
+      }
+    ]
+  },
+  "Volumes": {
+    "revealVolumes": [
+      {
+        "position": {
+          "x": -43.574,
+          "y": -98.618,
+          "z": -43.574
+        },
+        "radius": 40,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_HERZ_FOUND"
+        ]
+      },
+      {
+        "position": {
+          "x": 2863.122,
+          "y": 2637.935,
+          "z": -232.01
+        },
+        "radius": 150,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_WARTEN_RUMOR2"
+        ]
+      },
+      {
+        "position": {
+          "x": 2492.863,
+          "y": 2975.759,
+          "z": -374.825
+        },
+        "radius": 34,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_WARTEN_FOUND"
+        ]
+      },
+      {
+        "position": {
+          "x": 1615.094,
+          "y": 1488.066,
+          "z": -130.878
+        },
+        "radius": 150,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_WARTEN_RUMOR2"
+        ]
+      },
+      {
+        "position": {
+          "x": 1833.97,
+          "y": 1161.567,
+          "z": 356.814
+        },
+        "radius": 34,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_WARTEN_FOUND"
+        ]
+      },
+      {
+        "position": {
+          "x": 660.72,
+          "y": 608.754,
+          "z": -53.541
+        },
+        "radius": 150,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_WARTEN_RUMOR2"
+        ]
+      },
+      {
+        "position": {
+          "x": 819.345,
+          "y": 222.962,
+          "z": 298.266
+        },
+        "radius": 34,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_WARTEN_FOUND"
+        ]
+      },
+      {
+        "position": {
+          "x": 5329.812,
+          "y": 4910.618,
+          "z": -431.896
+        },
+        "radius": 700,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_SCHWERMUT_LOTSEN",
+          "ZEKIBM_KERN_RUMOR"
+        ]
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 14000,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_SCHWERMUT_FOUND",
+          "ZEKIBM_STURM_RUMOR",
+          "ZEKIBM_RINGE_RUMOR"
+        ]
+      },
+      {
+        "position": {
+          "x": 2346.175,
+          "y": -2496.747,
+          "z": -6446.062
+        },
+        "radius": 3300,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_STURM_FOUND"
+        ]
+      },
+      {
+        "position": {
+          "x": 1671.248,
+          "y": -1778.505,
+          "z": -4591.716
+        },
+        "radius": 420,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_STURM_AUGE",
+          "ZEKIBM_KERN_RUMOR2"
+        ]
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 2500,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_LABOR_RUMOR"
+        ]
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 185,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_KERN_FOUND"
+        ]
+      },
+      {
+        "position": {
+          "x": 120.063,
+          "y": 39.011,
+          "z": 0.0
+        },
+        "radius": 18,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_LABOR_FOUND"
+        ]
+      },
+      {
+        "position": {
+          "x": 100.099,
+          "y": 36.192,
+          "z": 57.552
+        },
+        "radius": 18,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIBM_KANONE_FOUND"
+        ]
+      }
+    ],
+    "audioVolumes": [
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 7800.0,
+        "audio": "assets/audio/gaswind.ogg",
+        "track": "environment",
+        "volume": 0.75,
+        "loop": true,
+        "fadeSeconds": 5,
+        "layer": 21,
+        "priority": 0,
+        "rename": "ZEKIBM_gaswind"
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 650,
+        "audio": "assets/audio/kernwind.ogg",
+        "track": "environment",
+        "volume": 0.8,
+        "loop": true,
+        "fadeSeconds": 5,
+        "layer": 21,
+        "priority": 1,
+        "rename": "ZEKIBM_kernwind"
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 12500,
+        "audio": "assets/audio/musik_schwermut.ogg",
+        "track": "music",
+        "volume": 0.6,
+        "loop": true,
+        "fadeSeconds": 5,
+        "layer": 22,
+        "priority": 0,
+        "rename": "ZEKIBM_musik_schwermut"
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 420,
+        "audio": "assets/audio/musik_kern.ogg",
+        "track": "music",
+        "volume": 0.65,
+        "loop": true,
+        "fadeSeconds": 5,
+        "layer": 22,
+        "priority": 1,
+        "rename": "ZEKIBM_musik_kern"
+      }
+    ]
+  },
+  "HeightMap": {
+    "heightMap": "planets/assets/terrain/kern_height.png",
+    "textureMap": "planets/assets/terrain/kern_farbe.jpg",
+    "minHeight": 112.0,
+    "maxHeight": 140.0,
+    "resolution": 204,
+    "smoothness": 0.3,
+    "baseTile": {
+      "size": 11.0,
+      "textureTile": "planets/assets/tiles/eisen.jpg",
+      "normalTile": "planets/assets/tiles/eisen_n.jpg",
+      "normalStrength": 0.8
+    }
+  },
+  "Atmosphere": {
+    "size": 7000.0,
+    "atmosphereTint": {
+      "r": 150,
+      "g": 153,
+      "b": 170,
+      "a": 255
+    },
+    "atmosphereSunIntensity": 1.0,
+    "fogTint": {
+      "r": 178,
+      "g": 180,
+      "b": 192,
+      "a": 255
+    },
+    "fogSize": 7000.0,
+    "fogDensity": 0.9,
+    "clouds": {
+      "cloudsPrefab": "basic",
+      "texturePath": "planets/assets/wolken.jpg",
+      "outerCloudRadius": 7000.0,
+      "innerCloudRadius": 6740.0,
+      "tint": {
+        "r": 58,
+        "g": 59,
+        "b": 66,
+        "a": 255
+      },
+      "hasLightning": true,
+      "fluidType": "cloud"
+    },
+    "hasShockLayer": true,
+    "minShockSpeed": 350,
+    "maxShockSpeed": 900
+  },
+  "Rings": [
+    {
+      "innerRadius": 9100.0,
+      "outerRadius": 12900.0,
+      "inclination": 26,
+      "longitudeOfAscendingNode": 82.5,
+      "texture": "planets/assets/ringe_fern.png",
+      "unlit": true,
+      "rename": "ZEKIBM_Ringe"
+    }
+  ],
+  "AmbientLights": [
+    {
+      "outerRadius": 14000.0,
+      "innerRadius": 200,
+      "intensity": 0.6,
+      "tint": {
+        "r": 120,
+        "g": 126,
+        "b": 150,
+        "a": 255
+      }
+    }
+  ],
+  "ParticleFields": [
+    {
+      "type": "fog",
+      "rename": "ZEKIBM_Gas"
+    },
+    {
+      "type": "rockMotes",
+      "rename": "ZEKIBM_Eisenstaub"
+    }
+  ],
+  "ReferenceFrame": {
+    "bracketRadius": 7700.000000000001,
+    "targetColliderRadius": 9800.0,
+    "maxTargetDistance": 200000,
+    "targetWhenClose": true
+  }
+}

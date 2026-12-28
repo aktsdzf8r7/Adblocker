@@ -1,0 +1,94 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/body_schema.json",
+  "name": "Krume",
+  "starSystem": "SolarSystem",
+  "canShowOnTitle": false,
+  "Base": {
+    "surfaceSize": 13.0,
+    "surfaceGravity": 8,
+    "gravityFallOff": "linear",
+    "soiOverride": 75
+  },
+  "Orbit": {
+    "primaryBody": "Schwermut",
+    "semiMajorAxis": 13600.0,
+    "eccentricity": 0,
+    "inclination": 7,
+    "longitudeOfAscendingNode": 40,
+    "trueAnomaly": 150,
+    "siderealPeriod": 1.0,
+    "isMoon": true,
+    "showOrbitLine": false,
+    "tint": {
+      "r": 150,
+      "g": 150,
+      "b": 160,
+      "a": 255
+    }
+  },
+  "ReferenceFrame": {
+    "hideInMap": true,
+    "maxTargetDistance": 3000,
+    "targetColliderRadius": 60,
+    "bracketRadius": 22
+  },
+  "MapMarker": {
+    "enabled": false
+  },
+  "ShipLog": {
+    "mapMode": {
+      "remove": true
+    }
+  },
+  "AmbientLights": [
+    {
+      "outerRadius": 48.0,
+      "innerRadius": 30,
+      "intensity": 0.45,
+      "tint": {
+        "r": 170,
+        "g": 180,
+        "b": 215,
+        "a": 255
+      }
+    }
+  ],
+  "Props": {
+    "translatorText": [
+      {
+        "position": {
+          "x": 13.246,
+          "y": -1.522,
+          "z": 0.0
+        },
+        "rotation": {
+          "x": -84.0,
+          "y": -90.0,
+          "z": -0.0
+        },
+        "alignRadial": false,
+        "type": "recorder",
+        "xmlFile": "planets/text/Krume_Farn.xml",
+        "rename": "ZEKIBM_Text_Krume_Farn"
+      }
+    ],
+    "signals": [
+      {
+        "position": {
+          "x": 13.916,
+          "y": 1.463,
+          "z": 0.0
+        },
+        "name": "Krume",
+        "frequency": "Klopfen",
+        "audio": "assets/audio/stimme_krume.ogg",
+        "sourceRadius": 8,
+        "detectionRadius": 5000,
+        "identificationRadius": 60,
+        "volume": 1.0,
+        "onlyAudibleToScope": true,
+        "rename": "ZEKIBM_Stimme_Krume"
+      }
+    ]
+  }
+}

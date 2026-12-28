@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Das Binäre Mysterium, geschrieben von tools/mysterium_texts.py -->
+<AstroObjectEntry xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/shiplog_schema.xsd">
+  <ID>ZEKIBM_WELT_SCHWERMUT</ID>
+  <Entry>
+    <ID>ZEKIBM_SCHWERMUT</ID>
+    <Name>Schwermut</Name>
+    <Curiosity>ZEKIBM_LABOR</Curiosity>
+    <RumorFact>
+      <ID>ZEKIBM_SCHWERMUT_KLOPFEN</ID>
+      <RumorName>Ein Klopfen vom Rand</RumorName>
+      <Text>Weit draußen, hinter allem, was wir kennen, klopft etwas. Alle sechs Sekunden, immer gleich. Das Signalskop kennt die Frequenz schon.</Text>
+    </RumorFact>
+    <ExploreFact>
+      <ID>ZEKIBM_SCHWERMUT_FOUND</ID>
+      <Text>Ein riesiger Planet aus grauem und schwarzem Gas, sehr weit weg von der Sonne. Zwei kleine Welten umkreisen ihn und einander.</Text>
+    </ExploreFact>
+    <ExploreFact>
+      <ID>ZEKIBM_SCHWERMUT_LOTSEN</ID>
+      <Text>Lotsenbojen der Nomai führen durch das Gas hinab. Ihre Pfeile zeigen nach unten: Irgendwo dort drin muss fester Boden sein.</Text>
+    </ExploreFact>
+    <Entry>
+      <ID>ZEKIBM_STURM</ID>
+      <Name>Das Auge des Sturms</Name>
+      <Curiosity>ZEKIBM_LABOR</Curiosity>
+      <RumorFact>
+        <ID>ZEKIBM_STURM_RUMOR</ID>
+        <SourceID>ZEKIBM_SCHWERMUT</SourceID>
+        <RumorName>Ein Sturm, der stehen bleibt</RumorName>
+        <Text>Auf Schwermut dreht sich ein riesiger Wirbelsturm. In seiner Mitte ist ein dunkles Loch.</Text>
+      </RumorFact>
+      <RumorFact>
+        <ID>ZEKIBM_STURM_RUMOR2</ID>
+        <SourceID>ZEKIBM_SCHWERMUT</SourceID>
+        <RumorName>Ein Pfeifen im Sturm</RumorName>
+        <Text>Auf der Frequenz „Klopfen“ pfeift etwas, genau unter dem Auge des Sturms. Dort unten steht etwas Gebautes.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIBM_STURM_FOUND</ID>
+        <Text>Der Wirbelsturm ist über fünf Kilometer breit. Seine Wolken türmen sich rings um das Auge auf, und an der Wand reißt der Wind alles mit sich.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_STURM_AUGE</ID>
+        <Text>Im Auge ist die Luft klar. Ein Schacht führt durch das ganze Gas hinunter, und der Wind darin trägt mich zum Kern.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_STURM_WUNDE</ID>
+        <Text>Der Sturm wandert nie. Distel nennt ihn eine Wunde: Hier ist die dritte Schwester in Schwermut hineingefallen.</Text>
+      </ExploreFact>
+    </Entry>
+    <Entry>
+      <ID>ZEKIBM_RINGE</ID>
+      <Name>Die Ringe von Schwermut</Name>
+      <Curiosity>ZEKIBM_LABOR</Curiosity>
+      <RumorFact>
+        <ID>ZEKIBM_RINGE_RUMOR</ID>
+        <SourceID>ZEKIBM_SCHWERMUT</SourceID>
+        <RumorName>Schräge Ringe</RumorName>
+        <Text>Um Schwermut liegen breite Ringe, schräg zur Bahn der beiden kleinen Welten.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIBM_RINGE_FOUND</ID>
+        <Text>Die Ringe bestehen aus Staub und zerrissenen Brocken. In den Rissen glänzt blankes Eisen.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_RINGE_SCHWESTER</ID>
+        <Text>Das Eisen in den Ringen ist dasselbe wie im Kern. Schwermut hat es der dritten Schwester beim Fallen abgerissen.</Text>
+      </ExploreFact>
+    </Entry>
+    <Entry>
+      <ID>ZEKIBM_KERN</ID>
+      <Name>Der Eisenkern</Name>
+      <Curiosity>ZEKIBM_LABOR</Curiosity>
+      <RumorFact>
+        <ID>ZEKIBM_KERN_RUMOR</ID>
+        <SourceID>ZEKIBM_SCHWERMUT</SourceID>
+        <RumorName>Etwas Festes im Gas</RumorName>
+        <Text>Die Bojen in Schwermut zeigen alle auf dieselbe Stelle, tief im Inneren.</Text>
+      </RumorFact>
+      <RumorFact>
+        <ID>ZEKIBM_KERN_RUMOR2</ID>
+        <SourceID>ZEKIBM_STURM</SourceID>
+        <RumorName>Wohin das Auge führt</RumorName>
+        <Text>Der Schacht im Auge des Sturms führt gerade hinunter, bis zu etwas aus Eisen.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIBM_KERN_FOUND</ID>
+        <Text>Tief in Schwermut liegt eine Kugel aus blankem, reinem Eisen, so groß wie ein kleiner Mond.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_KERN_TORNADO</ID>
+        <Text>Über den Kern ziehen Tornados. Sie saugen alles an, wirbeln es einmal herum und schleudern es Hunderte Meter weit weg.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_KERN_DRITTE</ID>
+        <Text>Der Eisenkern ist der Rest einer dritten Welt. Zank, Stumm und sie waren Geschwister, bis Schwermut sie verschluckt hat.</Text>
+      </ExploreFact>
+    </Entry>
+    <Entry>
+      <ID>ZEKIBM_WARTEN</ID>
+      <Name>Die Horchwarten</Name>
+      <Curiosity>ZEKIBM_LABOR</Curiosity>
+      <RumorFact>
+        <ID>ZEKIBM_WARTEN_RUMOR</ID>
+        <SourceID>ZEKIBM_LABOR</SourceID>
+        <RumorName>Etwas klopft zurück</RumorName>
+        <Text>Laut Werkrechner kommt nach jedem Hammerschlag etwas zurück. Drei Horchwarten im Gas haben zugehört. Bojen mit warmem Licht führen hin.</Text>
+      </RumorFact>
+      <RumorFact>
+        <ID>ZEKIBM_WARTEN_RUMOR2</ID>
+        <SourceID>ZEKIBM_SCHWERMUT</SourceID>
+        <RumorName>Warmes Licht im Nebel</RumorName>
+        <Text>Von der Bojenkette in Schwermut zweigen an drei Stellen Bojen mit warmem Licht ab.</Text>
+      </RumorFact>
+      <RumorFact>
+        <ID>ZEKIBM_WARTEN_RUMOR4</ID>
+        <SourceID>ZEKIBM_EDELWEISS</SourceID>
+        <RumorName>Kleine Häuser mit großen Ohren</RumorName>
+        <Text>Auch Primel von der Edelweiß hat die drei leisen Töne nach dem Klopfen gehört und im Gas Häuser gesehen, die zuhören.</Text>
+      </RumorFact>
+      <RumorFact>
+        <ID>ZEKIBM_WARTEN_RUMOR3</ID>
+        <SourceID>ZEKIBM_HERZ</SourceID>
+        <RumorName>Drei Töne hintereinander</RumorName>
+        <Text>Das Tor in der Narbe will drei Töne hören. Jede Horchwarte kennt nur einen davon.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIBM_WARTEN_FOUND</ID>
+        <Text>Mitten im Gas schweben drei Splitter aus Eisen. Auf jedem steht eine Horchwarte der Nomai mit einer Platte, die nach jedem Hammerschlag einen Ton spielt.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_WARTEN_ANTWORT</ID>
+        <Text>Enzian war sicher: Was nach dem Hammerschlag zurückkommt, ist kein Echo. Es ist eine Antwort.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_WARTEN_TON1</ID>
+        <Text>Die äußere Warte hört den Ton mit vier Punkten.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_WARTEN_TON2</ID>
+        <Text>Die mittlere Warte hört den Ton mit zwei Punkten.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_WARTEN_TON3</ID>
+        <Text>Die innere Warte hört den Ton mit fünf Punkten.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_WARTEN_REGEL</ID>
+        <Text>Der erste Ton kommt am weitesten hinaus, der letzte kaum aus der Tiefe. Die Antwort liest man von außen nach innen.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_WARTEN_SPLITTER</ID>
+        <Text>Auch die Splitter sind Teile der dritten Schwester. Ihr Eisen zieht noch immer ein wenig.</Text>
+      </ExploreFact>
+    </Entry>
+    <Entry>
+      <ID>ZEKIBM_HERZ</ID>
+      <Name>Das Haus in der Narbe</Name>
+      <Curiosity>ZEKIBM_LABOR</Curiosity>
+      <RumorFact>
+        <ID>ZEKIBM_HERZ_RUMOR</ID>
+        <SourceID>ZEKIBM_WARTEN</SourceID>
+        <RumorName>Die Rückseite des Kerns</RumorName>
+        <Text>Die Antwort kommt aus einer großen Narbe auf der Rückseite des Eisenkerns. Akelei hat dort ein Haus gebaut, mit fünf Platten vor der Tür.</Text>
+      </RumorFact>
+      <RumorFact>
+        <ID>ZEKIBM_HERZ_RUMOR2</ID>
+        <SourceID>ZEKIBM_SCHULE</SourceID>
+        <RumorName>Warum macht ihr keiner auf?</RumorName>
+        <Text>Das Kind Farn fragte: Wenn die dritte Schwester klopft, warum macht ihr dann keiner auf?</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIBM_HERZ_FOUND</ID>
+        <Text>In einer Mulde auf der Rückseite des Kerns steht ein Nomai-Haus. Eisen ist darum herumgewachsen wie Finger.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_HERZ_TOR</ID>
+        <Text>Das Tor öffnet sich nur für jemanden, der zugehört hat: drei Töne, in der Reihenfolge, in der sie antwortet.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_HERZ_OFFEN</ID>
+        <Text>Ich habe ihre Antwort auf den fünf Platten gespielt. Das Tor hat sich geöffnet.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_HERZ_TUER</ID>
+        <Text>Akelei hat diese Tür wegen Farns Frage gebaut. Und der Hammer schlägt in ihrem Takt, damit sie weiß, dass jemand da ist.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_HERZ_NAME</ID>
+        <Text>Die dritte Schwester hat einen Namen bekommen: Trost.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_HERZ_STILLE</ID>
+        <Text>Im Haus schlägt ein Herz aus Eisen. Als ich bei ihm war, wurde es draußen ruhig: Die Tornados haben sich gelegt, und das Gas ist dünn geworden.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_HERZ_BLIND</ID>
+        <Text>In der Kammer steht das Zeichen der dritten Schwester. Es ist blind, solange Zank und Stumm sich nicht einig sind.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_HERZ_ZEICHEN</ID>
+        <Text>Seit die Drossel offen ist, sieht ihr Zeichen. Offen sind genau die Augen, in denen Zank und Stumm sich streiten: Es ist die Einstellung der Platten im Labor.</Text>
+      </ExploreFact>
+    </Entry>
+    <Entry>
+      <ID>ZEKIBM_LABOR</ID>
+      <Name>Das Gezeitenwerk</Name>
+      <IsCuriosity/>
+      <RumorFact>
+        <ID>ZEKIBM_LABOR_RUMOR</ID>
+        <SourceID>ZEKIBM_SCHWERMUT</SourceID>
+        <RumorName>Woher das Klopfen kommt</RumorName>
+        <Text>Das Klopfen wird lauter, je tiefer man in Schwermut hineinfliegt.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIBM_LABOR_FOUND</ID>
+        <Text>Ein Nomai-Labor auf dem Eisenkern. In der Mitte schlägt ein großer Hammer zwischen drei Ringen: Er macht das Klopfen.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_LABOR_UHR</ID>
+        <Text>Das Gezeitenwerk hebt ab Minute 8 die Asche von Stumm nach Zank. Fertig wird es erst in Minute 26, vier Minuten nachdem die Sonne explodiert.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_LABOR_DROSSEL</ID>
+        <Text>Eine Drossel bremst das Werk. Offen wäre es sechsmal so schnell. Dazu muss man acht Platten stellen und den Hammer schlagen lassen.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_LABOR_WARUM</ID>
+        <Text>Akelei hat die Drossel so gebaut, dass beide Welten zustimmen müssen. Zank und Stumm haben je ein eigenes Zeichen.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_LABOR_REGEL</ID>
+        <Text>„Wo Zank und Stumm einig sind, schweigt die Platte. Wo sie streiten, klingt sie.“ Gelesen wird vom Pfeil aus im Uhrzeigersinn.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_LABOR_GELOEST</ID>
+        <Text>Ich habe die Drossel gelöst. Der Aschestrahl stürzt jetzt sechsmal so schnell nach Zank.</Text>
+      </ExploreFact>
+    </Entry>
+    <Entry>
+      <ID>ZEKIBM_EDELWEISS</ID>
+      <Name>Die Edelweiß</Name>
+      <Curiosity>ZEKIBM_LABOR</Curiosity>
+      <RumorFact>
+        <ID>ZEKIBM_EDELWEISS_RUMOR</ID>
+        <SourceID>ZEKIBM_LABOR</SourceID>
+        <RumorName>Es war noch jemand hier</RumorName>
+        <Text>Im Labor liegt eine Aufnahme von einem fremden Schiff. Es treibt weit draußen um Schwermut, noch hinter Zank und Stumm, und ruft auf der Frequenz „Klopfen“.</Text>
+      </RumorFact>
+      <RumorFact>
+        <ID>ZEKIBM_EDELWEISS_RUMOR2</ID>
+        <SourceID>ZEKIBM_SCHWERMUT</SourceID>
+        <RumorName>Eine Stimme von weit draußen</RumorName>
+        <Text>Auf der Frequenz „Klopfen“ ruft etwas, das nicht zu Schwermut, Zank oder Stumm gehört.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIBM_EDELWEISS_FOUND</ID>
+        <Text>Ein weißes Nomai-Raumschiff treibt um Schwermut. Drei Löcher klaffen darin. An seinem offenen Tor hängt ein Landeplatz, auf dem Platz für mein Schiff ist.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_EDELWEISS_SUCHE</ID>
+        <Text>Die Besatzung gehörte zu einem anderen Clan. Sie suchte ein Schiff, das vor vielen Generationen verschwunden war, und folgte dem Klopfen hierher.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_EDELWEISS_STEIN</ID>
+        <Text>In der Halle liegt ein Stein, der durch die Wand kam. Die Besatzung hat ihn Gast genannt.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_EDELWEISS_TREFFER</ID>
+        <Text>Drei Steine von Zank haben die Edelweiß getroffen. Springen kann sie nicht mehr. Sie flog schon, bevor das andere Schiff verschwand.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_EDELWEISS_SPAET</ID>
+        <Text>Sie kamen wenige Tage nach dem Ende an. Auf Zank und auf Stumm fanden sie je zwei Wartende.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_EDELWEISS_BEIBOOT</ID>
+        <Text>Alle vier flogen mit dem Beiboot zu einem alten Notsignal in den Dornen. Sie sind nie zurückgekommen.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_EDELWEISS_LAMPEN</ID>
+        <Text>Primel hat die Lampen des Schiffs auf den Hammer gestimmt. Ist es wach, leuchten sie bei jedem Schlag.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_EDELWEISS_WECKEN</ID>
+        <Text>Das Schiff schläft. Wecken geht von hinten nach vorn, mit drei Bodenplatten: erst Maschinenraum, dann Oberdeck, zuletzt Brücke.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_EDELWEISS_WACH</ID>
+        <Text>Ich habe die Edelweiß geweckt. Alle Lampen brennen, und auf der Brücke geht ihre Nachricht hinaus.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_EDELWEISS_NACHRICHT</ID>
+        <Text>„Wir haben sie gefunden. Sie waren nicht verloren. Wenn irgendwo jemand klopft, fliegt hin. Auch wenn es weit ist.“</Text>
+      </ExploreFact>
+    </Entry>
+    <Entry>
+      <ID>ZEKIBM_KANONE</ID>
+      <Name>Die Gravitationskanone im Kern</Name>
+      <Curiosity>ZEKIBM_LABOR</Curiosity>
+      <ExploreFact>
+        <ID>ZEKIBM_KANONE_FOUND</ID>
+        <Text>Neben dem Labor steht eine Gravitationskanone mit einem Shuttle. So kamen die Nomai aus Schwermut heraus.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIBM_KANONE_FLUG</ID>
+        <Text>Das Flugbuch nennt zwei Flüge in derselben Stunde: Ginster und Eibe brachten Zanks Zeichen nach Stumm, Mohn und Kresse brachten Stumms Zeichen nach Zank. Niemand kam je im Labor an.</Text>
+      </ExploreFact>
+    </Entry>
+  </Entry>
+</AstroObjectEntry>

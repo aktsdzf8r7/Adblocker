@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DialogueTree xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/dialogue_schema.xsd">
+  <NameField>Notiz von Quarz</NameField>
+  <DialogueNode>
+    <Name>START</Name>
+    <EntryCondition>DEFAULT</EntryCondition>
+    <Dialogue>
+      <Page>WELT NUMMER 6: SCHEULING.</Page>
+      <Page>Hier ist alles schüchtern. Leuchte ich die Blumen an, klappen sie zu. Mache ich die Lampe aus, gehen sie wieder auf.</Page>
+      <Page>Mit den Steinen im Graben ist es genauso. Die BLAUEN gibt es nur im Dunkeln. Die GOLDENEN sind andersherum: Die gibt es nur, wenn die Taschenlampe an ist.</Page>
+      <Page>Schaltet man um, halten sie noch einen Augenblick. Gerade lang genug für einen Sprung. Ich habe es ausprobiert. Der Graben ist tief, aber weich ist er nicht.</Page>
+      <Page>Die kleinen Splitter in der Luft zeigen, wo ein Stein wäre, wenn er denn wollte.</Page>
+      <Page>Auf der Nadel in der Mitte brennt etwas. Es ist das einzige Licht hier, das keine Angst hat.</Page>
+      <Page>Danach: SAUSEWIND. Festhalten!</Page>
+      <Page>– Quarz</Page>
+    </Dialogue>
+    <RevealFacts>
+      <FactID>ZEKIEP_SCHEULING_FOUND</FactID>
+      <FactID>ZEKIEP_SCHEULING_QUARZ</FactID>
+      <FactID>ZEKIEP_SAUSEWIND_RUMOR_WEG</FactID>
+      <FactID>ZEKIEP_NADEL_RUMOR</FactID>
+    </RevealFacts>
+  </DialogueNode>
+</DialogueTree>

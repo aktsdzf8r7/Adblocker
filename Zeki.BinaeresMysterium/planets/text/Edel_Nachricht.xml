@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Edelweiß, Brücke, zweiter Rechner, erst nach dem Wecken: die Nachricht -->
+<NomaiObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/text_schema.xsd">
+  <TextBlock>
+    <ID>1</ID>
+    <Text>SENDUNG LÄUFT. AN: ALLE SCHIFFE, DIE SUCHEN. VON: EDELWEISS. AUFGENOMMEN VON ARNIKA.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>2</ID>
+    <ParentID>1</ParentID>
+    <Text>WIR HABEN SIE GEFUNDEN. SIE WAREN NICHT VERLOREN. SIE HATTEN HÄUSER, KINDER, EINE SCHULE UND NACHBARN, MIT DENEN SIE SICH VERTRAGEN WOLLTEN.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>3</ID>
+    <ParentID>2</ParentID>
+    <Text>SIE HABEN EINER BEGRABENEN WELT EINE TÜR GEBAUT, WEIL EIN KIND DANACH GEFRAGT HAT. ICH GLAUBE, WIR HÄTTEN SIE SEHR GEMOCHT.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>4</ID>
+    <ParentID>3</ParentID>
+    <Text>WIR SIND ZU SPÄT GEKOMMEN, UM IHNEN DAS ZU SAGEN. DARUM SAGEN WIR ES EUCH: WENN IRGENDWO JEMAND KLOPFT, FLIEGT HIN. AUCH WENN ES WEIT IST.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>5</ID>
+    <ParentID>4</ParentID>
+    <Text>SENDUNG BEENDET. EMPFANGSBESTÄTIGUNGEN: KEINE. HINWEIS DES BORDRECHNERS: DAS SIGNAL IST UNTERWEGS. ES HAT KEINE EILE.</Text>
+  </TextBlock>
+  <ShipLogConditions>
+    <RevealFact>
+      <FactID>ZEKIBM_EDELWEISS_NACHRICHT</FactID>
+      <Condition>2,3,4</Condition>
+    </RevealFact>
+  </ShipLogConditions>
+</NomaiObject>

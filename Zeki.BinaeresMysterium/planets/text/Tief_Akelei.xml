@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tiefkammer, Aufnahme von Akelei: die Bitte an den, der die Drossel gelöst hat -->
+<NomaiObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/text_schema.xsd">
+  <TextBlock>
+    <ID>1</ID>
+    <Text>AKELEI: Diese Aufnahme liegt in der Tiefkammer, damit man sie erst hört, wenn alles vorbei ist. Dann ist die Asche fort, und jemand hat beide Zeichen nebeneinandergelegt.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>2</ID>
+    <ParentID>1</ParentID>
+    <Text>AKELEI: Ich weiß nicht, wer das war. Ich hoffe, es waren Mohn und Ginster, und sie streiten gerade, wer zuerst durch die Tür darf.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>3</ID>
+    <ParentID>2</ParentID>
+    <Text>AKELEI: Wenn du aber jemand anderes bist: Dann hast du etwas getan, das wir nicht geschafft haben. Du bist zu beiden gegangen.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>4</ID>
+    <ParentID>3</ParentID>
+    <Text>AKELEI: Eine Bitte habe ich. Geh noch einmal hinaus und sieh nach oben. Zank müsste jetzt still sein. Das hat noch nie jemand gesehen. Sieh es dir für uns an.</Text>
+  </TextBlock>
+  <ShipLogConditions>
+    <RevealFact>
+      <FactID>ZEKIBM_TIEFKAMMER_BITTE</FactID>
+      <Condition>3,4</Condition>
+    </RevealFact>
+  </ShipLogConditions>
+</NomaiObject>

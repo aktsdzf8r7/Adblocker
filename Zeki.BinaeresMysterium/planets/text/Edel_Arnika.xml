@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Edelweiß, Halle, Arnikas Aufnahme neben dem Tor: wen sie suchten -->
+<NomaiObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/text_schema.xsd">
+  <TextBlock>
+    <ID>1</ID>
+    <Text>ARNIKA: Willkommen auf der Edelweiß. Das Tor bleibt offen, solange wir fort sind. Unser Clan sperrt keine Türen zu, hinter denen jemand Hilfe brauchen könnte.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>2</ID>
+    <ParentID>1</ParentID>
+    <Text>ARNIKA: Vor vielen Generationen ist ein Schiff unseres Volkes gesprungen, ohne jemandem zu sagen, wohin. Meine Großeltern hatten an Bord Freunde. Seitdem suchen wir.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>3</ID>
+    <ParentID>2</ParentID>
+    <Text>ARNIKA: Wir hatten schon aufgehört zu zählen, wie viele Sterne leer waren. Dann hörte Primel ein Klopfen. Alle sechs Sekunden, so regelmäßig wie ein Herz. Wer klopft, der lebt, haben wir gedacht.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>4</ID>
+    <ParentID>3</ParentID>
+    <Text>ARNIKA: Der Stein in der Halle gehört nicht zur Einrichtung. Er kam bei der Ankunft durch die Wand. Thymian hat ihm einen Namen gegeben, damit sich niemand vor ihm fürchtet. Er heißt Gast.</Text>
+  </TextBlock>
+  <ShipLogConditions>
+    <RevealFact>
+      <FactID>ZEKIBM_EDELWEISS_SUCHE</FactID>
+      <Condition>2,3</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_EDELWEISS_STEIN</FactID>
+      <Condition>4</Condition>
+    </RevealFact>
+  </ShipLogConditions>
+</NomaiObject>

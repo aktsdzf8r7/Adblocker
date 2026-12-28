@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DialogueTree xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/dialogue_schema.xsd">
+  <NameField>Zettel an der Fahne</NameField>
+  <DialogueNode>
+    <Name>START</Name>
+    <EntryCondition>DEFAULT</EntryCondition>
+    <Dialogue>
+      <Page>GIPFEL! 34 Meter, nur mit Hüpfen.</Page>
+      <Page>Von hier sieht man Giant's Deep aufgehen. Wer es auch geschafft hat, darf hier unterschreiben:</Page>
+      <Page>Quarz.
+Quarz (zweites Mal).
+Quarz (es macht einfach Spaß).</Page>
+    </Dialogue>
+    <RevealFacts>
+      <FactID>ZEKIEP_RIESENPILZ_OBEN</FactID>
+    </RevealFacts>
+  </DialogueNode>
+</DialogueTree>

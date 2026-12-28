@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rechner im Haus auf der Innenseite von Kehrseite -->
+<NomaiObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/text_schema.xsd">
+  <TextBlock>
+    <ID>1</ID>
+    <Text>FORMENREIHE, FORM 3: HOHLKUGEL. Station: Innenseite. Betreuung: Linum.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>2</ID>
+    <ParentID>1</ParentID>
+    <Text>Ausgangslage: Schwerkraft innen nach außen gerichtet. Licht innen: 0. Pflanzen innen: 0.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>3</ID>
+    <ParentID>2</ParentID>
+    <Text>Maßnahme: Leuchtkörper im Mittelpunkt eingesetzt. Haltering 1: stabil. Haltering 2: stabil. Haltering 3: stabil. Position hält ohne Antrieb.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>4</ID>
+    <ParentID>3</ParentID>
+    <Text>Zählung nach 1 Jahr: 212 Bäume. Zählung nach 2 Jahren: abgebrochen. Grund: zu viele Bäume.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>5</ID>
+    <ParentID>4</ParentID>
+    <Text>Eintrag Linum, als Notiz markiert: Bitte diese Station nicht zurückbauen. Ende der Notiz. Status Rückbau: nie beantragt.</Text>
+  </TextBlock>
+  <ShipLogConditions>
+    <RevealFact>
+      <FactID>ZEKIEP_SONNE_GEBAUT</FactID>
+      <Condition>1,2,3</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIEP_SONNE_LINUM</FactID>
+      <Condition>4,5</Condition>
+    </RevealFact>
+  </ShipLogConditions>
+</NomaiObject>

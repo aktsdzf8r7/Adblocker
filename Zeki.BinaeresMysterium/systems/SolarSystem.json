@@ -1,0 +1,134 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/star_system_schema.json",
+  "curiosities": [
+    {
+      "id": "ZEKIBM_LABOR",
+      "color": {
+        "r": 120,
+        "g": 126,
+        "b": 150,
+        "a": 255
+      },
+      "highlightColor": {
+        "r": 196,
+        "g": 204,
+        "b": 232,
+        "a": 255
+      }
+    }
+  ],
+  "entryPositions": [
+    {
+      "id": "ZEKIBM_LABOR",
+      "position": {
+        "x": 4600,
+        "y": -1400
+      }
+    },
+    {
+      "id": "ZEKIBM_KERN",
+      "position": {
+        "x": 4270,
+        "y": -1070
+      }
+    },
+    {
+      "id": "ZEKIBM_SCHWERMUT",
+      "position": {
+        "x": 4600,
+        "y": -780
+      }
+    },
+    {
+      "id": "ZEKIBM_KANONE",
+      "position": {
+        "x": 4930,
+        "y": -1070
+      }
+    },
+    {
+      "id": "ZEKIBM_STURM",
+      "position": {
+        "x": 4130,
+        "y": -700
+      }
+    },
+    {
+      "id": "ZEKIBM_RINGE",
+      "position": {
+        "x": 5070,
+        "y": -700
+      }
+    },
+    {
+      "id": "ZEKIBM_WARTEN",
+      "position": {
+        "x": 4840,
+        "y": -400
+      }
+    },
+    {
+      "id": "ZEKIBM_HERZ",
+      "position": {
+        "x": 4360,
+        "y": -400
+      }
+    },
+    {
+      "id": "ZEKIBM_STUMM",
+      "position": {
+        "x": 3900,
+        "y": -1340
+      }
+    },
+    {
+      "id": "ZEKIBM_ZANK",
+      "position": {
+        "x": 5300,
+        "y": -1340
+      }
+    },
+    {
+      "id": "ZEKIBM_LANDEPLATZ",
+      "position": {
+        "x": 4370,
+        "y": -1760
+      }
+    },
+    {
+      "id": "ZEKIBM_GLUTWARTE",
+      "position": {
+        "x": 4930,
+        "y": -1760
+      }
+    },
+    {
+      "id": "ZEKIBM_EDELWEISS",
+      "position": {
+        "x": 5300,
+        "y": -1020
+      }
+    },
+    {
+      "id": "ZEKIBM_MARKT",
+      "position": {
+        "x": 3640,
+        "y": -1730
+      }
+    },
+    {
+      "id": "ZEKIBM_SCHULE",
+      "position": {
+        "x": 3580,
+        "y": -1020
+      }
+    },
+    {
+      "id": "ZEKIBM_TIEFKAMMER",
+      "position": {
+        "x": 4060,
+        "y": -2080
+      }
+    }
+  ]
+}

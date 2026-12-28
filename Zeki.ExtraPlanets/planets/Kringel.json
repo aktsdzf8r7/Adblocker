@@ -1,0 +1,158 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/body_schema.json",
+  "name": "Kringel",
+  "starSystem": "SolarSystem",
+  "canShowOnTitle": false,
+  "Base": {
+    "surfaceSize": 160,
+    "surfaceGravity": 8,
+    "gravityFallOff": "linear"
+  },
+  "Orbit": {
+    "eccentricity": 0,
+    "tint": {
+      "r": 255,
+      "g": 160,
+      "b": 190,
+      "a": 255
+    },
+    "primaryBody": "SUN",
+    "semiMajorAxis": 13500,
+    "inclination": 8,
+    "longitudeOfAscendingNode": 200,
+    "trueAnomaly": 160
+  },
+  "MapMarker": {
+    "enabled": true
+  },
+  "ShipLog": {
+    "xmlFile": "planets/shiplogs/Kringel.xml",
+    "spriteFolder": "planets/assets/shiplog/entries",
+    "mapMode": {
+      "revealedSprite": "planets/assets/shiplog/map/kringel.png",
+      "outlineSprite": "planets/assets/shiplog/map/kringel_umriss.png",
+      "manualPosition": {
+        "x": -260,
+        "y": -800
+      },
+      "manualNavigationPosition": {
+        "x": 4,
+        "y": 12
+      },
+      "scale": 1.1
+    }
+  },
+  "Props": {
+    "campfires": [
+      {
+        "position": {
+          "x": 116.03,
+          "y": 41.475,
+          "z": 40.438
+        },
+        "rotation": {
+          "x": 1.29,
+          "y": 120.02,
+          "z": 1.53
+        },
+        "alignRadial": false,
+        "initialState": "smoldering",
+        "rename": "ZEKIEP_Lagerfeuer"
+      }
+    ],
+    "dialogue": [
+      {
+        "position": {
+          "x": 115.882,
+          "y": 42.596,
+          "z": 43.33
+        },
+        "xmlFile": "planets/dialogue/Quarz_Kringel.xml",
+        "radius": 0.9,
+        "range": 2.5,
+        "rename": "ZEKIEP_Notiz_Quarz_Kringel"
+      }
+    ],
+    "signals": [
+      {
+        "position": {
+          "x": 113.599,
+          "y": 46.554,
+          "z": 45.0
+        },
+        "name": "Kringel",
+        "frequency": "Quarz' Funkbaken",
+        "audio": "assets/audio/funkbake.wav",
+        "sourceRadius": 3,
+        "detectionRadius": 350,
+        "identificationRadius": 60,
+        "volume": 0.6,
+        "rename": "ZEKIEP_Funkbake",
+        "reveals": "ZEKIEP_KRINGEL_FOUND"
+      }
+    ],
+    "entryLocation": [
+      {
+        "position": {
+          "x": 114.193,
+          "y": 43.573,
+          "z": 41.563
+        },
+        "id": "ZEKIEP_KRINGEL"
+      }
+    ]
+  },
+  "Volumes": {
+    "revealVolumes": [
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 330,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIEP_KRINGEL_FOUND"
+        ]
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 12,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIEP_KRINGEL_MITTE"
+        ]
+      }
+    ]
+  },
+  "Atmosphere": {
+    "size": 230,
+    "useAtmosphereShader": false,
+    "hasOxygen": true,
+    "hasTrees": true
+  },
+  "AmbientLights": [
+    {
+      "outerRadius": 320.0,
+      "innerRadius": 200,
+      "intensity": 0.9,
+      "tint": {
+        "r": 255,
+        "g": 220,
+        "b": 225,
+        "a": 255
+      }
+    }
+  ],
+  "ParticleFields": [
+    {
+      "type": "pollen",
+      "rename": "ZEKIEP_Pollen"
+    }
+  ]
+}

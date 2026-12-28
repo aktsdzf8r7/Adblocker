@@ -1,0 +1,299 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/body_schema.json",
+  "name": "Ausguck",
+  "starSystem": "Verdornt",
+  "Base": {
+    "surfaceSize": 25,
+    "surfaceGravity": 0,
+    "showMinimap": false
+  },
+  "Orbit": {
+    "staticPosition": {
+      "x": 0.0,
+      "y": 9000.0,
+      "z": 2500.0
+    },
+    "showOrbitLine": false
+  },
+  "MapMarker": {
+    "enabled": true
+  },
+  "Props": {
+    "entryLocation": [
+      {
+        "id": "ZEKIVD_AUSGUCK",
+        "position": {
+          "x": 0.0,
+          "y": 4.0,
+          "z": 0.0
+        }
+      }
+    ],
+    "translatorText": [
+      {
+        "type": "computer",
+        "xmlFile": "planets/text/Ausguck_System.xml",
+        "position": {
+          "x": -2.0,
+          "y": 0.0,
+          "z": -10.0
+        },
+        "rename": "VD_Ausguck_System",
+        "rotation": {
+          "x": 0.0,
+          "y": 20.0,
+          "z": 0.0
+        }
+      }
+    ],
+    "remotes": [
+      {
+        "id": "ZEKIVD_SYSTEM",
+        "decalPath": "planets/assets/remotes/system.png",
+        "platform": {
+          "position": {
+            "x": -7.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "rotation": {
+            "x": 0.0,
+            "y": 90.0,
+            "z": 0.0
+          },
+          "rename": "VD_Becken_System",
+          "reveals": "ZEKIVD_SYSTEM_BLICK"
+        }
+      },
+      {
+        "id": "ZEKIVD_LAGER",
+        "decalPath": "planets/assets/remotes/lager.png",
+        "stones": [
+          {
+            "position": {
+              "x": -5.5,
+              "y": 0.4,
+              "z": 9.526
+            },
+            "rename": "VD_Stein_Lager"
+          }
+        ]
+      }
+    ],
+    "warpReceivers": [
+      {
+        "frequency": "ZEKIVD_AUSGUCK",
+        "position": {
+          "x": 12.0,
+          "y": -21.9,
+          "z": 0.0
+        }
+      }
+    ],
+    "warpTransmitters": [
+      {
+        "frequency": "ZEKIVD_ERSTLING",
+        "position": {
+          "x": 8.0,
+          "y": 0.1,
+          "z": -8.0
+        }
+      }
+    ],
+    "details": [
+      {
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_SimpleChair_NoSkeleton (1)",
+        "position": {
+          "x": 6.5,
+          "y": 0.0,
+          "z": -11.258
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -30.001,
+          "z": -0.0
+        },
+        "rename": "VD_Deko_Ausguck_1_bench"
+      },
+      {
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_SimpleChair_NoSkeleton (1)",
+        "position": {
+          "x": 6.5,
+          "y": 0.0,
+          "z": 11.258
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -149.999,
+          "z": 0.0
+        },
+        "rename": "VD_Deko_Ausguck_2_bench"
+      },
+      {
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_NomaiTree_Var_1",
+        "position": {
+          "x": -6.25,
+          "y": 0.0,
+          "z": -10.825
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": 30.001,
+          "z": 0.0
+        },
+        "rename": "VD_Deko_Ausguck_1_potted_tree"
+      },
+      {
+        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
+        "position": {
+          "x": -14.203,
+          "y": 0.0,
+          "z": -8.2
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": 60.0,
+          "z": 0.0
+        },
+        "rename": "VD_Deko_Ausguck_1_torch"
+      },
+      {
+        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -16.4
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rename": "VD_Deko_Ausguck_2_torch"
+      },
+      {
+        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
+        "position": {
+          "x": 14.203,
+          "y": 0.0,
+          "z": -8.2
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -60.0,
+          "z": -0.0
+        },
+        "rename": "VD_Deko_Ausguck_3_torch"
+      },
+      {
+        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
+        "position": {
+          "x": 14.203,
+          "y": 0.0,
+          "z": 8.2
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -120.0,
+          "z": 0.0
+        },
+        "rename": "VD_Deko_Ausguck_4_torch"
+      },
+      {
+        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 16.4
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": 180.0,
+          "z": 0.0
+        },
+        "rename": "VD_Deko_Ausguck_5_torch"
+      },
+      {
+        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
+        "position": {
+          "x": -14.203,
+          "y": 0.0,
+          "z": 8.2
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": 120.0,
+          "z": 0.0
+        },
+        "rename": "VD_Deko_Ausguck_6_torch"
+      },
+      {
+        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
+        "position": {
+          "x": 12.0,
+          "y": -22.0,
+          "z": -4.8
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "rename": "VD_Deko_Ausguck_landung_a_torch"
+      },
+      {
+        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthSurface/Sector_SouthPole/Lighting_SouthPole/Prefab_NOM_Torch",
+        "position": {
+          "x": 12.0,
+          "y": -22.0,
+          "z": 4.8
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": 180.0,
+          "z": 0.0
+        },
+        "rename": "VD_Deko_Ausguck_landung_b_torch"
+      }
+    ]
+  },
+  "Volumes": {
+    "revealVolumes": [
+      {
+        "position": {
+          "x": 0.0,
+          "y": 2.0,
+          "z": 0.0
+        },
+        "radius": 40,
+        "reveals": [
+          "ZEKIVD_AUSGUCK_FOUND",
+          "ZEKIVD_SYSTEM_BLICK"
+        ]
+      }
+    ],
+    "forces": {
+      "directionalVolumes": [
+        {
+          "position": {
+            "x": 0.0,
+            "y": -8.0,
+            "z": 0.0
+          },
+          "force": 9,
+          "normal": {
+            "x": 0.0,
+            "y": -1.0,
+            "z": 0.0
+          },
+          "shape": {
+            "type": "cylinder",
+            "radius": 20,
+            "height": 34
+          },
+          "rename": "Ausguck_Schwerkraft"
+        }
+      ]
+    }
+  }
+}

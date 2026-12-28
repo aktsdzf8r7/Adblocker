@@ -1,0 +1,328 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/body_schema.json",
+  "name": "Kantstein",
+  "starSystem": "SolarSystem",
+  "canShowOnTitle": false,
+  "Base": {
+    "surfaceSize": 85,
+    "surfaceGravity": 9,
+    "gravityFallOff": "linear",
+    "soiOverride": 700
+  },
+  "Orbit": {
+    "eccentricity": 0,
+    "tint": {
+      "r": 220,
+      "g": 190,
+      "b": 150,
+      "a": 255
+    },
+    "primaryBody": "SUN",
+    "semiMajorAxis": 24500,
+    "inclination": -20,
+    "longitudeOfAscendingNode": 40,
+    "trueAnomaly": 60
+  },
+  "MapMarker": {
+    "enabled": true
+  },
+  "ShipLog": {
+    "xmlFile": "planets/shiplogs/Kantstein.xml",
+    "spriteFolder": "planets/assets/shiplog/entries",
+    "mapMode": {
+      "revealedSprite": "planets/assets/shiplog/map/kantstein.png",
+      "outlineSprite": "planets/assets/shiplog/map/kantstein_umriss.png",
+      "manualPosition": {
+        "x": 520,
+        "y": -800
+      },
+      "manualNavigationPosition": {
+        "x": 7,
+        "y": 12
+      },
+      "scale": 0.9
+    }
+  },
+  "Props": {
+    "entryLocation": [
+      {
+        "position": {
+          "x": 0.0,
+          "y": 85.8,
+          "z": 0.0
+        },
+        "id": "ZEKIEP_STADT"
+      },
+      {
+        "position": {
+          "x": 77.0,
+          "y": 26.001,
+          "z": -24.001
+        },
+        "id": "ZEKIEP_KANTSTEIN"
+      }
+    ],
+    "translatorText": [
+      {
+        "position": {
+          "x": 7.679,
+          "y": 76.787,
+          "z": 5.119
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -123.69,
+          "z": 0.0
+        },
+        "alignRadial": false,
+        "type": "computer",
+        "xmlFile": "planets/text/Kantstein_Stadtrechner.xml",
+        "rename": "ZEKIEP_Rechner_Kantstein_Stadtrechner"
+      }
+    ],
+    "details": [
+      {
+        "position": {
+          "x": -7.167,
+          "y": 76.737,
+          "z": 6.143
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": 84.98,
+          "z": 0.0
+        },
+        "alignRadial": false,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_SimpleChair_NoSkeleton (1)",
+        "scale": 1.0,
+        "rename": "ZEKIEP_bench"
+      },
+      {
+        "position": {
+          "x": 8.19,
+          "y": 76.734,
+          "z": -6.143
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 37.14,
+          "z": -0.0
+        },
+        "alignRadial": false,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_SimpleChair_NoSkeleton (1)",
+        "scale": 1.0,
+        "rename": "ZEKIEP_bench"
+      },
+      {
+        "position": {
+          "x": 11.256,
+          "y": 76.693,
+          "z": 16.372
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": 142.58,
+          "z": 0.0
+        },
+        "alignRadial": false,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_Treepot",
+        "scale": 1.0,
+        "rename": "ZEKIEP_treepot"
+      },
+      {
+        "position": {
+          "x": -11.256,
+          "y": 76.693,
+          "z": 16.372
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 55.79,
+          "z": 0.0
+        },
+        "alignRadial": false,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_Treepot",
+        "scale": 1.0,
+        "rename": "ZEKIEP_treepot"
+      },
+      {
+        "position": {
+          "x": 18.419,
+          "y": 76.695,
+          "z": 6.14
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": 23.95,
+          "z": -0.0
+        },
+        "alignRadial": false,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_VaseThick",
+        "scale": 1.0,
+        "rename": "ZEKIEP_vase_thick"
+      },
+      {
+        "position": {
+          "x": -18.419,
+          "y": 76.697,
+          "z": 5.116
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": 144.57,
+          "z": -0.0
+        },
+        "alignRadial": false,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_VaseThin",
+        "scale": 1.0,
+        "rename": "ZEKIEP_vase_thin"
+      },
+      {
+        "position": {
+          "x": -8.702,
+          "y": 76.731,
+          "z": -7.166
+        },
+        "rotation": {
+          "x": 0.0,
+          "y": -29.54,
+          "z": 0.0
+        },
+        "alignRadial": false,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_Staff",
+        "scale": 1.0,
+        "rename": "ZEKIEP_staff"
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "path": "",
+        "rename": "ZEKIEP_Materialvorlagen",
+        "keepLoaded": true
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "path": "CaveTwin_Body/Sector_CaveTwin/Sector_SouthHemisphere/Sector_SouthUnderground/Sector_City/Interactables_City/CityDoors/Prefab_NOM_Gateway",
+        "parentPath": "Sector/ZEKIEP_Materialvorlagen",
+        "isRelativeToParent": true,
+        "rename": "Nomai_Tor",
+        "keepLoaded": true
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "path": "QuantumMoon_Body/Sector_QuantumMoon/QuantumShrine/Structure_NOM_QuantumShrine",
+        "parentPath": "Sector/ZEKIEP_Materialvorlagen",
+        "isRelativeToParent": true,
+        "rename": "Nomai_Schrein",
+        "keepLoaded": true
+      }
+    ],
+    "campfires": [
+      {
+        "position": {
+          "x": 74.951,
+          "y": 24.095,
+          "z": -22.899
+        },
+        "rotation": {
+          "x": 59.98,
+          "y": 0.08,
+          "z": -89.93
+        },
+        "alignRadial": false,
+        "initialState": "smoldering",
+        "rename": "ZEKIEP_Lagerfeuer"
+      }
+    ],
+    "dialogue": [
+      {
+        "position": {
+          "x": 76.1,
+          "y": 26.682,
+          "z": -21.622
+        },
+        "xmlFile": "planets/dialogue/Quarz_Kantstein.xml",
+        "radius": 0.9,
+        "range": 2.5,
+        "rename": "ZEKIEP_Notiz_Quarz_Kantstein"
+      }
+    ],
+    "signals": [
+      {
+        "position": {
+          "x": 79.998,
+          "y": 29.295,
+          "z": -22.901
+        },
+        "name": "Kantstein",
+        "frequency": "Quarz' Funkbaken",
+        "audio": "assets/audio/funkbake.wav",
+        "sourceRadius": 3,
+        "detectionRadius": 350,
+        "identificationRadius": 60,
+        "volume": 0.6,
+        "rename": "ZEKIEP_Funkbake",
+        "reveals": "ZEKIEP_KANTSTEIN_FOUND"
+      }
+    ]
+  },
+  "Volumes": {
+    "revealVolumes": [
+      {
+        "position": {
+          "x": 0.0,
+          "y": 76.8,
+          "z": 0.0
+        },
+        "radius": 46,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIEP_STADT_FOUND",
+          "ZEKIEP_STADT_RUMOR"
+        ]
+      },
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 240,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIEP_KANTSTEIN_FOUND"
+        ]
+      }
+    ]
+  },
+  "Atmosphere": {
+    "size": 190,
+    "useAtmosphereShader": false,
+    "hasOxygen": true,
+    "hasTrees": true
+  },
+  "AmbientLights": [
+    {
+      "outerRadius": 224.0,
+      "innerRadius": 140,
+      "intensity": 1.0,
+      "tint": {
+        "r": 225,
+        "g": 225,
+        "b": 235,
+        "a": 255
+      }
+    }
+  ]
+}

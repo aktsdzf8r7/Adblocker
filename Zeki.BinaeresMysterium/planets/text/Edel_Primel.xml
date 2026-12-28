@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Edelweiß, Oberdeck, Primels Aufnahme beim Pflanzbeet: was Primel nach dem Klopfen hört -->
+<NomaiObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/text_schema.xsd">
+  <TextBlock>
+    <ID>1</ID>
+    <Text>PRIMEL: Arnika sagt, ich soll schlafen. Aber zwischen den Schlägen ist noch etwas, und das hört man nur, wenn alle anderen schlafen.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>2</ID>
+    <ParentID>1</ParentID>
+    <Text>PRIMEL: Erst klopft der Hammer. Dann kommen drei ganz leise Töne zurück. Thymian sagt, das ist ein Echo. Ein Echo sagt aber nicht jedes Mal etwas anderes als man selbst.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>3</ID>
+    <ParentID>2</ParentID>
+    <Text>PRIMEL: Im Gas schweben kleine Häuser mit großen Ohren. Da hat also schon jemand vor mir zugehört. Das hat mich sehr gefreut.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>4</ID>
+    <ParentID>3</ParentID>
+    <Text>PRIMEL: Ich habe unsere Lampen auf den Hammer gestimmt. Wenn das Schiff wach ist, leuchten sie bei jedem Schlag kurz auf. Dann weiß sie, dass hier auch noch jemand ist.</Text>
+  </TextBlock>
+  <ShipLogConditions>
+    <RevealFact>
+      <FactID>ZEKIBM_WARTEN_RUMOR4</FactID>
+      <Condition>2,3</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_EDELWEISS_LAMPEN</FactID>
+      <Condition>4</Condition>
+    </RevealFact>
+  </ShipLogConditions>
+</NomaiObject>

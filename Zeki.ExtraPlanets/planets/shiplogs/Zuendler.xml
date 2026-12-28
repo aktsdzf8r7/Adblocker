@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logbuch von Extra Planets (tools/extraplanets_texts.py) -->
+<AstroObjectEntry xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/shiplog_schema.xsd">
+  <ID>ZEKIEP_WELT_ZUENDLER</ID>
+  <Entry>
+    <ID>ZEKIEP_ZUENDLER</ID>
+    <Name>Zündler</Name>
+    <Curiosity>ZEKIEP_LISTE</Curiosity>
+    <RumorFact>
+      <ID>ZEKIEP_ZUENDLER_RUMOR_LISTE</ID>
+      <SourceID>ZEKIEP_LISTE</SourceID>
+      <RumorName>Ein Eintrag auf der Liste</RumorName>
+      <Text>Auf Quarz' Liste steht ein Mond von Timber Hearth, der das Dorf mit Steinen bewirft.</Text>
+    </RumorFact>
+    <RumorFact>
+      <ID>ZEKIEP_ZUENDLER_RUMOR_WEG</ID>
+      <SourceID>ZEKIEP_SCHERBENHERZ</SourceID>
+      <RumorName>Die erste Welt</RumorName>
+      <Text>Quarz' Reise begann auf einem Mond gleich neben Timber Hearth.</Text>
+    </RumorFact>
+    <ExploreFact>
+      <ID>ZEKIEP_ZUENDLER_FOUND</ID>
+      <Text>Um Timber Hearth kreist ein Lavamond, den im Dorf niemand kennt. Seine Kruste ist in Platten zerbrochen, dazwischen glüht Lava.</Text>
+    </ExploreFact>
+    <ExploreFact>
+      <ID>ZEKIEP_ZUENDLER_QUARZ</ID>
+      <Text>Quarz aus unserem Dorf hat hier das erste Lager aufgeschlagen und nennt den Mond Zündler.</Text>
+    </ExploreFact>
+    <Entry>
+      <ID>ZEKIEP_ESSE</ID>
+      <Name>Die Große Esse</Name>
+      <Curiosity>ZEKIEP_LISTE</Curiosity>
+      <RumorFact>
+        <ID>ZEKIEP_ESSE_RUMOR</ID>
+        <SourceID>ZEKIEP_ZUENDLER</SourceID>
+        <RumorName>Ein Vulkan mit Ziel</RumorName>
+        <Text>Der größte Vulkan von Zündler zeigt immer nach Timber Hearth und wirft Brocken dorthin.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIEP_ESSE_FOUND</ID>
+        <Text>Im Krater der Großen Esse kocht ein Lavasee. Immer wieder schießt ein glühender Brocken heraus, fliegt nach Timber Hearth und hinterlässt dort einen Krater.</Text>
+      </ExploreFact>
+    </Entry>
+  </Entry>
+</AstroObjectEntry>

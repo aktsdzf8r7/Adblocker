@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Krume, winziger Asteroid um Schwermut, Aufnahme neben den Stühlen: wem die Blume gehört -->
+<NomaiObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/text_schema.xsd">
+  <TextBlock>
+    <ID>1</ID>
+    <Text>DISTEL: Farn wollte eine Welt, die klein genug ist für eine einzige Blume. Ich habe am Rand der Ringe nachgesehen. Hier ist sie.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>2</ID>
+    <ParentID>1</ParentID>
+    <Text>FARN: Sie heißt Krume! Sie hat drei Vulkane, und zwei gehen. Den dritten fege ich trotzdem. Vielleicht schläft er nur.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>3</ID>
+    <ParentID>2</ParentID>
+    <Text>FARN: In der Kiste wohnt ein Tier. Man sieht es nicht, aber man merkt es. Bitte nicht aufmachen, sonst friert es.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>4</ID>
+    <ParentID>3</ParentID>
+    <Text>DISTEL: Die Dornensprösslinge müssen jeden Morgen weg, sonst sprengen sie Krume. Leider ist hier jede Minute Morgen. Farn hat viel zu tun.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>5</ID>
+    <ParentID>4</ParentID>
+    <Text>FARN: Ein Stuhl ist für abends und einer für morgens. Wenn die Sonne untergeht, macht die Blume ganz weit auf und singt. Aber nur, wenn einer da ist!</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>6</ID>
+    <ParentID>5</ParentID>
+    <Text>DISTEL: Beim dritten Sonnenuntergang habe ich aufgehört zu messen. Ich glaube, dafür ist diese Welt da.</Text>
+  </TextBlock>
+  <ShipLogConditions>
+  </ShipLogConditions>
+</NomaiObject>

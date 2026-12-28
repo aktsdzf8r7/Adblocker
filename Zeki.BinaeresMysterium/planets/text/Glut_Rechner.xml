@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Glutwarte, Wartenrechner: der letzte Tag der Warte -->
+<NomaiObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/text_schema.xsd">
+  <TextBlock>
+    <ID>1</ID>
+    <Text>GLUTWARTE, TAGESBUCH. BESATZUNG: GINSTER, EIBE. HITZESCHILDE: HALTEN. TEE: KALT.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>2</ID>
+    <ParentID>1</ParentID>
+    <Text>EINTRAG: BEIDE HABEN DIE WARTE VERLASSEN. ZWECK LAUT GINSTER: STUMM SOLL UNSER ZEICHEN NICHT HOLEN MÜSSEN. WIR BRINGEN ES.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>3</ID>
+    <ParentID>2</ParentID>
+    <Text>EINTRAG, EINE STUNDE SPÄTER: BESUCH. ZWEI PERSONEN, FREMDE SCHUHE, VIEL ASCHE AUF DEM BODEN. NAMEN: MOHN, KRESSE.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>4</ID>
+    <ParentID>3</ParentID>
+    <Text>MITTEILUNG AN DEN BESUCH: DIE BESATZUNG IST NICHT DA. ANTWORT DES BESUCHS: DANN WARTEN WIR.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>5</ID>
+    <ParentID>4</ParentID>
+    <Text>EINTRAG: DER BESUCH WARTET. EINTRAG: DER BESUCH WARTET. WEITERE EINTRÄGE: KEINE.</Text>
+  </TextBlock>
+  <ShipLogConditions>
+    <RevealFact>
+      <FactID>ZEKIBM_GLUTWARTE_ABFLUG</FactID>
+      <Condition>2</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_GLUTWARTE_BESUCH</FactID>
+      <Condition>3,4</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIBM_LANDEPLATZ_RUMOR2</FactID>
+      <Condition>2</Condition>
+    </RevealFact>
+  </ShipLogConditions>
+</NomaiObject>

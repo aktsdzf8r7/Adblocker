@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rechner in der Würfelstadt auf Kantstein -->
+<NomaiObject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/text_schema.xsd">
+  <TextBlock>
+    <ID>1</ID>
+    <Text>PROTOKOLL FORMENREIHE. Gegenstand: Körper, deren Schwerkraft nicht zu einem Punkt zeigt. Leitung: Sorrel.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>2</ID>
+    <ParentID>1</ParentID>
+    <Text>FORM 1: WÜRFEL. Kantenlänge: 150 Meter. Herkunft: unbekannt. Prüfung auf Werkzeugspuren: 0 Treffer. Ergebnis: gewachsen, nicht gebaut.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>3</ID>
+    <ParentID>2</ParentID>
+    <Text>Messung an der Kante: Die Richtung der Schwerkraft dreht sich innerhalb von 9 Schritten um 90 Grad. Gestürzte Mitarbeitende: 4. Verletzte: 0.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>4</ID>
+    <ParentID>3</ParentID>
+    <Text>Weitere Formen im System. FORM 2: RING. FORM 3: HOHLKUGEL. FORM 4: siehe Unterprotokoll HERZ. Zugriff auf Unterprotokoll: nur am Standort.</Text>
+  </TextBlock>
+  <TextBlock>
+    <ID>5</ID>
+    <ParentID>4</ParentID>
+    <Text>Meldung vor Abbruch der Messreihe: Station in der Hohlkugel fordert Leuchtkörper an. Lieferung: bestätigt.</Text>
+  </TextBlock>
+  <ShipLogConditions>
+    <RevealFact>
+      <FactID>ZEKIEP_STADT_FORMEN</FactID>
+      <Condition>1,2,3</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIEP_SONNE_RUMOR_STADT</FactID>
+      <Condition>4,5</Condition>
+    </RevealFact>
+    <RevealFact>
+      <FactID>ZEKIEP_HERZ_RUMOR_STADT</FactID>
+      <Condition>4</Condition>
+    </RevealFact>
+  </ShipLogConditions>
+</NomaiObject>

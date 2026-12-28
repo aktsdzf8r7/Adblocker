@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logbuch von Extra Planets (tools/extraplanets_texts.py) -->
+<AstroObjectEntry xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/shiplog_schema.xsd">
+  <ID>ZEKIEP_WELT_SAUSEWIND</ID>
+  <Entry>
+    <ID>ZEKIEP_SAUSEWIND</ID>
+    <Name>Sausewind</Name>
+    <Curiosity>ZEKIEP_LISTE</Curiosity>
+    <RumorFact>
+      <ID>ZEKIEP_SAUSEWIND_RUMOR_LISTE</ID>
+      <SourceID>ZEKIEP_LISTE</SourceID>
+      <RumorName>Ein Eintrag auf der Liste</RumorName>
+      <Text>Auf Quarz' Liste steht eine windige Welt weit draußen.</Text>
+    </RumorFact>
+    <RumorFact>
+      <ID>ZEKIEP_SAUSEWIND_RUMOR_WEG</ID>
+      <SourceID>ZEKIEP_SCHEULING</SourceID>
+      <RumorName>Festhalten!</RumorName>
+      <Text>Nach Scheuling wollte Quarz zu einer Welt, bei der man sich festhalten muss.</Text>
+    </RumorFact>
+    <ExploreFact>
+      <ID>ZEKIEP_SAUSEWIND_FOUND</ID>
+      <Text>Ein Gasriese voller Blitze. Über seinen Wolken schweben Inseln.</Text>
+    </ExploreFact>
+    <ExploreFact>
+      <ID>ZEKIEP_SAUSEWIND_QUARZ</ID>
+      <Text>Aufwinde tragen einen von Insel zu Insel. Tief in den Wolken wird alles zerdrückt.</Text>
+    </ExploreFact>
+    <Entry>
+      <ID>ZEKIEP_WARTE</ID>
+      <Name>Die Windwarte</Name>
+      <Curiosity>ZEKIEP_LISTE</Curiosity>
+      <RumorFact>
+        <ID>ZEKIEP_WARTE_RUMOR</ID>
+        <SourceID>ZEKIEP_SAUSEWIND</SourceID>
+        <RumorName>Eine Wetterstation über den Wolken</RumorName>
+        <Text>Auf der höchsten Insel von Sausewind hat Quarz eine Wetterstation gebaut.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIEP_WARTE_FOUND</ID>
+        <Text>Auf der obersten Insel stehen eine Hütte und ein Windrad.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIEP_WARTE_BUCH</ID>
+        <Text>Der Kern von Sausewind schrumpft und drückt die Luft nach oben. Daher kommen die Aufwinde.</Text>
+      </ExploreFact>
+    </Entry>
+  </Entry>
+</AstroObjectEntry>

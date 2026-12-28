@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DialogueTree xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/dialogue_schema.xsd">
+  <NameField>Notiz von Quarz</NameField>
+  <DialogueNode>
+    <Name>START</Name>
+    <EntryCondition>DEFAULT</EntryCondition>
+    <Dialogue>
+      <Page>WELT NUMMER 9: HÜPFLING.</Page>
+      <Page>Hui.</Page>
+      <Page>HUI!</Page>
+      <Page>Die Pilze werfen einen hoch. Landet man gleich wieder auf einem, wirft der noch höher. Fünfmal hintereinander, dann ist Schluss, höher geht es nicht.</Page>
+      <Page>Mein Ziel ist der Riesenpilz. An seinem Stiel wachsen Stufen, aber das wäre ja geschummelt. Ich will von einem Hut zum nächsten und dann ganz hinauf.</Page>
+      <Page>(Nachtrag: Geschafft. Oben ist es ganz still. Ich habe eine Fahne aufgestellt.)</Page>
+      <Page>Bleibt noch eine Welt, vor der ich mich gedrückt habe: SCHERBENHERZ, dicht an der Sonne.</Page>
+      <Page>– Quarz</Page>
+    </Dialogue>
+    <RevealFacts>
+      <FactID>ZEKIEP_HUEPFLING_FOUND</FactID>
+      <FactID>ZEKIEP_HUEPFLING_QUARZ</FactID>
+      <FactID>ZEKIEP_SCHERBENHERZ_RUMOR_WEG</FactID>
+      <FactID>ZEKIEP_RIESENPILZ_RUMOR</FactID>
+      <FactID>ZEKIEP_LISTE_RUMOR_HUEPFLING</FactID>
+    </RevealFacts>
+  </DialogueNode>
+</DialogueTree>

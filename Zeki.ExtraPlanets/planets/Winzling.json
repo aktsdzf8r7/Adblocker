@@ -1,0 +1,182 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/body_schema.json",
+  "name": "Winzling",
+  "starSystem": "SolarSystem",
+  "canShowOnTitle": false,
+  "Base": {
+    "surfaceSize": 12.3,
+    "surfaceGravity": 7,
+    "gravityFallOff": "linear",
+    "soiOverride": 120
+  },
+  "Orbit": {
+    "eccentricity": 0,
+    "tint": {
+      "r": 190,
+      "g": 230,
+      "b": 130,
+      "a": 255
+    },
+    "primaryBody": "BRITTLE_HOLLOW",
+    "isMoon": true,
+    "semiMajorAxis": 1280,
+    "inclination": -20,
+    "longitudeOfAscendingNode": 90,
+    "trueAnomaly": 30
+  },
+  "MapMarker": {
+    "enabled": true
+  },
+  "ShipLog": {
+    "xmlFile": "planets/shiplogs/Winzling.xml",
+    "spriteFolder": "planets/assets/shiplog/entries",
+    "mapMode": {
+      "revealedSprite": "planets/assets/shiplog/map/winzling.png",
+      "outlineSprite": "planets/assets/shiplog/map/winzling_umriss.png",
+      "manualPosition": {
+        "x": -520,
+        "y": -800
+      },
+      "manualNavigationPosition": {
+        "x": 3,
+        "y": 12
+      },
+      "scale": 0.35
+    }
+  },
+  "Props": {
+    "dialogue": [
+      {
+        "position": {
+          "x": 4.193,
+          "y": 13.07,
+          "z": -0.256
+        },
+        "xmlFile": "planets/dialogue/Quarz_Weltenliste.xml",
+        "radius": 0.9,
+        "range": 2.5,
+        "rename": "ZEKIEP_Notiz_Quarz_Weltenliste"
+      }
+    ],
+    "entryLocation": [
+      {
+        "position": {
+          "x": 2.974,
+          "y": 13.993,
+          "z": 0.0
+        },
+        "id": "ZEKIEP_LISTE"
+      },
+      {
+        "position": {
+          "x": -4.857,
+          "y": -13.344,
+          "z": 0.0
+        },
+        "id": "ZEKIEP_UHR"
+      }
+    ],
+    "campfires": [
+      {
+        "position": {
+          "x": 5.942,
+          "y": 2.526,
+          "z": 10.292
+        },
+        "rotation": {
+          "x": 57.9,
+          "y": -40.2,
+          "z": -66.97
+        },
+        "alignRadial": false,
+        "initialState": "lit",
+        "rename": "ZEKIEP_Lagerfeuer"
+      }
+    ],
+    "signals": [
+      {
+        "position": {
+          "x": -12.926,
+          "y": 10.255,
+          "z": 2.279
+        },
+        "name": "Winzling",
+        "frequency": "Quarz' Funkbaken",
+        "audio": "assets/audio/funkbake.wav",
+        "sourceRadius": 3,
+        "detectionRadius": 350,
+        "identificationRadius": 60,
+        "volume": 0.6,
+        "rename": "ZEKIEP_Funkbake",
+        "reveals": "ZEKIEP_WINZLING_FOUND"
+      }
+    ]
+  },
+  "Volumes": {
+    "revealVolumes": [
+      {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "radius": 40,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIEP_WINZLING_FOUND"
+        ]
+      },
+      {
+        "position": {
+          "x": -4.173,
+          "y": -11.464,
+          "z": 0.0
+        },
+        "radius": 6,
+        "revealOn": "enter",
+        "reveals": [
+          "ZEKIEP_UHR_FOUND",
+          "ZEKIEP_UHR_RUMOR"
+        ]
+      }
+    ]
+  },
+  "HeightMap": {
+    "heightMap": "planets/assets/terrain/winzling_height.png",
+    "textureMap": "planets/assets/terrain/winzling_farbe.jpg",
+    "minHeight": 11.2,
+    "maxHeight": 14.2,
+    "resolution": 100,
+    "smoothness": 0.08,
+    "baseTile": {
+      "size": 2.5,
+      "textureTile": "planets/assets/tiles/gras.jpg",
+      "normalTile": "planets/assets/tiles/gras_n.jpg",
+      "normalStrength": 0.8
+    }
+  },
+  "Atmosphere": {
+    "size": 30,
+    "atmosphereTint": {
+      "r": 160,
+      "g": 205,
+      "b": 235,
+      "a": 255
+    },
+    "hasOxygen": true,
+    "hasTrees": true
+  },
+  "AmbientLights": [
+    {
+      "outerRadius": 25.6,
+      "innerRadius": 16,
+      "intensity": 0.9,
+      "tint": {
+        "r": 225,
+        "g": 225,
+        "b": 210,
+        "a": 255
+      }
+    }
+  ]
+}

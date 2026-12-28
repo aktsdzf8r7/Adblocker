@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logbuch von Extra Planets (tools/extraplanets_texts.py) -->
+<AstroObjectEntry xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/shiplog_schema.xsd">
+  <ID>ZEKIEP_WELT_ATEMSEE</ID>
+  <Entry>
+    <ID>ZEKIEP_ATEMSEE</ID>
+    <Name>Atemsee</Name>
+    <Curiosity>ZEKIEP_LISTE</Curiosity>
+    <RumorFact>
+      <ID>ZEKIEP_ATEMSEE_RUMOR_LISTE</ID>
+      <SourceID>ZEKIEP_LISTE</SourceID>
+      <RumorName>Ein Eintrag auf der Liste</RumorName>
+      <Text>Auf Quarz' Liste steht eine Welt mit Ebbe und Flut zwischen Timber Hearth und Brittle Hollow.</Text>
+    </RumorFact>
+    <RumorFact>
+      <ID>ZEKIEP_ATEMSEE_RUMOR_WEG</ID>
+      <SourceID>ZEKIEP_ZUENDLER</SourceID>
+      <RumorName>Ein See, der atmet</RumorName>
+      <Text>Von Zündler aus hat Quarz eine Welt gesehen, die größer wird und wieder schrumpft.</Text>
+    </RumorFact>
+    <ExploreFact>
+      <ID>ZEKIEP_ATEMSEE_FOUND</ID>
+      <Text>Zwischen Timber Hearth und Brittle Hollow zieht ein Meer seine Bahn. Nur ein paar Inseln ragen heraus.</Text>
+    </ExploreFact>
+    <ExploreFact>
+      <ID>ZEKIEP_ATEMSEE_QUARZ</ID>
+      <Text>Der Wasserspiegel steigt und fällt um zwölf Meter. Ein Atemzug dauert drei Minuten.</Text>
+    </ExploreFact>
+    <Entry>
+      <ID>ZEKIEP_VERSUNKEN</ID>
+      <Name>Das versunkene Haus</Name>
+      <Curiosity>ZEKIEP_LISTE</Curiosity>
+      <RumorFact>
+        <ID>ZEKIEP_VERSUNKEN_RUMOR</ID>
+        <SourceID>ZEKIEP_ATEMSEE</SourceID>
+        <RumorName>Ein Dach im Wasser</RumorName>
+        <Text>Zwischen Quarz' Lager und der Nachbarinsel steht ein Haus im Wasser. Bei Ebbe schaut die Tür heraus.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIEP_VERSUNKEN_FOUND</ID>
+        <Text>Ein Nomai-Haus steht auf dem Riff, bewachsen mit Korallen. Bei Ebbe kann man es trocken betreten, bei Flut steht es ganz unter Wasser.</Text>
+      </ExploreFact>
+    </Entry>
+  </Entry>
+</AstroObjectEntry>

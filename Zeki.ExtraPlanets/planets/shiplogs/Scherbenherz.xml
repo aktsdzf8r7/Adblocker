@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logbuch von Extra Planets (tools/extraplanets_texts.py) -->
+<AstroObjectEntry xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/shiplog_schema.xsd">
+  <ID>ZEKIEP_WELT_SCHERBENHERZ</ID>
+  <Entry>
+    <ID>ZEKIEP_SCHERBENHERZ</ID>
+    <Name>Scherbenherz</Name>
+    <Curiosity>ZEKIEP_LISTE</Curiosity>
+    <RumorFact>
+      <ID>ZEKIEP_SCHERBENHERZ_RUMOR_LISTE</ID>
+      <SourceID>ZEKIEP_LISTE</SourceID>
+      <RumorName>Ein Eintrag auf der Liste</RumorName>
+      <Text>Auf Quarz' Liste steht eine kaputte Welt nah an der Sonne, die trotzdem schlägt.</Text>
+    </RumorFact>
+    <RumorFact>
+      <ID>ZEKIEP_SCHERBENHERZ_RUMOR_WEG</ID>
+      <SourceID>ZEKIEP_HUEPFLING</SourceID>
+      <RumorName>Die Welt, vor der Quarz sich drückt</RumorName>
+      <Text>Vor einer Welt dicht an der Sonne hat Quarz sich lange gedrückt.</Text>
+    </RumorFact>
+    <ExploreFact>
+      <ID>ZEKIEP_SCHERBENHERZ_FOUND</ID>
+      <Text>Dicht an der Sonne schweben neun Scherben eines zerbrochenen Planeten um einen glühenden Kern.</Text>
+    </ExploreFact>
+    <ExploreFact>
+      <ID>ZEKIEP_SCHERBENHERZ_QUARZ</ID>
+      <Text>Alle 40 Sekunden schlägt das Herz, und die Schwerkraft setzt zwölf Sekunden lang fast aus. Dann kommt man von Scherbe zu Scherbe.</Text>
+    </ExploreFact>
+    <Entry>
+      <ID>ZEKIEP_HERZ</ID>
+      <Name>Das Herz</Name>
+      <Curiosity>ZEKIEP_LISTE</Curiosity>
+      <RumorFact>
+        <ID>ZEKIEP_HERZ_RUMOR</ID>
+        <SourceID>ZEKIEP_SCHERBENHERZ</SourceID>
+        <RumorName>Ein Rechner auf den Scherben</RumorName>
+        <Text>Auf einer der Scherben blinkt ein Nomai-Rechner. Quarz fragt sich, ob die Nomai schuld am Bruch waren.</Text>
+      </RumorFact>
+      <RumorFact>
+        <ID>ZEKIEP_HERZ_RUMOR_STADT</ID>
+        <SourceID>ZEKIEP_STADT</SourceID>
+        <RumorName>Unterprotokoll Herz</RumorName>
+        <Text>Zur vierten Form der Versuchsreihe gibt es ein eigenes Protokoll, das man nur vor Ort lesen kann.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIEP_HERZ_BRUCH</ID>
+        <Text>Der ständige Wechsel der Schwerkraft hat den Planeten zerbrochen. Die Nomai haben es kommen sehen.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIEP_HERZ_GERETTET</ID>
+        <Text>Alle neun Nomai haben den Planeten rechtzeitig verlassen. Schuld waren sie nicht.</Text>
+      </ExploreFact>
+    </Entry>
+  </Entry>
+</AstroObjectEntry>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logbuch von Extra Planets (tools/extraplanets_texts.py) -->
+<AstroObjectEntry xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/shiplog_schema.xsd">
+  <ID>ZEKIEP_WELT_SCHEULING</ID>
+  <Entry>
+    <ID>ZEKIEP_SCHEULING</ID>
+    <Name>Scheuling</Name>
+    <Curiosity>ZEKIEP_LISTE</Curiosity>
+    <RumorFact>
+      <ID>ZEKIEP_SCHEULING_RUMOR_LISTE</ID>
+      <SourceID>ZEKIEP_LISTE</SourceID>
+      <RumorName>Ein Eintrag auf der Liste</RumorName>
+      <Text>Auf Quarz' Liste steht eine Welt ganz außen, bei der man die Lampe ausmachen soll.</Text>
+    </RumorFact>
+    <RumorFact>
+      <ID>ZEKIEP_SCHEULING_RUMOR_WEG</ID>
+      <SourceID>ZEKIEP_KANTSTEIN</SourceID>
+      <RumorName>Eine lichtscheue Welt</RumorName>
+      <Text>Quarz schreibt, die äußerste Welt sei kaum zu sehen, denn sie mag kein Licht.</Text>
+    </RumorFact>
+    <ExploreFact>
+      <ID>ZEKIEP_SCHEULING_FOUND</ID>
+      <Text>Ganz außen im System liegt eine dunkle Welt mit leuchtenden Adern. Ihre Pflanzen und Steine reagieren auf Licht.</Text>
+    </ExploreFact>
+    <ExploreFact>
+      <ID>ZEKIEP_SCHEULING_QUARZ</ID>
+      <Text>Blaue Stege gibt es nur im Dunkeln, goldene nur bei eingeschalteter Taschenlampe. Beim Umschalten halten sie noch einen Augenblick.</Text>
+    </ExploreFact>
+    <Entry>
+      <ID>ZEKIEP_NADEL</ID>
+      <Name>Die Nadel</Name>
+      <Curiosity>ZEKIEP_LISTE</Curiosity>
+      <RumorFact>
+        <ID>ZEKIEP_NADEL_RUMOR</ID>
+        <SourceID>ZEKIEP_SCHEULING</SourceID>
+        <RumorName>Ein Licht ohne Angst</RumorName>
+        <Text>Auf der Felsnadel mitten im Graben von Scheuling brennt ein Licht, das sich nicht versteckt.</Text>
+      </RumorFact>
+      <ExploreFact>
+        <ID>ZEKIEP_NADEL_FOUND</ID>
+        <Text>Über die scheuen Stege bin ich auf die Nadel gekommen. Unter einem Nomai-Dach leuchtet dort eine Laterne.</Text>
+      </ExploreFact>
+      <ExploreFact>
+        <ID>ZEKIEP_NADEL_LICHT</ID>
+        <Text>Quarz vermutet, dass die Nomai das Licht nicht einsperren, sondern vor dem Regen schützen wollten.</Text>
+      </ExploreFact>
+    </Entry>
+  </Entry>
+</AstroObjectEntry>
