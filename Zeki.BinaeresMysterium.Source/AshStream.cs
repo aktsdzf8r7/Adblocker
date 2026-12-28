@@ -55,6 +55,12 @@ public class AshStream : MonoBehaviour
 
     public static bool Released => Instance != null && Instance._clock.Released;
 
+    /// <summary>How high the ash lies on Stumm right now; the fallback if there is none.</summary>
+    public static float StummLevel(float fallback) => Instance != null && Instance._from != null ? Instance._from.transform.localScale.x / 2f : fallback;
+
+    /// <summary>Whether this collider belongs to the ash on Stumm.</summary>
+    public static bool IsAsh(Component c) => Instance != null && Instance._from != null && c.transform.IsChildOf(Instance._from.transform);
+
     public void Release()
     {
         if (_clock.Released) return;

@@ -6,6 +6,12 @@ namespace ZekiBinaeresMysterium.Logic;
 public static class MeteorTarget
 {
     /// <summary>
+    /// This close to its target (metres) a stone is no longer steered. Steered to the end it would turn round at the
+    /// target and hang there. The same distance below the ash it has missed the ground and is taken away.
+    /// </summary>
+    public const float Near = 14f;
+
+    /// <summary>
     /// A direction from the planet's centre, or null if none was found. toZank and the protected directions are in the
     /// same coordinates; next() returns random numbers in [0, 1).
     /// </summary>
